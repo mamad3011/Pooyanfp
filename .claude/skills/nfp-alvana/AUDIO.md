@@ -119,6 +119,7 @@
   - در پلن رایگان، استفاده‌ی تجاری مجاز نیست.
 - **ساده:** `node --env-file=.env tools/eleven-music.mjs out.mp3 32 "tense cinematic underscore, low strings, no drums"`.
 - **آماده و بی‌مجوز:** `public/music/*.mp3` از ende.app (CC BY 4.0، بدون Content ID). ضرب‌هایشان در `public/music/cues/` است.
+- **کتابخانه‌ی Alvana Audio** (مهارت `alvana-audio`، ۱۵۷ قطعه در ۱۵ حال‌وهوا، CC0 جز `music/corporate` که CC BY است): `node tools/get.mjs search --type music --mood <m> --start instant` و `get <id>`. هر قطعه فایل کیو دارد (`bars`، `drops`، `phrases`). فایل‌ها ‎-16 LUFS هستند، پس گین زیر نریشن حدود ۰.۱۸. میکس با همان `doc-mix` کیت؛ `tools/mix.mjs` کتابخانه لازم نیست. اعتبار: `node tools/get.mjs credits`.
   - `vol-1` پرانرژی، `vol-9` آرام، `vol-10` لوپ کوبنده، `vol-11` گرم، `vol-12` یکنواخت برای اکسپلینر.
   - کات‌های اصلی روی strong cue بیفتند (±۰.۱۵ ثانیه).
 - **سنتزی و آرام:** `node tools/music-bed.mjs spec.json out.wav`.
@@ -137,6 +138,7 @@
 | منبع | مسیر | حس |
 |---|---|---|
 | Kenney (CC0، ضبط واقعی) | `public/kenney/…` · کاتالوگ `audio/sfx-kenney.md` | ضربه‌ی نرم، کلیک، سوییچ، کارت، تایپ |
+| **Alvana Audio** (۱۲۰۰+ افکت CC0، هم‌سطح‌شده، با `peak` هر فایل) | `node tools/get.mjs search …` ← `get <id>` ← `public/audio/…` · مهارت `alvana-audio` | هر چیزی: ووش، رایزر، ضربه، UI، محیط، کیبورد، جانور… فقط فایل‌های لازم را بگیر. `peak` همان آفست پیک `doc-mix` است |
 | سنتزی (ساخت کیت) | `public/sfx-lib/*.wav` · کاتالوگ `audio/sfx-synth.md` | pop، ping، lock، scan، riser، whoosh، stamp |
 | ساخت با پرامپت (ElevenLabs) | `tools/eleven-sfx.mjs` | هر صدایی: هولوگرام، نوار VHS، پرتاب، برخورد، گایگر… |
 | دستور افکت‌های هر سبک | `src/styles/<id>/pipeline/sfx.json` (+ جای هر افکت در `build-audio.mjs` یا `audio.json`) | همان صداهای فیلم مرجع را با پرامپت آماده و حساب خودت بساز. فایل صوتی‌شان همراه کیت نیست |
