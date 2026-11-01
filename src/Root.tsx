@@ -16,6 +16,7 @@ import { FLAP_FPS, FLAP_FRAMES, FLAP_LOOK, FlapVideo } from "./styles/split-flap
 import { LIGHTLOGO_FPS, LIGHTLOGO_FRAMES, LIGHTLOGO_LOOK, LightLogoVideo } from "./styles/light-logo";
 import { DESK_FPS, DESK_FRAMES, DESK_LOOK, DeskVideo } from "./styles/studio-desk";
 import { ArtMotionCompositions } from "./styles/art-motion";
+import { CAROUSEL_SAMPLE, Carousel, THUMB_SAMPLE, Thumbnail } from "./publish/Cards";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -55,6 +56,11 @@ export const RemotionRoot: React.FC = () => {
       {/* v2 · Art Motion: 36 moving-painting styles (Art-<Style>) + 9 explainer grammars (Explainer-<Style>) + Art-Story / Art-Poem / Art-Journey.
           Card: styles/art-motion.md. Your video: cp src/art-starter/StoryVideo.tsx src/v01/Video.tsx → import { V01 } from "./v01/Video"; <V01 /> */}
       <ArtMotionCompositions />
+      {/* publishing stills (PUBLISH.md): YouTube thumbnail, reel/Short cover, Instagram carousel (frame i = slide i). Pass your text with --props */}
+      <Composition id="Publish-Thumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={THUMB_SAMPLE} />
+      <Composition id="Publish-Cover" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={THUMB_SAMPLE} />
+      <Composition id="Publish-Carousel" component={Carousel} durationInFrames={CAROUSEL_SAMPLE.slides.length} fps={30} width={1080} height={1350} defaultProps={CAROUSEL_SAMPLE}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, props.slides.length) })} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
     </>
   );
