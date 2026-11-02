@@ -7,6 +7,7 @@
 //                    gap = pause after the line (s) · take = force a take after listening
 // <dir>/voices.json  { "A": "<voiceId>", "B": "<voiceId>", "model": "eleven_v4", "takes": 3, "lang": "fa",
 //                      "settings"?: { "A": { "stability": 0.35 } } }   (lower stability = more expressive)
+//                      "format"?: "mp3_44100_128" (free and Starter plans; 192 kbps needs Creator+)
 // Writes <dir>/vo/<nn>-<k>.mp3 + .json (alignment) and <dir>/vo/verify.json ({ "<nn>-<k>": { score, heard, dur } }).
 // Usage: node --env-file=.env tools/doc-voices.mjs <dir> [--no-verify]
 import fs from "node:fs";
@@ -35,7 +36,7 @@ for (const l of L) {
 async function tts([l, k]) {
   for (let a = 0; a < 4; a++) {
     try {
-      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${V[l.sp]}/with-timestamps?output_format=mp3_44100_192`, {
+      const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${V[l.sp]}/with-timestamps?output_format=${V.format ?? "mp3_44100_192"}`, {
         method: "POST",
         headers: { ...xi(), "Content-Type": "application/json" },
         body: JSON.stringify({ text: l.fa, model_id: model, language_code: lang, ...(V.settings?.[l.sp] ? { voice_settings: V.settings[l.sp] } : {}) }),

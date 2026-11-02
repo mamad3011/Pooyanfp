@@ -1,5 +1,5 @@
 # Video 01 · Fact check
-Status (2026-11-02): rows marked "(web)" confirmed through web search of NPS / OpenStax / Constitution Center pages. **Primary-document pages (archives.gov, loc.gov, founders.archives.gov, avalon.law.yale.edu) are still blocked by this environment's network**, so word-for-word quote checks (rows 3, 17, 19, 23, 25) are still open. Original note: written from established historical record. **The archive sites were not reachable from the session where this was written**, so every row must be confirmed against the listed primary source in an `nfp` session before the voice is recorded (`WRITING.md` §3). Confidence: ✓ well established · ~ confirm wording or number.
+Status (2026-11-02): **all quotes checked word for word against the primary text** (links below). Rows marked "(web)" confirmed through NPS / OpenStax / Constitution Center pages. Original note: written from established historical record. **The archive sites were not reachable from the session where this was written**, so every row must be confirmed against the listed primary source in an `nfp` session before the voice is recorded (`WRITING.md` §3). Confidence: ✓ well established · ~ confirm wording or number.
 
 | # | Claim in the script | Primary source to confirm | Conf. | Decision |
 |---|---|---|---|---|
@@ -39,3 +39,15 @@ Removed or softened from the outline: "the war this declaration started" (wrong)
 - John Trumbull, *Declaration of Independence* and *Surrender of Lord Cornwallis* (public domain; Architect of the Capitol / Yale)
 - Modern footage of Independence Hall and the Capitol: Pexels / Pixabay licence
 - Animated maps and highlights: code (labelled "Illustration" where reconstructed)
+
+## Primary texts read (2026-11-02)
+- Row 3 · Adams to Abigail, 3 July 1776 (MHS Adams Family Papers): "The Second Day of July 1776, will be the most memorable Epocha, in the History of America." https://www.masshist.org/digitaladams/archive/doc?id=L17760703jasecond
+- Row 4 · NARA, "The Declaration of Independence: A History": Journal for Aug 2: "The declaration of independence being engrossed and compared at the table was signed"; 56 signed eventually, not all on Aug 2. https://www.archives.gov/founding-docs/declaration-history
+- Row 9 · Stamp Act 1765 text (Avalon): duties on "every pack of playing cards", "every news paper", pamphlets, legal papers. https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp
+- Row 15 · NPS Yorktown, History of the Siege: Battle of the Capes Sept 5; surrender Oct 19, 1781. https://www.nps.gov/york/learn/historyculture/history-of-the-siege.htm
+- Row 17 · Treaty of Paris, NARA transcript, Art. 1: "to be free sovereign and Independent States" (on-screen quote uses this exact casing). https://www.archives.gov/milestone-documents/treaty-of-paris
+- Row 19 · Articles of Confederation, Art. IX: "to make requisitions from each State for its quota, in proportion to the number of white inhabitants in such State". https://avalon.law.yale.edu/18th_century/artconf.asp
+- Row 23 · Resolution of Congress, Feb 21, 1787: "for the sole and express purpose of revising the Articles of Confederation". https://avalon.law.yale.edu/18th_century/const04.asp
+- Row 25 · Constitution, Art. I §2 cl. 3: "three fifths of all other Persons" (NARA transcript). https://www.archives.gov/founding-docs/constitution-transcript
+- Row 26 · 14th Amendment §2: "counting the whole number of persons in each State, excluding Indians not taxed." https://www.archives.gov/milestone-documents/14th-amendment
+Result: no claim in the script needed changing.
