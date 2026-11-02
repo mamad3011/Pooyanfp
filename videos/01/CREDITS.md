@@ -22,6 +22,7 @@ Files: `public/v01/img/`. Text, numbers, maps overlays, timelines and charts are
 | jamesyork.jpg | Chart of the James and York rivers, Chesapeake Bay | 1781 | https://www.loc.gov/item/74691683/ | Public domain (pre-1800 map) |
 | yorkplan.jpg | Plan of the investment of York and Gloucester | Sebastian Bauman, 1782 | https://www.loc.gov/item/gm71002180/ | Public domain (pre-1800 map) |
 | seafight.jpg | A Representation of the sea fight on the 5th of Sept. 1781 | 1781 | https://www.loc.gov/item/74692129/ | Public domain (pre-1800 map) |
+| trumbull-hi.jpg | Declaration of Independence (painting), 3840px, thumbnail A | John Trumbull, 1819 (U.S. Capitol) | Wikimedia Commons: File:Declaration_of_Independence_(1819),_by_John_Trumbull.jpg | Public domain |
 | surrender.jpg | Surrender of Lord Cornwallis | John Trumbull, 1820 (U.S. Capitol) | Wikimedia Commons: File:Surrender_of_Lord_Cornwallis.jpg | Public domain |
 | treaty1.jpg, treaty2.jpg | Treaty of Paris, 1783 (pages 1 and the seals page) | Adams, Franklin, Jay, Hartley | https://www.loc.gov/item/2021667575/ (National Archives original, World Digital Library) | Public domain |
 | treatymap.jpg | The United States according to the definitive treaty of peace … 1783 | William McMurray, 1784 | https://www.loc.gov/item/gm71005423/ | Public domain (pre-1800 map) |

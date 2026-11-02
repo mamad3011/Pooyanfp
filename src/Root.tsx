@@ -18,6 +18,7 @@ import { DESK_FPS, DESK_FRAMES, DESK_LOOK, DeskVideo } from "./styles/studio-des
 import { ArtMotionCompositions } from "./styles/art-motion";
 import { CAROUSEL_SAMPLE, Carousel, THUMB_SAMPLE, Thumbnail } from "./publish/Cards";
 import { V01Thumb } from "./v01/Thumb";
+import { V01ThumbA, V01ThumbB } from "./v01/Thumb2";
 import { V02Silent, V02Video, V02_FPS, V02_FRAMES } from "./v02/Video";
 import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } from "./v01/Video";
 
@@ -70,6 +71,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V02" component={V02Video} durationInFrames={V02_FRAMES} fps={V02_FPS} width={1080} height={1920} />
       <Composition id="V02-Silent" component={V02Silent} durationInFrames={V02_FRAMES} fps={V02_FPS} width={1080} height={1920} />
       <Composition id="V01-Thumb" component={V01Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
+      <Composition id="V01-ThumbA" component={V01ThumbA} durationInFrames={1} fps={30} width={1920} height={1080} />
+      <Composition id="V01-ThumbB" component={V01ThumbB} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="V01-Look" component={V01Look} durationInFrames={V01_LOOK.length} fps={V01_FPS} width={1920} height={1080} />
     </>
   );
