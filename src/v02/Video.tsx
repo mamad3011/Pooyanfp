@@ -229,9 +229,7 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
     <AbsoluteFill style={{ background: C.bg }}>
       {/* 1 · hook */}
       <Shot T={T} a={0} b={t1}>
-        <AbsoluteFill style={{ filter: "brightness(1.35)" }}>
-          <Clip src="ext" T={T} a={0} b={t1} from={0} zoom={[1.05, 1.18]} />
-        </AbsoluteFill>
+        <Clip src="d-front" T={T} a={0} b={t1} from={0} rate={0.68} zoom={[1.0, 1.1]} />
         <Shade top={0.35} bottom={0.6} />
         <Big k={1} y={330} sub="اسب بخار">
           {fa(Math.round(lerp(900, 1800, ease(clamp01((T - W(1, "هزار") + 0.1) / 0.9)))))}
@@ -280,32 +278,37 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
         <Credit text="© Bugatti" />
       </Shot>
       <Shot T={T} a={tZero} b={t4}>
-        <Clip src="road" T={T} a={tZero} b={t4} from={0} rate={1} x={30} zoom={[1.0, 1.12]} />
+        <Clip src="s-chase" T={T} a={tZero} b={t4} from={0} rate={1} x={55} zoom={[1.0, 1.06]} />
         <Shade />
         <Credit text="© Bugatti" />
       </Shot>
       <SpecCard T={T} a={t3 + 0.2} b={t4 + 0.6} />
       {/* 4 · 124 m every second */}
       <Shot T={T} a={t4} b={t5}>
-        <Clip src="night" T={T} a={t4} b={t5} from={12.0} rate={0.6} x={70} zoom={[1.1, 1.2]} />
-        <AbsoluteFill style={{ background: "rgba(7,9,12,0.72)" }} />
+        <Clip src="s-aerial" T={T} a={t4} b={t5} from={0} rate={0.33} x={50} zoom={[1.0, 1.08]} />
+        <AbsoluteFill style={{ background: "rgba(7,9,12,0.62)" }} />
         <Pitch T={T} a={t4} />
         <Credit text="© Bugatti" />
       </Shot>
       {/* 5 · behind the wheel */}
-      <Shot T={T} a={t5} b={tBehind}>
-        <Clip src="doha" T={T} a={t5} b={tBehind} from={2.6} rate={1} x={45} zoom={[1.0, 1.08]} />
+      <Shot T={T} a={t5} b={t5 + 1.15}>
+        <Clip src="d-engine" T={T} a={t5} b={t5 + 1.15} from={0} rate={0.76} x={50} zoom={[1.0, 1.06]} />
+        <Shade />
+        <Credit text="© Bugatti" />
+      </Shot>
+      <Shot T={T} a={t5 + 1.15} b={tBehind}>
+        <Clip src="d-cockpit" T={T} a={t5 + 1.15} b={tBehind} from={0} rate={1} x={40} zoom={[1.0, 1.06]} />
         <Shade />
         <Credit text="© Bugatti" />
       </Shot>
       <Shot T={T} a={tBehind} b={t6}>
-        <Clip src="wheel" T={T} a={tBehind} b={t6} from={0} rate={1} x={50} zoom={[1.05, 1.15]} />
+        <Clip src="d-wheel" T={T} a={tBehind} b={t6} from={0} rate={0.8} x={50} zoom={[1.0, 1.06]} />
         <Shade />
         <Credit text="© Bugatti" />
       </Shot>
       {/* 6 · the watch */}
       <Shot T={T} a={t6} b={t600}>
-        <Clip src="wheel" T={T} a={t6} b={t600} from={3} rate={0.8} x={50} zoom={[1.3, 1.5]} />
+        <Clip src="wheel" T={T} a={t6} b={t600} from={3} rate={0.8} x={50} zoom={[1.12, 1.26]} />
         <Shade />
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
           {(() => {
@@ -356,7 +359,7 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
         <Credit text="© Bugatti" />
       </Shot>
       <Shot T={T} a={tBec} b={t7}>
-        <Clip src="doha" T={T} a={tBec} b={t7} from={8.2} rate={0.8} x={35} zoom={[1.05, 1.15]} />
+        <Clip src="d-rear" T={T} a={tBec} b={t7} from={0} rate={0.75} x={50} zoom={[1.0, 1.08]} />
         <Shade />
         <div style={{ position: "absolute", left: 60, right: 60, top: 300, direction: "rtl", textAlign: "center" }}>
           <div style={{ fontFamily: FONT_TEXT, fontWeight: 800, fontSize: 62, color: C.white, opacity: ramp(T, W(6, "صفحه‌نمایش", 0) > tBec ? W(6, "صفحه‌نمایش") : W(6, "کهنه") - 0.6, 0.3), textShadow: "0 6px 30px rgba(0,0,0,0.9)" }}>صفحه‌نمایش کهنه می‌شه</div>
@@ -395,7 +398,7 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
                 <div style={{ position: "absolute", left: 0, right: 0, bottom: 40, textAlign: "center", fontFamily: FONT_TEXT, fontWeight: 800, fontSize: 52, color: C.white, direction: "rtl", textShadow: "0 4px 20px rgba(0,0,0,0.9)" }}>نورا: صفحه‌نمایش · بی‌موتور</div>
               </div>
               <div style={{ position: "absolute", left: 0, right: 0, top: 960, height: 960, overflow: "hidden", borderTop: `4px solid ${deliberate > 0.5 ? C.blue : C.line}` }}>
-                <Clip src="cluster" T={T} a={tYani} b={tAsk} from={20} rate={0.5} zoom={[1.3, 1.4]} />
+                <Clip src="cluster" T={T} a={tYani} b={tAsk} from={20} rate={0.5} zoom={[1.12, 1.2]} />
                 <div style={{ position: "absolute", left: 0, right: 0, top: 40, textAlign: "center", fontFamily: FONT_TEXT, fontWeight: 800, fontSize: 52, color: C.white, direction: "rtl", textShadow: "0 4px 20px rgba(0,0,0,0.9)" }}>
                   توربیون: <span style={{ color: C.blue }}>عمداً</span> V16 و عقربه
                 </div>
@@ -405,7 +408,7 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
         })()}
       </Shot>
       <Shot T={T} a={tAsk} b={t8}>
-        <Still src="tb05" T={T} a={tAsk} b={t8} pan={[35, 60]} zoom={[1.15, 1.25]} />
+        <Clip src="d-side" T={T} a={tAsk} b={t8} from={0} rate={0.9} x={50} zoom={[1.0, 1.06]} />
         <AbsoluteFill style={{ background: "rgba(7,9,12,0.55)" }} />
         <div style={{ position: "absolute", left: 90, right: 90, top: 380, direction: "rtl" }}>
           <div style={{ fontFamily: FONT_TEXT, fontWeight: 800, fontSize: 58, color: C.white, textAlign: "center", marginBottom: 40 }}>شما کدوم رو برمی‌دارید؟</div>
@@ -426,7 +429,7 @@ export const V02Video: React.FC<{ silent?: boolean; times?: number[] }> = ({ sil
       </Shot>
       {/* 8 · loop back to the hook */}
       <Shot T={T} a={t8} b={END + 1}>
-        <Clip src="ext" T={T} a={t8} b={END} from={0} zoom={[1.18, 1.05]} />
+        <Clip src="d-doors" T={T} a={t8} b={END} from={0} rate={1} zoom={[1.08, 1.0]} />
         <Shade />
         <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", justifyContent: "center", alignItems: "center", gap: 30, opacity: ramp(T, W(8, "کلید") - 0.1, 0.3) }}>
           <KeyIcon turn={1 - ramp(T, W(8, "کلید"), 0.5)} />
