@@ -1,8 +1,4 @@
-On July 4, 1776, thirteen colonies declared they were a free country. Not one government on Earth agreed, and the war had already been going for more than a year.
-
-The textbook version fits on one line: they declared, they won, the end. The real story takes four documents and thirteen years. There was a victory that depended on a French navy, a peace treaty that gave away land belonging to Native nations who were never at the table, a first rulebook that couldn't tax anyone, and an armed rebellion in Massachusetts. Then came a Constitution with a number written into it, "three fifths of all other Persons," that decided who held power in America for nearly eighty years.
-
-Every claim in this video appears on screen with its footnote. The sources are listed below, so you can read them yourself.
+On July 4, 1776, thirteen colonies declared they were a free country. Not one government on Earth agreed, and the war had already been going for more than a year. Every claim in this video comes with its footnote. Here are the sources.
 
 ⏱ CHAPTERS
 0:00 July 4th, 1776: the birthday that wasn't
@@ -16,35 +12,21 @@ Every claim in this video appears on screen with its footnote. The sources are l
 6:22 The three-fifths clause
 7:18 Why it still matters
 
-💬 If you were a delegate in Philadelphia in 1787, would you give more power to the national government, or keep it with the states? Tell me why in the comments.
+💬 1787: more power to the national government, or to the states? Tell me in the comments.
 
-📚 THE FOOTNOTES (primary sources)
-¹ Journals of the Continental Congress, July 2 & 4, 1776 (Library of Congress)
-   John Adams to Abigail Adams, July 3, 1776: https://www.masshist.org/digitaladams/archive/doc?id=L17760703jasecond
-   National Archives, "The Declaration of Independence: A History": https://www.archives.gov/founding-docs/declaration-history
-² Benjamin Franklin, "Join, or Die," Pennsylvania Gazette, May 9, 1754: https://www.loc.gov/item/2002695523/
-³ The Stamp Act, 1765 (5 Geo. III, c. 12): https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp
-   British debt after the Seven Years' War: https://openstax.org/books/us-history/pages/5-1-confronting-the-national-debt-the-aftermath-of-the-french-and-indian-war
-✱ Boston Gazette, Dec. 20, 1773 ("342 chests"): https://www.battlefields.org/learn/primary-sources/boston-tea-party-reported-boston-gazette
-⁴ British occupation of New York City, Sept. 1776 – Nov. 25, 1783
-   Loyalists (15–20% of white colonists, historians' estimate): Robert M. Calhoon, "Loyalism and Neutrality," A Companion to the American Revolution (2000)
-⁵ Battle of the Chesapeake & Siege of Yorktown (NPS): https://www.nps.gov/york/learn/historyculture/history-of-the-siege.htm
-   Troop numbers (NPS): https://npshistory.com/publications/glimpses/historical-areas/glimpses2g.htm
-⁶ Treaty of Paris, Sept. 3, 1783, Article 1 (National Archives): https://www.archives.gov/milestone-documents/treaty-of-paris
-⁷ Articles of Confederation, Articles VIII–IX: https://avalon.law.yale.edu/18th_century/artconf.asp
-⁸ Springfield arsenal, Jan. 25, 1787 (Springfield Armory NHS)
-   Gen. Benjamin Lincoln at Yorktown (NPS): https://www.nps.gov/york/historyculture/lincolnbio.htm
-   Militia funded by Boston merchants: https://constitutioncenter.org/blog/remembering-the-other-important-lincoln-in-american-history/
+📚 THE FOOTNOTES
+¹ Adams to Abigail, July 3, 1776: https://www.masshist.org/digitaladams/archive/doc?id=L17760703jasecond
+² "Join, or Die," 1754: https://www.loc.gov/item/2002695523/
+³ Stamp Act, 1765: https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp
+⁵ Yorktown (NPS): https://www.nps.gov/york/learn/historyculture/history-of-the-siege.htm
+⁶ Treaty of Paris, 1783: https://www.archives.gov/milestone-documents/treaty-of-paris
+⁷ Articles of Confederation: https://avalon.law.yale.edu/18th_century/artconf.asp
 ⁹ Resolution of Congress, Feb. 21, 1787: https://avalon.law.yale.edu/18th_century/const04.asp
-¹⁰ U.S. Constitution, Article I, Section 2, Clause 3: https://www.archives.gov/founding-docs/constitution-transcript
-¹¹ 14th Amendment, Section 2 (1868): https://www.archives.gov/milestone-documents/14th-amendment
+¹⁰ Constitution, Art. I §2: https://www.archives.gov/founding-docs/constitution-transcript
+¹¹ 14th Amendment: https://www.archives.gov/milestone-documents/14th-amendment
 
-🖼 IMAGES
-Library of Congress (maps, prints and Carol M. Highsmith photographs) · National Archives (via the Library of Congress and Wikimedia Commons) · John Trumbull and Howard Chandler Christy paintings, U.S. Capitol. All public domain.
-🎵 Music: HoliznaCC0 (CC0): Beginning 4, Cave 4, Beginning 6, Love · Sound effects: CC0
-🎙 Narration: AI voice (ElevenLabs)
+Images: Library of Congress, National Archives, U.S. Capitol (public domain) · Music: HoliznaCC0 (CC0) · Narration: AI voice
 
-Footnote America: the story behind the headline. History has an official story. We read the footnotes.
-Subscribe for the next footnote: Why the U.S. Has Six Time Zones.
+Footnote America · We read the footnotes.
 
 #AmericanHistory #Constitution #July4th
