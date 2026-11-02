@@ -5,7 +5,10 @@ Source brief: owner's Persian outline "کشوری که استقلالش را پ�
 
 **Look (brand, `CHANNEL.md`):** near-black navy, warm cream type, Libre Baskerville serif titles, small tracked caps labels, one red accent (✱ and footnote marks). Archival documents, period paintings and maps in public domain, graded to the brand (warm paper, soft grain, vignette); animated maps and document highlights in code. No generic stock filler: every image is the thing the sentence names.
 
-**Sound:** cinematic documentary bed, low under the voice (−31 LUFS), lifted in pauses; one quill/paper/stamp/bell effect per visible event only (`alvana-audio`). Final mix −14 LUFS.
+**Sound (all from the Alvana Audio library, CC0; plan in `audio.json`, files in `public/audio/`):** music low under the voice (−31 LUFS), lifted in pauses, changing only at chapter turns with a cross-fade; one effect per visible event, each on its word; final mix −14 LUFS.
+- **Music:** ① 0:08–1:51 *Beginning 4* (cinematic piano, curious) → ② 1:51–3:30 *Cave 4* (dark drone: war, occupation, Yorktown) → ③ 3:30–5:20 *Beginning 6* (piano that builds: a weak country → the Constitution) → **near silence** for the three-fifths reveal (room tone only) → ④ 5:58–end *Love* (soft, reflective close and end screen).
+- **Effects (33 events, no file more than 3 times):** bell on the black hook and the final card · paper slides and page turns for every document · stamp on the Stamp Act, the treaty seal and "3/5" · playing card · two splashes for the tea · distant musket at Lexington, distant boom at Yorktown, wind under the Chesapeake map · coins for the debt and "pass the hat" · door closing on the secret convention · soft hits as each date lands · reverse bell swell into "ONE BARGAIN · ONE NUMBER", riser into "three-fifths".
+- **Voice:** not part of the audio library. Narration = ElevenLabs (English voice, chosen from 3–5 samples of line 1) or the owner's own recording; then `doc-build-vo --lead 1.2 --tail 20`.
 
 ---
 
@@ -131,8 +134,8 @@ What existed that summer was a declaration, a Congress that couldn't tax anyone,
 
 ### 27 · SUMMARY · 6:32–6:48
 **Visual:** The timeline returns; the dates land one by one.
-**On screen:** 1776 · DECLARED   1783 · WON   1789 · BUILT
-**VO:** The official story says America was born on July 4th, 1776. The footnotes say it took thirteen years: declared in 1776, won in 1783, built in 1789. Not one decision. A chain of agreements, made by people who didn't agree with each other.
+**On screen:** 1776 · DECLARED   1783 · RECOGNIZED   1789 · BUILT
+**VO:** The official story says America was born on July 4th, 1776. The footnotes say it took thirteen years: declared in 1776, recognized in 1783, built in 1789. Not one decision. A chain of agreements, made by people who didn't agree with each other.
 
 ### 28 · FINAL OPEN LOOP · 6:48–7:00
 **Visual:** Map of the United States in 1789, stopping at the Mississippi; the land beyond is labelled Spanish Louisiana and fades into darkness.
