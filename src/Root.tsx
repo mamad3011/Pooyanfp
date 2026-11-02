@@ -17,6 +17,7 @@ import { LIGHTLOGO_FPS, LIGHTLOGO_FRAMES, LIGHTLOGO_LOOK, LightLogoVideo } from 
 import { DESK_FPS, DESK_FRAMES, DESK_LOOK, DeskVideo } from "./styles/studio-desk";
 import { ArtMotionCompositions } from "./styles/art-motion";
 import { CAROUSEL_SAMPLE, Carousel, THUMB_SAMPLE, Thumbnail } from "./publish/Cards";
+import { V01Thumb } from "./v01/Thumb";
 import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } from "./v01/Video";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
@@ -65,6 +66,7 @@ export const RemotionRoot: React.FC = () => {
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
       <Composition id="V01" component={V01Video} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />
       <Composition id="V01-Silent" component={V01Silent} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />
+      <Composition id="V01-Thumb" component={V01Thumb} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="V01-Look" component={V01Look} durationInFrames={V01_LOOK.length} fps={V01_FPS} width={1920} height={1080} />
     </>
   );

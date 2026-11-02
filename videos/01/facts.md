@@ -30,6 +30,11 @@ Status (2026-11-02): **all quotes checked word for word against the primary text
 | 25 | Art. I §2 cl. 3: "…three fifths of all other Persons"; the words "slave/slavery" do not appear in the original Constitution | Constitution transcript (National Archives) | ✓ | Keep; footnote ¹⁰ |
 | 26 | The clause affected House seats and therefore the Electoral College until the 14th Amendment (1868) | Constitution; 14th Amendment §2 | ✓ | Keep; footnote ¹¹ |
 | 27 | In 1789 the western border was the Mississippi; Louisiana was Spanish | Standard record | ✓ | Keep |
+| 28 | On screen: House of Commons had 558 seats; no member sat for the colonies | History of Parliament (558 MPs, 1707–1800) | ✓ | On screen only |
+| 29 | On screen: allied army at Yorktown ≈ 8,500 American (5,500 Continentals + 3,000 Virginia militia) and ≈ 7,600 French | NPS, *Glimpses of Historical Areas*: Yorktown | ✓ | On screen, labelled "≈" with source |
+| 30 | On screen: first House = 65 seats, by state (NH 3 … GA 3); MD+VA+NC+SC+GA = 29 | Constitution, Art. I §2 cl. 3 (NARA transcript) | ✓ | On screen |
+| 31 | On screen: British debt ≈ £75 million (1756) → ≈ £133 million (1763) | OpenStax U.S. History §5.1 | ✓ rounded | Labelled "rounded figures" |
+| 32 | On screen: Massachusetts courts closed at Northampton (Aug. 29, 1786), Worcester, Great Barrington, Concord (Sept. 1786) | Springfield Armory NHS; MHS | ✓ | Pins labelled "illustration · positions approximate"; no dates on screen |
 
 Removed or softened from the outline: "the war this declaration started" (wrong), "no country called the United States existed" (wrong as written), troop numbers for Shays' Rebellion (left out, as in the brief).
 

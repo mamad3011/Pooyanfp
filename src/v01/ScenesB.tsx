@@ -1,14 +1,13 @@
 // Footnote America · Video 01 · scenes 9–19 (the war → Yorktown → the treaty → the Articles → Shays)
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import dims from "./img.json";
 import { C, COND, Card, Chapter, Footnote, Illustration, Kicker, Pic, Quote, Ring, S, SANS, SERIF, SERIF_I, Star, Tag, W, Words, clamp01, easeIO, inOut, lerp, ramp } from "./kit";
 import { SceneP, Shot } from "./ScenesA";
 
 const K = (T: number, a: number, b: number) => clamp01((T - a) / (b - a));
 const Vign: React.FC<{ o?: number }> = ({ o = 0.7 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 70% at 50% 50%, rgba(10,16,28,0) 45%, rgba(10,16,28,${o}) 100%)` }} />;
 /** Trumbull's painting if it downloaded, otherwise the Currier lithograph of the same scene */
-export const SURR = ("surrender" in dims ? "surrender" : "currier-surr") as string as "currier-surr";
+export const SURR = "surrender" as const;
 
 // ---------- 09 · THE DECLARATION ----------
 export const S09: React.FC<SceneP> = ({ T, b }) => {

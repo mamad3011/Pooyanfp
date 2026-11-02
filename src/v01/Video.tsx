@@ -2,7 +2,7 @@
 // V01 (with narration), V01-Silent (picture only, for the chunked render + doc-mix), V01-Look (review stills).
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
-import { C, E, FPS, Grain, S, TOTAL, TOTAL_SEC, Vignette, missing } from "./kit";
+import { C, E, FPS, S, TOTAL, TOTAL_SEC, Vignette, missing } from "./kit";
 import { S01, S02, S03, S04, S05, S06, S07, S08, SceneP } from "./ScenesA";
 import { S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19 } from "./ScenesB";
 import { S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30 } from "./ScenesC";
@@ -34,7 +34,7 @@ export const SceneStack: React.FC<{ T: number; frame: number }> = ({ T, frame })
       );
     })}
     <Vignette o={0.55} />
-    <Grain frame={frame} />
+    {/* film grain is added in the final encode (ffmpeg noise filter): an in-browser blend layer tripled render time */}
   </AbsoluteFill>
 );
 

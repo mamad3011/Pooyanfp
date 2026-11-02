@@ -53,5 +53,7 @@ const ts = (t) => {
 };
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 // RLE (U+202B … U+202C) keeps mixed Persian/Latin lines in the right order on players that ignore the language tag
-fs.writeFileSync(out, cues.map((c, i) => `${i + 1}\n${ts(c.s)} --> ${ts(c.e)}\n‫${c.text}‬\n`).join("\n"));
+// (only for right-to-left text: an English line wrapped in RLE would show its punctuation on the wrong side)
+const rtl = (t) => /[\u0590-\u08FF]/.test(t);
+fs.writeFileSync(out, cues.map((c, i) => `${i + 1}\n${ts(c.s)} --> ${ts(c.e)}\n${rtl(c.text) ? `\u202b${c.text}\u202c` : c.text}\n`).join("\n"));
 console.log(`${cues.length} cues → ${out}`);

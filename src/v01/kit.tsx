@@ -185,17 +185,12 @@ export const Ring: React.FC<{ x: number; y: number; rx: number; ry: number; p: n
 };
 
 // ---------- texture ----------
-export const Grain: React.FC<{ frame: number; o?: number }> = ({ frame, o = 0.075 }) => {
-  const seed = Math.floor(frame / 2) % 12;
+export const Grain: React.FC<{ frame: number; o?: number }> = ({ frame, o = 0.09 }) => {
+  // pre-rendered film grain (12 noise frames, 15 fps) — an SVG turbulence filter was 3.5× slower to render
+  const i = Math.floor(frame / 2) % 12;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: o, mixBlendMode: "overlay" }}>
-      <svg width="1920" height="1080">
-        <filter id={`g${seed}`}>
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={seed} stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="1920" height="1080" filter={`url(#g${seed})`} />
-      </svg>
+      <Img src={staticFile(`v01/grain/g${String(i + 1).padStart(2, "0")}.jpg`)} style={{ width: 1920, height: 1080 }} />
     </AbsoluteFill>
   );
 };
