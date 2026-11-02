@@ -1,0 +1,31 @@
+{
+ "_note": "Video 02 mix: Beginning 7 (HoliznaCC0, CC0) under the voice; effects on the visible events (lock, key, 445, cuts, clockwork, poll).",
+ "vo": "public/v02/vo.wav",
+ "voJson": "src/v02/vo.json",
+ "musicBase": 0.27,
+ "musicLift": 0.1,
+ "sfxGain": 0.6,
+ "music": [["public/audio/music/intro/beginning-7.mp3", "0", 0.05, "end", 1.5]],
+ "sfx": [
+  ["public/audio/sfx/ui/click-crisp.wav", "W:1:قفله", 0.5, 0.001],
+  ["public/audio/sfx/mechanical/gear-ratchet.wav", "W:2:بزنی", 0.45, 0.117],
+  ["public/audio/sfx/ui/click-crisp.wav", "W:2:باز", 0.4, 0.001],
+  ["public/audio/sfx/impact/cinematic-heavy.wav", "W:2:چهارصد", 0.45, 0.146],
+  ["public/audio/sfx/whoosh/fast-bright.wav", "S:3-0.05", 0.35, 0.111],
+  ["public/audio/sfx/whoosh/soft-short.wav", "W:3:کنار", 0.3, 0.184],
+  ["public/audio/sfx/whoosh/double.wav", "W:3:صفر", 0.35, 0.148],
+  ["public/audio/sfx/whoosh/fast-bright.wav", "W:4:هر", 0.35, 0.111],
+  ["public/audio/sfx/whoosh/fast-bright.wav", "W:4:هر:1", 0.35, 0.111],
+  ["public/audio/sfx/whoosh/soft-short.wav", "S:5", 0.3, 0.184],
+  ["public/audio/sfx/mechanical/gear-clockwork.wav", "W:6:مکانیزم", 0.45, 0.645],
+  ["public/audio/sfx/mechanical/clock-tick-tock.wav", "W:6:توربیون", 0.3, 1.001],
+  ["public/audio/sfx/impact/punchy-short.wav", "W:6:ششصد", 0.35, 0.01],
+  ["public/audio/sfx/mechanical/gear-ratchet.wav", "W:6:قایم", 0.35, 0.117],
+  ["public/audio/sfx/impact/punchy-short.wav", "W:6:نه", 0.35, 0.01],
+  ["public/audio/sfx/whoosh/double.wav", "S:7", 0.3, 0.148],
+  ["public/audio/sfx/impact/cinematic-heavy.wav", "W:7:عمداً", 0.35, 0.146],
+  ["public/audio/sfx/ui/click-crisp.wav", "W:7:شما+0.15", 0.35, 0.001],
+  ["public/audio/sfx/ui/click-crisp.wav", "W:7:شما+0.4", 0.35, 0.001],
+  ["public/audio/sfx/mechanical/gear-ratchet.wav", "W:8:کلید", 0.4, 0.117]
+ ]
+}
