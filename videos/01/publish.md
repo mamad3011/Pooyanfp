@@ -1,5 +1,7 @@
 # Footnote America · Video 01 · Publishing pack
 
+**Published:** https://youtu.be/ZCc7St9-RDA (2026-11-03, Public). Thumbnail B (`videos/thumb-b/thumb-B.jpg`), test against A.
+
 ## Title (pick one)
 1. **America Declared Independence Before It Won It** (47 chars). The promise of the first 30 seconds, search words first. Pairs with the thumbnail "Not a country—yet". **Recommended.**
 2. **July 4, 1776 Wasn't America's Birthday. Read the Footnotes** (59). Stronger curiosity, but the date-first wording is less searchable.
