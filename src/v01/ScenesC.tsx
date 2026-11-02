@@ -1,7 +1,7 @@
 // Footnote America · Video 01 · scenes 20–30 (Philadelphia → the number → today → close)
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { C, COND, Card, Chapter, Footnote, Illustration, Ink, Kicker, Pic, Quote, S, SANS, SERIF, SERIF_I, Star, TOTAL_SEC, Tag, W, Words, clamp01, easeIO, inOut, lerp, ramp } from "./kit";
+import { C, COND, Card, Chapter, Footnote, Illustration, Ink, Kicker, Pic, Quote, S, SANS, SERIF, SERIF_I, Star, Tag, W, Words, clamp01, easeIO, inOut, lerp, ramp } from "./kit";
 import { SceneP, Shot } from "./ScenesA";
 import { MissLine, Timeline } from "./ScenesB";
 
@@ -14,7 +14,6 @@ export const S20: React.FC<SceneP> = ({ T }) => {
   return (
     <Card T={T}>
       <Chapter T={T} at={S(20)} n="IV" title="Philadelphia, 1787" />
-      <Pic id="indhall" grade="photo" from={[0.5, 0.5, 1.0]} to={[0.5, 0.5, 1.06]} k={K(T, S(20), S(21))} style={{ opacity: 0.12 }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
         <div style={{ textAlign: "center" }}>
           <Kicker size={20} style={{ opacity: ramp(T, S(20), 0.5) }}>
@@ -51,7 +50,7 @@ export const S21: React.FC<SceneP> = ({ T, b }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(21) - 0.4} b={tIns}>
-        <Pic id="indhall" grade="photo" from={[0.45, 0.62, 1.0]} to={[0.45, 0.55, 1.15]} k={K(T, S(21), tIns)} />
+        <Pic id="indhall" grade="photo" from={[0.45, 0.62, 1.0]} k={0} T={T} end={tIns} segs={[[S(21) - 0.4, [0.45, 0.62, 1.0], [0.45, 0.58, 1.12]], [W(21, "Their"), [0.5, 0.2, 1.9], [0.5, 0.25, 2.1]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 30%, rgba(10,16,28,0.78) 62%)" }} />
         <Quote T={T} at={W(21, "Their") - 0.2} until={tIns} pre="…a Convention of delegates … at Philadelphia " key_="for the sole and express purpose of revising the Articles of Confederation" post="" src="Resolution of Congress, Feb. 21, 1787" inkAt={W(21, "revise") - 0.4} x={1060} y={250} w={720} size={38} />
         <Tag T={T} at={S(21) + 0.3} until={W(21, "Their")}>
@@ -62,7 +61,7 @@ export const S21: React.FC<SceneP> = ({ T, b }) => {
         </Footnote>
       </Shot>
       <Shot T={T} a={tIns - 0.2} b={tThe}>
-        <Pic id="christy" grade="paint" from={[0.62, 0.45, 1.25]} to={[0.45, 0.5, 1.05]} k={K(T, tIns, tThe)} />
+        <Pic id="christy" grade="paint" from={[0.62, 0.45, 1.25]} k={0} T={T} end={tThe} segs={[[tIns - 0.2, [0.5, 0.5, 1.05], [0.45, 0.5, 1.15]], [W(21, "wrote"), [0.8, 0.42, 2.1], [0.77, 0.4, 2.3]]]} />
         <Vign o={0.6} />
         <div style={{ position: "absolute", left: 120, top: 140, opacity: ramp(T, W(21, "closed") - 0.3, 0.5) }}>
           <Kicker size={21} color={C.cream} style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
@@ -77,7 +76,7 @@ export const S21: React.FC<SceneP> = ({ T, b }) => {
         </Tag>
       </Shot>
       <Shot T={T} a={tThe - 0.2} b={b + 0.6}>
-        <Pic id="const1" from={[0.28, 0.06, 3.0]} to={[0.32, 0.12, 2.1]} k={K(T, tThe, b)} />
+        <Pic id="const1" from={[0.28, 0.06, 3.0]} k={0} T={T} end={b} fly={tThe - 0.2} segs={[[tThe - 0.2, [0.5, 0.25, 1.05], [0.45, 0.2, 1.3]], [W(21, "September"), [0.28, 0.06, 3.0], [0.32, 0.08, 2.6]]]} />
         <Vign />
         <div style={{ position: "absolute", right: 110, top: 520, textAlign: "right" }}>
           <div style={{ opacity: ramp(T, W(21, "September"), 0.3) }}>
@@ -249,7 +248,7 @@ export const S26: React.FC<SceneP> = ({ T, b }) => {
     <AbsoluteFill style={{ background: C.bg }}>
       <Chapter T={T} at={S(26)} n="VI" title="Still with us" />
       <Shot T={T} a={S(26) - 0.4} b={tBut}>
-        <Pic id="a14" from={[0.5, 0.3, 1.2]} to={[0.45, 0.4, 1.55]} k={K(T, S(26), tBut)} />
+        <Pic id="a14" from={[0.5, 0.3, 1.2]} to={[0.45, 0.4, 1.55]} k={K(T, S(26), tBut)} T={T} fly={S(26) - 0.4} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 25%, rgba(10,16,28,0.8) 60%)" }} />
         <Quote T={T} at={S(26) + 0.4} until={tBut} pre="Representatives shall be apportioned … " key_="counting the whole number of persons in each State" post=", excluding Indians not taxed." src="14th Amendment, Section 2 · ratified 1868" inkAt={W(26, "replaced")} x={1060} y={260} w={720} size={38} />
         <Footnote T={T} at={W(26, "Amendment")} until={tBut} n="11">
@@ -257,7 +256,7 @@ export const S26: React.FC<SceneP> = ({ T, b }) => {
         </Footnote>
       </Shot>
       <Shot T={T} a={tBut - 0.2} b={tWe - 0.3}>
-        <Pic id="capitol" grade="photo" from={[0.5, 0.5, 1.0]} to={[0.5, 0.42, 1.25]} k={K(T, tBut, tWe)} />
+        <Pic id="capitol" grade="photo" from={[0.5, 0.5, 1.0]} k={0} T={T} end={tWe} segs={[[tBut - 0.2, [0.5, 0.5, 1.0], [0.5, 0.45, 1.15]], [W(26, "What"), [0.55, 0.35, 1.7], [0.55, 0.3, 1.9]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0.85) 0%, rgba(10,16,28,0.2) 60%)" }} />
         <div style={{ position: "absolute", left: 120, top: 260, width: 900 }}>
           <Kicker size={21} color={C.cream} style={{ opacity: ramp(T, tBut, 0.5) }}>
@@ -356,7 +355,6 @@ export const S29: React.FC<SceneP> = ({ T }) => {
   const tThis = W(29, "This");
   return (
     <Card T={T}>
-      <Pic id="mitchell" grade="map" from={[0.55, 0.45, 1.2]} to={[0.58, 0.43, 1.35]} k={K(T, S(29), S(29) + 30)} style={{ opacity: 0.1 }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
         <div style={{ opacity: inOut(T, S(29) - 0.2, tThis - 0.2, 0.5, 0.4), position: "absolute", top: 420, left: 0, right: 0 }}>
           <div style={{ fontFamily: SERIF, fontSize: 80, color: C.cream, lineHeight: 1.25 }}>Which deal shaped America the most?</div>
@@ -388,7 +386,6 @@ export const S29: React.FC<SceneP> = ({ T }) => {
 // ---------- 30 · END SCREEN ----------
 export const S30: React.FC<SceneP> = ({ T, a }) => (
   <Card T={T}>
-    <Pic id="mitchell" grade="map" from={[0.55, 0.45, 1.3]} to={[0.6, 0.42, 1.5]} k={K(T, a, TOTAL_SEC)} style={{ opacity: 0.12 }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", opacity: ramp(T, a, 0.8) }}>
       <Star size={40} />
       <div style={{ fontFamily: SERIF, fontSize: 44, color: C.cream, marginTop: 12, letterSpacing: "0.04em" }}>FOOTNOTE AMERICA</div>

@@ -16,14 +16,14 @@ export const S09: React.FC<SceneP> = ({ T, b }) => {
     <AbsoluteFill style={{ background: C.bg }}>
       <Chapter T={T} at={S(9)} n="II" title="A claim, not a country" />
       <Shot T={T} a={S(9) - 0.4} b={tF}>
-        <Pic id="lexington1784" grade="print" from={[0.6, 0.45, 1.25]} to={[0.45, 0.5, 1.0]} k={K(T, S(9), tF)} />
+        <Pic id="lexington1784" grade="print" from={[0.6, 0.45, 1.25]} k={0} T={T} end={tF} fly={S(9) - 0.4} segs={[[S(9) - 0.4, [0.55, 0.5, 1.05], [0.5, 0.5, 1.15]], [W(9, "shooting"), [0.28, 0.55, 2.0], [0.33, 0.55, 2.3]]]} />
         <Vign />
         <Tag T={T} at={W(9, "Lexington")} until={tF + 0.3}>
           Journée de Lexington · François Godefroy, 1784 · Library of Congress
         </Tag>
       </Shot>
       <Shot T={T} a={tF - 0.2} b={b + 0.6}>
-        <Pic id="trumbull-decl" grade="paint" from={[0.45, 0.55, 1.0]} to={[0.55, 0.5, 1.2]} k={K(T, tF, b)} />
+        <Pic id="trumbull-decl" grade="paint" from={[0.45, 0.55, 1.0]} k={0} T={T} end={b} segs={[[tF - 0.2, [0.45, 0.55, 1.0], [0.5, 0.52, 1.1]], [W(9, "brilliant"), [0.55, 0.5, 1.9], [0.52, 0.48, 2.1]], [W(9, "needs"), [0.2, 0.58, 1.7], [0.26, 0.58, 1.55]]]} />
         <AbsoluteFill style={{ background: "rgba(10,16,28,0.25)" }} />
         <AbsoluteFill style={{ background: "rgba(10,16,28,0.6)", opacity: ramp(T, W(9, "claim") - 0.4, 0.6) }} />
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
@@ -54,7 +54,7 @@ export const S10: React.FC<SceneP> = ({ T, b }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(10) - 0.4} b={tHist}>
-        <Pic id="ny1776" grade="map" from={[0.5, 0.33, 1.1]} to={[0.5, 0.31, 1.6]} k={K(T, S(10), tHist)}>
+        <Pic id="ny1776" grade="map" from={[0.5, 0.33, 1.1]} k={0} T={T} end={tHist} segs={[[S(10) - 0.4, [0.5, 0.4, 1.0], [0.5, 0.38, 1.15]], [W(10, "fleet") - 0.2, [0.45, 0.6, 2.6], [0.47, 0.58, 2.9]], [W(10, "By"), [0.52, 0.32, 1.5], [0.5, 0.31, 1.75]]]}>
           <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
             <polygon points={MANHATTAN.map(([x, y]) => `${x * 1000},${y * 1000}`).join(" ")} fill={`rgba(200,40,30,${0.38 * occ})`} stroke={C.red} strokeWidth={3 * occ} vectorEffect="non-scaling-stroke" />
           </svg>
@@ -139,7 +139,7 @@ export const S11: React.FC<SceneP> = ({ T, b }) => {
         </Tag>
       </Shot>
       <Shot T={T} a={tIn - 0.2} b={tFleet}>
-        <Pic id="yorkplan" grade="map" from={[0.5, 0.2, 1.4]} to={[0.48, 0.17, 2.2]} k={K(T, tIn, tFleet)} />
+        <Pic id="yorkplan" grade="map" from={[0.5, 0.2, 1.4]} k={0} T={T} end={tFleet} segs={[[tIn - 0.2, [0.45, 0.3, 1.3], [0.45, 0.25, 1.6]], [W(11, "counting"), [0.55, 0.15, 3.0], [0.62, 0.15, 3.3]]]} />
         <Vign />
         <AbsoluteFill style={{ background: "linear-gradient(270deg, rgba(10,16,28,0.88) 0%, rgba(10,16,28,0) 50%)" }} />
         <div style={{ position: "absolute", right: 110, top: 150, textAlign: "right", opacity: ramp(T, W(11, "Cornwallis"), 0.6) }}>
@@ -240,7 +240,7 @@ export const S13: React.FC<SceneP> = ({ T, b }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(13) - 0.4} b={tOn}>
-        <Pic id="treaty1" from={[0.5, 0.3, 1.3]} to={[0.5, 0.55, 1.6]} k={K(T, S(13), tOn)} />
+        <Pic id="treaty1" from={[0.5, 0.3, 1.3]} k={0} T={T} end={tOn} fly={S(13) - 0.4} segs={[[S(13) - 0.4, [0.5, 0.35, 1.0], [0.5, 0.35, 1.15]], [W(13, "That"), [0.45, 0.12, 2.6], [0.5, 0.2, 2.4]]]} />
         <Vign />
         <div style={{ position: "absolute", right: 110, top: 160, textAlign: "right", opacity: ramp(T, W(13, "two"), 0.5) }}>
           <Kicker size={21} color={C.cream} style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
@@ -250,7 +250,7 @@ export const S13: React.FC<SceneP> = ({ T, b }) => {
         </div>
       </Shot>
       <Shot T={T} a={tOn - 0.2} b={b + 0.6}>
-        <Pic id="treaty2" from={[0.5, 0.75, 1.5]} to={[0.42, 0.85, 2.2]} k={K(T, tOn, b)} />
+        <Pic id="treaty2" from={[0.5, 0.75, 1.5]} k={0} T={T} end={b} segs={[[tOn - 0.2, [0.45, 0.62, 1.6], [0.45, 0.7, 1.8]], [W(13, "signed"), [0.55, 0.86, 3.2], [0.5, 0.86, 3.6]], [W(13, "recognized") - 0.3, [0.42, 0.82, 2.0], [0.4, 0.84, 2.3]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 30%, rgba(10,16,28,0.75) 65%)" }} />
         <Quote T={T} at={W(13, "recognized") - 0.3} until={b + 0.6} pre="His Britannic Majesty acknowledges the said United States … to be " key_="free sovereign and Independent States" post="" src="Treaty of Paris, Sept. 3, 1783 · Article 1 · National Archives" inkAt={W(13, "free")} x={1060} y={260} w={720} size={40} />
         <Tag T={T} at={tOn + 0.3} until={W(13, "recognized")} right top={120}>
@@ -293,7 +293,7 @@ export const S14: React.FC<SceneP> = ({ T, b }) => {
   const none = ramp(T, W(14, "None"), 0.8);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <Pic id="treatymap" grade="map" from={[0.45, 0.5, 1.05]} to={[0.32, 0.56, 1.45]} k={K(T, S(14) - 0.4, b)}>
+      <Pic id="treatymap" grade="map" from={[0.45, 0.5, 1.05]} k={0} T={T} end={b} segs={[[S(14) - 0.4, [0.45, 0.5, 1.05], [0.3, 0.55, 1.3]], [W(14, "land"), [0.3, 0.55, 1.9], [0.34, 0.6, 2.1]], [W(14, "None"), [0.38, 0.55, 1.15], [0.36, 0.55, 1.25]]]}>
         <MissLine p={p} />
         {NATIONS.map(([n, x, y], i) => {
           const k = ramp(T, W(14, "home") + i * 0.12, 0.7);
@@ -370,7 +370,6 @@ export const Timeline: React.FC<{ T: number; items: [string, string, number][]; 
 export const S15: React.FC<SceneP> = ({ T }) => (
   <Card T={T}>
     <Chapter T={T} at={S(15)} n="III" title="The rulebook that failed" />
-    <Pic id="treatymap" grade="map" from={[0.6, 0.45, 1.1]} to={[0.6, 0.45, 1.2]} k={K(T, S(15), S(16))} style={{ opacity: 0.08 }} />
     <Timeline
       T={T}
       title="So far"
@@ -392,7 +391,7 @@ export const S16: React.FC<SceneP> = ({ T, b }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(16) - 0.4} b={tWhen}>
-        <Pic id="articles1" from={[0.5, 0.15, 2.2]} to={[0.5, 0.3, 1.7]} k={K(T, S(16), tWhen)} />
+        <Pic id="articles1" from={[0.5, 0.15, 2.2]} k={0} T={T} end={tWhen} fly={S(16) - 0.4} segs={[[S(16) - 0.4, [0.5, 0.3, 1.0], [0.5, 0.3, 1.2]], [W(16, "made"), [0.4, 0.08, 2.8], [0.5, 0.08, 3.1]], [W(16, "but"), [0.5, 0.45, 1.9], [0.5, 0.5, 2.1]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 30%, rgba(10,16,28,0.82) 65%)" }} />
         <div style={{ position: "absolute", right: 110, top: 170, width: 640, textAlign: "right" }}>
           <div style={{ opacity: ramp(T, W(16, "made"), 0.5) }}>
@@ -413,7 +412,7 @@ export const S16: React.FC<SceneP> = ({ T, b }) => {
         </Tag>
       </Shot>
       <Shot T={T} a={tWhen - 0.2} b={b + 0.6}>
-        <Pic id="articles3" from={[0.5, 0.35, 1.5]} to={[0.45, 0.55, 1.9]} k={K(T, tWhen, b)} />
+        <Pic id="articles3" from={[0.5, 0.35, 1.5]} k={0} T={T} end={b} segs={[[tWhen - 0.2, [0.5, 0.35, 1.5], [0.45, 0.4, 1.7]], [W(16, "And"), [0.35, 0.7, 2.4], [0.4, 0.72, 2.7]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 25%, rgba(10,16,28,0.78) 60%)" }} />
         <Quote T={T} at={tWhen + 0.2} until={b + 0.6} pre="…and " key_="to make requisitions from each State for its quota" post=", in proportion to the number of white inhabitants in such State" src="Articles of Confederation · Article IX" inkAt={W(16, "quota") - 0.6} x={1040} y={220} w={740} size={38} />
         <div style={{ position: "absolute", left: 360, top: 560, opacity: ramp(T, W(16, "Many"), 0.3) }}>
@@ -438,7 +437,7 @@ const TOWNS: [string, number, number, string][] = [
 ];
 export const S17: React.FC<SceneP> = ({ T, b }) => (
   <AbsoluteFill style={{ background: C.bg }}>
-    <Pic id="mitchell-ma" grade="map" from={[0.45, 0.55, 1.12]} to={[0.45, 0.6, 1.3]} k={K(T, S(17) - 0.4, b)}>
+    <Pic id="mitchell-ma" grade="map" from={[0.45, 0.55, 1.12]} k={0} T={T} end={b} segs={[[S(17) - 0.4, [0.5, 0.55, 1.12], [0.48, 0.58, 1.25]], [W(17, "farmers"), [0.32, 0.68, 1.9], [0.36, 0.68, 2.1]], [W(17, "So"), [0.45, 0.62, 1.2], [0.45, 0.62, 1.32]]]}>
       {TOWNS.map(([n, x, y], i) => {
         const k = ramp(T, W(17, "marched") - 0.3 + i * 0.45, 0.4);
         return (
@@ -475,7 +474,7 @@ export const S18: React.FC<SceneP> = ({ T, b }) => {
       <Shot T={T} a={S(18) - 0.4} b={tIn}>
         <Card T={T}>
           <div style={{ position: "absolute", left: 210, top: 70, width: 620, height: 940, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
-            <Pic id="shaysproc" grade="print" from={[0.5, 0.28, 1.0]} to={[0.5, 0.25, 1.3]} k={K(T, S(18), tIn)} fw={620} fh={940}>
+            <Pic id="shaysproc" grade="print" from={[0.5, 0.28, 1.0]} to={[0.5, 0.25, 1.3]} k={K(T, S(18), tIn)} fw={620} fh={940} T={T} fly={S(18) - 0.4}>
             </Pic>
           </div>
           <div style={{ position: "absolute", left: 960, top: 330, width: 800 }}>
@@ -527,7 +526,7 @@ export const S18: React.FC<SceneP> = ({ T, b }) => {
         </Card>
       </Shot>
       <Shot T={T} a={tSo - 0.2} b={tUnder}>
-        <Pic id="bostonharbor" grade="map" from={[0.45, 0.35, 1.2]} to={[0.4, 0.33, 1.6]} k={K(T, tSo, tUnder)} />
+        <Pic id="bostonharbor" grade="map" from={[0.45, 0.35, 1.2]} to={[0.4, 0.33, 1.6]} k={K(T, tSo, tUnder)} T={T} fly={tSo - 0.2} />
         <Vign />
         <AbsoluteFill style={{ background: "linear-gradient(270deg, rgba(10,16,28,0.85) 0%, rgba(10,16,28,0) 55%)" }} />
         <div style={{ position: "absolute", right: 110, top: 160, textAlign: "right", opacity: ramp(T, W(18, "paid") - 0.2, 0.6) }}>

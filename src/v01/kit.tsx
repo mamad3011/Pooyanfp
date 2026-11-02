@@ -1,7 +1,7 @@
 // Footnote America · Video 01 — brand kit: timing from vo.json, fonts, colours and the shared on-screen parts.
 // Every time on screen comes from the narration (S = line start, E = line end, W = word onset), never a guess.
 import React from "react";
-import { AbsoluteFill, Img, continueRender, delayRender, interpolate, Easing, staticFile, random } from "remotion";
+import { AbsoluteFill, Img, continueRender, delayRender, interpolate, Easing, staticFile, random, useCurrentFrame } from "remotion";
 import vo from "./vo.json";
 import dims from "./img.json";
 
@@ -90,6 +90,34 @@ const GRADE: Record<Grade, string> = {
 };
 
 /** an archival image in a 1920×1080 frame; the camera eases from `from` to `to` over k (0..1). Children are overlays in image space (0..1). */
+export type Seg = [number, View, View?]; // [start time (s), from, to]: the camera cuts to a new framing at each start
+
+/** smooth pseudo-random wobble in [-1, 1] (film gate weave, flicker) */
+const wob = (t: number, seed: number) => Math.sin(t * 1.7 + seed) * 0.5 + Math.sin(t * 3.1 + seed * 2.3) * 0.3 + Math.sin(t * 7.3 + seed * 0.7) * 0.2;
+
+/** archival film look laid over a picture: flicker, a couple of scratches, dust (cheap DOM, no blend modes) */
+export const FilmLook: React.FC<{ frame: number; strength?: number }> = ({ frame, strength = 1 }) => {
+  const t = frame / 30;
+  const flick = (0.05 + 0.04 * wob(t * 6, 3)) * strength;
+  const scratches = [0, 1].map((i) => {
+    const life = Math.floor(frame / (14 + i * 9));
+    const on = random(`sc${i}-${life}`) < 0.55;
+    return on ? { x: random(`sx${i}-${life}`) * 1920, o: 0.08 + random(`so${i}-${life}`) * 0.12 } : null;
+  });
+  const specks = Array.from({ length: 5 }).map((_, i) => ({ x: random(`dx${frame}-${i}`) * 1920, y: random(`dy${frame}-${i}`) * 1080, r: 1.5 + random(`dr${frame}-${i}`) * 2.5, on: random(`do${frame}-${i}`) < 0.5 }));
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: `rgba(12,9,6,${Math.max(0, flick)})` }} />
+      {scratches.map((sc, i) => (sc ? <div key={i} style={{ position: "absolute", left: sc.x, top: 0, width: 1.5, height: 1080, background: `rgba(240,230,210,${sc.o * strength})` }} /> : null))}
+      {specks.map((d, i) => (d.on ? <div key={i} style={{ position: "absolute", left: d.x, top: d.y, width: d.r, height: d.r, borderRadius: d.r, background: `rgba(20,14,8,${0.35 * strength})` }} /> : null))}
+    </AbsoluteFill>
+  );
+};
+
+/** an archival image in a frame; the camera eases from `from` to `to` over k (0..1). Children are overlays in image space (0..1).
+ *  segs: several framings of the same picture, hard cuts with a small punch-in at each start (detail shots, reference rhythm).
+ *  fly: start time of a paper-card entrance (the print flies in tilted and small, then fills the frame).
+ *  Archival grades get a gentle gate weave and the film look; photos stay still and clean. */
 export const Pic: React.FC<{
   id: keyof typeof dims;
   from: View;
@@ -101,11 +129,26 @@ export const Pic: React.FC<{
   fw?: number;
   fh?: number;
   contain?: boolean; // allow the frame to show beyond the image (documents shown whole)
-}> = ({ id, from, to, k, grade = "doc", children, style, fw = 1920, fh = 1080, contain }) => {
+  T?: number;
+  segs?: Seg[];
+  end?: number;
+  fly?: number;
+  film?: boolean;
+}> = ({ id, from, to, k, grade = "doc", children, style, fw = 1920, fh = 1080, contain, T, segs, end, fly, film }) => {
+  const frame = useCurrentFrame();
   const [iw, ih] = (dims as Record<string, number[]>)[id as string];
-  const t = to ?? from;
-  const kk = easeIO(clamp01(k));
-  let fx = lerp(from[0], t[0], kk), fy = lerp(from[1], t[1], kk), z = Math.exp(lerp(Math.log(from[2]), Math.log(t[2]), kk));
+  let f0 = from, f1 = to ?? from, kk0 = k, punch = 1;
+  if (segs && T !== undefined) {
+    let i = 0;
+    while (i + 1 < segs.length && T >= segs[i + 1][0]) i++;
+    const a = segs[i][0], b = i + 1 < segs.length ? segs[i + 1][0] : end ?? a + 6;
+    f0 = segs[i][1];
+    f1 = segs[i][2] ?? segs[i][1];
+    kk0 = (T - a) / Math.max(0.1, b - a);
+    if (i > 0) punch = 1 + 0.045 * (1 - ease(clamp01((T - a) / 0.4)));
+  }
+  const kk = easeIO(clamp01(kk0));
+  let fx = lerp(f0[0], f1[0], kk), fy = lerp(f0[1], f1[1], kk), z = Math.exp(lerp(Math.log(f0[2]), Math.log(f1[2]), kk)) * punch;
   if (!contain) z = Math.max(z, (fw / fh) / (iw / ih), 1); // smallest zoom that still covers the frame
   const s = (fh / ih) * z;
   const w = iw * s, h = ih * s;
@@ -114,13 +157,29 @@ export const Pic: React.FC<{
     fx = Math.min(Math.max(fx, fw / 2 / w), 1 - fw / 2 / w);
     fy = Math.min(Math.max(fy, fh / 2 / h), 1 - fh / 2 / h);
   }
-  const x = fw / 2 - fx * w, y = fh / 2 - fy * h;
+  const archival = film ?? grade !== "photo";
+  const tt = frame / 30;
+  const wx = archival ? wob(tt * 9, 1) * 1.6 : 0, wy = archival ? wob(tt * 8, 5) * 1.2 : 0;
+  const x = fw / 2 - fx * w + wx, y = fh / 2 - fy * h + wy;
+  // paper-card entrance
+  let cardStyle: React.CSSProperties = {};
+  if (fly !== undefined && T !== undefined) {
+    const c = ease(clamp01((T - fly) / 1.15));
+    if (c < 1) {
+      cardStyle = {
+        transform: `perspective(2200px) translateY(${lerp(70, 0, c)}px) rotateX(${lerp(9, 0, c)}deg) rotateY(${lerp(-17, 0, c)}deg) rotateZ(${lerp(-2.5, 0, c)}deg) scale(${lerp(0.58, 1, c)})`,
+        boxShadow: `0 ${lerp(50, 0, c)}px ${lerp(90, 0, c)}px rgba(0,0,0,${lerp(0.7, 0, c)})`,
+        outline: `${lerp(10, 0, c)}px solid rgba(233,220,192,${lerp(0.9, 0, c)})`,
+      };
+    }
+  }
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden", ...style }}>
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", ...cardStyle, ...style }}>
       <div style={{ position: "absolute", left: x, top: y, width: w, height: h }}>
         <Img src={staticFile(`v01/img/${id as string}.jpg`)} style={{ width: "100%", height: "100%", filter: GRADE[grade] }} />
         {children}
       </div>
+      {archival && fw >= 1000 ? <FilmLook frame={frame} strength={grade === "paint" ? 0.6 : 1} /> : null}
     </div>
   );
 };

@@ -29,7 +29,7 @@ export const S01: React.FC<SceneP> = ({ T }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={-1} b={tNot - 0.1} fi={0.01}>
-        <Pic id="decl" from={[0.7, 0.062, 5.2]} to={[0.72, 0.09, 4.1]} k={K(T, 0, tNot)}>
+        <Pic id="decl" from={[0.7, 0.062, 5.2]} k={K(T, 0, tNot)} T={T} end={tNot} segs={[[0, [0.7, 0.04, 5.6], [0.71, 0.05, 5.0]], [W(1, "thirteen") - 0.05, [0.76, 0.106, 3.6], [0.72, 0.1, 3.2]]]}>
           <Ink x0={0.628} y0={0.024} x1={0.811} y1={0.052} p={ramp(T, W(1, "July"), 1.2, easeIO)} wash={0.18} />
           <Ink x0={0.561} y0={0.086} x1={0.922} y1={0.126} p={ramp(T, W(1, "free"), 1.0, easeIO)} wash={0.14} />
         </Pic>
@@ -46,7 +46,7 @@ export const S01: React.FC<SceneP> = ({ T }) => {
         </div>
       </Shot>
       <Shot T={T} a={tAnd - 0.25} b={S(2) + 0.6}>
-        <Pic id="lexington" grade="print" from={[0.5, 0.48, 1.05]} to={[0.42, 0.5, 1.3]} k={K(T, tAnd, S(2) + 0.6)} />
+        <Pic id="lexington" grade="print" from={[0.5, 0.48, 1.05]} to={[0.42, 0.5, 1.3]} k={K(T, tAnd, S(2) + 0.6)} T={T} fly={tAnd - 0.25} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0.0) 40%, rgba(10,16,28,0.75) 100%)" }} />
         <div style={{ position: "absolute", right: 110, top: 330, textAlign: "right" }}>
           <Kicker size={20}>The war had already begun</Kicker>
@@ -73,7 +73,7 @@ export const S02: React.FC<SceneP> = ({ T }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(2) - 0.2} b={tFull}>
-        <Pic id="durand-decl" grade="print" from={[0.5, 0.5, 1.0]} to={[0.5, 0.48, 1.12]} k={K(T, S(2), tFull)} />
+        <Pic id="durand-decl" grade="print" from={[0.5, 0.5, 1.0]} k={0} T={T} end={tFull} segs={[[S(2) - 0.2, [0.5, 0.5, 1.0], [0.5, 0.48, 1.1]], [W(2, "they"), [0.6, 0.55, 1.9], [0.58, 0.52, 2.15]]]} />
         <AbsoluteFill style={{ background: "rgba(10,16,28,0.55)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center" }}>
           <Kicker size={22} style={{ opacity: ramp(T, S(2), 0.6) }}>The official story</Kicker>
@@ -214,7 +214,7 @@ export const S03: React.FC<SceneP> = ({ T }) => {
           </div>
           {/* the Lee Resolution, adopted July 2 */}
           <div style={{ position: "absolute", left: 150, top: 100, width: 520, height: 820, overflow: "hidden", opacity: ramp(T, W(3, "voted"), 0.8), transform: `translateY(${(1 - ramp(T, W(3, "voted"), 0.9)) * 40}px)`, boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
-            <Pic id="lee" from={[0.5, 0.42, 1.0]} to={[0.5, 0.35, 1.25]} k={K(T, W(3, "voted"), tJohn)} fw={520} fh={820} />
+            <Pic id="lee" from={[0.5, 0.42, 1.0]} to={[0.5, 0.35, 1.25]} k={K(T, W(3, "voted"), tJohn)} fw={520} fh={820} T={T} fly={W(3, "voted") - 0.1} />
           </div>
           <Tag T={T} at={W(3, "voted") + 0.4} until={tJohn} right top={990}>
             Lee Resolution · adopted July 2, 1776 · National Archives
@@ -223,7 +223,7 @@ export const S03: React.FC<SceneP> = ({ T }) => {
       </Shot>
       {/* John Adams to Abigail, July 3, 1776 */}
       <Shot T={T} a={tJohn - 0.2} b={tJ4 - 0.1}>
-        <Pic id="adams1796" grade="print" from={[0.62, 0.4, 1.35]} to={[0.62, 0.38, 1.6]} k={K(T, tJohn, tJ4)} />
+        <Pic id="adams1796" grade="print" from={[0.62, 0.4, 1.35]} to={[0.62, 0.38, 1.6]} k={K(T, tJohn, tJ4)} T={T} fly={tJohn - 0.2} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 35%, rgba(10,16,28,0.7) 75%)" }} />
         <Quote T={T} at={tJohn + 0.3} until={tJ4} pre="" key_="The Second Day of July 1776, will be the most memorable Epocha" post=", in the History of America." src="John Adams to Abigail Adams, July 3, 1776 · Adams Papers, Massachusetts Historical Society" inkAt={W(3, "sure")} x={1060} y={250} w={720} size={40} />
         <Tag T={T} at={tJohn + 0.3} until={tJ4}>
@@ -232,7 +232,7 @@ export const S03: React.FC<SceneP> = ({ T }) => {
       </Shot>
       {/* the signing, August */}
       <Shot T={T} a={tJ4 - 0.2} b={tWhat - 0.1}>
-        <Pic id="decl" from={[0.5, 0.2, 1.5]} to={[0.48, 0.86, 2.3]} k={K(T, tJ4, tWhat)} />
+        <Pic id="decl" from={[0.5, 0.2, 1.5]} k={0} T={T} end={tWhat} segs={[[tJ4 - 0.2, [0.4, 0.2, 2.2], [0.45, 0.3, 2.0]], [W(3, "most", 1), [0.47, 0.8, 3.6], [0.47, 0.83, 3.0]]]} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10,16,28,0) 40%, rgba(10,16,28,0.6) 100%)" }} />
         <div style={{ position: "absolute", right: 110, top: 120, textAlign: "right", opacity: ramp(T, W(3, "August"), 0.4) }}>
           <div style={{ display: "inline-block", border: `3px solid ${C.red}`, padding: "14px 26px", transform: `rotate(-6deg) scale(${lerp(1.3, 1, ramp(T, W(3, "August"), 0.35))})`, background: "rgba(10,16,28,0.55)" }}>
@@ -281,7 +281,7 @@ export const S03: React.FC<SceneP> = ({ T }) => {
 // ---------- 04 · OPEN LOOP 1 ----------
 export const S04: React.FC<SceneP> = ({ T, b }) => (
   <AbsoluteFill style={{ background: C.bg }}>
-    <Pic id="mitchell" grade="map" from={[0.52, 0.42, 1.0]} to={[0.6, 0.4, 1.7]} k={K(T, S(4) - 0.4, b)} />
+    <Pic id="mitchell" grade="map" from={[0.52, 0.42, 1.0]} k={0} T={T} end={b} segs={[[S(4) - 0.4, [0.52, 0.42, 1.0], [0.56, 0.42, 1.3]], [W(4, "And"), [0.6, 0.36, 2.4], [0.62, 0.34, 2.8]]]} />
     <Vign />
     <div style={{ position: "absolute", right: 120, top: 150, opacity: ramp(T, W(4, "King") - 0.4, 0.8), transform: `translateY(${(1 - ramp(T, W(4, "King") - 0.4, 0.9)) * 30}px)` }}>
       <UnionFlag w={300} o={1} />
@@ -301,8 +301,8 @@ export const S05: React.FC<SceneP> = ({ T, b }) => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Shot T={T} a={S(5) - 0.4} b={tTw + 0.2}>
-        <Pic id="joinordie" grade="print" from={[0.42, 0.36, 2.0]} to={[0.42, 0.38, 2.7]} k={K(T, S(5), tTw)}>
-          <Ink x0={0.27} y0={0.385} x1={0.6} y1={0.41} p={ramp(T, W(5, "Join"), 1.0, easeIO)} wash={0.12} />
+        <Pic id="joinordie" grade="print" from={[0.42, 0.36, 2.0]} k={0} T={T} end={tTw} fly={S(5) - 0.4} segs={[[S(5) - 0.4, [0.45, 0.45, 1.05], [0.45, 0.45, 1.2]], [W(5, "snake"), [0.82, 0.33, 2.6], [0.7, 0.33, 2.4]], [W(5, "words"), [0.48, 0.72, 2.3], [0.48, 0.74, 2.6]], [W(5, "It"), [0.3, 0.4, 2.0], [0.4, 0.42, 1.7]]]}>
+          <Ink x0={0.2} y0={0.705} x1={0.77} y1={0.78} p={ramp(T, W(5, "Join"), 1.0, easeIO)} wash={0.12} />
         </Pic>
         <Vign />
         <Tag T={T} at={S(5) + 0.4} until={W(5, "Twenty")} right top={120}>
@@ -375,7 +375,7 @@ export const S06: React.FC<SceneP> = ({ T, b }) => {
         </Card>
       </Shot>
       <Shot T={T} a={tLon - 0.2} b={tSt - 0.1}>
-        <Pic id="mitchell" grade="map" from={[0.6, 0.3, 1.1]} to={[0.56, 0.48, 1.9]} k={K(T, tLon, tSt)} />
+        <Pic id="george3" grade="print" from={[0.5, 0.42, 1.2]} to={[0.5, 0.36, 1.5]} k={K(T, tLon, tSt)} T={T} fly={tLon - 0.2} />
         <Vign />
         <div style={{ position: "absolute", left: 120, top: 700, opacity: ramp(T, W(6, "pay"), 0.5) }}>
           <div style={{ fontFamily: SERIF, fontSize: 70, color: C.cream, textShadow: "0 4px 30px rgba(0,0,0,0.9)" }}>The colonies should help pay.</div>
@@ -387,7 +387,7 @@ export const S06: React.FC<SceneP> = ({ T, b }) => {
       <Shot T={T} a={tSt - 0.2} b={tNews - 0.1}>
         <Card T={T}>
           <div style={{ position: "absolute", left: 230, top: 120, width: 760, height: 840, overflow: "hidden", boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}>
-            <Pic id="stampplace" grade="print" from={[0.5, 0.5, 0.85]} to={[0.52, 0.55, 1.15]} k={K(T, tSt, tNews)} fw={760} fh={840} />
+            <Pic id="stampplace" grade="print" from={[0.5, 0.5, 0.85]} to={[0.52, 0.55, 1.15]} k={K(T, tSt, tNews)} fw={760} fh={840} T={T} fly={tSt - 0.2} />
           </div>
           <div style={{ position: "absolute", left: 1080, top: 340, width: 680 }}>
             <Kicker size={21}>London · March 1765</Kicker>
@@ -400,7 +400,7 @@ export const S06: React.FC<SceneP> = ({ T, b }) => {
         </Card>
       </Shot>
       <Shot T={T} a={tNews - 0.2} b={b + 0.6}>
-        <Pic id="tombstone" grade="print" from={[0.5, 0.4, 1.05]} to={[0.45, 0.48, 1.35]} k={K(T, tNews, b)} />
+        <Pic id="tombstone" grade="print" from={[0.5, 0.4, 1.05]} k={0} T={T} end={b} fly={tNews - 0.2} segs={[[tNews - 0.2, [0.5, 0.4, 1.05], [0.45, 0.45, 1.25]], [W(6, "legal"), [0.5, 0.16, 2.6], [0.55, 0.16, 2.9]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,16,28,0) 30%, rgba(10,16,28,0.8) 70%)", opacity: ramp(T, tPlay - 0.3, 0.6) }} />
         <Tag T={T} at={tNews + 0.2} until={tPlay} top={950}>
           Pennsylvania Journal · Oct. 31, 1765 · “Expiring: in hopes of a resurrection”
@@ -509,7 +509,7 @@ export const S07: React.FC<SceneP> = ({ T, b }) => {
         </Card>
       </Shot>
       <Shot T={T} a={tIn - 0.2} b={b + 0.6}>
-        <Pic id="teaparty" grade="paint" from={[0.5, 0.48, 1.0]} to={[0.4, 0.5, 1.45]} k={K(T, tIn, b)} />
+        <Pic id="teaparty" grade="paint" from={[0.5, 0.48, 1.0]} k={0} T={T} end={b} segs={[[tIn - 0.2, [0.5, 0.45, 1.05], [0.48, 0.45, 1.2]], [W(7, "Boston"), [0.66, 0.42, 2.3], [0.62, 0.4, 2.6]], [W(7, "three"), [0.4, 0.58, 2.1], [0.38, 0.55, 1.8]]]} />
         <AbsoluteFill style={{ background: "linear-gradient(270deg, rgba(10,16,28,0.85) 0%, rgba(10,16,28,0) 50%)" }} />
         <div style={{ position: "absolute", right: 110, top: 380, textAlign: "right" }}>
           <Kicker size={20} color={C.cream} style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}>
