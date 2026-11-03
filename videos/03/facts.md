@@ -20,3 +20,4 @@
 - https://www.motorauthority.com/news/1112515_2017-dodge-viper-acr-sets-701-3-ring-time-before-attempt-ended-by-tire-failure
 - https://www.thedrive.com/article/12912/a-2017-dodge-viper-acr-went-round-the-nurburgring-in-703-45
 - https://gtplanet.net/watch-viper-acr-tackle-ring-blistering-701-3-lap
+| 12 | طول نوردشلایفه حدود ۲۰.۸ کیلومتر | OpenStreetMap relation 38566 (اندازه‌گیری: 20.77 km) + سایت رسمی نوربرگ‌رینگ (20.832 km) | ✓ | «20.8 KM» |
