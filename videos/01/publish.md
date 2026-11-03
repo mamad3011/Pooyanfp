@@ -73,3 +73,17 @@ Element 1: next video, *Why the U.S. Has Six Time Zones*. Element 2: Subscribe. 
 - [x] SRT (`subtitles.srt`) and chapters
 - [x] Image and music credits in the description
 - [ ] **ElevenLabs Starter (or higher) before monetising.** The free plan does not allow commercial use.
+
+## Instagram captions (Reels from `shorts/`)
+**short1 (recommended first):**
+July 4th isn't the day America voted for independence. 🇺🇸
+Congress voted on July 2nd, 1776. The next day John Adams wrote to his wife: "The Second Day of July 1776, will be the most memorable Epocha, in the History of America."
+He got the date wrong. And most delegates didn't sign the famous copy until August.
+Did you know July 4th was just the day they approved the wording? Tell me below 👇
+Full 8-minute story with every source: link in bio.
+Footnote America · We read the footnotes.
+#history #americanhistory #july4th #declarationofindependence #johnadams #historyfacts #didyouknow
+
+**short2:** The American Revolution was won with a French navy. ⚓ At Yorktown in 1781, French ships controlled the bay, and nearly half the army besieging Cornwallis was French. Full story with sources: link in bio. #history #americanrevolution #yorktown #historyfacts
+
+**short3:** The Constitution counts people as "three fifths," and never once uses the word it meant. 📜 Article I, Section 2. Read the clause yourself. Full story with sources: link in bio. #constitution #history #americanhistory #historyfacts
