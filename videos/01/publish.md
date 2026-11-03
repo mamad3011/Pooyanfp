@@ -75,7 +75,7 @@ Element 1: next video, *Why the U.S. Has Six Time Zones*. Element 2: Subscribe. 
 - [ ] **ElevenLabs Starter (or higher) before monetising.** The free plan does not allow commercial use.
 
 ## Instagram captions (Reels from `shorts/`)
-**short1 (recommended first):**
+**short1 (recommended first):** posted on Instagram 2026-11-03.
 July 4th isn't the day America voted for independence. 🇺🇸
 Congress voted on July 2nd, 1776. The next day John Adams wrote to his wife: "The Second Day of July 1776, will be the most memorable Epocha, in the History of America."
 He got the date wrong. And most delegates didn't sign the famous copy until August.
