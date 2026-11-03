@@ -21,3 +21,7 @@
 - «Pennzoil: The Last Viper» — Pennzoil / Advance Auto Parts — archive.org/details/youtube-PUodFjt01CY → fac, y17, spec1-3, lap, after, leg2, cta
 - «Brutal DODGE VIPER ACR» — Racing Garage TV — archive.org/details/youtube-DePjZXDSRb8 → hook, fund, leg1
 - «Electric Record Nordschleife | Full Lap Volkswagen ID.R» — archive.org/details/youtube-lRHIiJjWhWo → ring, goal, try1, next (فقط پیست؛ ماشین ID.R دیده نمی‌شود جز داخل کابین)
+
+## گویندگی (نسخه‌ی با نریشن، `v03-final`)
+- صدای «Adam» از ElevenLabs (مدل eleven_v4، فارسی) — public/v03/vo/
+- ساخت: `python3 videos/03/vo-build.py` (زمان‌بندی) → رندر `V03VO-Silent` → `python3 videos/03/vo-mix.py`

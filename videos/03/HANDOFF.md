@@ -26,3 +26,10 @@ hook DePj 4.9 4.3 · fac Penn 65.0 4.3 · y17 Penn 103.0 4.3 · fund DePj 0.0 6.
 1. برش‌ها ← جایگزینی Photo با Clip در صحنه‌ها (ring/goal/try1/lap/next: Clip پشت نقشه/تایمر/گیج با bright ~0.45).
 2. گوینده با Adam (۳ نسخه + چک STT) ← زمان‌بندی صحنه‌ها با vo.json یا نگه‌داشتن ریتم بارها و جا دادن جمله‌ها.
 3. میکس: videos/03/mix.py (+ voice، موزیک زیر صدا ‎-31 LUFS، داکینگ) ← رندر تکه‌ای با --concurrency=4 ← qc ← deliver.
+
+## نسخه‌ی با گوینده (۲۰۲۶-۱۱-۰۳)
+- صدا: Adam (`pNInz6obpgDQGcFmaJgB`)، مدل **eleven_v4**، fa، stability 0.35، style 0.6، speed 1.12 → public/v03/vo/01..14.mp3 (سکوت دو سر بریده شده). با STT چک شد.
+- `python3 videos/03/vo-build.py`: هر گروه صحنه به اندازه‌ی نیم‌میزان کش می‌آید تا جمله جا شود → src/v03/vo-times.json + videos/03/vo-timeline.json (~۹۸ ثانیه).
+- کلیپ‌ها برای گروه‌های کش‌آمده با minterpolate آهسته شده‌اند → public/v03/clips-vo/ (کامپوننت Clip در حالت VO از آنجا می‌خواند).
+- رندر: `V03VO-Silent` (src/v03/VoVideo.tsx) → `python3 videos/03/vo-mix.py out/v03vo-silent.mp4 out/v03vo-final.mp4` (موزیک با میزان‌های تکراری، افکت‌ها با زمان جدید، داکینگ زیر صدا).
+- مرورگر رندر در ابر: `REMOTION_CHROME=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.

@@ -100,12 +100,19 @@ const SpeedLines: React.FC<{ T: number; n?: number; o?: number; speed?: number; 
   </AbsoluteFill>
 );
 
+// narration version (src/v03/VoVideo.tsx): scenes are stretched to fit the voice; clips then come from
+// public/v03/clips-vo/ (same clips, slowed by the scene's stretch with motion interpolation) and play at that pace
+export const V03VoCtx = React.createContext<null | { stretch: (a: number) => number }>(null);
+
 // real footage: pre-cut vertical clip (public/v03/clips/*.mp4, 1080×1920, 30fps), plays from its own 0 at scene time `a`
 const Clip: React.FC<{ T: number; src: string; a: number; b: number; z0?: number; z1?: number; bright?: number; sat?: number; whip?: number; cold?: boolean; rate?: number; top?: number }> = ({
   T, src, a, b, z0 = 1.04, z1 = 1.12, bright = 0.72, sat = 0.95, whip = 0, cold, rate = 1, top = 0.7,
 }) => {
   const f = useCurrentFrame();
-  const local = Math.max(0, Math.round((T - a) * V03_FPS));
+  const vo = React.useContext(V03VoCtx);
+  const g = vo ? vo.stretch(a) : 1;
+  const file = vo ? src.replace("v03/clips/", "v03/clips-vo/") : src;
+  const local = Math.max(0, Math.round((T - a) * g * V03_FPS));
   const k = clamp((T - a) / (b - a));
   const ent = outQ(p(T, a, 0.3));
   const blur = whip ? (1 - ent) * 26 : 0;
@@ -113,7 +120,7 @@ const Clip: React.FC<{ T: number; src: string; a: number; b: number; z0?: number
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <Sequence from={f - local} layout="none">
-        <OffthreadVideo src={staticFile(src)} muted playbackRate={rate}
+        <OffthreadVideo src={staticFile(file)} muted playbackRate={rate}
           style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: `translateX(${x}px) scale(${lerp(z0, z1, k)})`,
             filter: `brightness(${bright}) contrast(1.18) saturate(${sat}) ${cold ? "hue-rotate(-12deg)" : ""} blur(${blur}px)` }} />
       </Sequence>
