@@ -2,7 +2,7 @@
 // Look: "racing telemetry" — carbon black, Viper red, white; lap timer, gauge, track map, kinetic Persian type.
 // Every time is in seconds and sits on a bar of the music (Drama — HoliznaCC0, 115 bpm). Audio is mixed separately.
 import React from "react";
-import { AbsoluteFill, Img, continueRender, delayRender, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, random, staticFile, useCurrentFrame } from "remotion";
 import { TRACK_D, TRACK_VB } from "./track";
 
 export const V03_FPS = 30;
@@ -120,6 +120,30 @@ const Photo: React.FC<{ T: number; src: string; a: number; b: number; fx?: numbe
         }}
       />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,7,8,0.75) 0%, rgba(6,7,8,0.05) 30%, rgba(6,7,8,0.15) 55%, rgba(6,7,8,0.92) 82%, #060708 100%)" }} />
+      {cold ? <AbsoluteFill style={{ background: "rgba(20,40,70,0.28)", mixBlendMode: "color" }} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// real footage: pre-cut vertical clip (public/v03/clips/*.mp4, 1080×1920, 30fps), plays from its own 0 at scene time `a`
+const Clip: React.FC<{ T: number; src: string; a: number; b: number; z0?: number; z1?: number; bright?: number; sat?: number; whip?: number; cold?: boolean; rate?: number; top?: number }> = ({
+  T, src, a, b, z0 = 1.04, z1 = 1.12, bright = 0.72, sat = 0.95, whip = 0, cold, rate = 1, top = 0.7,
+}) => {
+  const f = useCurrentFrame();
+  const local = Math.max(0, Math.round((T - a) * V03_FPS));
+  const k = clamp((T - a) / (b - a));
+  const ent = outQ(p(T, a, 0.3));
+  const blur = whip ? (1 - ent) * 26 : 0;
+  const x = whip ? (1 - ent) * whip : 0;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Sequence from={f - local} layout="none">
+        <OffthreadVideo src={staticFile(src)} muted playbackRate={rate}
+          style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: `translateX(${x}px) scale(${lerp(z0, z1, k)})`,
+            filter: `brightness(${bright}) contrast(1.18) saturate(${sat}) ${cold ? "hue-rotate(-12deg)" : ""} blur(${blur}px)` }} />
+      </Sequence>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(6,7,8,${top}) 0%, rgba(6,7,8,0.05) 28%, rgba(6,7,8,0.1) 52%, rgba(6,7,8,0.88) 80%, #060708 100%)` }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 65% at 50% 45%, transparent 45%, rgba(0,0,0,0.6) 100%)" }} />
       {cold ? <AbsoluteFill style={{ background: "rgba(20,40,70,0.28)", mixBlendMode: "color" }} /> : null}
     </AbsoluteFill>
   );
