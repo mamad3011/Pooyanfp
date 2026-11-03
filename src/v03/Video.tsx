@@ -1,8 +1,8 @@
-// V03 · «۱.۳ ثانیه» — Viper ACR at the Nürburgring (vertical reel, music-driven, no narration)
+// V03 · «۱.۳ ثانیه» — Viper ACR at the Nürburgring (vertical reel, real footage + motion graphics)
 // Look: "racing telemetry" — carbon black, Viper red, white; lap timer, gauge, track map, kinetic Persian type.
 // Every time is in seconds and sits on a bar of the music (Drama — HoliznaCC0, 115 bpm). Audio is mixed separately.
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, continueRender, delayRender, random, staticFile, useCurrentFrame } from "remotion";
 import { TRACK_D, TRACK_VB } from "./track";
 
 export const V03_FPS = 30;
@@ -99,31 +99,6 @@ const SpeedLines: React.FC<{ T: number; n?: number; o?: number; speed?: number; 
     })}
   </AbsoluteFill>
 );
-
-// photo with grade, ken burns and whip-in
-const Photo: React.FC<{ T: number; src: string; a: number; b: number; fx?: number; fy?: number; z0?: number; z1?: number; dx?: number; bright?: number; sat?: number; whip?: number; cold?: boolean }> = ({
-  T, src, a, b, fx = 50, fy = 50, z0 = 1.12, z1 = 1.28, dx = 0, bright = 0.62, sat = 0.9, whip = 0, cold,
-}) => {
-  const k = clamp((T - a) / (b - a));
-  const ent = outQ(p(T, a, 0.35));
-  const blur = whip ? (1 - ent) * 30 : 0;
-  const x = whip ? (1 - ent) * whip : 0;
-  return (
-    <AbsoluteFill style={{ overflow: "hidden" }}>
-      <Img
-        src={staticFile(src)}
-        style={{
-          position: "absolute", height: 1920, width: "auto", left: "50%", top: 0,
-          transform: `translateX(calc(-${fx}% + ${x + dx * k}px)) scale(${lerp(z0, z1, k)})`,
-          transformOrigin: `${fx}% ${fy}%`,
-          filter: `brightness(${bright}) contrast(1.22) saturate(${sat}) ${cold ? "hue-rotate(-12deg)" : ""} blur(${blur}px)`,
-        }}
-      />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,7,8,0.75) 0%, rgba(6,7,8,0.05) 30%, rgba(6,7,8,0.15) 55%, rgba(6,7,8,0.92) 82%, #060708 100%)" }} />
-      {cold ? <AbsoluteFill style={{ background: "rgba(20,40,70,0.28)", mixBlendMode: "color" }} /> : null}
-    </AbsoluteFill>
-  );
-};
 
 // real footage: pre-cut vertical clip (public/v03/clips/*.mp4, 1080×1920, 30fps), plays from its own 0 at scene time `a`
 const Clip: React.FC<{ T: number; src: string; a: number; b: number; z0?: number; z1?: number; bright?: number; sat?: number; whip?: number; cold?: boolean; rate?: number; top?: number }> = ({
@@ -321,7 +296,7 @@ const Hook: React.FC<{ T: number }> = ({ T }) => {
   const dol = 1 - p(T, 3.8, 0.35);
   return (
     <AbsoluteFill style={{ transform: `translate(${sk.x}px,${sk.y}px)`, opacity: dol }}>
-      <Photo T={T} src="v03/img/acr-4.jpg" a={0} b={4.2} fx={47} fy={55} z0={1.35} z1={1.55} bright={0.55} />
+      <Clip T={T} src="v03/clips/hook.mp4" a={0} b={4.2} z0={1.08} z1={1.2} bright={0.6} />
       <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 46%, rgba(227,23,30,${0.35 + 0.15 * Math.sin(T * 9)}) 0%, transparent 55%)` }} />
       <Hud T={T} />
       <Hero T={T} at={-0.12} text="1.3" y={560} size={400} glow />
@@ -333,7 +308,7 @@ const Hook: React.FC<{ T: number }> = ({ T }) => {
 
 const Factory: React.FC<{ T: number }> = ({ T }) => (
   <AbsoluteFill>
-    <Photo T={T} src="v03/img/acr-2.jpg" a={S.fac[0]} b={S.fac[1]} fx={55} fy={50} z0={1.05} z1={1.2} dx={-60} whip={-700} />
+    <Clip T={T} src="v03/clips/fac.mp4" a={S.fac[0]} b={S.fac[1]} whip={-700} />
     <Hud T={T} />
     <Words T={T} at={4.25} text="و کارخونه‌ش" size={96} y={1080} pill={[1]} />
     <Words T={T} at={5.5} text="حتی پشتش نبود." size={96} y={1240} />
@@ -347,7 +322,7 @@ const Year: React.FC<{ T: number }> = ({ T }) => {
   return (
     <AbsoluteFill style={{ transform: `translate(${sk.x}px,${sk.y}px)` }}>
       <AbsoluteFill style={{ opacity: 1 - off * 0.85 }}>
-        <Photo T={T} src="v03/img/acr-1.jpg" a={S.y17[0]} b={S.y17[1]} fx={58} fy={45} z0={1.25} z1={1.1} bright={0.5} />
+        <Clip T={T} src="v03/clips/y17.mp4" a={S.y17[0]} b={S.y17[1]} z0={1.15} z1={1.04} bright={0.55} />
       </AbsoluteFill>
       <Hud T={T} />
       <Hero T={T} at={8.32} text="2017" y={430} size={300} />
@@ -380,8 +355,7 @@ const Fund: React.FC<{ T: number }> = ({ T }) => {
   const card = outQ(p(T, a, 0.4));
   return (
     <AbsoluteFill>
-      <Carbon T={T} glow={0.8} />
-      <SpeedLines T={T} n={14} o={0.25} speed={900} />
+      <Clip T={T} src="v03/clips/fund.mp4" a={a} b={S.fund[1]} bright={0.42} sat={0.8} />
       <Words T={T} at={a + 0.05} text="یه کمپین اینترنتی زد" size={78} y={330} />
       <div style={{ position: "absolute", left: 90, right: 90, top: 560, height: 560, borderRadius: 40, background: "rgba(255,255,255,0.05)", border: `2px solid ${C.line}`,
         backdropFilter: "blur(8px)", opacity: card, transform: `translateY(${(1 - card) * 120}px) rotateX(${(1 - card) * 25}deg)`, boxShadow: "0 40px 120px rgba(0,0,0,0.6)" }}>
@@ -406,7 +380,7 @@ const Ring: React.FC<{ T: number }> = ({ T }) => {
   const a = S.ring[0];
   return (
     <AbsoluteFill>
-      <Carbon T={T} glow={0.6} />
+      <Clip T={T} src="v03/clips/ring.mp4" a={a} b={S.ring[1]} bright={0.5} />
       <Hud T={T} />
       <Words T={T} at={a + 0.05} text="مقصد:" size={60} y={250} color={C.sub} font={FA} />
       <Words T={T} at={a + 0.35} text="نوربرگ‌رینگ" size={140} y={320} />
@@ -422,7 +396,7 @@ const Goal: React.FC<{ T: number }> = ({ T }) => {
   const pulse = 0.5 + 0.5 * Math.sin(T * 12);
   return (
     <AbsoluteFill>
-      <Carbon T={T} glow={0.9 + pulse * 0.3} />
+      <Clip T={T} src="v03/clips/goal.mp4" a={a} b={S.goal[1]} bright={0.4} top={0.85} />
       <Hud T={T} />
       <Words T={T} at={a + 0.05} text="هدف:" size={60} y={420} color={C.sub} font={FA} />
       <Words T={T} at={a + 0.3} text="یه دور زیر هفت دقیقه" size={92} y={500} red={[2, 3]} />
@@ -438,11 +412,10 @@ const Spec: React.FC<{ T: number }> = ({ T }) => {
   const step = T < b2 ? 0 : T < b3 ? 1 : 2;
   const at = [b1, b2, b3][step];
   const sk = shake(T, at, 18, 0.35, 10 + step);
-  const imgs = ["v03/img/acr-1.jpg", "v03/img/acr-3.jpg", "v03/img/xa-rear.jpg"];
-  const fxs = [32, 40, 70];
+  const imgs = ["v03/clips/spec1.mp4", "v03/clips/spec2.mp4", "v03/clips/spec3.mp4"];
   return (
     <AbsoluteFill style={{ transform: `translate(${sk.x}px,${sk.y}px)` }}>
-      <Photo T={T} src={imgs[step]} a={at} b={at + 2.1} fx={fxs[step]} fy={45} z0={1.3} z1={1.45} bright={0.36} sat={0.75} whip={step % 2 ? 600 : -600} />
+      <Clip key={step} T={T} src={imgs[step]} a={at} b={at + 2.1} z0={1.1} z1={1.22} bright={[0.45, 0.42, 0.55][step]} sat={0.85} whip={step % 2 ? 600 : -600} />
       <SpeedLines T={T} n={18} o={0.25} />
       <Hud T={T} />
       {step === 0 ? (<>
@@ -469,8 +442,8 @@ const Try1: React.FC<{ T: number }> = ({ T }) => {
   const stopped = run >= 1;
   return (
     <AbsoluteFill>
-      <Carbon T={T} glow={0.5} />
-      <SpeedLines T={T} n={22} o={stopped ? 0.08 : 0.4} speed={3200} />
+      <Clip T={T} src="v03/clips/try1.mp4" a={a} b={S.try1[1]} bright={0.42} top={0.85} />
+      <SpeedLines T={T} n={22} o={stopped ? 0.05 : 0.25} speed={3200} />
       <Hud T={T} lap="LAP 1 · DOMINIK FARNBACHER" />
       <Track draw={1} dot={outC(run) * 0.999} y={1330} w={300} o={0.5} />
       <Words T={T} at={a + 0.05} text="تلاش اول" size={92} y={430} />
@@ -514,8 +487,8 @@ const Lap: React.FC<{ T: number }> = ({ T }) => {
   const sk = shake(T, a + 3.3, 24, 0.5, 9);
   return (
     <AbsoluteFill style={{ transform: `translate(${sk.x}px,${sk.y}px)` }}>
-      <Carbon T={T} glow={done ? 1.5 : 0.8} />
-      <SpeedLines T={T} n={30} o={done ? 0.15 : 0.55} speed={4200} />
+      <Clip T={T} src="v03/clips/lap.mp4" a={a} b={S.lap[1]} bright={done ? 0.38 : 0.48} top={0.85} />
+      <SpeedLines T={T} n={30} o={done ? 0.1 : 0.35} speed={4200} />
       <Hud T={T} lap="LAP 2 · LANCE ARNOLD" />
       <Words T={T} at={a + 0.05} text="لنس آرنولد · اولین دور کامل" size={64} y={250} red={[0, 1]} />
       <Track draw={1} dot={outC(run) * 0.999} y={420} w={760} o={0.9} />
@@ -531,8 +504,8 @@ const Next: React.FC<{ T: number }> = ({ T }) => {
   const sk = shake(T, a, 6 + p(T, a, 2) * 18, 9, 12);
   return (
     <AbsoluteFill style={{ transform: `translate(${sk.x}px,${sk.y}px)` }}>
-      <Carbon T={T} glow={1.2} />
-      <SpeedLines T={T} n={40} o={0.7} speed={5200} />
+      <Clip T={T} src="v03/clips/next.mp4" a={a} b={S.next[1]} bright={0.42} top={0.85} />
+      <SpeedLines T={T} n={40} o={0.5} speed={5200} />
       <Words T={T} at={a + 0.02} text="فقط ۱٫۳ ثانیه مونده بود…" size={66} y={250} red={[1]} />
       <Gauge v={v} />
       <div style={{ position: "absolute", top: 920, left: 0, right: 0, textAlign: "center", fontFamily: NUM, fontSize: 150, color: C.ink, fontVariantNumeric: "tabular-nums" }}>{Math.round(v)}</div>
@@ -564,7 +537,7 @@ const After: React.FC<{ T: number }> = ({ T }) => {
   const a = S.after[0];
   return (
     <AbsoluteFill>
-      <Photo T={T} src="v03/img/xa-front.jpg" a={a} b={S.after[1]} fx={42} fy={55} z0={1.2} z1={1.12} bright={0.38} sat={0.15} cold />
+      <Clip T={T} src="v03/clips/after.mp4" a={a} b={a + 2.6} bright={0.42} sat={0.2} cold />
       <Words T={T} at={a + 0.05} text="ماشین خورد به گاردریل." size={78} y={980} />
       <Words T={T} at={a + 1.3} text="تلاش تموم شد." size={78} y={1100} color={C.sub} />
       {T >= a + 2.5 ? (
@@ -586,9 +559,9 @@ const Legend: React.FC<{ T: number }> = ({ T }) => {
   return (
     <AbsoluteFill>
       {!second ? (
-        <Photo T={T} src="v03/img/acre-b.jpg" a={b0} b={b2} fx={38} fy={60} z0={1.25} z1={1.4} bright={0.5} whip={-600} />
+        <Clip key="l1" T={T} src="v03/clips/leg1.mp4" a={b0} b={b2} bright={0.55} whip={-600} />
       ) : (
-        <Photo T={T} src="v03/img/acre-a.jpg" a={b2} b={66.77} fx={45} fy={60} z0={1.3} z1={1.15} bright={0.52} whip={600} />
+        <Clip key="l2" T={T} src="v03/clips/leg2.mp4" a={b2} b={66.77} bright={0.55} whip={600} />
       )}
       <Hud T={T} lap="BEST · 7:01.3" />
       {!second ? (<>
@@ -610,6 +583,7 @@ const Cta: React.FC<{ T: number }> = ({ T }) => {
   return (
     <AbsoluteFill style={{ opacity: 1 - fadeOut * 0.7 }}>
       <Carbon T={T} glow={1} />
+      {T < loop ? <AbsoluteFill style={{ opacity: 1 - p(T, loop - 0.5, 0.5) }}><Clip T={T} src="v03/clips/cta.mp4" a={a} b={a + 4.3} bright={0.4} top={0.8} /></AbsoluteFill> : null}
       <Hud T={T} />
       {T < loop ? (<>
         <Words T={T} at={a + 0.05} text="تو بودی…" size={80} y={560} color={C.sub} />

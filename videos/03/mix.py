@@ -63,6 +63,20 @@ eng = [
     (49.55, V + "screech-5.mp3", 0.0, 0.52, 0.6, 0.02),
     (64.683, V + "viper-2.mp3", 2.0, 2.0, 0.55, 0.6),
     (70.939, V + "viper-2.mp3", 0.25, 2.0, 0.7, 0.8),
+    # throttle blips, drifts & donuts on the real footage
+    (1.2, V + "screech-5.mp3", 0.0, 1.1, 0.4, 0.3),          # hook: donut smoke
+    (2.1, V + "screech-6.mp3", 0.0, 0.9, 0.35, 0.3),
+    (2.6, V + "viper-1.ogg", 0.5, 1.5, 0.55, 0.6),            # hook: throttle stab
+    (14.587, V + "viper-1.ogg", 1.0, 2.6, 0.45, 0.8),         # fund: donut in the crowd
+    (15.0, V + "screech-5.mp3", 0.0, 1.1, 0.3, 0.3),
+    (15.9, V + "screech-5.mp3", 0.0, 1.1, 0.28, 0.4),
+    (31.289, V + "screech-6.mp3", 0.0, 0.9, 0.5, 0.3),        # spec: drift & smoke
+    (31.35, V + "audi-v10.ogg", 0.4, 1.8, 0.5, 0.5),
+    (44.3, V + "screech-5.mp3", 0.0, 1.1, 0.4, 0.3),          # lap: drift by the barrier
+    (58.417, V + "viper-1.ogg", 0.3, 2.4, 0.6, 0.8),          # legend: donut with spectators
+    (58.6, V + "screech-5.mp3", 0.0, 1.1, 0.4, 0.3),
+    (59.5, V + "screech-6.mp3", 0.0, 0.9, 0.35, 0.3),
+    (60.4, V + "screech-5.mp3", 0.0, 1.1, 0.3, 0.4),
 ]
 
 def main(vin, vout):

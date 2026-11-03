@@ -14,12 +14,12 @@
 تو بودی برای ماشین مورد علاقه‌ت پول می‌ذاشتی؟ یه کلمه بنویس: «آره» یا «نه» 👇
 
 منبع‌ها: Jalopnik · Motor1 · MotorAuthority · The Drive (۲۰۱۷)
-عکس‌ها: Wikimedia Commons (CC BY / CC BY-SA / CC0) · نقشه‌ی پیست: © OpenStreetMap contributors · موزیک: «Drama» از HoliznaCC0 (CC0)
+فوتیج: «Pennzoil: The Last Viper» (Pennzoil / Advance Auto Parts) · «Brutal Dodge Viper ACR» (Racing Garage TV) · «Volkswagen ID.R Nordschleife Record» (Volkswagen) · نقشه‌ی پیست: © OpenStreetMap contributors · موزیک: «Drama» از HoliznaCC0 (CC0)
 
 #دوج_وایپر #نوربرگرینگ #ماشین_اسپرت #DodgeViper #ViperACR
 
 ## متن جایگزین (Alt text)
-ریلز درباره‌ی تلاش طرفدارهای دوج وایپر ACR برای ثبت زمان زیر ۷ دقیقه در نوربرگ‌رینگ: تایمر دور، نقشه‌ی پیست و عکس‌های ماشین.
+ریلز درباره‌ی تلاش طرفدارهای دوج وایپر ACR برای ثبت زمان زیر ۷ دقیقه در نوربرگ‌رینگ: فوتیج واقعی وایپر و پیست، تایمر دور و نقشه‌ی پیست.
 
 ## کاور
 فریم ۰:۰۰.۴ (عدد بزرگ 1.3 با «ثانیه») — همان قلاب ویدیو.

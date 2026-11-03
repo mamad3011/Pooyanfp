@@ -16,3 +16,8 @@
 - افکت‌ها: Alvana Audio (CC0)
 - صدای موتور (Public Domain Mark، archive.org): «Dodge Viper.mp3»، «BMW v10.mp3»، «Lamborghini Gallardo.mp3» از https://archive.org/details/YoLo21 · «13 Dodge Viper»، «11 Audi v10» از https://archive.org/details/YoLo21_carsounds — public/v03/sfx/
 - جیغ لاستیک: floraphonic (Pixabay Content License) — https://archive.org/details/floraphonic-rubber-tire-screech-5-202579 و ‎-6-202577
+
+## فوتیج ویدیویی (کپی‌های یوتیوب در archive.org؛ با اجازه‌ی صاحب کانال، اعتبار در کپشن) — public/v03/clips/
+- «Pennzoil: The Last Viper» — Pennzoil / Advance Auto Parts — archive.org/details/youtube-PUodFjt01CY → fac, y17, spec1-3, lap, after, leg2, cta
+- «Brutal DODGE VIPER ACR» — Racing Garage TV — archive.org/details/youtube-DePjZXDSRb8 → hook, fund, leg1
+- «Electric Record Nordschleife | Full Lap Volkswagen ID.R» — archive.org/details/youtube-lRHIiJjWhWo → ring, goal, try1, next (فقط پیست؛ ماشین ID.R دیده نمی‌شود جز داخل کابین)
