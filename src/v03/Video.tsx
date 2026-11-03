@@ -386,9 +386,9 @@ const Ring: React.FC<{ T: number }> = ({ T }) => {
       <Hud T={T} />
       <Words T={T} at={a + 0.05} text="مقصد:" size={60} y={250} color={C.sub} font={FA} />
       <Words T={T} at={a + 0.35} text="نوربرگ‌رینگ" size={140} y={320} />
-      <Track draw={outC(p(T, a + 0.4, 2.6))} y={620} w={940} />
-      <Label T={T} at={a + 1.8} text="جهنم سبز · آلمان" y={1240} color={C.ink} size={52} />
-      <Label T={T} at={a + 2.3} text="20.8 KM" y={1320} latin size={40} />
+      <Track draw={outC(p(T, a + 0.4, 2.6))} y={600} w={820} />
+      <Label T={T} at={a + 1.8} text="جهنم سبز · آلمان" y={1330} color={C.ink} size={52} />
+      <Label T={T} at={a + 2.3} text="20.8 KM" y={1415} latin size={40} />
     </AbsoluteFill>
   );
 };
