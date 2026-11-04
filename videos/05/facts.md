@@ -33,6 +33,7 @@ Status (2026-11-04): checked on the web from this session. Primary sources read:
 | 28 | Secondary ≈ 180 ft down | UNC Chapel Hill estimate 180 ± 10 ft (via Wikipedia); NARA says "more than 180 feet" | ~ estimate | Worded "researchers later estimated" |
 | 29 | Secondary cannot explode on its own | Physics: a thermonuclear secondary needs the primary to ignite | ✓ | Keep (balance, no scare) |
 | 30 | 1962 easement, 400-ft circle, digging requires permission ¹⁰ | Deed Oct 13, 1962, Wayne County Deed Book 581 pp. 89–91 (cited by Wikipedia); NCpedia; Our State | ✓ (secondary) | Keep; no depth limit stated |
+| 30b | Easement bought from the landowning family (Davis and heirs) for $1,000 | Our State; Wikipedia (deed, Wayne County Deed Book 581) | ✓ (secondary) | "the family who owned the land" |
 | 31 | Today: a ring of trees in a farm field | Commons photo "1961 Goldsboro B-52 Crash Easement.jpg" (CC0, 2025) | ✓ | Visual |
 | 32 | NC marker "Nuclear Mishap" (F-70), Eureka | Commons; marker program | ~ year | Not in the VO |
 
