@@ -21,6 +21,7 @@ import { V01Thumb } from "./v01/Thumb";
 import { V01ThumbA, V01ThumbB } from "./v01/Thumb2";
 import { V03Look, V03Video, V03_FPS, V03_FRAMES, V03_LOOK } from "./v03/Video";
 import { V03VoVideo, V03VO_FRAMES } from "./v03/VoVideo";
+import { V04Look, V04Video, V04_FPS, V04_FRAMES, V04_LOOK } from "./v04/Video";
 import { V02Silent, V02Video, V02_FPS, V02_FRAMES } from "./v02/Video";
 import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } from "./v01/Video";
 
@@ -72,6 +73,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V01-Silent" component={V01Silent} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />
       <Composition id="V03-Silent" component={V03Video} durationInFrames={V03_FRAMES} fps={V03_FPS} width={1080} height={1920} />
       <Composition id="V03VO-Silent" component={V03VoVideo} durationInFrames={V03VO_FRAMES} fps={V03_FPS} width={1080} height={1920} />
+      <Composition id="V04-Silent" component={V04Video} durationInFrames={V04_FRAMES} fps={V04_FPS} width={1080} height={1920} />
+      <Composition id="V04-Look" component={V04Look} durationInFrames={V04_LOOK.length} fps={V04_FPS} width={1080} height={1920} />
       <Composition id="V03-Look" component={V03Look} durationInFrames={V03_LOOK.length} fps={V03_FPS} width={1080} height={1920} />
       <Composition id="V02" component={V02Video} durationInFrames={V02_FRAMES} fps={V02_FPS} width={1080} height={1920} />
       <Composition id="V02-Silent" component={V02Silent} durationInFrames={V02_FRAMES} fps={V02_FPS} width={1080} height={1920} />

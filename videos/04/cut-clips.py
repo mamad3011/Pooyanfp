@@ -4,6 +4,7 @@ import json, subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
 END = 83.0; RAW = "out/raw04/bmw"; OUT = "public/v04/clips"
 S = json.load(open("videos/04/shots.json"))
+json.dump(S, open("src/v04/shots.json", "w"))  # the composition reads the same cut list
 only = set(sys.argv[1:])
 def job(i):
     sid, a, src, ss, fx = S[i][:5]; mode = S[i][5] if len(S[i]) > 5 else ""
