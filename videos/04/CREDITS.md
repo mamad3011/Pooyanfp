@@ -19,3 +19,6 @@ newsroom.bmwgroup.com → Media library (فایل‌های مطبوعاتی، ب
 
 ## فونت
 Inter Display (OFL) · Vazirmatn (OFL)
+
+## کاور (V04-Cover3)
+عکس‌های رسمی مطبوعاتی BMW (newsroom.bmwgroup.com · © BMW AG): BMW XM · X6 M60i (08/23) · 330i Sedan (05/2024) · M4 Competition Coupé (03/2021) · i4 (09/2021) · M4 CSL (05/2022). لینک‌ها: `videos/04/cover-photo-sources.json`. ماشین‌ها با rembg از پس‌زمینه جدا شده‌اند (`videos/04/cutout.py`).

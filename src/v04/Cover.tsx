@@ -92,3 +92,46 @@ export const V04Cover2: React.FC = () => (
     <AbsoluteFill style={{ opacity: 0.07, mixBlendMode: "overlay", backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>\")" }} />
   </AbsoluteFill>
 );
+
+// V04 · cover v3 — the reference's recipe: bright lineup on top, huge headline in the middle, red/black hero at the bottom.
+// Cars: official BMW press photos (newsroom.bmwgroup.com), cut out with rembg (videos/04/cutout.py).
+const Car: React.FC<{ src: string; x: number; y: number; w: number; chip: string; chipX?: number; chipY?: number; shadow?: number }> = ({ src, x, y, w, chip, chipX = 0.5, chipY = -0.02, shadow = 0.5 }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w }}>
+    <div style={{ position: "absolute", left: "6%", right: "6%", bottom: -10, height: 46, borderRadius: "50%", background: `rgba(0,0,0,${shadow})`, filter: "blur(16px)" }} />
+    <Img src={staticFile(`v04/cover/${src}.png`)} style={{ position: "relative", width: w, maxWidth: "none", display: "block" }} />
+    <div style={{ position: "absolute", left: `${chipX * 100}%`, top: `${chipY * 100}%`, transform: chipY > 0.9 ? "translate(-50%,0)" : "translate(-50%,-100%)", fontFamily: LAT, fontSize: 44, color: "#fff", background: "#0c0c0f",
+      borderRadius: 10, padding: "2px 18px 6px", whiteSpace: "nowrap", direction: "ltr", boxShadow: "0 6px 18px rgba(0,0,0,0.35)", borderBottom: `5px solid ${RED}` }}>{chip}</div>
+  </div>
+);
+
+export const V04Cover3: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0a0a0c", overflow: "hidden" }}>
+    {/* bright studio on top */}
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1000, background: "linear-gradient(180deg, #f6f7f9 0%, #e9ecf0 46%, #d3d8df 47%, #c3c9d1 75%, #a9b0b9 100%)" }} />
+    <div style={{ position: "absolute", left: -100, top: 380, width: 1280, height: 120, background: "radial-gradient(ellipse at center, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%)" }} />
+    {/* M stripes on the wall */}
+    <div style={{ position: "absolute", right: 70, top: 150, display: "flex", gap: 12 }}>
+      {["#6EB9FF", "#1B4F9C", "#E8222E"].map((c) => <div key={c} style={{ width: 26, height: 130, background: c, transform: "skewX(-18deg)" }} />)}
+    </div>
+    {/* back row */}
+    <Car src="xm" x={10} y={300} w={440} chip="XM" chipX={0.5} />
+    <Car src="x6" x={560} y={268} w={500} chip="X6" chipX={0.42} />
+    {/* front row */}
+    <Car src="i4" x={690} y={545} w={400} chip="i4" chipX={0.55} chipY={1.0} />
+    <Car src="s3" x={-40} y={600} w={560} chip="330i" chipX={0.42} chipY={1.0} />
+    <Car src="m4y" x={255} y={612} w={600} chip="M4" chipX={0.5} chipY={1.0} shadow={0.6} />
+    {/* into the dark */}
+    <div style={{ position: "absolute", left: 0, top: 860, width: 1080, height: 220, background: "linear-gradient(180deg, rgba(10,10,12,0) 0%, #0a0a0c 70%)" }} />
+    {/* red studio for the hero */}
+    <div style={{ position: "absolute", left: -200, top: 1180, width: 1480, height: 760, background: "radial-gradient(ellipse 50% 48% at 50% 55%, rgba(255,30,45,1) 0%, rgba(190,10,24,0.85) 36%, rgba(60,0,6,0.5) 60%, rgba(10,10,12,0) 78%)" }} />
+    <Car src="csl" x={70} y={1400} w={940} chip="M4 CSL" chipX={0.55} chipY={0.04} shadow={0.75} />
+    {/* headline */}
+    <div style={{ position: "absolute", left: 540, top: 905, transform: "translate(-50%,0)", direction: "rtl", textAlign: "center", whiteSpace: "nowrap" }}>
+      <div style={{ fontFamily: FA, fontSize: 150, lineHeight: 1.1, color: "#fff", textShadow: SH }}>
+        <span style={{ color: RED }}>رمز</span> اسم‌های
+      </div>
+      <div style={{ fontFamily: LAT, fontSize: 270, lineHeight: 0.95, color: "#fff", letterSpacing: -4, direction: "ltr", textShadow: SH, marginTop: -4 }}>BMW</div>
+    </div>
+    <AbsoluteFill style={{ opacity: 0.05, mixBlendMode: "overlay", backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>\")" }} />
+  </AbsoluteFill>
+);
