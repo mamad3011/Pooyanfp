@@ -6,3 +6,4 @@ out
 public/v01/vo.wav
 public/v02/footage/
 public/v02/vo.wav
+public/v04/clips/   # rebuilt by videos/04/cut-clips.py from videos/04/footage-urls.txt (out/raw04/bmw)
