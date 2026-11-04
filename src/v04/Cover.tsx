@@ -60,3 +60,35 @@ export const V04Cover: React.FC = () => (
     <AbsoluteFill style={{ opacity: 0.06, mixBlendMode: "overlay", backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>\")" }} />
   </AbsoluteFill>
 );
+
+// V04 · cover v2 — one hero (the M4 Competition badge, official BMW footage) and one question.
+export const V04Cover2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#03050a", overflow: "hidden" }}>
+    {/* same frame, huge and blurred: the blue paint fills the whole cover */}
+    <Img src={staticFile("v04/cover-m4.jpg")} style={{ position: "absolute", left: -700, top: 200, width: 2480, height: 1695, maxWidth: "none", filter: "blur(50px) brightness(0.45) saturate(1.2)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #03050a 0%, rgba(3,5,10,0.9) 22%, rgba(3,5,10,0.35) 45%, rgba(3,5,10,0.35) 75%, #03050a 100%)" }} />
+    {/* the badge, sharp */}
+    <Img src={staticFile("v04/cover-m4.jpg")} style={{ position: "absolute", left: 0, top: 800, width: 1080, height: 738, maxWidth: "none",
+      WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%)", filter: "contrast(1.08)" }} />
+    {/* decode marks on the badge: M · 4 · competition */}
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {([[262, 1010, 170, 880], [790, 1030, 905, 885], [610, 1440, 720, 1585]] as number[][]).map(([x1, y1, x2, y2], j) => (
+        <g key={j}>
+          <circle cx={x1} cy={y1} r={11} fill="#fff" />
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeWidth={4} />
+          <circle cx={x2} cy={y2} r={46} fill={RED} style={{ filter: "drop-shadow(0 0 24px rgba(255,43,58,0.7))" }} />
+          <text x={x2} y={y2 + 30} textAnchor="middle" fontFamily={FA} fontSize={88} fill="#fff">؟</text>
+        </g>
+      ))}
+    </svg>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 40% at 50% 60%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)" }} />
+    {/* the question */}
+    <div style={{ position: "absolute", left: 540, top: 300, transform: "translate(-50%,0)", direction: "rtl", textAlign: "center", whiteSpace: "nowrap", textShadow: SH }}>
+      <div style={{ fontFamily: FA, fontSize: 118, lineHeight: 1.15, color: "rgba(255,255,255,0.92)" }}>این حروف</div>
+      <div style={{ fontFamily: FA, fontSize: 250, lineHeight: 1.05, color: "#fff", marginTop: -6 }}>
+        یعنی چی<span style={{ color: RED }}>؟</span>
+      </div>
+    </div>
+    <AbsoluteFill style={{ opacity: 0.07, mixBlendMode: "overlay", backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>\")" }} />
+  </AbsoluteFill>
+);
