@@ -24,6 +24,7 @@ import { V03VoVideo, V03VO_FRAMES } from "./v03/VoVideo";
 import { V04Cover, V04Cover2, V04Cover3 } from "./v04/Cover";
 import { V04Look, V04Video, V04_FPS, V04_FRAMES, V04_LOOK } from "./v04/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
+import { V05ThumbA, V05ThumbB } from "./v05/Thumb";
 import { V02Silent, V02Video, V02_FPS, V02_FRAMES } from "./v02/Video";
 import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } from "./v01/Video";
 
@@ -72,6 +73,8 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, props.slides.length) })} />
       <Composition id="V05" component={V05Video} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-Silent" component={V05Silent} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
+      <Composition id="V05-ThumbA" component={V05ThumbA} durationInFrames={1} fps={30} width={1920} height={1080} />
+      <Composition id="V05-ThumbB" component={V05ThumbB} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="V05-Look" component={V05Look} durationInFrames={V05_LOOK.length} fps={V05_FPS} width={1920} height={1080} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
       <Composition id="V01" component={V01Video} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />
