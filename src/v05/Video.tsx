@@ -222,7 +222,7 @@ const Depth: React.FC<{ T: number; a: number }> = ({ T, a }) => {
       </div>
       <div style={{ position: "absolute", left: 930, top: gy + 155, width: 60, height: 3, background: C.cream2, opacity: ramp(T, a + 0.8, 0.6) }} />
       <div style={{ position: "absolute", left: 1010, top: gy + 140, opacity: ramp(T, a + 0.8, 0.6) }}>
-        <Kicker size={18} color={C.cream2}>Excavation reached ≈ 50 ft · 1961</Kicker>
+        <Kicker size={18} color={C.cream2}>Excavation, 1961</Kicker>
       </div>
     </AbsoluteFill>
   );
@@ -259,7 +259,7 @@ add(S(2) - 0.1, S(3) - 0.3, (T) => (
     <Big T={T} at={w(2, "It", 1)} until={w(2, "And")} size={74} y={400} italic>American farmland. An American plane.</Big>
     <Big T={T} at={w(2, "only")} size={110} y={400}>Bomb <span style={{ color: C.red }}>1</span> of 2</Big>
     <Footnote T={T} at={S(2) + 0.6} until={S(3) - 0.4} n="¹">Mark 39 yield 3.8 megatons, “250 times” Hiroshima · National Archives, <i>Prologue</i> (2021)</Footnote>
-    <Tag T={T} at={S(2) + 0.6} until={S(3) - 0.4} top={74}>B-52 · Strategic Air Command film, c. 1960</Tag>
+    <Tag T={T} at={S(2) + 0.6} until={S(3) - 0.4} top={74}>B-52 · Strategic Air Command film</Tag>
   </>
 ));
 
@@ -344,7 +344,7 @@ add(w(4, "loaded"), w(4, "If") - 0.05, (T) => (
 add(w(4, "If") - 0.05, S(5) - 0.2, (T) => (
   <>
     <Clip id="crews_run" T={T} a={w(4, "If") - 0.05} b={S(5)} from={1} />
-    <Tag T={T} at={w(4, "If") + 0.2} until={S(5) - 0.4}>Alert crews scramble · SAC film, c. 1960</Tag>
+    <Tag T={T} at={w(4, "If") + 0.2} until={S(5) - 0.4}>Alert crews scramble · Strategic Air Command film</Tag>
   </>
 ), 0.15);
 
@@ -601,7 +601,7 @@ add(S(18) - 0.2, S(19) - 0.3, (T) => {
         <Ring x={0.5} y={0.5} rx={0.52} ry={0.5} p={ramp(T, w(18, "came"), 0.9)} stroke={6} />
       </div>
       <Big T={T} at={w(18, "set") - 0.05} size={70} y={40} color={C.red} x={160}>Closest: the one set to SAFE.</Big>
-      <Footnote T={T} at={S(18) + 0.3} until={S(19) - 0.5} n="⁵">“it was ‘Weapon No. 1’ that was the truly close call” · National Security Archive, EBB 475 (2014)</Footnote>
+      <Footnote T={T} at={S(18) + 0.3} until={S(19) - 0.5} n="⁵">Sandia SCDR 101-61 · “it was ‘Weapon No. 1’ that was the truly close call”: National Security Archive, EBB 475 (2014)</Footnote>
     </Navy>
   );
 }, 0.35);
@@ -730,7 +730,7 @@ add(a26, w(26, "And") - 0.1, (T) => (
       <Ink x0={0.7} y0={0.62} x1={0.91} y1={0.631} p={ramp(T, w(26, "lanyards"), 0.8)} line={false} />
       <Ink x0={0.16} y0={0.633} x1={0.415} y1={0.644} p={ramp(T, w(26, "lanyards") + 0.5, 0.8)} />
     </Pic>
-    <Footnote T={T} at={a26 + 0.4} until={w(26, "And") - 0.3} n="⁵">Sandia SCDR 81-61 (1961): lanyards to be removed, ALT 197 · National Security Archive, EBB 475</Footnote>
+    <Footnote T={T} at={a26 + 0.4} until={w(26, "And") - 0.3} n="⁵">Sandia analysis, Feb. 1961 (de Montmollin & Hoagland): remove the lanyards · National Security Archive, EBB 475</Footnote>
   </Navy>
 ), 0.3);
 add(w(26, "And") - 0.1, w(26, "Airborne") - 0.1, (T) => (

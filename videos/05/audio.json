@@ -481,5 +481,11 @@
    0.35,
    0.5
   ]
- ]
+ ],
+ "duck": {
+  "threshold": 0.04,
+  "ratio": 3.5,
+  "attack": 40,
+  "release": 600
+ }
 }
