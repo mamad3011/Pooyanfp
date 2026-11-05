@@ -610,7 +610,7 @@ const Contract: React.FC<{ T: number; at: number; name: number; out: number }> =
         {line("خریدار:", <span style={{ display: "inline-block", color: C.red, fontSize: 96, opacity: nm, transform: `scale(${lerp(1.6, 1, nm)})` }}>امیر</span>)}
         {T > name + 0.12 ? (
           <div style={{ position: "absolute", left: 60, bottom: 40, width: 190, height: 190, borderRadius: 95, border: `9px solid ${C.red}`, display: "flex", alignItems: "center", justifyContent: "center",
-            transform: `rotate(-14deg) scale(${lerp(1.8, 1, outQ(seal))})`, opacity: seal * 0.9, fontFamily: FA, fontSize: 52, color: C.red }}>
+            transform: `rotate(-14deg) scale(${lerp(1.8, 1, outQ(seal))})`, opacity: seal * 0.9, fontFamily: FA, fontSize: 40, color: C.red, whiteSpace: "nowrap" }}>
             فروخته شد
           </div>
         ) : null}
@@ -765,7 +765,7 @@ const Overlays: React.FC<{ T: number }> = ({ T }) => (
     {/* 13 · poll */}
     <Poll T={T} at={64.51} out={66.45} />
     {/* 14 · Finland */}
-    <MapRoute T={T} at={68.47} out={73.45} ru={70.84} fi={71.62} sale={72.36} />
+    <MapRoute T={T} at={66.55} out={73.45} ru={70.84} fi={71.62} sale={72.36} />
     {/* 15 · headline */}
     <Quote T={T} at={73.62} fa={75.14} out={76.95} />
     {/* 16 · passport */}
