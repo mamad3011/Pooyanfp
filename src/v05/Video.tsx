@@ -743,8 +743,8 @@ add(w(26, "And") - 0.1, w(26, "Airborne") - 0.1, (T) => (
 ), 0.3);
 add(w(26, "Airborne") - 0.1, S(27) - 0.2, (T) => (
   <>
-    <Clip id="thule" T={T} a={w(26, "Airborne") - 0.1} b={S(27)} from={2} dim={0.15} />
-    <Big T={T} at={w(26, "1968") - 0.1} until={w(26, "when") - 0.1} size={120} y={420}>1968</Big>
+    <Clip id="thule" T={T} a={w(26, "Airborne") - 0.1} b={S(27)} from={13} dim={0.2} />
+    <Big T={T} at={w(26, "1968") - 0.1} until={w(26, "when", 2) - 0.1} size={120} y={420}>1968</Big>
     <Lbl T={T} at={w(26, "crashed")} y={880} color={C.cream}>Thule, Greenland · January 21, 1968</Lbl>
     <Tag T={T} at={w(26, "Airborne")} until={S(27) - 0.4} top={74}>Project Crested Ice: the Thule clean-up · SAC Film Report, 1968</Tag>
   </>
