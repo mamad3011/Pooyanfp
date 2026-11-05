@@ -8,3 +8,6 @@ public/v02/footage/
 public/v02/vo.wav
 # V04 clips are rebuilt by videos/04/cut-clips.py from videos/04/footage-urls.txt (out/raw04/bmw)
 public/v04/clips/
+# V05 clips and joined narration are rebuilt by videos/05/cut-clips.sh and videos/05/build-vo.py
+public/v05/clips/
+public/v05/vo.wav
