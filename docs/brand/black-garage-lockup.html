@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:CP;src:url(file:///home/user/Pooyanfp/public/fonts/ChakraPetch-Bold.ttf)}
+body{margin:0;background:#000} svg{display:block}
+</style></head><body>
+<script>
+const B="M230 280 L480 280 L540 340 L540 478 L506 520 L550 562 L550 740 L490 800 L230 800 Z M330 362 L330 470 L438 470 L458 450 L458 382 L438 362 Z M330 562 L330 718 L448 718 L468 698 L468 582 L448 562 Z";
+const G="M650 280 L860 280 L910 330 L910 400 L810 400 L810 382 L788 362 L692 362 L672 382 L672 698 L692 718 L788 718 L810 696 L810 612 L742 612 L742 530 L910 530 L910 750 L860 800 L650 800 L590 740 L590 340 Z";
+const V={black:{bg:"#0B0B0C",big:"#E3262C",small:"#F4F1EA"},red:{bg:"#E3262C",big:"#FFFFFF",small:"#0B0B0C"},cream:{bg:"#F4F1EA",big:"#0B0B0C",small:"#E3262C"}};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+document.fonts.load('100px CP').then(()=>{
+ for(const [k,c] of Object.entries(V)){
+  const s=el("svg",{id:"v-"+k,width:1080,height:1080,viewBox:"0 0 1080 1080"},document.body);
+  el("rect",{width:1080,height:1080,fill:c.bg},s);
+  const blk=el("g",{},s);
+  const H=520, STROKE=80, GAP=STROKE*0.55;            // initial height, stem weight, word gap
+  const capT=0.5*H;                          // small caps = B lower bowl height
+  const rowGap=STROKE*1.0;
+  // row 1
+  el("path",{d:B,transform:`translate(${-230} ${-280})`,fill:c.big,"fill-rule":"evenodd"},blk);
+  const w1=el("text",{x:320+GAP,y:H,"font-family":"CP","font-size":100,fill:c.small},blk); w1.textContent="LACK";
+  // row 2
+  const g2=el("g",{transform:`translate(0 ${H+rowGap})`},blk);
+  el("path",{d:G,transform:`translate(${-590} ${-280})`,fill:c.big},g2);
+  const w2=el("text",{x:320+GAP,y:H,"font-family":"CP","font-size":100,fill:c.small},g2); w2.textContent="ARAGE";
+  // size small caps to exact cap height
+  const ch=w1.getBBox(); const fs=100*capT/(ch.height*0.74);
+  for(const w of [w1,w2]) w.setAttribute("font-size",fs.toFixed(1));
+  // measure real cap height and correct
+  const bb=w2.getBBox(); 
+  // justify: both words same width (ARAGE natural width), LACK tracked out
+  for(const w of [w1,w2]){ w.setAttribute("letter-spacing",(fs*0.03).toFixed(1)); w.setAttribute("stroke",c.small); w.setAttribute("stroke-width",(fs*0.045).toFixed(1)); w.setAttribute("stroke-linejoin","miter"); }
+  // red accent rule under LACK? keep clean
+  // fit + optical centre (skew 10deg, scale block to 64% of diameter)
+  const b=blk.getBBox(); const sk=Math.tan(10*Math.PI/180);
+  const scale=Math.min(770/(b.width+b.height*sk),640/b.height);
+  const cx=b.x+b.width/2, cy=b.y+b.height/2;
+  blk.setAttribute("transform",`translate(540 ${540+6}) scale(${scale}) skewX(-10) translate(${-cx+cy*sk*0} ${-cy})`);
+  // after skew, shift horizontally so visual centre sits at 540
+  const r=blk.getBoundingClientRect(), sr=s.getBoundingClientRect();
+  const dx=540-((r.left-sr.left)+r.width/2);
+  blk.setAttribute("transform",`translate(${540+dx} ${546}) scale(${scale}) skewX(-10) translate(${-cx} ${-cy})`);
+ }
+ document.body.dataset.ok=1;
+});
+</script></body></html>
