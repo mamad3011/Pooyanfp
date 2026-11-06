@@ -67,7 +67,7 @@
 ## برنامه (`PUBLISH.md` بخش ۶)
 | هفته | روز | پلتفرم | قالب | موضوع | ستون | سبک | وضعیت |
 |---|---|---|---|---|---|---|---|
-| 1 | یکشنبه 2026-11-08 · 10:00 ET | YouTube | بلند | 05 Goldsboro (Declassified 1) | Declassified | Footnote Archive | آپلود شنبه ۲۲:۰۰ تهران |
+| 1 | شنبه 2026-11-07 · 15:00 ET (۲۳:۳۰ تهران) | YouTube | بلند | 05 Goldsboro (Declassified 1) | Declassified | Footnote Archive | آپلود شنبه ۲۲:۰۰ تهران (خواست صاحب کانال) |
 | 1 | جمعه 11-06 · 15:40 ET | YouTube | Short | 01-short3 «The Word the Constitution Never Uses» | تاریخ | cover+short3 | منتشر شد (uSNO_zc5xec) |
 | 2 | دوشنبه 11-09 · 15:00 ET | YouTube | Short | v05-s1 «It's on arm» | Declassified | shortify | منتظر |
 | 2 | چهارشنبه 11-11 · 15:00 ET | YouTube | Short | v05-s2 memo 1969 | Declassified | shortify | منتظر |
