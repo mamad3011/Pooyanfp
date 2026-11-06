@@ -87,3 +87,13 @@ Footnote America · We read the footnotes.
 **short2:** The American Revolution was won with a French navy. ⚓ At Yorktown in 1781, French ships controlled the bay, and nearly half the army besieging Cornwallis was French. Full story with sources: link in bio. #history #americanrevolution #yorktown #historyfacts
 
 **short3:** The Constitution counts people as "three fifths," and never once uses the word it meant. 📜 Article I, Section 2. Read the clause yourself. Full story with sources: link in bio. #constitution #history #americanhistory #historyfacts
+
+## Short 3 · YouTube pack (2026-11-06)
+File: `shorts/short3-yt.mp4` (37.5 s; 0.5 s cover `short3-cover.jpg` + short3) · captions `shorts/short3-yt.srt`
+Title: The Word the Constitution Never Uses 📜
+Description:
+Article I, Section 2 of the U.S. Constitution counts "three fifths of all other Persons." The word "slave" never appears. Southern delegates wanted enslaved people counted for seats in Congress, Northern delegates objected, and the compromise shaped the House and the Electoral College until the 14th Amendment in 1868. Full story with sources: https://youtu.be/ZCc7St9-RDA
+Source: U.S. Constitution, Art. I §2 (National Archives): https://www.archives.gov/founding-docs/constitution-transcript
+#constitution #americanhistory #history #shorts
+Related video: America Declared Independence Before It Won It (ZCc7St9-RDA)
+Slot: Fri 2026-11-06 15:00 ET (23:30 Tehran)
