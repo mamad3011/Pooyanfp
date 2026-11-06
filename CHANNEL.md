@@ -67,6 +67,7 @@
 | هفته | روز | پلتفرم | قالب | موضوع | ستون | سبک | وضعیت |
 |---|---|---|---|---|---|---|---|
 | 1 | شنبه 2026-11-07 · 10:00 ET | YouTube | بلند | 05 Goldsboro (Declassified 1) | Declassified | Footnote Archive | یادآور ۱۸:۰۰ تهران گذاشته شد |
+| 1 | یکشنبه 11-08 · 10:00 ET | YouTube | Short | 01-short3 «The Word the Constitution Never Uses» | تاریخ | cover+short3 | سهمیه پر بود؛ آپلود خودکار فردا 08:05Z |
 | 2 | دوشنبه 11-09 · 15:00 ET | YouTube | Short | v05-s1 «It's on arm» | Declassified | shortify | منتظر |
 | 2 | چهارشنبه 11-11 · 15:00 ET | YouTube | Short | v05-s2 memo 1969 | Declassified | shortify | منتظر |
 | 2 | جمعه 11-13 · 15:00 ET | YouTube | Short | v05-s3 still buried | Declassified | shortify | منتظر |
