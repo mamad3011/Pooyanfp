@@ -1,0 +1,33 @@
+# انتشار در یوتیوب با Composio (CLI)
+کی بخوانی: وقتی کاربر خواست ویدیو را خودت در یوتیوب بگذاری، یا عنوان، تامبنیل، زیرنویس یا پلی‌لیست را از اینجا عوض کنی.
+محتوای بسته‌ی انتشار (عنوان، توضیحات، فصل‌ها، تامبنیل، SRT) همان `PUBLISH.md` است؛ اینجا فقط «چطور برسانیم به یوتیوب».
+
+## راه‌اندازی هر جلسه
+```
+bash scripts/composio-setup.sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+- اگر گفت `NOT LOGGED IN`: لینک `dashboard.composio.dev/?cliKey=…` را به کاربر بده (فقط وارد شود، چیزی کپی نکند) و هم‌زمان در پس‌زمینه بزن: `composio login --poll --yes --no-skill-install`.
+- **کلید `uak_…` را هرگز در چت نخواه.** صفحه‌ی کامپوزیو آن را نشان می‌دهد؛ لازم نیست، poll خودش تمام می‌شود.
+- اتصال یوتیوب در اکانت کامپوزیوی کاربر می‌ماند (کانال: Footnote America، @footnote_america، از ۲۰۲۶-۱۱-۰۶). اگر قطع بود: `composio link youtube --no-wait --no-browser` و `redirect_url` را به کاربر بده.
+
+## ابزارها (`composio execute <SLUG> -d '{…}'`، طرح ورودی: `--get-schema`)
+| کار | ابزار |
+|---|---|
+| آپلود | `YOUTUBE_UPLOAD_VIDEO` (title, description, tags, categoryId, privacyStatus, videoFilePath = مسیر کامل فایل محلی) |
+| ویرایش عنوان/توضیحات/برچسب/حریم | `YOUTUBE_UPDATE_VIDEO` (video_id, …) |
+| تامبنیل | `YOUTUBE_UPDATE_THUMBNAIL` (videoId, thumbnailUrl **عمومی**؛ ریپو خصوصی است، پس لینک گیت‌هاب کار نمی‌کند — تست نشده) |
+| زیرنویس | `YOUTUBE_UPLOAD_CAPTION_TRACK` |
+| پلی‌لیست | `YOUTUBE_CREATE_PLAYLIST`، `YOUTUBE_ADD_VIDEO_TO_PLAYLIST` |
+| آمار | `YOUTUBE_GET_CHANNEL_STATISTICS`، `YOUTUBE_QUERY_ANALYTICS` |
+| هر چیز دیگر از YouTube Data API | `composio proxy <url> --toolkit youtube -X … -d …` |
+
+## قانون‌ها
+- **بدون تأیید صریح کاربر هیچ چیزی آپلود، عمومی یا پاک نکن.** آپلود اول همیشه `private`؛ بعد از دیدن کاربر عمومی شود.
+- عنوان و توضیحات و تامبنیل را اول طبق `PUBLISH.md` نشان بده.
+
+## وضعیت تست (۲۰۲۶-۱۱-۰۶)
+- ✅ خواندن کانال و ویدیوها، ✅ نوشتن (ساخت و حذف پلی‌لیست خصوصی).
+- ✗ آپلود: خطای 429 `Video Uploads per day` روی **پروژه‌ی گوگل مشترک خود Composio** (سهمیه‌ی روزانه‌ی همه‌ی کاربرانش، نه کانال کاربر). صبح روز بعد (بعد از نیمه‌شب Pacific) دوباره امتحان کن.
+- اگر باز هم 429 بود: کاربر فایل را از اپ YouTube گوشی (Private) آپلود کند و بقیه (عنوان، توضیحات، زیرنویس، پلی‌لیست، عمومی کردن) را با ابزارهای بالا انجام بده.
+- اپ OAuth شخصی در Google Cloud سهمیه‌ی جدا می‌دهد، ولی ویدیوهای پروژه‌ی تأییدنشده تا audit گوگل قفل Private می‌مانند؛ فقط با خواست کاربر.
