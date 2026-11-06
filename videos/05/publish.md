@@ -65,3 +65,8 @@ Picture zoomed to fill the phone screen, hook title on top, word-by-word caption
 2. **v05-s2.mp4 · 30.5s** (275.35–305.9) · Title: *The Secret Memo: One Switch From Catastrophe* · Desc: In 1969, Sandia's head of nuclear weapons safety wrote that "one simple, dynamo-technology, low voltage switch stood between the United States and a major catastrophe." It stayed secret until 2013. Full story: [link to V05] #declassified #coldwar #shorts
 3. **v05-s3.mp4 · 41.3s** (391.15–432.4) · Title: *Part of an H-Bomb Is Still Buried in North Carolina* · Desc: The secondary of the second Goldsboro bomb was never found. Researchers estimate it lies about 180 feet down, under a farm field with a ring of trees. Full story: [link to V05] #northcarolina #history #shorts
 Post order: main video first, then one Short every 2–3 days, each linking to it (Studio → Short → Related video).
+
+## Caption tracks (2026-11-06)
+- Main video: `videos/v05-goldsboro/V05-Goldsboro.srt` (from `src/v05/vo.json`)
+- Shorts: `videos/v05-s1/v05-s1.srt`, `v05-s2.srt`, `v05-s3.srt` (offset = short start)
+- Thumbnail A: YouTube API needs a public URL and this repo is private; if `YOUTUBE_UPDATE_THUMBNAIL` fails, the owner sets it in the YouTube Studio app (Edit → Thumbnail).
