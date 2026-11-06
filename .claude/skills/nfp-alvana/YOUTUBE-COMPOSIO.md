@@ -33,7 +33,7 @@ export PATH="$HOME/.local/bin:$PATH"
 - اپ OAuth شخصی در Google Cloud سهمیه‌ی جدا می‌دهد، ولی ویدیوهای پروژه‌ی تأییدنشده تا audit گوگل قفل Private می‌مانند؛ فقط با خواست کاربر.
 
 ## اینستاگرام (پیج ماشین)
-- وصل از ۲۰۲۶-۱۱-۰۶: **@blackgarge.media** (Business، ig_user_id `28730798726602696`). اگر قطع بود: `composio link instagram --no-wait --no-browser`؛ کاربر لینک را در Chrome/Safari باز کند و آخرش **Save** را بزند (بدون آن اتصال INITIATED می‌ماند).
+- وصل از ۲۰۲۶-۱۱-۰۶: **@blackgarage.media** (Business، ig_user_id `29511770255180358`، connected account `ca_uDWrSl_8IhCA`). ⚠️ `28730798726602696` / `blackgarge.media` یک اکانت **دیگر** است (اتصالش حذف شد)؛ اگر `INSTAGRAM_GET_USER_INFO` آن را نشان داد، اتصال اشتباه است. Chrome کاربر قبلاً روی آن لاگین بود: قبل از لینک تازه باید در instagram.com با blackgarage.media وارد شود. اگر قطع بود: `composio link instagram --no-wait --no-browser`؛ کاربر لینک را در Chrome/Safari باز کند و آخرش **Save** را بزند (بدون آن اتصال INITIATED می‌ماند).
 - انتشار ریلز دو قدم است:
   1. `INSTAGRAM_POST_IG_USER_MEDIA` با `ig_user_id`، `"media_type":"REELS"`، `video_file` = مسیر کامل فایل محلی (کامپوزیو خودش لینک عمومی موقت می‌سازد)، `caption`، `share_to_feed`، و برای کاور `cover_url` یا `thumb_offset` (میلی‌ثانیه).
   2. صبر تا `INSTAGRAM_GET_POST_STATUS {"creation_id":…}` بگوید `FINISHED`، بعد `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH {"ig_user_id":…,"creation_id":…}`. کانتینر بعد از ۲۴ ساعت منقضی می‌شود.
