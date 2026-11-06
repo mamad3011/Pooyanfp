@@ -1,4 +1,4 @@
-# انتشار در یوتیوب با Composio (CLI)
+# انتشار در یوتیوب و اینستاگرام با Composio (CLI)
 کی بخوانی: وقتی کاربر خواست ویدیو را خودت در یوتیوب بگذاری، یا عنوان، تامبنیل، زیرنویس یا پلی‌لیست را از اینجا عوض کنی.
 محتوای بسته‌ی انتشار (عنوان، توضیحات، فصل‌ها، تامبنیل، SRT) همان `PUBLISH.md` است؛ اینجا فقط «چطور برسانیم به یوتیوب».
 
@@ -31,3 +31,13 @@ export PATH="$HOME/.local/bin:$PATH"
 - ✗ آپلود: خطای 429 `Video Uploads per day` روی **پروژه‌ی گوگل مشترک خود Composio** (سهمیه‌ی روزانه‌ی همه‌ی کاربرانش، نه کانال کاربر). صبح روز بعد (بعد از نیمه‌شب Pacific) دوباره امتحان کن.
 - اگر باز هم 429 بود: کاربر فایل را از اپ YouTube گوشی (Private) آپلود کند و بقیه (عنوان، توضیحات، زیرنویس، پلی‌لیست، عمومی کردن) را با ابزارهای بالا انجام بده.
 - اپ OAuth شخصی در Google Cloud سهمیه‌ی جدا می‌دهد، ولی ویدیوهای پروژه‌ی تأییدنشده تا audit گوگل قفل Private می‌مانند؛ فقط با خواست کاربر.
+
+## اینستاگرام (پیج ماشین)
+- وصل از ۲۰۲۶-۱۱-۰۶: **@blackgarge.media** (Business، ig_user_id `28730798726602696`). اگر قطع بود: `composio link instagram --no-wait --no-browser`؛ کاربر لینک را در Chrome/Safari باز کند و آخرش **Save** را بزند (بدون آن اتصال INITIATED می‌ماند).
+- انتشار ریلز دو قدم است:
+  1. `INSTAGRAM_POST_IG_USER_MEDIA` با `ig_user_id`، `"media_type":"REELS"`، `video_file` = مسیر کامل فایل محلی (کامپوزیو خودش لینک عمومی موقت می‌سازد)، `caption`، `share_to_feed`، و برای کاور `cover_url` یا `thumb_offset` (میلی‌ثانیه).
+  2. صبر تا `INSTAGRAM_GET_POST_STATUS {"creation_id":…}` بگوید `FINISHED`، بعد `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH {"ig_user_id":…,"creation_id":…}`. کانتینر بعد از ۲۴ ساعت منقضی می‌شود.
+- کاروسل: هر عکس یک کانتینر با `is_carousel_item`، بعد `INSTAGRAM_CREATE_CAROUSEL_CONTAINER`، بعد publish.
+- سهمیه: ۱۰۰ پست در ۲۴ ساعت (`INSTAGRAM_GET_IG_USER_CONTENT_PUBLISHING_LIMIT`).
+- اینستاگرام حالت Private ندارد: **قدم ۲ (publish) فقط با تأیید صریح کاربر.** قدم ۱ چیزی منتشر نمی‌کند.
+- تست ۲۰۲۶-۱۱-۰۶: ساخت کانتینر ریلز از فایل محلی ✅، پردازش متا FINISHED ✅، منتشر نشد.
