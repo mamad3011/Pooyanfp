@@ -1,0 +1,244 @@
+{
+  "successful": true,
+  "data": {
+    "etag": "LJ8-7ZoKs-pH7r_JwF_6Axa-1GU",
+    "found_count": 3,
+    "items": [
+      {
+        "contentDetails": {
+          "caption": "false",
+          "contentRating": {},
+          "definition": "hd",
+          "dimension": "2d",
+          "duration": "PT34S",
+          "hasCustomThumbnail": true,
+          "licensedContent": false,
+          "projection": "rectangular"
+        },
+        "etag": "LiURS35mfdAfXw64Xpk6eOhzQoY",
+        "id": "87HqKrIGYP8",
+        "kind": "youtube#video",
+        "snippet": {
+          "categoryId": "27",
+          "channelId": "UC6huBoCqiXejfi2OZKjyQlg",
+          "channelTitle": "Footnote America",
+          "defaultAudioLanguage": "en-US",
+          "defaultLanguage": "en-US",
+          "description": "At Yorktown in 1781, the fleet that controlled the bay was French, and nearly half the army besieging Cornwallis was French too. Full story with sources: https://youtu.be/ZCc7St9-RDA\n#americanrevolution #yorktown #history #shorts",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "description": "At Yorktown in 1781, the fleet that controlled the bay was French, and nearly half the army besieging Cornwallis was French too. Full story with sources: https://youtu.be/ZCc7St9-RDA\n#americanrevolution #yorktown #history #shorts",
+            "title": "The American Victory That Depended on a French Navy ⚓"
+          },
+          "publishedAt": "2026-11-03T12:07:01Z",
+          "thumbnails": {
+            "default": {
+              "height": 90,
+              "url": "https://i.ytimg.com/vi/87HqKrIGYP8/default.jpg",
+              "width": 120
+            },
+            "high": {
+              "height": 360,
+              "url": "https://i.ytimg.com/vi/87HqKrIGYP8/hqdefault.jpg",
+              "width": 480
+            },
+            "maxres": {
+              "height": 720,
+              "url": "https://i.ytimg.com/vi/87HqKrIGYP8/maxresdefault.jpg",
+              "width": 1280
+            },
+            "medium": {
+              "height": 180,
+              "url": "https://i.ytimg.com/vi/87HqKrIGYP8/mqdefault.jpg",
+              "width": 320
+            },
+            "standard": {
+              "height": 480,
+              "url": "https://i.ytimg.com/vi/87HqKrIGYP8/sddefault.jpg",
+              "width": 640
+            }
+          },
+          "title": "The American Victory That Depended on a French Navy ⚓"
+        },
+        "statistics": {
+          "commentCount": "2",
+          "dislikeCount": "0",
+          "favoriteCount": "0",
+          "likeCount": "1",
+          "viewCount": "178"
+        },
+        "status": {
+          "embeddable": true,
+          "license": "youtube",
+          "madeForKids": false,
+          "privacyStatus": "public",
+          "publicStatsViewable": true,
+          "selfDeclaredMadeForKids": false,
+          "uploadStatus": "processed"
+        }
+      },
+      {
+        "contentDetails": {
+          "caption": "true",
+          "contentRating": {},
+          "definition": "hd",
+          "dimension": "2d",
+          "duration": "PT8M42S",
+          "hasCustomThumbnail": true,
+          "licensedContent": false,
+          "projection": "rectangular"
+        },
+        "etag": "wdiNHpxRNs9EwoaV30FczQSKnv8",
+        "id": "ZCc7St9-RDA",
+        "kind": "youtube#video",
+        "snippet": {
+          "categoryId": "27",
+          "channelId": "UC6huBoCqiXejfi2OZKjyQlg",
+          "channelTitle": "Footnote America",
+          "defaultAudioLanguage": "en-US",
+          "defaultLanguage": "en-US",
+          "description": "On July 4, 1776, thirteen colonies declared they were a free country. Not one government on Earth agreed, and the war had already been going for more than a year. Every claim in this video comes with its footnote. Here are the sources.\n\n⏱ CHAPTERS\n0:00 July 4th, 1776: the birthday that wasn't\n1:06 Thirteen colonies and a tax fight\n2:35 A claim, not a country: the war\n3:18 Yorktown and the French navy\n3:51 The Treaty of Paris, 1783\n4:26 The Articles of Confederation\n5:01 Shays' Rebellion\n5:51 Philadelphia, 1787\n6:22 The three-fifths clause\n7:18 Why it still matters\n\n💬 1787: more power to the national government, or to the states? Tell me in the comments.\n\n📚 THE FOOTNOTES\n¹ Adams to Abigail, July 3, 1776: https://www.masshist.org/digitaladams/archive/doc?id=L17760703jasecond\n² \"Join, or Die,\" 1754: https://www.loc.gov/item/2002695523/\n³ Stamp Act, 1765: https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp\n⁵ Yorktown (NPS): https://www.nps.gov/york/learn/historyculture/history-of-the-siege.htm\n⁶ Treaty of Paris, 1783: https://www.archives.gov/milestone-documents/treaty-of-paris\n⁷ Articles of Confederation: https://avalon.law.yale.edu/18th_century/artconf.asp\n⁹ Resolution of Congress, Feb. 21, 1787: https://avalon.law.yale.edu/18th_century/const04.asp\n¹⁰ Constitution, Art. I §2: https://www.archives.gov/founding-docs/constitution-transcript\n¹¹ 14th Amendment: https://www.archives.gov/milestone-documents/14th-amendment\n\nImages: Library of Congress, National Archives, U.S. Capitol (public domain) · Music: HoliznaCC0 (CC0) · Narration: AI voice\n\nFootnote America · We read the footnotes.\n\n#AmericanHistory #Constitution #July4th",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "description": "On July 4, 1776, thirteen colonies declared they were a free country. Not one government on Earth agreed, and the war had already been going for more than a year. Every claim in this video comes with its footnote. Here are the sources.\n\n⏱ CHAPTERS\n0:00 July 4th, 1776: the birthday that wasn't\n1:06 Thirteen colonies and a tax fight\n2:35 A claim, not a country: the war\n3:18 Yorktown and the French navy\n3:51 The Treaty of Paris, 1783\n4:26 The Articles of Confederation\n5:01 Shays' Rebellion\n5:51 Philadelphia, 1787\n6:22 The three-fifths clause\n7:18 Why it still matters\n\n💬 1787: more power to the national government, or to the states? Tell me in the comments.\n\n📚 THE FOOTNOTES\n¹ Adams to Abigail, July 3, 1776: https://www.masshist.org/digitaladams/archive/doc?id=L17760703jasecond\n² \"Join, or Die,\" 1754: https://www.loc.gov/item/2002695523/\n³ Stamp Act, 1765: https://avalon.law.yale.edu/18th_century/stamp_act_1765.asp\n⁵ Yorktown (NPS): https://www.nps.gov/york/learn/historyculture/history-of-the-siege.htm\n⁶ Treaty of Paris, 1783: https://www.archives.gov/milestone-documents/treaty-of-paris\n⁷ Articles of Confederation: https://avalon.law.yale.edu/18th_century/artconf.asp\n⁹ Resolution of Congress, Feb. 21, 1787: https://avalon.law.yale.edu/18th_century/const04.asp\n¹⁰ Constitution, Art. I §2: https://www.archives.gov/founding-docs/constitution-transcript\n¹¹ 14th Amendment: https://www.archives.gov/milestone-documents/14th-amendment\n\nImages: Library of Congress, National Archives, U.S. Capitol (public domain) · Music: HoliznaCC0 (CC0) · Narration: AI voice\n\nFootnote America · We read the footnotes.\n\n#AmericanHistory #Constitution #July4th",
+            "title": "America Declared Independence Before It Won It"
+          },
+          "publishedAt": "2026-11-02T22:06:26Z",
+          "thumbnails": {
+            "default": {
+              "height": 90,
+              "url": "https://i.ytimg.com/vi/ZCc7St9-RDA/default.jpg",
+              "width": 120
+            },
+            "high": {
+              "height": 360,
+              "url": "https://i.ytimg.com/vi/ZCc7St9-RDA/hqdefault.jpg",
+              "width": 480
+            },
+            "maxres": {
+              "height": 720,
+              "url": "https://i.ytimg.com/vi/ZCc7St9-RDA/maxresdefault.jpg",
+              "width": 1280
+            },
+            "medium": {
+              "height": 180,
+              "url": "https://i.ytimg.com/vi/ZCc7St9-RDA/mqdefault.jpg",
+              "width": 320
+            },
+            "standard": {
+              "height": 480,
+              "url": "https://i.ytimg.com/vi/ZCc7St9-RDA/sddefault.jpg",
+              "width": 640
+            }
+          },
+          "title": "America Declared Independence Before It Won It"
+        },
+        "statistics": {
+          "commentCount": "1",
+          "dislikeCount": "0",
+          "favoriteCount": "0",
+          "likeCount": "1",
+          "viewCount": "35"
+        },
+        "status": {
+          "embeddable": true,
+          "license": "youtube",
+          "madeForKids": false,
+          "privacyStatus": "public",
+          "publicStatsViewable": true,
+          "selfDeclaredMadeForKids": false,
+          "uploadStatus": "processed"
+        }
+      },
+      {
+        "contentDetails": {
+          "caption": "false",
+          "contentRating": {},
+          "definition": "hd",
+          "dimension": "2d",
+          "duration": "PT58S",
+          "hasCustomThumbnail": false,
+          "licensedContent": false,
+          "projection": "rectangular"
+        },
+        "etag": "OhbYcik4u0_V7EGS3ziF-5Myx5w",
+        "id": "src80FDEVq0",
+        "kind": "youtube#video",
+        "snippet": {
+          "categoryId": "27",
+          "channelId": "UC6huBoCqiXejfi2OZKjyQlg",
+          "channelTitle": "Footnote America",
+          "defaultAudioLanguage": "en-US",
+          "defaultLanguage": "en-US",
+          "description": "Congress voted on July 2nd, 1776. John Adams thought that would be the holiday. Full story with sources: https://youtu.be/ZCc7St9-RDA\n#history #july4th #shorts",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "description": "Congress voted on July 2nd, 1776. John Adams thought that would be the holiday. Full story with sources: https://youtu.be/ZCc7St9-RDA\n#history #july4th #shorts",
+            "title": "July 4th Wasn't the Day Congress Voted for Independence"
+          },
+          "publishedAt": "2026-11-05T09:22:25Z",
+          "thumbnails": {
+            "default": {
+              "height": 90,
+              "url": "https://i.ytimg.com/vi/src80FDEVq0/default.jpg",
+              "width": 120
+            },
+            "high": {
+              "height": 360,
+              "url": "https://i.ytimg.com/vi/src80FDEVq0/hqdefault.jpg",
+              "width": 480
+            },
+            "maxres": {
+              "height": 720,
+              "url": "https://i.ytimg.com/vi/src80FDEVq0/maxresdefault.jpg",
+              "width": 1280
+            },
+            "medium": {
+              "height": 180,
+              "url": "https://i.ytimg.com/vi/src80FDEVq0/mqdefault.jpg",
+              "width": 320
+            },
+            "standard": {
+              "height": 480,
+              "url": "https://i.ytimg.com/vi/src80FDEVq0/sddefault.jpg",
+              "width": 640
+            }
+          },
+          "title": "July 4th Wasn't the Day Congress Voted for Independence"
+        },
+        "statistics": {
+          "commentCount": "0",
+          "dislikeCount": "0",
+          "favoriteCount": "0",
+          "likeCount": "0",
+          "viewCount": "13"
+        },
+        "status": {
+          "embeddable": true,
+          "license": "youtube",
+          "madeForKids": false,
+          "privacyStatus": "public",
+          "publicStatsViewable": true,
+          "selfDeclaredMadeForKids": false,
+          "uploadStatus": "processed"
+        }
+      }
+    ],
+    "kind": "youtube#videoListResponse",
+    "not_found_count": 0,
+    "not_found_video_ids": [],
+    "pageInfo": {
+      "resultsPerPage": 3,
+      "totalResults": 3
+    },
+    "partial_failure": false,
+    "requested_count": 3,
+    "requested_video_ids": [
+      "87HqKrIGYP8",
+      "ZCc7St9-RDA",
+      "src80FDEVq0"
+    ]
+  },
+  "error": null,
+  "logId": "log_Fz7PSCtef3hm"
+}

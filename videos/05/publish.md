@@ -58,3 +58,10 @@ Would you call it "no danger"? The 1961 report says the switch worked as designe
 1. "It's on arm" · 3:42–4:25 (the dialogue → the switch → "the one set to SAFE")
 2. The 1969 memo · 4:35–5:29
 3. Still buried · 6:30–7:13 (the depth, the easement, the ring of trees)
+
+### Shorts v2 · full-screen vertical (`tools/shortify.mjs`, 2026-11-06)
+Picture zoomed to fill the phone screen, hook title on top, word-by-word captions. Replaces the letterboxed `reframe.mjs` cut.
+1. **v05-s1.mp4 · 42.9s** (221.45–264.4) · Title: *The H-Bomb Switch Read "ARM"* · Desc: Goldsboro, North Carolina, 1961. A B-52 broke apart and dropped two hydrogen bombs. When the recovery team reached the switch on one of them: "It's on arm." Full story with the declassified files: [link to V05] #coldwar #history #shorts
+2. **v05-s2.mp4 · 30.5s** (275.35–305.9) · Title: *The Secret Memo: One Switch From Catastrophe* · Desc: In 1969, Sandia's head of nuclear weapons safety wrote that "one simple, dynamo-technology, low voltage switch stood between the United States and a major catastrophe." It stayed secret until 2013. Full story: [link to V05] #declassified #coldwar #shorts
+3. **v05-s3.mp4 · 41.3s** (391.15–432.4) · Title: *Part of an H-Bomb Is Still Buried in North Carolina* · Desc: The secondary of the second Goldsboro bomb was never found. Researchers estimate it lies about 180 feet down, under a farm field with a ring of trees. Full story: [link to V05] #northcarolina #history #shorts
+Post order: main video first, then one Short every 2–3 days, each linking to it (Studio → Short → Related video).
