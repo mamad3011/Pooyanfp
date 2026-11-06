@@ -12,6 +12,7 @@
 | فصل‌های یوتیوب | `node tools/chapters.mjs src/vNN/vo.json videos/NN/chapters.json` |
 | کات عمودی از ویدیوی افقی | `node tools/reframe.mjs final.mp4 out/short1.mp4 --from 62 --to 104 [--mode blur\|crop --x 0.4]` |
 | بازبینی فنی نهایی | `node tools/qc.mjs videos/NN/final.mp4 --for reel\|short\|youtube` |
+**آپلود مستقیم در یوتیوب از ابر:** `YOUTUBE-COMPOSIO.md` (Composio CLI؛ فقط با تأیید کاربر، اول Private).
 کد قالب‌ها: `src/publish/Cards.tsx` (props: `ThumbProps`، `CarouselProps`).
 پس‌زمینه‌ی تامبنیل و کاور = یک فریم از خود ویدیو: `npx remotion still <Id> public/vNN/thumb-bg.jpg --frame=N` و `"image": "vNN/thumb-bg.jpg"`.
 

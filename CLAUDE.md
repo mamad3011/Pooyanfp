@@ -13,6 +13,7 @@
 - **استاندارد کیفیت و منبع فوتیج:** `CHANNEL.md` را قبل از هر ویدیو بخوان. سطح بهترین برندهای جهان؛ فیلم واقعی و آرشیوی (Prelinger، NASA، Pixabay، Pexels) هر جا لازم است، موشن‌گرافیک حرفه‌ای هر جا که نمی‌شود.
 - **متن:** `.claude/skills/nfp-alvana/WRITING.md` (ساختار و ماندگاری، فکت‌چک در `videos/NN/facts.md`، ویرایش و صدای آدم) قبل از نشان دادن متن.
 - **یوتیوب و اینستاگرام:** `.claude/skills/nfp-alvana/PUBLISH.md` (تامبنیل، عنوان و سئو، فصل‌ها، کاور، کپشن، کاروسل، Shorts، برنامه، بازبینی) برای هر ویدیوی منتشرشدنی؛ ابزارها `tools/srt.mjs`، `chapters.mjs`، `reframe.mjs`، `qc.mjs` و قالب‌های `Publish-*`.
+- **انتشار مستقیم در یوتیوب (Composio):** `.claude/skills/nfp-alvana/YOUTUBE-COMPOSIO.md` و `bash scripts/composio-setup.sh`. بدون تأیید صریح کاربر چیزی آپلود، عمومی یا پاک نکن؛ آپلود اول همیشه Private.
 - **موزیک و افکت:** مهارت `alvana-audio` و `tools/get.mjs` (فقط فایل‌های لازم)، کنار `public/music/` و افکت‌های کیت؛ میکس با `tools/doc-mix.mjs`.
 - **محیط ابری:** `nfp` (شبکه‌ی منبع‌ها + Network secret الون‌لبز). سابقه و تصمیم‌ها: `docs/session-1-summary.md`، `docs/skills-integration.md`.
 - این بخش‌ها را حذف یا جایگزین نکن؛ بهبود فقط با افزودن، و با اجازه‌ی کاربر.
