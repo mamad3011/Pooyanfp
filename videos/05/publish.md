@@ -5,7 +5,7 @@
 2. **Goldsboro 1961: The H-Bomb One Switch Stopped** (46). Search-first ("Goldsboro"), less curiosity.
 3. **The Day North Carolina Almost Disappeared** (42). Emotional, but leans on exaggeration.
 
-Thumbnails: A `thumb-A.png` (Weapon No. 1 in the trees + "1 SWITCH", recommended) · B `thumb-B.png` (the recovered switch + "ARMED") for YouTube's A/B test.
+Thumbnail (final, 2026-11-07): **C** `videos/v05-thumbnail-c/V05-thumbnail-C.jpg` (real photo of Weapon 1, "1 SWITCH / FROM DISASTER", DECLASSIFIED stamp; 4 words that complement the title instead of repeating it). Older: A `thumb-A.png` (Weapon No. 1 in the trees + "1 SWITCH", recommended) · B `thumb-B.png` (the recovered switch + "ARMED") for YouTube's A/B test.
 
 ## Description
 In January 1961, a B-52 broke apart over North Carolina and dropped two hydrogen bombs, each about 250 times Hiroshima. One bomb did almost everything it was built to do. One switch said no. Here is what the declassified files actually say.
