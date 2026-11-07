@@ -26,6 +26,7 @@ import { V04Look, V04Video, V04_FPS, V04_FRAMES, V04_LOOK } from "./v04/Video";
 import { V06Look, V06Video, V06_FPS, V06_FRAMES, V06_LOOK } from "./v06/Video";
 import { Vibe, VIBE_FPS, VIBE_FRAMES } from "./vibe/Vibe";
 import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
+import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
 import { V05ThumbA, V05ThumbB } from "./v05/Thumb";
 import { V02Silent, V02Video, V02_FPS, V02_FRAMES } from "./v02/Video";
@@ -74,6 +75,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Publish-Cover" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={THUMB_SAMPLE} />
       <Composition id="Publish-Carousel" component={Carousel} durationInFrames={CAROUSEL_SAMPLE.slides.length} fps={30} width={1080} height={1350} defaultProps={CAROUSEL_SAMPLE}
         calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, props.slides.length) })} />
+      <Composition id="V09" component={V09Video} durationInFrames={V09_FRAMES} fps={V09_FPS} width={1920} height={1080} />
+      <Composition id="V09-Silent" component={V09Silent} durationInFrames={V09_FRAMES} fps={V09_FPS} width={1920} height={1080} />
+      <Composition id="V09-Look" component={V09Look} durationInFrames={V09_LOOK.length} fps={V09_FPS} width={1920} height={1080} />
       <Composition id="V05" component={V05Video} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-Silent" component={V05Silent} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-ThumbA" component={V05ThumbA} durationInFrames={1} fps={30} width={1920} height={1080} />

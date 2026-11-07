@@ -11,3 +11,6 @@ public/v04/clips/
 # V05 clips and joined narration are rebuilt by videos/05/cut-clips.sh and videos/05/build-vo.py
 public/v05/clips/
 public/v05/vo.wav
+# V09 clips are rebuilt by videos/09/cut-clips.sh (raw films: videos/09/CREDITS.md)
+public/v09/clips/
+public/v09/vo.wav
