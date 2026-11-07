@@ -15,7 +15,8 @@
 | 10 | Quote: "From the standpoint of BLUE it would appear to be advantageous for CRIMSON to be allied with RED. In this case BLUE would be free to employ her greatly superior man-power in overrunning CRIMSON and holding that Dominion…" | NARA p.12 | ✓ primary | keep, on screen with the scan |
 | 11 | If Canada declared neutrality: demand occupation, until the end of the war, of Halifax, Victoria and St. John, plus bridgeheads (Sault Ste. Marie, St. Clair/Detroit Rivers, Welland Canal) | NARA p.12 | ✓ primary | keep |
 | 12 | Planners noted Canada is "more closely bound by financial and cultural ties to BLUE" | NARA p.11 | ✓ primary | keep |
-| 13 | Chemical warfare "including the use of toxic agents, from the inception of hostilities, is authorized", subject to any duly ratified convention | NARA p.96–97 | ✓ primary | keep (replaces the unsourced "gas on Halifax" claim, which stays dropped) |
+| 13 | Chemical warfare "including the use of toxic agents, from the inception of hostilities, is authorized", subject to any duly ratified convention. **Added by the Amendment of 7 November 1934** (J.B. 325, Serial 542), not in the May 1930 text | NARA scans 96–97 (the amendment line is on scan 96) | ✓ primary | keep as "Four years later, someone added poison gas". ✗ never say the 1930 plan had it |
+| 13b | Page numbers: VO uses the printed numbers (scan 12 = printed page 7) | NARA scans | ✓ | keep |
 | 14 | US signed the 1925 Geneva Protocol (June 17, 1925); ratified only in 1975 | Senate consent Dec 16, 1974; Ford signed ratification Jan 22, 1975 (presidency.ucsb.edu; Ford Library press release) | ✓ two sources | keep: "It wouldn't ratify it for fifty years" |
 | 15 | Provinces to become "states and territories of the BLUE union" | not in the 1930 plan | ✗ | **dropped** |
 | 16 | 1935 airfields / $57M | secondary only | ✗ | dropped |

@@ -1,6 +1,7 @@
 # Footnote America · Video 09 · Declassified, Ep. 2 · script v2 (viral formula v3)
 **Format:** YouTube 16:9 · English · ≈ 6:30 (≈ 960 words at ≈ 150 wpm) · style "Footnote Archive" (src/v05) · facts: `facts.md` (primary source: NARA, Joint Board 325 – Serial 435).
 **Signature:** red ✱ + numbered footnotes ¹ ² ³; a fixed on-screen counter: "PAGE n / 130" of the plan.
+**Page numbers in VO = the printed page numbers (scan 12 = printed page 7). The gas paragraph is the Amendment of 7 Nov 1934 (J.B. 325, Serial 542), scans 96–97.**
 **Open questions:** Q1 (0:24) what did the plan say about Canada staying out? → 3:05 · Q2 (0:06) who planned to strike first? → 5:30 · gas (0:02) → 2:20.
 
 ## 0. Packaging (before the click)
@@ -12,7 +13,7 @@
 
 ## 1. Hook (0:00–0:04)
 **Visual:** first frame = NARA title page, stamp SECRET, red ✱. Map snaps to Canada.
-**VO:** In 1930, the United States signed off on a plan to invade Canada. It authorized poison gas from day one.
+**VO:** In 1930, the United States approved a plan to invade Canada. Four years later, someone added poison gas.
 
 ## 2. Promise (0:04–0:10)
 **VO:** It stayed secret for forty-four years. Today we read it. And we find out who was planning to strike first.
@@ -23,7 +24,7 @@
 **VO:** More than five thousand miles of border. Mostly unguarded. The friendliest neighbors on Earth. But in this file, Canada doesn't have a name. It has a color.
 
 ## 4. Open loop 1 (0:20–0:30)
-**VO:** And the planners had a problem. What if Canada refused to fight? Their answer is on page twelve. Hold on to that.
+**VO:** And the planners had a problem. What if Canada refused to fight? Their answer is on page seven. Hold on to that.
 
 ## Body A · The colors (0:30–1:10)
 **Visual:** color chips on a 1930 world map; the stamp "Declassified February 4, 1974".
@@ -35,11 +36,11 @@
 
 ## Body C · The gas (2:10–2:40)
 **Visual:** page 96, the paragraph in red ink; slow push.
-**VO:** Page ninety-six. The use of chemical warfare, "including the use of toxic agents, from the inception of hostilities, is authorized."⁶ There was one condition: unless a ratified treaty said otherwise. The United States had signed the treaty banning gas in 1925. It wouldn't ratify it for fifty years.⁷
+**VO:** Then, in November 1934, the plan was amended. One new paragraph. The use of chemical warfare, "including the use of toxic agents, from the inception of hostilities, is authorized."⁶ There was one condition: unless a ratified treaty said otherwise. The United States had signed the treaty banning gas in 1925. It wouldn't ratify it for fifty years.⁷
 
 ## 5. Value 2 · the "aha" (2:40–3:40) · middle
 **Visual:** page 11, then page 12 full screen, the quote highlighted line by line. Silence under the key line.
-**VO:** Now, page twelve. The planners knew Canada might stay out. They even wrote that Canada was closer to the United States, by money and culture, than to Britain.⁸ So what did they want Canada to do? Here it is. "From the standpoint of BLUE it would appear to be advantageous for CRIMSON to be allied with RED." They wanted Canada as an enemy. Because then America "would be free to employ her greatly superior man-power in overrunning CRIMSON and holding that Dominion."⁹ And if Canada stayed neutral? Then demand Halifax, Victoria and Saint John, occupied by American troops until the war was over.¹⁰
+**VO:** Now, page seven. The planners knew Canada might stay out. They even wrote that Canada was closer to the United States, by money and culture, than to Britain.⁸ So what did they want Canada to do? Here it is. "From the standpoint of BLUE it would appear to be advantageous for CRIMSON to be allied with RED." They wanted Canada as an enemy. Because then America "would be free to employ her greatly superior man-power in overrunning CRIMSON and holding that Dominion."⁹ And if Canada stayed neutral? Then demand Halifax, Victoria and Saint John, occupied by American troops until the war was over.¹⁰
 
 ## 6. Soft invite (≈ 3:55) · 60%
 **VO:** Put yourself in Ottawa in 1930. You find this page. What do you do?
@@ -63,9 +64,9 @@
 **End screen:** Declassified Ep. 1 (Goldsboro) + subscribe element (no spoken "subscribe").
 
 ## Footnotes (on screen + description)
-¹ Joint Board 325 – Serial 435, NARA RG 225 (NAID 16749799) · ² same, War Dept. letter, May 12, 1930 (scan 116) · ³ scan 7–8 · ⁴ scan 8 · ⁵ scan 9 · ⁶ scan 96 · ⁷ Geneva Protocol (signed June 17, 1925); U.S. ratification Jan. 22, 1975 (Ford statement, presidency.ucsb.edu) · ⁸ scan 11 · ⁹ scan 12 · ¹⁰ scan 12 · ¹¹ R. A. Preston, *The Defence of the Undefended Border* (1977) · ¹² same · ¹³ same · ¹⁴ same; Pierre Berton, *Marching as to War* (2002)
+¹ Joint Board 325 – Serial 435, NARA RG 225 (NAID 16749799) · ² same, War Dept. letter, May 12, 1930 (scan 116) · ³ scan 7–8 · ⁴ scan 8 · ⁵ scan 9 · ⁶ Amendment of 7 Nov 1934, J.B. 325 (Serial 542), scans 96–97 · ⁷ Geneva Protocol (signed June 17, 1925); U.S. ratification Jan. 22, 1975 (Ford statement, presidency.ucsb.edu) · ⁸ scan 11 · ⁹ scan 12 · ¹⁰ scan 12 · ¹¹ R. A. Preston, *The Defence of the Undefended Border* (1977) · ¹² same · ¹³ same · ¹⁴ same; Pierre Berton, *Marching as to War* (2002)
 
 ## Shorts (formula rule 3: first = the film's hook)
-1. **"The 1930 plan that authorized poison gas"** · hook + Body C (page 96) · hook title "SIGNED: *1930*"
+1. **"The 1930 plan that authorized poison gas"** · hook + Body C (page 96) · hook title "AMENDED: *1934*"
 2. **"They wanted Canada as an enemy"** · Value 2 (page 12)
 3. **"Canada planned to invade the US first"** · Body D + Surprise
