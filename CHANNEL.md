@@ -68,13 +68,14 @@
 | هفته | روز | پلتفرم | قالب | موضوع | ستون | سبک | وضعیت |
 |---|---|---|---|---|---|---|---|
 | 1 | شنبه 2026-11-07 · 15:00 ET (۲۳:۳۰ تهران) | YouTube | بلند | 05 Goldsboro (Declassified 1) | Declassified | Footnote Archive | آپلود شنبه ۲۲:۰۰ تهران (خواست صاحب کانال) |
-| 1 | جمعه 11-06 · 15:40 ET | YouTube | Short | 01-short3 «The Word the Constitution Never Uses» | تاریخ | cover+short3 | منتشر شد (uSNO_zc5xec) |
+| 1 | جمعه 11-06 · 15:40 ET | YouTube | Short | 01-short3 «The Word the Constitution Never Uses» | تاریخ | cover+short3 | منتشر شد (uSNO_zc5xec) · 2026-11-07: تگ، زیرنویس en، پلی‌لیست ✓ · ۱ بازدید بعد از ۱۲ ساعت → v2 یکشنبه |
 | 2 | دوشنبه 11-09 · 15:00 ET | YouTube | Short | v05-s1 «It's on arm» | Declassified | shortify | منتظر |
 | 2 | چهارشنبه 11-11 · 15:00 ET | YouTube | Short | v05-s2 memo 1969 | Declassified | shortify | منتظر |
 | 2 | جمعه 11-13 · 15:00 ET | YouTube | Short | v05-s3 still buried | Declassified | shortify | منتظر |
 | 2 | یکشنبه 11-15 · 10:00 ET | YouTube | بلند | 09 War Plan Red (فعلاً متوقف) (Declassified 2) | Declassified | Footnote Archive | متن پیش‌نویس |
 
 ## درس‌ها
+- **پلی‌لیست‌ها (2026-11-07):** «The American Revolution, Footnoted» (PLOhVucxtYP44، ویدیوی ۰۱ و شورت‌ها) · «Declassified» (PLUjqoyzUfRmY، عمومی، برای ۰۵ و ۰۹).
 - **شورت ۳ ویدیوی ۰۱ (2026-11-07):** ۸ ساعت بعد از انتشار تقریباً بی‌بازدید. نسخه‌ی قدیمی بود: نوار ۱۶:۹ کوچک وسط صفحه + قلاب ضعیف («Seats in the new House…»). نسخه‌ی ۲ با shortify ساخته شد (`videos/01/shorts/short3-v2.mp4`، تیتر «NEVER SAYS SLAVE»). قانون: هیچ Short قدیمیِ letterbox دیگر منتشر نشود؛ اول خط تیتر قلاب روی صفحه.
 - **Related video شورت‌ها (2026-11-06):** برای Footnote America هنوز قفل است («Build your channel history»). یوتیوب بعد از سابقه‌ی بیشتر کانال بازش می‌کند. تا آن موقع: اسم ویدیوی کامل در توضیحات و کامنت پین‌شده، و تأیید شماره (youtube.com/verify). هر چند وقت یک بار دوباره امتحان شود.
 - **فوتیج ۲۰۶ و ایران:** آپارات/روبیکا/نماشا از ابر باز نمی‌شوند (IP خارجی)، اینستاگرام لاگین می‌خواهد، یوتیوب ضدربات دارد → صاحب کانال کلیپ از گوشی می‌فرستد؛ archive.org (آرشیو WRC، تبلیغ‌های پژو، پیاده‌روی تهران) جواب داد.
