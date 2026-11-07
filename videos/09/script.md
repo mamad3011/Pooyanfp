@@ -5,7 +5,7 @@
 **Open questions:** Q1 (0:24) what did the plan say about Canada staying out? → 3:05 · Q2 (0:06) who planned to strike first? → 5:30 · gas (0:02) → 2:20.
 
 ## 0. Packaging (before the click)
-- **Title:** I Read All 130 Pages of America's Plan to Invade Canada ⭐ · alt: The US Plan to Invade Canada Authorized Poison Gas · War Plan Red: The Declassified Plan to Invade Canada (search)
+- **Title:** I Read America's Secret Plan to Invade Canada ⭐ (the NARA file has 130 scans, not 130 printed pages: don't say 130 pages) · alt: The US Plan to Invade Canada Authorized Poison Gas · War Plan Red: The Declassified Plan to Invade Canada (search)
 - **Competition (yt search 2026-11-07):** Infographics 1.9M, Historigraph 1.0M, Dark Docs 588K, Kings and Generals 150K, NARA 24K. Our edge: the full scanned plan on screen, page 96 (gas), page 12 (Canada as enemy).
 - **VO text for ElevenLabs:** `vo-text/half1.txt`, `vo-text/half2.txt` (618 words ≈ 4:40 with beats)
 - **Thumbnail:** the real NARA cover page, red stamp "SECRET", one red word: **CANADA**. Small: "1930".
