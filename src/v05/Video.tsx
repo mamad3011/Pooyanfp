@@ -233,16 +233,96 @@ const w = W;
 const L: Layer[] = [];
 const add = (a: number, b: number, r: R, fi = 0.45, fo = 0.45) => L.push({ a, b, fi, fo, r });
 
-// 01 · COLD OPEN: the real bomb, first frame
+// 01 · COLD OPEN, kinetic (owner's request, 2026-11-07, after a reference edit): a cut every ~1–1.4 s on the narration,
+// every shot moving (punch-in or push), whip-in transitions, flash on the big beats, slammed titles. Real film and photos only.
+type Shot = { kind: "clip" | "img"; id: string; a: number; ox?: number; oy?: number; z?: [number, number]; flash?: boolean; from?: number };
 const t1 = E(1) + 0.15;
-add(0, t1, (T) => (
-  <Navy T={T}>
-    <Print id="w1color" T={T} a={0} b={t1} x={600} y={540} h={930} z0={1.18} z1={1.0} oy={0.45} tilt={-1} />
-    <Lbl T={T} at={0.2} x={1080} y={150} w={700} align="left" color={C.cream2}>January 24, 1961 · Faro, North Carolina</Lbl>
-    <Steps T={T} x={1080} y={300} scale={0.82} show={[w(1, "parachute") - 0.3, w(1, "parachute") - 0.3, w(1, "parachute") - 0.3, w(1, "parachute") - 0.3, w(1, "Except")]} tick={[w(1, "parachute") + 0.1, w(1, "batteries"), w(1, "opened"), w(1, "timer")]} hot={4} />
-    <Tag T={T} at={0.6} until={t1} left>USAF photo · Weapon No. 1 as found · Jan. 1961</Tag>
-  </Navy>
-), 0, 0.05);
+const KIN: Shot[] = [
+  { kind: "img", id: "w1color", a: 0, oy: 0.45, z: [1.32, 1.1] },
+  { kind: "img", id: "w1", a: w(1, "is") + 0.25, oy: 0.6, z: [1.15, 1.32] },
+  { kind: "clip", id: "b52_takeoff_sac", a: w(1, "On") - 0.05, flash: true, z: [1.18, 1.04], from: 3 },
+  { kind: "clip", id: "crews_run", a: w(1, "1961,") - 0.1, z: [1.12, 1.0] },
+  { kind: "clip", id: "b52_overhead", a: w(1, "fell") - 0.1, z: [1.0, 1.16] },
+  { kind: "clip", id: "cockpit", a: w(1, "Carolina.") + 0.35, z: [1.2, 1.05] },
+  { kind: "img", id: "w1color", a: w(1, "parachute") - 0.2, oy: 0.18, z: [1.45, 1.2], flash: true },
+  { kind: "clip", id: "engines", a: w(1, "batteries") - 0.2, z: [1.1, 1.25] },
+  { kind: "img", id: "sd3", a: w(1, "timer") - 0.2, oy: 0.35, z: [1.3, 1.55] },
+  { kind: "clip", id: "hs_takeoff", a: w(1, "ran") + 0.45, z: [1.15, 1.0] },
+  { kind: "clip", id: "refuel", a: w(1, "did") - 0.1, z: [1.0, 1.14] },
+  { kind: "clip", id: "b52_fly", a: w(1, "everything") - 0.05, z: [1.15, 1.02] },
+  { kind: "clip", id: "b52_overhead", a: w(1, "built") - 0.05, z: [1.05, 1.22], from: 7 },
+  { kind: "img", id: "switch2", a: w(1, "Except") - 0.08, oy: 0.5, z: [1.12, 1.0], flash: true },
+];
+const KinShot: React.FC<{ s: Shot; T: number; b: number }> = ({ s, T, b }) => {
+  const f = useCurrentFrame();
+  const p = easeIO(clamp01((T - s.a) / Math.max(0.4, b - s.a)));
+  const punch = 1 - ease(clamp01((T - s.a) / 0.35));
+  const [z0, z1] = s.z ?? [1.12, 1.02];
+  const z = lerp(z0, z1, p) * (1 + 0.06 * punch);
+  const whip = 1 - ease(clamp01((T - s.a) / 0.16));
+  const shake = Math.sin(T * 37) * 2.2 + Math.sin(T * 23) * 1.6;
+  const style: React.CSSProperties = { position: "absolute", inset: 0, width: 1920, height: 1080, objectFit: "cover", objectPosition: `${(s.ox ?? 0.5) * 100}% ${(s.oy ?? 0.5) * 100}%`, transform: `translate(${whip * 140 + shake}px, ${shake * 0.6}px) scale(${z})`, filter: `blur(${whip * 14}px)` };
+  const local = Math.max(0, Math.round((T - s.a + (s.from ?? 0)) * FPS));
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+      {s.kind === "clip" ? (
+        <Sequence from={f - local} layout="none">
+          <OffthreadVideo src={staticFile(`v05/clips/${s.id}.mp4`)} muted style={style} />
+        </Sequence>
+      ) : (
+        <Img src={staticFile(`v05/img/${s.id}.jpg`)} style={{ ...style, filter: `${style.filter} sepia(0.2) saturate(0.75) contrast(1.12) brightness(0.92)` }} />
+      )}
+      <FilmLook frame={f} strength={0.9} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 100%)" }} />
+      {s.flash ? <AbsoluteFill style={{ background: "#fff", opacity: 0.85 * (1 - clamp01((T - s.a) / 0.12)) }} /> : null}
+    </AbsoluteFill>
+  );
+};
+/** slammed title: scales down from 1.4 with a hard stop, holds, cuts out */
+const Slam: React.FC<{ T: number; at: number; until: number; children: React.ReactNode; size?: number; y?: number; color?: string; x?: number; align?: "left" | "center" }> = ({ T, at, until, children, size = 140, y = 420, color = C.cream, x = 0, align = "center" }) => {
+  if (T < at || T >= until) return null;
+  const k = ease(clamp01((T - at) / 0.14));
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: align === "center" ? 1920 : 1700, textAlign: align, fontFamily: COND, fontWeight: 600, fontSize: size, letterSpacing: "0.04em", lineHeight: 1, color, transform: `scale(${lerp(1.4, 1, k)})`, transformOrigin: align === "center" ? "50% 50%" : "0 50%", opacity: k, textShadow: "0 6px 40px rgba(0,0,0,0.85)" }}>{children}</div>
+  );
+};
+const Tick: React.FC<{ T: number; at: number; label: string; y: number }> = ({ T, at, label, y }) => {
+  if (T < at) return null;
+  const k = ease(clamp01((T - at) / 0.18));
+  return (
+    <div style={{ position: "absolute", left: 120, top: y, display: "flex", alignItems: "center", gap: 22, opacity: k, transform: `translateX(${(1 - k) * -40}px)` }}>
+      <div style={{ width: 74, height: 74, border: `4px solid ${C.cream}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <svg viewBox="0 0 74 74" width={62} height={62}><path d="M14 38 L31 55 L62 18" fill="none" stroke={C.red} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </div>
+      <div style={{ fontFamily: COND, fontWeight: 600, fontSize: 84, letterSpacing: "0.06em", color: C.cream, textShadow: "0 4px 24px rgba(0,0,0,0.9)" }}>{label}</div>
+    </div>
+  );
+};
+add(0, t1, (T) => {
+  let i = KIN.length - 1;
+  while (i > 0 && T < KIN[i].a) i--;
+  const b = i + 1 < KIN.length ? KIN[i + 1].a : t1;
+  const ticking = T >= w(1, "parachute") - 0.2 && T < w(1, "did") - 0.1;
+  return (
+    <>
+      <KinShot s={KIN[i]} T={T} b={b} />
+      {ticking ? <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(6,9,16,0.75) 0%, rgba(6,9,16,0.35) 40%, rgba(6,9,16,0) 65%)" }} /> : null}
+      <Slam T={T} at={w(1, "hydrogen") - 0.05} until={w(1, "On") - 0.05} size={120} y={800}>A HYDROGEN BOMB</Slam>
+      <Slam T={T} at={w(1, "January") - 0.05} until={w(1, "fell") - 0.1} size={170} y={430}>JAN. 24, 1961</Slam>
+      <Slam T={T} at={w(1, "North") - 0.05} until={w(1, "Carolina.") + 0.35} size={130} y={450}>NORTH CAROLINA</Slam>
+      {ticking ? (
+        <>
+          <Tick T={T} at={w(1, "opened.") - 0.05} label="PARACHUTE" y={290} />
+          <Tick T={T} at={w(1, "fired.") - 0.05} label="BATTERIES" y={420} />
+          <Tick T={T} at={w(1, "down.") - 0.05} label="TIMER" y={550} />
+        </>
+      ) : null}
+      <Slam T={T} at={w(1, "almost") - 0.05} until={w(1, "Except") - 0.08} size={110} y={460}>ALMOST <span style={{ color: C.cream2 }}>EVERYTHING</span></Slam>
+      <Slam T={T} at={w(1, "Except") - 0.05} until={t1} size={130} y={820} color={C.red}>EXCEPT ONE THING.</Slam>
+      <Tag T={T} at={w(1, "Except") + 0.2} until={t1} left>The arm/safe switch, recovered 1961 · USAF / Sandia</Tag>
+    </>
+  );
+}, 0, 0.05);
 // beat: black, red star
 add(t1, S(2) - 0.1, (T) => (
   <AbsoluteFill style={{ background: "#05070c", alignItems: "center", justifyContent: "center", display: "flex" }}>
