@@ -79,7 +79,10 @@
 | 2 | دوشنبه 11-09 · 15:00 ET | YouTube | Short | v05-s1 «It's on arm» | Declassified | shortify | منتظر |
 | 2 | چهارشنبه 11-11 · 15:00 ET | YouTube | Short | v05-s2 memo 1969 | Declassified | shortify | منتظر |
 | 2 | جمعه 11-13 · 15:00 ET | YouTube | Short | v05-s3 still buried | Declassified | shortify | منتظر |
-| 2 | یکشنبه 11-15 · 10:00 ET | YouTube | بلند | 09 War Plan Red (فعلاً متوقف) (Declassified 2) | Declassified | Footnote Archive | متن پیش‌نویس |
+| 2 | شنبه 11-14 · 15:00 ET | YouTube | بلند | 09 War Plan Red (Declassified 2) | Declassified | Footnote Archive | متن نهایی؛ منتظر صدای صاحب کانال |
+| 2 | یکشنبه 11-15 · 15:00 ET | YouTube | Short | Why school buses are yellow | Real Reason | shortify/کد | ایده |
+| 3 | شنبه 11-21 · 15:00 ET | YouTube | بلند | Maurice Hilleman | Forgotten Americans | — | ایده |
+| 4 | شنبه 11-28 · 15:00 ET | YouTube | بلند | The Greenbrier bunker | Hidden America | — | ایده |
 
 ## درس‌ها
 - **آمار هفته‌ی اول (2026-11-01 تا 11-07، YouTube Analytics):** کانال ۲۳۳ بازدید، ۲ سابسکرایبر. منبع: فید Shorts ۱۵۳، ویدیوهای پیشنهادی ۱۹، جستجو ۱۱. ویدیوی ۰۱ (8:42): ۳۱ بازدید، میانگین دیدن 2:11 (۲۵٪، ضعیف؛ هدف ۳۵٪+) → شروع کندتر از هوک. شورت French Navy: ۱۷۹ بازدید، میانگین ۱۴ ثانیه (۴۲٪؛ هدف ۷۰٪+). July 4th: ۱۵، سه‌پنجم: ۱. کشور بالا: آلمان ۱۰۵ (احتمالاً VPN خود صاحب کانال/آشنایان؛ مخاطب آمریکایی هنوز نرسیده). درس: Shorts موتور کشف‌اند؛ قالب نواری ضعیف؛ صاحب کانال ویدیوها را زیاد با VPN خودش نبیند.
