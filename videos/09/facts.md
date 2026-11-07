@@ -1,23 +1,28 @@
-# Video 09 · War Plan Red · Fact check (2026-11-06)
+# Video 09 · War Plan Red · Fact check v2 (2026-11-07)
+**Primary source now in hand:** the full plan, NARA catalog NAID 16749799, "Joint Board 325 – Serial 435", RG 225, 130 page scans with NARA OCR (`nara-ocr.txt` in this folder, "PAGE n" = scan number). Quotes below are checked word for word against the scans' OCR.
+
 | # | Claim in script | Source | Conf. | Decision |
 |---|---|---|---|---|
-| 1 | US plan for war with the British Empire, invading Canada; document "Joint Board 325 – Serial 435" | National Archives, *The Text Message* blog, "U.S. and Canada Prepare for War Against … Each Other?" (Shockley, 2019); NARA catalog NAID 16749799, RG 225 | ✓ | keep; show the NARA page scans |
-| 2 | Approved May 1930 by Secretary of War Patrick J. Hurley and Secretary of the Navy Charles F. Adams | Wikipedia "War Plan Red" (cites Major 1998; Carlson, WaPo 2005); NARA: "completed in 1930" | ✓ (two sources for 1930; names one source) | keep |
-| 3 | Never approved by the President or Congress; a routine contingency plan | Wikipedia (cites Major 1998) | ✓ | keep (fairness line) |
-| 4 | Updated 1934–35 | Wikipedia; Carlson (WaPo 2005) via search summaries | ✓ | keep |
-| 5 | Declassified 1974 | NARA blog; Wikipedia | ✓ two sources | keep |
-| 6 | Canada = CRIMSON, Britain = RED, US = BLUE | NARA blog (scans) | ✓ | keep |
-| 7 | First move: seize Halifax to cut Canada off from Britain | Wikipedia; NARA blog (Maine as base vs Halifax/New Brunswick) | ✓ | keep |
-| 8 | Seize Niagara power; three fronts: Vermont→Montreal/Quebec, North Dakota→Winnipeg, Midwest→Ontario nickel; Navy takes the Great Lakes; take Vancouver | Wikipedia "Outline" | ✓ (one source + NARA partial) | keep, wording "the plan lists" |
-| 9 | Quote: "an immediate strangulation of its manufacturing and munitioning capacity" | NARA blog, quoting the 1930 plan | ✓ primary | keep, on screen |
-| 10 | Quote: "free to employ her greatly superior man-power in overrunning CRIMSON" | NARA blog, quoting the plan | ✓ primary | keep |
-| 11 | Quote: provinces "to become U.S. states and territories of the BLUE union upon the declaration of peace" | Wikipedia (attributed to the plan via Carlson 2005) | ~ one secondary source; WaPo 403 from cloud | **verify in the NARA scan or Carlson before VO**; else drop |
-| 12 | Poison gas on Halifax (1935 update) | Wikipedia, no citation | ✗ not verified | **dropped** |
-| 13 | 1935: three airfields near the border disguised as civilian; $57M; leaked by GPO | Carlson 2005 via secondary summaries; $57M single source | ~ | dropped from script (maybe a Short later if verified) |
-| 14 | Canada's Defence Scheme No. 1, dated 12 April 1921, by Lt-Col James "Buster" Sutherland Brown | Wikipedia "Defence Scheme No. 1" (cites Preston 1977, Bell 1997); NARA blog | ✓ two sources | keep |
-| 15 | Plan: surprise strike at first sign of US invasion: Seattle, Spokane, Portland; Fargo, Great Falls → Minneapolis; Albany; Maine; then retreat burning bridges, to buy time for Britain | Wikipedia DS1 (Preston 1977) | ✓ (NARA: "counter attacks against U.S. targets") | keep |
-| 16 | Brown did reconnaissance in plain clothes, 1921–1926 | Wikipedia DS1 (Preston) | ✓ one source + book | keep, "according to historian Richard Preston" |
-| 17 | Ended 1928 by Chief of the General Staff Andrew McNaughton; many papers destroyed | Wikipedia DS1 | ✓ | keep |
-| 18 | Quote: Pierre Berton: "quixotic" | Wikipedia DS1 (Berton, *Marching as to War*, 2002) | ✓ | keep |
-| 19 | 1939: no further work, plans kept | Wikipedia | ~ | soften: "by the end of the 1930s it was shelved" |
-| 20 | Other color plans: Orange = Japan | Wikipedia | ✓ | keep |
+| 1 | "Joint Army and Navy Basic War Plan – Red", Joint Board report of **May 8, 1930** | NARA scans p.1 ("Original 8-May-30"), p.118 | ✓ primary | keep |
+| 2 | Approved **May 10, 1930** by the **Acting** Secretary of War (Mr. Davison) and the Secretary of the Navy | NARA p.116 (War Dept letter, May 12, 1930), p.118–119 | ✓ primary | keep. ✗ Wikipedia's "Hurley" is wrong for the approval date: the signer was the *Acting* Secretary |
+| 3 | Declassified **February 4, 1974** (JCS Declassification Branch stamp) | NARA, stamp on every page | ✓ primary | keep (44 years) |
+| 4 | Code colors: US = BLUE, British Empire = RED, Canada = CRIMSON | NARA throughout | ✓ primary | keep |
+| 5 | Japan = ORANGE (another color plan) | Wikipedia "War Plan Orange" | ✓ | keep, one line |
+| 6 | Halifax: where the Red Battle Fleet would gather; Maine "salient" as a base for offensives against Halifax and St. John | NARA p.7, p.8 | ✓ primary | keep |
+| 7 | Ontario Peninsula = about one-third of Canada's munitions capacity; quote "an immediate strangulation of its manufacturing and munitioning industries" | NARA p.8 | ✓ primary | keep, exact wording ("industries", not "capacity") |
+| 8 | About ninety per cent of munitions capacity along Lake Ontario, Ottawa and St. Lawrence | NARA p.8–9 | ✓ primary | keep |
+| 9 | Winnipeg = "a rail bottle neck" connecting east and west | NARA p.9 | ✓ primary | keep |
+| 10 | Quote: "From the standpoint of BLUE it would appear to be advantageous for CRIMSON to be allied with RED. In this case BLUE would be free to employ her greatly superior man-power in overrunning CRIMSON and holding that Dominion…" | NARA p.12 | ✓ primary | keep, on screen with the scan |
+| 11 | If Canada declared neutrality: demand occupation, until the end of the war, of Halifax, Victoria and St. John, plus bridgeheads (Sault Ste. Marie, St. Clair/Detroit Rivers, Welland Canal) | NARA p.12 | ✓ primary | keep |
+| 12 | Planners noted Canada is "more closely bound by financial and cultural ties to BLUE" | NARA p.11 | ✓ primary | keep |
+| 13 | Chemical warfare "including the use of toxic agents, from the inception of hostilities, is authorized", subject to any duly ratified convention | NARA p.96–97 | ✓ primary | keep (replaces the unsourced "gas on Halifax" claim, which stays dropped) |
+| 14 | US signed the 1925 Geneva Protocol (June 17, 1925); ratified only in 1975 | Senate consent Dec 16, 1974; Ford signed ratification Jan 22, 1975 (presidency.ucsb.edu; Ford Library press release) | ✓ two sources | keep: "It wouldn't ratify it for fifty years" |
+| 15 | Provinces to become "states and territories of the BLUE union" | not in the 1930 plan | ✗ | **dropped** |
+| 16 | 1935 airfields / $57M | secondary only | ✗ | dropped |
+| 17 | Canada's Defence Scheme No. 1, 12 April 1921, Lt-Col James "Buster" Sutherland Brown | Wikipedia (Preston 1977; Bell 1997); NARA blog 2019 | ✓ | keep |
+| 18 | Targets: Seattle, Spokane, Portland; Fargo, Great Falls → Minneapolis; Albany; Maine. Strike, then retreat burning bridges, to buy time for Britain | Wikipedia DS1 (Preston 1977) | ✓ | keep, "according to historian Richard Preston" |
+| 19 | Brown scouted the US in plain clothes, 1921–1926 | Wikipedia DS1 (Preston) | ✓ | keep, attributed |
+| 20 | Ended 1928 by Andrew McNaughton; many papers destroyed | Wikipedia DS1 | ✓ | keep |
+| 21 | Pierre Berton: "quixotic" | Wikipedia DS1 (Berton 2002) | ✓ | keep |
+| 22 | US–Canada border, more than 5,500 miles | ~ (8,891 km, International Boundary Commission) | ~ | say "more than five thousand miles"; verify |
+| 23 | A routine contingency plan; no presidential or congressional approval | Wikipedia (Major 1998); NARA shows only Joint Board + two Secretaries | ✓ | keep as "approved by two departments, not a decision to go to war" |
