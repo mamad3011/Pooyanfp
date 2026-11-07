@@ -85,6 +85,13 @@ const Footage: React.FC<{ T: number }> = ({ T }) => {
   let body: React.ReactNode = null;
   if (s.kind === "map") body = <MapShot T={T} s={s} />;
   else if (s.kind === "vid") body = <OffthreadVideo src={staticFile(`v10/clips/${s.src}.mp4`)} muted style={{ position: "absolute", inset: 0, width: 1080, height: 1920, transform: tf, filter: grade }} />;
+  else if (s.kind === "word") body = (
+    <AbsoluteFill>
+      <Img src={staticFile("v10/img/musblur.jpg")} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: `scale(${lerp(1.25, 1.12, k)})`, filter: "blur(26px) brightness(0.38) saturate(0.6)" }} />
+      <div style={{ position: "absolute", top: 860, width: 1080, textAlign: "center", fontFamily: LAT, fontSize: s.src.length > 8 ? 128 : 168, color: C.ink, letterSpacing: 4,
+        transform: `scale(${lerp(1.35, 1, outQ(p(T, s.a, 0.25)))})`, filter: `blur(${(1 - outQ(p(T, s.a, 0.2))) * 10}px)`, textShadow: "0 12px 50px rgba(0,0,0,0.8)" }}>{s.src}</div>
+    </AbsoluteFill>
+  );
   else body = <Img src={staticFile(`v10/img/${s.src}.jpg`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: tf, filter: grade }} />;
   return (
     <AbsoluteFill style={{ background: "#050506", overflow: "hidden" }}>
@@ -189,7 +196,10 @@ const EndCard: React.FC<{ T: number }> = ({ T }) => {
 
 const Credit: React.FC<{ T: number }> = ({ T }) => {
   const s = LIST.find((x) => T >= x.a && T < x.b);
-  const txt = !s ? "" : s.kind === "vid" ? "ARCHIVE: NEWSREEL (PUBLIC DOMAIN)" : s.kind === "img" ? "PHOTO: WIKIMEDIA COMMONS" : "";
+  const CR: Record<string, string> = { modena: "PHOTO: MODENA 1959 · PUBLIC DOMAIN", proto: "PHOTO: WIKIMEDIA COMMONS · CC BY-SA 3.0", engine: "PHOTO: WIKIMEDIA COMMONS · CC BY-SA 3.0",
+    bugatti: "PHOTO: WIKIMEDIA COMMONS", mus1: "PHOTO: SOBHAN FARAJVAN / TEHRAN PICTURE AGENCY · CC BY 4.0" };
+  ["mus2", "mus3", "musdark", "mercedes"].forEach((k) => (CR[k] = CR.mus1));
+  const txt = !s ? "" : s.kind === "vid" ? "ARCHIVE: NEWSREEL (PUBLIC DOMAIN)" : s.kind === "img" ? CR[s.src] ?? "PHOTO: WIKIMEDIA COMMONS · CC BY 2.0" : "";
   return txt && T < 63.5 ? <div style={{ position: "absolute", left: 44, top: 1630, fontFamily: LAT2, fontSize: 18, letterSpacing: 3, color: "rgba(244,241,234,0.45)" }}>{txt}</div> : null;
 };
 

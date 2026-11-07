@@ -1,4 +1,5 @@
 # Black Garage series cover «ماشین‌های ایرانی» (1080x1920; everything that matters inside the centre 3:4, y 240..1680).
+# SERIES="ماشینِ آدم‌های معروف" overrides the series label.
 # python3 tools/ig-series-cover.py <photo> <cx,cy,zoom> <episode> <title> <red subtitle> <out.jpg> [blur boxes x0,y0,x1,y1;...]
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
@@ -29,7 +30,8 @@ FB = ImageFont.truetype("public/fonts/Vazirmatn-Bold.ttf", 46)
 LAT = ImageFont.truetype("public/v04/fonts/InterDisplay-ExtraBoldItalic.otf", 30)
 CREAM, RED, DIM = (244, 241, 234), (227, 38, 44), (244, 241, 234, 150)
 # series label
-lab = f"ماشین‌های ایرانی · قسمت {ep}"
+import os
+lab = f"{os.environ.get('SERIES', 'ماشین‌های ایرانی')} · قسمت {ep}"
 d.text((W // 2, 330), lab, font=FB, fill=CREAM, anchor="mm", direction="rtl")
 lw = d.textlength(lab, font=FB, direction="rtl")
 d.rectangle((W // 2 - lw / 2, 372, W // 2 + lw / 2, 378), fill=RED)
