@@ -1,5 +1,5 @@
 # Footnote America · Video 09 · Declassified, Ep. 2 · script v2 (viral formula v3)
-**Format:** YouTube 16:9 · English · ≈ 6:30 (≈ 960 words at ≈ 150 wpm) · style "Footnote Archive" (src/v05) · facts: `facts.md` (primary source: NARA, Joint Board 325 – Serial 435).
+**Format:** YouTube 16:9 · English · ≈ 8:00 (1,073 words; Bill ran 0.447 s/word with beats on V05) · **the VO text of record is `vo-text/half1.txt` + `half2.txt` (v4); sections below are the plan, v4 adds: rivalry + Panama (≈1:20), first days (≈1:55), Hudson Bay, 1935 'complete control', Canada's provinces, bridgeheads, Brown's math, 1938 Kingston → 1939 royal tour → 1940 Ogdensburg → Rainbow → 1974** · style "Footnote Archive" (src/v05) · facts: `facts.md` (primary source: NARA, Joint Board 325 – Serial 435).
 **Signature:** red ✱ + numbered footnotes ¹ ² ³; a fixed on-screen counter: "PAGE n / 130" of the plan.
 **Page numbers in VO = the printed page numbers (scan 12 = printed page 7). The gas paragraph is the Amendment of 7 Nov 1934 (J.B. 325, Serial 542), scans 96–97.**
 **Open questions:** Q1 (0:24) what did the plan say about Canada staying out? → 3:05 · Q2 (0:06) who planned to strike first? → 5:30 · gas (0:02) → 2:20.

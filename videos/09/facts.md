@@ -27,3 +27,21 @@
 | 21 | Pierre Berton: "quixotic" | Wikipedia DS1 (Berton 2002) | ✓ | keep |
 | 22 | US–Canada border, more than 5,500 miles | ~ (8,891 km, International Boundary Commission) | ~ | say "more than five thousand miles"; verify |
 | 23 | A routine contingency plan; no presidential or congressional approval | Wikipedia (Major 1998); NARA shows only Joint Board + two Secretaries | ✓ | keep as "approved by two departments, not a decision to go to war" |
+
+## v4 additions (8-minute cut, 2026-11-07)
+| # | Claim | Source | Conf. | Decision |
+|---|---|---|---|---|
+| 24 | Red's aim per the planners: "the elimination of BLUE as an important economic and commercial rival in international trade", and control of the Panama Canal | NARA scan 14 | ✓ primary | keep |
+| 25 | Jamaica "a serious menace to the security of the Panama Canal"; Bermuda, Bahamas | NARA scan 7 | ✓ primary | keep |
+| 26 | Red expected to capture the Philippines, Guam, Samoa; later Hawaii and the Panama Canal | NARA scan 33 | ✓ primary | keep |
+| 27 | US to seize Jamaica, the Bahamas and Bermuda | NARA scan 103 (Change No. 2, Serial 549, May 1935) | ✓ primary | keep as "in a later revision" |
+| 28 | "ULTIMATELY, TO GAIN COMPLETE CONTROL OF CRIMSON", priority Winnipeg and Vancouver | NARA scan 95 (Change No. 2, May 1935; CNO letter May 22, 1935, scan 120) | ✓ primary | keep "a revision in 1935" |
+| 29 | Hudson Bay sea route + single-track railroad, short season | NARA scan 7 (para 13) | ✓ primary | keep |
+| 30 | Planners: Canadian (not Imperial) feeling strong in parts; but provinces would act united | NARA scan 11 (para 29) | ✓ primary | keep "in some provinces" |
+| 31 | Bridgeheads: Sault Ste. Marie, St. Clair/Detroit Rivers, Welland Canal | NARA scan 12 (para 31) | ✓ primary | keep |
+| 32 | 1922 Washington Naval Treaty: US and UK capital ships at parity (5:5:3) | well known | ✓ | keep "battleship for battleship" |
+| 33 | US population > 10× Canada's (1920–21: ~106M vs ~8.8M) | US Census 1920; Canada census 1921 | ✓ | keep |
+| 34 | FDR, Kingston, Aug 18, 1938: Americans "will not stand idly by" if Canada threatened by another empire | Queen's Univ. speech; Ogdensburg Agreement article; Policy Magazine | ✓ | keep (paraphrase + short quote) |
+| 35 | 1939 royal tour of Canada | archive.org newsreel 1939-05-22 (PD) | ✓ | keep, footage |
+| 36 | Ogdensburg, Aug 1940: Roosevelt + Mackenzie King create the Permanent Joint Board on Defence | Wikipedia "Ogdensburg Agreement"; treaty-accord.gc.ca | ✓ | keep (don't claim it "still meets": a 2026 report says US participation was suspended; not verified, political) |
+| 37 | Color plans giving way to the Rainbow plans (1939–41), for war alongside Britain | Wikipedia "Rainbow Five" (well known) | ✓ | keep |
