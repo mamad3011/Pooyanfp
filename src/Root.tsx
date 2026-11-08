@@ -30,6 +30,7 @@ import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
 import { V05ThumbA, V05ThumbB } from "./v05/Thumb";
+import { V05ShortA, V05ShortB, V05ShortC, shortFrames } from "./v05/Shorts";
 import { V02Silent, V02Video, V02_FPS, V02_FRAMES } from "./v02/Video";
 import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } from "./v01/Video";
 
@@ -83,6 +84,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V05-Silent" component={V05Silent} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-ThumbA" component={V05ThumbA} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="V05-ThumbB" component={V05ThumbB} durationInFrames={1} fps={30} width={1920} height={1080} />
+      <Composition id="V05-ShortA" component={V05ShortA} durationInFrames={shortFrames("a")} fps={30} width={1080} height={1920} />
+      <Composition id="V05-ShortB" component={V05ShortB} durationInFrames={shortFrames("b")} fps={30} width={1080} height={1920} />
+      <Composition id="V05-ShortC" component={V05ShortC} durationInFrames={shortFrames("c")} fps={30} width={1080} height={1920} />
       <Composition id="V05-Look" component={V05Look} durationInFrames={V05_LOOK.length} fps={V05_FPS} width={1920} height={1080} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
       <Composition id="V01" component={V01Video} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />
