@@ -4,12 +4,13 @@
 // Every cue comes from the narration (W = word onset in vo.json, line = paragraph of videos/09/vo-text); nothing is timed by guess.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, COND, Dust, E, FPS, FilmLook, Footnote, Kicker, Quote, S, SANS, SERIF, SERIF_I, Star, Tag, W, clamp01, ease, easeIO, inOut, lerp, missing, ramp } from "./kit";
+import vo from "./vo.json";
+import { C, COND, Dust, E, FPS, HAVE_ALL, FilmLook, Footnote, Kicker, Quote, S, SANS, SERIF, SERIF_I, Star, Tag, W, clamp01, ease, easeIO, inOut, lerp, missing, ramp } from "./kit";
 import land from "../lib/geo/land.json";
 
 export const V09_FPS = FPS;
 const END = E(45) + 1.0; // end screen starts
-export const V09_TOTAL_SEC = END + 15;
+export const V09_TOTAL_SEC = HAVE_ALL ? END + 15 : vo.total + 0.5; // part-1 preview: stop after the narration
 export const V09_FRAMES = Math.ceil(V09_TOTAL_SEC * FPS);
 const w = W;
 
@@ -292,43 +293,79 @@ const L: Layer[] = [];
 const add = (a: number, b: number, r: R, fi = 0.45, fo = 0.45) => L.push({ a, b, fi, fo, r });
 const RED_PAGE = "nara012";
 
-// 1 · HOOK: the real cover letter, first frame; then the gas
-const g1 = w(1, "Four") - 0.15;
-add(0, g1, (T) => (
-  <>
-    <Doc id="nara002" T={T} a={0} b={g1} from={[0.2, 0.0, 0.85, 0.36]} to={[0.12, 0.2, 0.75, 0.33]} hl={[{ r: [0.18, 0.282, 0.72, 0.302], at: w(1, "invade") }]} stamp={{ at: w(1, "approved"), text: "APPROVED · MAY 10, 1930", x: 0.66, y: 0.215 }} />
-    <Lbl T={T} at={0.1} y={960} color={C.cream}>1930 · The Joint Board · Washington</Lbl>
-  </>
-), 0, 0.15);
-add(g1, S(2) - 0.15, (T) => (
-  <>
-    <Clips T={T} cuts={[["cws_cloud", g1], ["cws_candles", w(1, "poison") - 0.1]]} end={S(2)} dim={0.25} />
-    <Big T={T} at={w(1, "Four")} size={160} y={360} color={C.cream}>1934</Big>
-    <Lbl T={T} at={w(1, "poison")} y={560} color={C.red} size={30}>Amendment · chemical warfare authorized</Lbl>
-    <Tag T={T} at={g1 + 0.3} until={S(2)}>U.S. Chemical Warfare Service training film · NARA 111-M-138</Tag>
-  </>
-), 0.1, 0.1);
-
-// 2 · PROMISE
-add(S(2) - 0.15, S(3) - 0.2, (T) => (
-  <>
-    <Doc id="nara002" T={T} a={S(2) - 0.15} b={w(2, "Today")} from={[0.3, 0.55, 0.85, 0.78]} to={[0.33, 0.6, 0.7, 0.74]} stamp={{ at: w(2, "secret"), text: "SECRET · 44 YEARS", x: 0.52, y: 0.5 }} />
-    {T >= w(2, "Today") - 0.1 ? (
-      <Navy T={T}>
-        {["nara007", "nara008", "nara009", "nara012", "nara096"].map((id, i) => {
-          const t0 = w(2, "Every") + i * 0.22;
-          const k = ramp(T, t0, 0.35);
-          return <Img key={id} src={staticFile(`v09/img/${id}.jpg`)} style={{ position: "absolute", left: 960 - 290 + (i - 2) * 70, top: 120 + i * 10, height: 800, opacity: k, transform: `rotate(${(i - 2) * 3}deg) translateY(${(1 - k) * 60}px)`, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", filter: "sepia(0.2) brightness(0.92)" }} />;
-        })}
-        <Big T={T} at={w(2, "strike")} size={64} y={900} italic>Who was planning to strike first?</Big>
-      </Navy>
-    ) : null}
-    <Lbl T={T} at={w(2, "Today")} until={w(2, "Every")} y={80} color={C.cream}>Declassified · Episode 2 · War Plan Red</Lbl>
-  </>
-), 0.3);
+// 1–2 · COLD OPEN, montage (owner's rule since V05, 2026-11-08): hard cuts only, a new real shot every ~0.5–1.3 s landing on
+// the narration's words and getting faster, almost no text. Documents = the real NARA scans; film = NARA / Universal Newsreel.
+type MShot = { id: string; t: number; img?: boolean; from?: number; ox?: number; oy?: number; z?: [number, number] };
+const MON9: MShot[] = [
+  { id: "nara121", img: true, t: 0, oy: 0.18, z: [1.0, 1.1] },
+  { id: "dc_capitol", t: w(1, "the") - 0.08, from: 4 },
+  { id: "nara117", img: true, t: w(1, "approved") - 0.1, oy: 0.3, z: [1.2, 1.3] },
+  { id: "d_admirals", t: w(1, "plan") - 0.08 },
+  { id: "d_cavalry", t: w(1, "invade") - 0.08, from: 2 },
+  { id: "rt_parliament", t: w(1, "Canada.") - 0.06, from: 2 },
+  { id: "rt_rifles", t: w(1, "Canada.") + 0.55, from: 1 },
+  { id: "wg_fleet", t: w(1, "Four") - 0.08 },
+  { id: "ar_smoke", t: w(1, "later,") - 0.06, from: 2 },
+  { id: "cws_masks", t: w(1, "someone") - 0.08, from: 1 },
+  { id: "cws_wall", t: w(1, "poison") - 0.08, from: 2 },
+  { id: "cws_billow", t: w(1, "gas.") - 0.06, from: 2 },
+  { id: "nara096", img: true, t: w(1, "gas.") + 0.75, oy: 0.33, z: [1.15, 1.25] },
+  { id: "nara117", img: true, t: w(2, "It") - 0.08, oy: 0.18, z: [1.35, 1.45] },
+  { id: "d_tophats", t: w(2, "secret") - 0.06 },
+  { id: "dc_whitehouse", t: w(2, "forty-four") - 0.06, from: 2 },
+  { id: "dc_capitol", t: w(2, "years.") + 0.2, from: 7, z: [1.2, 1.3] },
+  { id: "nara008", img: true, t: w(2, "Today,") - 0.08, oy: 0.2, z: [1.0, 1.08] },
+  { id: "nara009", img: true, t: w(2, "read") - 0.06, oy: 0.5, z: [1.15, 1.08] },
+  { id: "nara012", img: true, t: w(2, "Every") - 0.06, oy: 0.4, z: [1.05, 1.15] },
+  { id: "nara014", img: true, t: w(2, "page.") - 0.04, oy: 0.65, z: [1.2, 1.1] },
+  { id: "wg_bow", t: w(2, "find") - 0.08 },
+  { id: "wg_spray", t: w(2, "who") - 0.06 },
+  { id: "ar_battleship", t: w(2, "planning") - 0.06, from: 1 },
+  { id: "cws_burst", t: w(2, "strike") - 0.06, from: 1 },
+];
+const MonShot9: React.FC<{ s: MShot; T: number; b: number }> = ({ s, T, b }) => {
+  const f = useCurrentFrame();
+  const p = easeIO(clamp01((T - s.t) / Math.max(0.4, b - s.t)));
+  const [z0, z1] = s.z ?? [1.02, 1.1];
+  const pop = 1 + 0.035 * (1 - ease(clamp01((T - s.t) / 0.13)));
+  const z = lerp(z0, z1, p) * pop;
+  const pos = `${(s.ox ?? 0.5) * 100}% ${(s.oy ?? 0.5) * 100}%`;
+  const style: React.CSSProperties = { position: "absolute", inset: 0, width: 1920, height: 1080, objectFit: "cover", objectPosition: pos, transform: `scale(${z})`, transformOrigin: pos };
+  const local = Math.max(0, Math.round((T - s.t + (s.from ?? 0)) * FPS));
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+      {s.img ? (
+        <Img src={staticFile(`v09/img/${s.id}.jpg`)} style={{ ...style, filter: "sepia(0.25) contrast(1.15) brightness(0.9)" }} />
+      ) : (
+        <Sequence from={f - local} layout="none">
+          <OffthreadVideo src={staticFile(`v09/clips/${s.id}.mp4`)} muted style={style} />
+        </Sequence>
+      )}
+      <FilmLook frame={f} strength={0.85} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+const m9 = S(3) - 0.2;
+add(0, m9, (T) => {
+  let i = MON9.length - 1;
+  while (i > 0 && T < MON9[i].t) i--;
+  const b = i + 1 < MON9.length ? MON9[i + 1].t : m9;
+  return (
+    <>
+      <MonShot9 key={i} s={MON9[i]} T={T} b={b} />
+      <Lbl T={T} at={0.25} until={w(1, "the") - 0.1} y={960} color={C.cream}>May 10, 1930 · The Joint Board · Washington</Lbl>
+      <Tag T={T} at={w(1, "someone") - 0.05} until={w(1, "gas.") + 0.7}>U.S. Chemical Warfare Service training film · NARA 111-M-138</Tag>
+      <Lbl T={T} at={w(1, "gas.") + 0.8} until={w(2, "It") - 0.1} y={960} color={C.red} size={34}>November 1934 · chemical warfare authorized</Lbl>
+      <Lbl T={T} at={w(2, "secret") - 0.05} until={w(2, "Today,") - 0.1} y={960} color={C.cream}>Secret · 1930–1974</Lbl>
+      <Lbl T={T} at={w(2, "Today,")} until={w(2, "find") - 0.1} y={80} color={C.cream}>Declassified · Episode 2 · War Plan Red</Lbl>
+      <Big T={T} at={w(2, "strike") - 0.05} size={72} y={880} italic>Who was planning to strike first?</Big>
+    </>
+  );
+}, 0, 0.3);
 
 // 3–4 · VALUE 1: the friendly border → a colour
-add(S(3) - 0.2, S(4) - 0.1, (T) => (
+add(m9, S(4) - 0.1, (T) => (
   <>
     <Clips T={T} cuts={[["ford_street2", S(3) - 0.2], ["ford_traffic", w(3, "passport")], ["ford_cars", w(3, "More")]]} end={S(4)} dim={0.15} />
     <Lbl T={T} at={w(3, "passport")} until={w(3, "More")} y={960} color={C.cream}>A passport · a smile · a few questions</Lbl>
@@ -702,7 +739,7 @@ export const V09Silent: React.FC = () => <V09Video silent />;
 export const V09_LOOK: number[] = (() => {
   const t = L.map((l) => l.a + Math.min(1.6, (l.b - l.a) * 0.4));
   const extra = [w(1, "approved") + 0.6, w(10, "elimination") + 2, w(21, "toxic") + 1.5, w(26, "From") + 2.4, w(27, "overrunning") + 1.2, w(33, "Maine") + 1, w(36, "Canadian") + 0.5, w(44, "twice") + 0.5];
-  return [...t, ...extra].sort((a, b) => a - b);
+  return [...t, ...extra].filter((x) => x < vo.total).sort((a, b) => a - b);
 })();
 export const V09Look: React.FC = () => {
   const frame = useCurrentFrame();

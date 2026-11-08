@@ -14,7 +14,7 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 lines, words, segs, pieces = [], [], [], []
 t_out = LEAD
 pieces.append(('sil', LEAD))
-for part in (1, 2):
+for part in [p for p in (1, 2) if os.path.exists(f'{R}/out/v09/stt{p}.json')]:
     paras = [p.strip() for p in open(f'{R}/videos/09/vo-text/half{part}.txt').read().split('\n') if p.strip()]
     stt = [w for w in json.load(open(f'{R}/out/v09/stt{part}.json'))['words'] if w.get('type') == 'word']
     hyp = [norm(w['text']) for w in stt]
