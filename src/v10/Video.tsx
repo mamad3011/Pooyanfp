@@ -188,7 +188,7 @@ const EndCard: React.FC<{ T: number }> = ({ T }) => {
       <Img src={staticFile("v08/bg-logo.png")} style={{ position: "absolute", left: 430, top: 330, width: 220, height: 220, borderRadius: 110 }} />
       <div style={{ position: "absolute", top: 640, width: 1080, textAlign: "center", fontFamily: LAT2, fontSize: 32, letterSpacing: 12, color: C.dim }}>NEXT EPISODE</div>
       <div style={{ position: "absolute", top: 720, width: 1080, textAlign: "center", fontFamily: FA, fontSize: 130, color: C.ink, opacity: e, transform: `scale(${lerp(1.15, 1, e)})`, direction: "rtl", textShadow: SH }}>ملکه، پشتِ فرمون</div>
-      <div style={{ position: "absolute", top: 930, width: 1080, textAlign: "center", fontFamily: FAB, fontSize: 52, color: C.ink, opacity: outQ(p(T, 65.2, 0.4)), direction: "rtl" }}>و شاهِ عربستان، روی صندلیِ <span style={{ color: C.red }}>شاگرد</span></div>
+      <div style={{ position: "absolute", top: 930, width: 1080, textAlign: "center", fontFamily: FAB, fontSize: 52, color: C.ink, opacity: outQ(p(T, 65.2, 0.4)), direction: "rtl" }}>و ولیعهدِ عربستان، روی صندلیِ <span style={{ color: C.red }}>شاگرد</span></div>
       <div style={{ position: "absolute", top: 1700, width: 1080, textAlign: "center", fontFamily: LAT2, fontSize: 28, letterSpacing: 8, color: C.dim }}>@BLACKGARAGE.MEDIA</div>
     </AbsoluteFill>
   );
