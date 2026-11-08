@@ -1,7 +1,7 @@
 # ویدیو ۱۰ · گاراژِ شاه · بسته‌ی انتشار اینستاگرام
 
 - ریلز: `videos/10/reel.mp4` (۶۹ ثانیه، فریم اول = کاور، `thumb_offset: 0`)
-- کاور: `videos/10/cover.jpg` (عکس واقعی ۱۹۵۹: شاه کنار ماشین، سفر رسمی هلند، Nationaal Archief / Anefo، CC0؛ کاور جایگزین: `cover-alt-portrait.jpg`؛ سری «ماشینِ آدم‌های معروف · قسمت ۱»، «فقط برای شاه»، «۳۴ تا در کل دنیا»)
+- کاور: `videos/10/cover.jpg` (عکس واقعی ۱۹۷۰: شاه کنار در باز ماشین، فنلاند، Markku Lepola / Finnish Heritage Agency، CC BY 4.0؛ کاورهای جایگزین: `cover-alt-1959.jpg` (Nationaal Archief، CC0) و `cover-alt-portrait.jpg`؛ سری «ماشینِ آدم‌های معروف · قسمت ۱»، «فقط برای شاه»، «۳۴ تا در کل دنیا»)
 - کپشن: `videos/10/caption.txt`
 
 ## کامنت پین‌شده

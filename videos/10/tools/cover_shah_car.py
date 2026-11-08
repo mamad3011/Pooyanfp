@@ -1,9 +1,12 @@
-# V10 cover v3: real 1959 photo of Mohammad Reza Shah beside a car (Nationaal Archief / Anefo, CC0), warm B&W, series type.
+# V10 cover: real photo of Mohammad Reza Shah beside a car, warm B&W, series type.
+# default: Finland 1970, Markku Lepola / Finnish Heritage Agency, CC BY 4.0. Args: src box(x0,y0,x1,y1) year out
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
 import math
 W, H = 1080, 1920
-src = Image.open("public/v10/img/shah-car-1959.jpg").convert("L")
-x0, y0, x1, y1 = 0.27, 0.22, 0.79, 0.95
+import sys
+SRC, BOX, YEAR, OUT = (sys.argv[1:5] + [None]*4)[:4] if len(sys.argv) > 1 else ("public/v10/img/shah-car-1970.jpg", "0.05,0.10,0.60,1.0", "1970", "videos/10/cover.jpg")
+src = Image.open(SRC).convert("L")
+x0, y0, x1, y1 = map(float, BOX.split(","))
 hero = src.crop((int(x0*src.width), int(y0*src.height), int(x1*src.width), int(y1*src.height)))
 hh = int(W * hero.height / hero.width); hero = hero.resize((W, hh), Image.LANCZOS)
 hero = ImageOps.autocontrast(hero, cutoff=0.5); hero = ImageEnhance.Contrast(hero).enhance(1.12)
@@ -35,7 +38,7 @@ CREAM, RED, GOLD, DIM = (244, 241, 234), (227, 38, 44), (201, 164, 92), (244, 24
 lab = "ماشینِ آدم‌های معروف · قسمت ۱"
 d.text((W // 2, 280), lab, font=FB, fill=CREAM, anchor="mm", direction="rtl")
 lw = d.textlength(lab, font=FB, direction="rtl"); d.rectangle((W // 2 - lw / 2, 322, W // 2 + lw / 2, 328), fill=RED)
-d.text((W - 60, 1250), "1959", font=LAT2, fill=(201, 164, 92, 230), anchor="rm")
+d.text((W - 60, 1250), YEAR, font=LAT2, fill=(201, 164, 92, 230), anchor="rm")
 title = "فقط برای شاه"; size = 300
 while d.textlength(title, font=FA(size), direction="rtl") > 920: size -= 10
 d.text((W // 2, 1452), title, font=FA(size), fill=(0, 0, 0, 170), anchor="mm", direction="rtl")
@@ -44,5 +47,5 @@ sub = "۳۴ تا در کل دنیا"; sw = d.textlength(sub, font=FA(62), direct
 d.polygon([(W/2 - sw/2 - 40, 1575), (W/2 + sw/2 + 50, 1575), (W/2 + sw/2 + 30, 1660), (W/2 - sw/2 - 60, 1660)], fill=RED)
 d.text((W // 2, 1615), sub, font=FA(62), fill=CREAM, anchor="mm", direction="rtl")
 d.text((W // 2, 1765), "BLACK GARAGE", font=LAT, fill=DIM, anchor="mm")
-c.save("videos/10/cover.jpg", quality=94)
+c.save(OUT, quality=94)
 c.resize((540, 960)).save("/tmp/claude-0/-home-user-Pooyanfp/7e9d0fb9-806f-5ad8-9ca6-5e1d787e3c05/scratchpad/c10c.jpg")
