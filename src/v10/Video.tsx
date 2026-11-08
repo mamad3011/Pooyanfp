@@ -10,7 +10,7 @@ import SHOTS from "./shots.json";
 export const V10_FPS = 30;
 export const V10_DUR = 69.7;
 export const V10_FRAMES = Math.round(V10_DUR * V10_FPS);
-export const V10_LOOK = [0.6, 2.5, 4.6, 6.0, 8.2, 11.0, 13.4, 16.3, 20.5, 24.0, 25.6, 27.8, 29.7, 31.6, 34.0, 36.3, 38.0, 39.0, 40.0, 41.8, 44.3, 47.2, 50.0, 53.0, 55.8, 58.4, 61.8, 65.0, 68.0];
+export const V10_LOOK = [0.0, 0.6, 1.2, 2.5, 4.6, 6.0, 8.2, 11.0, 13.4, 16.3, 20.5, 24.0, 25.6, 27.8, 29.7, 31.6, 34.0, 36.3, 38.0, 39.0, 40.0, 41.8, 44.3, 47.2, 50.0, 53.0, 55.8, 58.4, 61.8, 65.0, 68.0];
 
 const LAT = "V10Lat", LAT2 = "V10Lat2", FA = "V10Fa", FAB = "V10FaB";
 const fh = delayRender("v10 fonts");
@@ -75,7 +75,7 @@ const Footage: React.FC<{ T: number }> = ({ T }) => {
   const local = Math.max(0, Math.round((T - s.a) * V10_FPS));
   const k = clamp((T - s.a) / Math.max(0.1, s.b - s.a));
   const ent = outQ(p(T, s.a, 0.35));
-  const fadeIn = s.id === "s00" ? p(T, 0, 1.2) : 1;
+  const fadeIn = 1;
   let tf = `scale(${lerp(1.0, 1.08, k)})`;
   if (s.move === "out") tf = `scale(${lerp(1.12, 1.0, k)})`;
   if (s.move === "pl") tf = `scale(1.12) translateX(${lerp(40, -40, k)}px)`;
@@ -95,7 +95,7 @@ const Footage: React.FC<{ T: number }> = ({ T }) => {
   else body = <Img src={staticFile(`v10/img/${s.src}.jpg`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: tf, filter: grade }} />;
   return (
     <AbsoluteFill style={{ background: "#050506", overflow: "hidden" }}>
-      <Sequence from={f - local} layout="none"><AbsoluteFill style={{ opacity: s.kind === "map" ? 1 : lerp(0.25, 1, ent) }}>{body}</AbsoluteFill></Sequence>
+      <Sequence from={f - local} layout="none"><AbsoluteFill style={{ opacity: s.kind === "map" || s.id === "s00" ? 1 : lerp(0.25, 1, ent) }}>{body}</AbsoluteFill></Sequence>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 22%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,0.85) 100%)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 95% 75% at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
     </AbsoluteFill>
@@ -197,7 +197,7 @@ const EndCard: React.FC<{ T: number }> = ({ T }) => {
 const Credit: React.FC<{ T: number }> = ({ T }) => {
   const s = LIST.find((x) => T >= x.a && T < x.b);
   const CR: Record<string, string> = { modena: "PHOTO: MODENA 1959 · PUBLIC DOMAIN", proto: "PHOTO: WIKIMEDIA COMMONS · CC BY-SA 3.0", engine: "PHOTO: WIKIMEDIA COMMONS · CC BY-SA 3.0",
-    bugatti: "PHOTO: WIKIMEDIA COMMONS", mus1: "PHOTO: SOBHAN FARAJVAN / TEHRAN PICTURE AGENCY · CC BY 4.0" };
+    bugatti: "PHOTO: TAURUSEMERALD / WIKIMEDIA COMMONS · CC BY-SA 4.0", mus1: "PHOTO: SOBHAN FARAJVAN / TEHRAN PICTURE AGENCY · CC BY 4.0", shah1970: "PHOTO: MARKKU LEPOLA / FINNISH HERITAGE AGENCY · CC BY 4.0" };
   ["mus2", "mus3", "musdark", "mercedes"].forEach((k) => (CR[k] = CR.mus1));
   const txt = !s ? "" : s.kind === "vid" ? "ARCHIVE: NEWSREEL (PUBLIC DOMAIN)" : s.kind === "img" ? CR[s.src] ?? "PHOTO: WIKIMEDIA COMMONS · CC BY 2.0" : "";
   return txt && T < 63.5 ? <div style={{ position: "absolute", left: 44, top: 1630, fontFamily: LAT2, fontSize: 18, letterSpacing: 3, color: "rgba(244,241,234,0.45)" }}>{txt}</div> : null;
@@ -205,6 +205,7 @@ const Credit: React.FC<{ T: number }> = ({ T }) => {
 
 const Overlays: React.FC<{ T: number }> = ({ T }) => (
   <>
+    <Big T={T} at={-0.3} out={4.1} y={420} size={118} fa>فقط برای <span style={{ color: C.red }}>یه نفر</span></Big>
     <Name T={T} />
     <Tag T={T} at={14.6} out={18.1} text="1958 · ۱۳۳۷" sub="TEHRAN" />
     <Tag T={T} at={18.2} out={22.9} text="MODENA · ITALY" sub="OFFICINE ALFIERI MASERATI" />
