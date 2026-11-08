@@ -1,8 +1,8 @@
 # Goldsboro Shorts v3 (montage cut, 9:16, 2026-11-08)
 Full video: https://youtu.be/9H5x2NC4YT8 · all clips archival / public domain (USAF, NARA, Sandia, DOE; Prelinger farm film)
 
-## Short A · goldsboro-short-a.mp4 (~18 s)
-**YouTube title:** This H-Bomb Did Everything… Except One Thing #Shorts
+## Short A · goldsboro-short-a.mp4 (~46 s)
+**YouTube title:** One Switch Stood Between America and Catastrophe #Shorts
 **Description:**
 January 24, 1961: a B-52 broke apart over North Carolina and dropped two hydrogen bombs. One did almost everything it was built to do.
 Full story, from the declassified files: https://youtu.be/9H5x2NC4YT8
@@ -13,7 +13,7 @@ Except one thing.
 Full story on YouTube: Footnote America (link in bio)
 #history #coldwar #declassified #americanhistory #nuclear #northcarolina #footnoteamerica
 
-## Short B · goldsboro-short-b.mp4 (~17 s)
+## Short B · goldsboro-short-b.mp4 (~38 s)
 **YouTube title:** "Not Great. It's on ARM." #Shorts
 **Description:**
 1961: the second H-bomb from the Goldsboro B-52 crash buried itself in a field. Days later the dig crew reached its Arm/Safe switch.
@@ -24,7 +24,7 @@ They dug down to the H-bomb's safety switch. The sergeant's words: "Not great. I
 Goldsboro, North Carolina, 1961. Full story on YouTube: Footnote America (link in bio)
 #history #coldwar #declassified #americanhistory #nuclear #footnoteamerica
 
-## Short C · goldsboro-short-c.mp4 (~19 s)
+## Short C · goldsboro-short-c.mp4 (~54 s)
 **YouTube title:** Part of an H-Bomb Is Still Buried in North Carolina #Shorts
 **Description:**
 The heart of the second Goldsboro bomb was never recovered. Researchers estimate it lies about 180 feet down, under a farm field with a ring of trees.
