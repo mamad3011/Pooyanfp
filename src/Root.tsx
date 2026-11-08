@@ -26,6 +26,7 @@ import { V04Look, V04Video, V04_FPS, V04_FRAMES, V04_LOOK } from "./v04/Video";
 import { V06Look, V06Video, V06_FPS, V06_FRAMES, V06_LOOK } from "./v06/Video";
 import { Vibe, VIBE_FPS, VIBE_FRAMES } from "./vibe/Vibe";
 import { V10Look, V10Video, V10_FPS, V10_FRAMES, V10_LOOK } from "./v10/Video";
+import { V12Look, V12Video, V12_FPS, V12_FRAMES, V12_LOOK } from "./v12/Video";
 import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
@@ -97,6 +98,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V06-Look" component={V06Look} durationInFrames={V06_LOOK.length} fps={V06_FPS} width={1080} height={1920} />
       <Composition id="V10-Silent" component={V10Video} durationInFrames={V10_FRAMES} fps={V10_FPS} width={1080} height={1920} />
       <Composition id="V10-Look" component={V10Look} durationInFrames={V10_LOOK.length} fps={V10_FPS} width={1080} height={1920} />
+      <Composition id="V12-Silent" component={V12Video} durationInFrames={V12_FRAMES} fps={V12_FPS} width={1080} height={1920} />
+      <Composition id="V12-Look" component={V12Look} durationInFrames={V12_LOOK.length} fps={V12_FPS} width={1080} height={1920} />
       <Composition id="Vibe-Xantia" component={Vibe} durationInFrames={VIBE_FRAMES} fps={VIBE_FPS} width={1080} height={1920} />
       <Composition id="V08-Silent" component={V08Video} durationInFrames={V08_FRAMES} fps={V08_FPS} width={1080} height={1920} />
       <Composition id="V08-Look" component={V08Look} durationInFrames={V08_LOOK.length} fps={V08_FPS} width={1080} height={1920} />
