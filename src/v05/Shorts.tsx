@@ -59,10 +59,10 @@ export const SHORTS: Record<string, Cfg> = {
   },
   // 2 · the second bomb, from the top to "It's on arm" (≈ 38 s)
   b: {
-    segs: [[0.45, 7.85], [211.74, 242.3]],
+    segs: [[0.45, 7.85], [211.74, 263.85]],
     kicker: "H-bomb no. 2 · North Carolina · 1961",
-    accent: ["hydrogen", "1961,", "fell", "never", "opened.", "seven", "hundred", "mud.", "Arm/Safe", "arm/safe", "Not", "great.", "arm.\""],
-    end: 0.6,
+    accent: ["hydrogen", "1961,", "fell", "never", "opened.", "seven", "hundred", "mud.", "Arm/Safe", "arm/safe", "Not", "great.", "arm.\"", "spun", "fired", "not", "exploded.", "strangest", "closest…", "SAFE."],
+    end: 0.9,
     shots: [
       { t: 0.45, id: "w1color", oy: 0.35, z: [1.0, 1.08] },
       { t: 1.47, id: "w1color", oy: 0.8, z: [1.25, 1.35] },
@@ -89,6 +89,17 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 238.34, id: "pit", ox: 0.62, z: [1.2, 1.3] },
       { t: 239.18, id: "pit", ox: 0.5, z: [1.35, 1.45] },
       { t: 240.68, id: "switchgen", oy: 0.33, z: [1.35, 1.6] },
+      { t: 243.4, id: "switchgen", oy: 0.5, z: [1.0, 1.1] },
+      { t: 244.5, id: "switchgen", oy: 0.25, z: [1.4, 1.5] },
+      { t: 245.9, id: "pit", ox: 0.5, z: [1.0, 1.1], fill: ["cleanup", "pit"] },
+      { t: 249.25, id: "traj2", ox: 0.3, oy: 0.75, z: [1.0, 1.08] },
+      { t: 251.3, id: "traj2", ox: 0.3, oy: 0.85, z: [1.3, 1.4] },
+      { t: 253.9, id: "pit", ox: 0.5, z: [1.12, 1.0] },
+      { t: 256.5, id: "b52_overhead", from: 6, ox: 0.5, fill: ["b52_fly", "b52_overhead"] },
+      { t: 259.8, id: "w1", oy: 0.5, z: [1.0, 1.08] },
+      { t: 260.75, id: "w1", oy: 0.25, z: [1.2, 1.3] },
+      { t: 261.85, id: "w1color", oy: 0.45, z: [1.0, 1.1] },
+      { t: 262.62, id: "w1color", oy: 0.8, z: [1.25, 1.4] },
     ],
   },
   // 3 · two bombs → never fully found → 180 feet down → the easement, still there (≈ 54 s)

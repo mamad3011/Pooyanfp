@@ -13,10 +13,10 @@ Except one thing.
 Full story on YouTube: Footnote America (link in bio)
 #history #coldwar #declassified #americanhistory #nuclear #northcarolina #footnoteamerica
 
-## Short B · goldsboro-short-b.mp4 (~38 s)
+## Short B · goldsboro-short-b.mp4 (~59 s)
 **YouTube title:** "Not Great. It's on ARM." #Shorts
 **Description:**
-1961: the second H-bomb from the Goldsboro B-52 crash buried itself in a field. Days later the dig crew reached its Arm/Safe switch.
+1961: the second H-bomb from the Goldsboro B-52 crash buried itself in a field. Days later the dig crew reached its Arm/Safe switch. It read ARM. And the bomb that came closest was the other one.
 Full story: https://youtu.be/9H5x2NC4YT8
 #history #coldwar #declassified #nuclear #northcarolina
 **Instagram caption:**
