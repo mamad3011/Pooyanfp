@@ -8,7 +8,7 @@ import CAPS from "./captions.json";
 import SHOTS from "./shots.json";
 
 export const V10_FPS = 30;
-export const V10_DUR = 69.0;
+export const V10_DUR = 69.7;
 export const V10_FRAMES = Math.round(V10_DUR * V10_FPS);
 export const V10_LOOK = [0.6, 2.5, 4.6, 6.0, 8.2, 11.0, 13.4, 16.3, 20.5, 24.0, 25.6, 27.8, 29.7, 31.6, 34.0, 36.3, 38.0, 39.0, 40.0, 41.8, 44.3, 47.2, 50.0, 53.0, 55.8, 58.4, 61.8, 65.0, 68.0];
 
@@ -182,13 +182,13 @@ const Quote: React.FC<{ T: number }> = ({ T }) => {
 const EndCard: React.FC<{ T: number }> = ({ T }) => {
   const v = vis(T, 63.5, 1e9, 0.4);
   if (v <= 0) return null;
-  const e = outQ(p(T, 64.3, 0.5));
+  const e = outQ(p(T, 64.75, 0.5));
   return (
     <AbsoluteFill style={{ opacity: v, background: "radial-gradient(ellipse 80% 60% at 50% 42%, #1b1712 0%, #0b0b0c 75%)" }}>
       <Img src={staticFile("v08/bg-logo.png")} style={{ position: "absolute", left: 430, top: 330, width: 220, height: 220, borderRadius: 110 }} />
       <div style={{ position: "absolute", top: 640, width: 1080, textAlign: "center", fontFamily: LAT2, fontSize: 32, letterSpacing: 12, color: C.dim }}>NEXT EPISODE</div>
-      <div style={{ position: "absolute", top: 720, width: 1080, textAlign: "center", fontFamily: FA, fontSize: 130, color: C.ink, opacity: e, transform: `scale(${lerp(1.15, 1, e)})`, direction: "rtl", textShadow: SH }}>ماشینِ کی؟</div>
-      <div style={{ position: "absolute", top: 930, width: 1080, textAlign: "center", fontFamily: FAB, fontSize: 52, color: C.ink, opacity: outQ(p(T, 65.2, 0.4)), direction: "rtl" }}>اسمش رو <span style={{ color: C.red }}>کامنت</span> کن ↓</div>
+      <div style={{ position: "absolute", top: 720, width: 1080, textAlign: "center", fontFamily: FA, fontSize: 130, color: C.ink, opacity: e, transform: `scale(${lerp(1.15, 1, e)})`, direction: "rtl", textShadow: SH }}>ملکه، پشتِ فرمون</div>
+      <div style={{ position: "absolute", top: 930, width: 1080, textAlign: "center", fontFamily: FAB, fontSize: 52, color: C.ink, opacity: outQ(p(T, 66.9, 0.4)), direction: "rtl" }}>و ولیعهدِ عربستان، روی صندلیِ <span style={{ color: C.red }}>شاگرد</span></div>
       <div style={{ position: "absolute", top: 1700, width: 1080, textAlign: "center", fontFamily: LAT2, fontSize: 28, letterSpacing: 8, color: C.dim }}>@BLACKGARAGE.MEDIA</div>
     </AbsoluteFill>
   );

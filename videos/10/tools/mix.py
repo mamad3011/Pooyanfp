@@ -1,13 +1,13 @@
 # V08 audio: voice on top (-16 LUFS), music beds far below and ducked under the voice, sound design on picture events.
 import subprocess
 R = "/home/user/Pooyanfp/"; M = R + "public/audio/music/"; S = R + "public/audio/sfx/"
-DUR = 69.0
+DUR = 69.7
 # music: (file, timeline start, file offset, timeline end, gain dB, fade in, fade out)
 MUSIC = [
  (M + "intro/beginning-6.mp3",               0.0, 0.0, 23.3, -19, 0.3, 0.8),   # hook → loop 1: elegant, mysterious piano
  (M + "intro/beginning-7.mp3",              22.6, 20.0, 37.9, -21, 0.4, 0.8),  # the Maserati: the build
  (M + "ambient/cave-4.mp3",                 37.3, 0.0, 45.8, -17, 0.5, 0.5),   # where did they go?
- (M + "sad/seasons-change.mp3",             45.4, 5.3, 69.0, -20, 0.8, 2.0),   # Bugatti / Mercedes / the line / goodbye
+ (M + "sad/seasons-change.mp3",             45.4, 5.3, 69.7, -20, 0.8, 2.0),   # Bugatti / Mercedes / the line / goodbye
 ]
 SFX = [
  (S + "impact/soft-thump.wav", 0.0, -14), (S + "whoosh/soft-long.wav", 3.9, -18), (S + "impact/soft-thump.wav", 5.1, -15),
