@@ -12,7 +12,7 @@ In January 1961, a B-52 broke apart over North Carolina and dropped two hydrogen
 
 For decades the official line was "there was never any danger." A 1969 Sandia memo, released in 2013, said "one simple, dynamo-technology, low voltage switch stood between the United States and a major catastrophe." We read the 1961 accident report, the memo, McNamara's words, and the farm field where part of a hydrogen bomb is still buried today. Every claim is on screen with its footnote.
 
-Declassified is a Footnote America series: one formerly secret document per episode. Next: War Plan Red, America's secret plan to invade Canada.
+Declassified is a Footnote America series: one formerly secret document per episode. Coming up on Declassified: War Plan Red, America's secret plan to invade Canada, and Operation Northwoods, the plan America's top generals signed to stage attacks on their own country.
 
 Chapters
 0:00 One switch

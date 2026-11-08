@@ -1,0 +1,131 @@
+Questa è una bomba all'idrogeno.
+Il 24 gennaio 1961 cadde sulla Carolina del Nord.
+Il suo paracadute si aprì.
+Le sue batterie si attivarono.
+Il suo timer arrivò fino in fondo.
+Fece quasi tutto ciò per cui era stata costruita.
+Tranne una cosa.
+Era circa duecentocinquanta volte più potente della bomba sganciata su Hiroshima.
+Cadde su terreni agricoli americani, da un aereo americano.
+E non fu l'unica bomba a cadere quella notte.
+Per decenni, la versione ufficiale è stata:
+non c'è mai stato alcun pericolo.
+Poi un memorandum segreto, reso pubblico nel 2013, disse che un solo interruttore separava l'America dalla catastrofe.
+Le due cose non possono essere entrambe del tutto vere.
+Quindi oggi leggiamo i documenti.
+I rapporti sull'incidente del 1961.
+Il memorandum del 1969.
+E ciò che è ancora sepolto in quel campo.
+Gennaio 1961.
+John F.
+Kennedy è presidente da tre giorni.
+Al largo della costa atlantica, i B-52 volano giorno e notte, carichi di bombe all'idrogeno.
+Se l'Unione Sovietica colpisce per prima, parte della risposta americana è già in volo.
+Uno di loro decollò dalla base aerea Seymour Johnson, a Goldsboro, nella Carolina del Nord.
+Nominativo:
+Keep 19.
+Otto uomini a bordo.
+Due bombe Mark 39 nella stiva.
+Era una missione di routine.
+Finché non chiamò l'aereo cisterna.
+Verso mezzanotte, durante il rifornimento, l'equipaggio della cisterna lanciò un avvertimento:
+la vostra ala destra perde carburante.
+In meno di tre minuti, il bombardiere ne perse trentasettemila libbre.
+Ricevettero l'ordine di rientrare.
+Non ce la fecero.
+L'ala destra si staccò, e il B-52 si spezzò in volo.
+Cinque uomini si eiettarono.
+Il terzo pilota, il tenente Adam Mattocks, non aveva un seggiolino eiettabile.
+Così uscì dal portello superiore, e si lanciò.
+È l'unica persona nota ad essere scampata così da un B-52.
+Tre degli otto non tornarono mai a casa.
+Da qualche parte in quei rottami in caduta c'erano due bombe all'idrogeno.
+Al mattino, l'Aeronautica ne aveva trovata una, appesa a un albero.
+L'altra non fu mai ritrovata del tutto.
+Una parte è ancora laggiù, oggi.
+Ecco come funzionava una Mark 39.
+Mentre cadeva, si armava da sola, per fasi.
+Spine di sicurezza estratte.
+Batterie accese.
+Un paracadute, perché l'aereo potesse allontanarsi.
+Un timer.
+E infine, un interruttore chiamato Arm/Safe.
+In una vera missione, l'equipaggio avvia quella catena di proposito.
+Quella notte, nessuno la avviò.
+Lo fece lo schianto.
+Ecco la prima nota a piè di pagina:
+il rapporto d'incidente della stessa Sandia, scritto settimane dopo.
+Quando il bombardiere si spezzò, le spine di sicurezza furono strappate.
+Le batterie si attivarono.
+Il paracadute si aprì.
+Il timer arrivò alla fine.
+Da quel momento, dice il rapporto, l'arma "seguì una normale sequenza di eventi".
+Ogni passaggio fu completato.
+Tranne l'ultimo.
+L'interruttore Arm/Safe era su SAFE.
+E rimase su SAFE.
+Quattro passaggi completati.
+Ne mancava uno.
+Sopra una fattoria della Carolina del Nord.
+Quindi, sii sincero:
+la chiameresti "nessun pericolo"?
+Dimmelo nei commenti.
+Torneremo su questa risposta.
+Il paracadute della seconda bomba non si aprì mai.
+Colpì un campo fradicio a più di settecento miglia orarie, e sparì nel fango.
+Giorni dopo, la squadra di recupero scavò fino al suo interruttore Arm/Safe.
+L'ufficiale responsabile, il tenente Jack ReVelle, non dimenticò mai quel momento.
+Il suo sergente disse: "Tenente, abbiamo trovato l'interruttore di armamento."
+ReVelle disse: "Ottimo."
+E il sergente rispose:
+"Non ottimo.
+È su ARM."
+L'impatto aveva fatto ruotare il selettore.
+Ma aveva anche distrutto i contatti interni, e senza paracadute, il timer non attivò mai la batteria ad alta tensione.
+Quella bomba non avrebbe potuto esplodere.
+Il che lascia il fatto più strano di questa storia.
+La bomba che ci andò più vicino…
+era quella impostata su SAFE.
+In pubblico, la risposta fu tranquilla:
+le armi erano sicure, e non c'era mai stato alcun pericolo.
+Per mezzo secolo, questa fu la storia.
+Ma dentro il laboratorio che aveva progettato quei sistemi di sicurezza, un ingegnere continuava a tornare su Goldsboro.
+Nel 1969, Parker F.
+Jones, capo della sicurezza delle armi nucleari a Sandia, scrisse un memorandum di due pagine.
+Lo intitolò:
+"Goldsboro rivisitata, ovvero:
+come ho imparato a diffidare della bomba H."
+Il suo verdetto:
+"un semplice interruttore a bassa tensione, a tecnologia dinamo, si frapponeva tra gli Stati Uniti e una catastrofe di grandi proporzioni."
+La sua preoccupazione:
+in una disintegrazione come quella, un solo cortocircuito avrebbe potuto far scattare quell'interruttore.
+"La bomba Mark 39 Mod 2", scrisse, "non possedeva una sicurezza adeguata per l'allerta in volo sul B-52."
+Quel memorandum rimase segreto per quarantaquattro anni, finché il giornalista Eric Schlosser non ne ottenne la pubblicazione grazie al Freedom of Information Act.
+Nel 1963, secondo un documento declassificato, il segretario alla Difesa Robert McNamara la mise così:
+"per il più sottile margine di fortuna, letteralmente perché due fili non si sono toccati, un'esplosione nucleare è stata evitata."
+Quindi, qual è:
+"nessun pericolo" o "a un interruttore dalla catastrofe"?
+I documenti dicono che entrambe sono troppo semplici.
+L'interruttore fece esattamente ciò per cui era stato costruito.
+Ma lo schianto aveva fatto, per caso, quasi tutto ciò che un equipaggio doveva fare di proposito.
+E una sicurezza che si riduce a un ultimo passaggio deve funzionare ogni singola volta.
+Sandia raccomandò di eliminare i cavi che avevano strappato quelle spine.
+E le armi americane furono riprogettate attorno a una regola che i laboratori chiamano "sempre, mai":
+funzionare sempre quando ordinato, mai quando no.
+L'allerta in volo continuò fino al 1968, quando un altro B-52 con bombe all'idrogeno precipitò in Groenlandia.
+E la seconda bomba?
+Le squadre scavarono per settimane, tra fango e acqua di falda, e recuperarono il suo nucleo.
+Ma il suo secondario, il cuore dello stadio all'idrogeno, non fu mai trovato.
+I ricercatori stimarono in seguito che si trovi a circa centottanta piedi di profondità.
+Da solo, non può esplodere.
+Nel 1962, il governo pagò alla famiglia proprietaria del terreno mille dollari per una servitù:
+un cerchio di quattrocento piedi di diametro, dove nessuno può scavare senza permesso.
+Oggi è ancora un campo coltivato.
+Con un anello di alberi nel mezzo.
+Più di sessant'anni dopo, una parte di una bomba all'idrogeno americana è ancora laggiù.
+La storia ha una versione ufficiale:
+non c'è mai stato alcun pericolo.
+Le note a piè di pagina dicono che una bomba all'idrogeno fece quasi tutto ciò per cui era stata costruita, e un interruttore disse no.
+Quindi la prossima volta che senti "non c'è mai stato alcun pericolo", controlla le note a piè di pagina.
+Prossimamente su Declassified:
+il piano che i più alti generali americani firmarono per inscenare attacchi contro il proprio paese.

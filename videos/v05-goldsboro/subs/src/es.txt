@@ -1,0 +1,131 @@
+Esta es una bomba de hidrógeno.
+El 24 de enero de 1961, cayó sobre Carolina del Norte.
+Su paracaídas se abrió.
+Sus baterías se activaron.
+Su temporizador llegó hasta el final.
+Hizo casi todo para lo que fue construida.
+Excepto una cosa.
+Era unas doscientas cincuenta veces más potente que la bomba lanzada sobre Hiroshima.
+Cayó sobre tierras de cultivo estadounidenses, desde un avión estadounidense.
+Y no fue la única bomba que cayó esa noche.
+Durante décadas, la versión oficial fue:
+nunca hubo ningún peligro.
+Luego, un memorándum secreto, publicado en 2013, dijo que un solo interruptor fue lo único que separó a Estados Unidos de una catástrofe.
+Ambas cosas no pueden ser del todo ciertas.
+Así que hoy leemos los archivos.
+Los informes del accidente de 1961.
+El memorándum de 1969.
+Y lo que todavía está enterrado en ese campo.
+Enero de 1961.
+John F.
+Kennedy lleva tres días como presidente.
+Frente a la costa atlántica, los B-52 vuelan día y noche, cargados de bombas de hidrógeno.
+Si la Unión Soviética ataca primero, parte de la respuesta de Estados Unidos ya está en el aire.
+Uno de ellos despegó de la Base Aérea Seymour Johnson, en Goldsboro, Carolina del Norte.
+Indicativo:
+Keep 19.
+Ocho hombres a bordo.
+Dos bombas Mark 39 en la bodega.
+Era una misión de rutina.
+Hasta que llamó el avión cisterna.
+Cerca de la medianoche, durante el reabastecimiento, la tripulación del cisterna dio un aviso:
+su ala derecha pierde combustible.
+En menos de tres minutos, el bombardero perdió treinta y siete mil libras de combustible.
+Les ordenaron regresar.
+No lo lograron.
+El ala derecha se desprendió, y el B-52 se partió en el aire.
+Cinco hombres se eyectaron.
+El tercer piloto, el teniente Adam Mattocks, no tenía asiento eyectable.
+Así que salió por la escotilla superior y saltó.
+Es la única persona conocida que escapó así de un B-52.
+Tres de los ocho nunca volvieron a casa.
+En algún lugar de esos restos en caída había dos bombas de hidrógeno.
+Por la mañana, la Fuerza Aérea encontró una de ellas, colgando de un árbol.
+La otra nunca la encontraron por completo.
+Una parte sigue allá abajo hoy.
+Así funcionaba una Mark 39.
+Mientras caía, se armaba a sí misma por etapas.
+Fuera los pasadores de seguridad.
+Baterías encendidas.
+Un paracaídas, para que el avión pudiera escapar.
+Un temporizador.
+Y al final, un interruptor llamado Armado/Seguro.
+En una misión real, la tripulación inicia esa cadena a propósito.
+Esa noche, nadie la inició.
+Lo hizo el accidente.
+Esta es la primera nota al pie:
+el propio informe del accidente de Sandia, escrito semanas después.
+Cuando el bombardero se partió, los pasadores de seguridad fueron arrancados.
+Las baterías se activaron.
+El paracaídas se abrió.
+El temporizador llegó al final.
+Desde ese momento, dice el informe, el arma "pasó por una secuencia normal de eventos".
+Todos los pasos se cumplieron.
+Excepto el último.
+El interruptor Armado/Seguro estaba en SEGURO.
+Y se quedó en SEGURO.
+Cuatro pasos cumplidos.
+Faltaba uno.
+Sobre una granja en Carolina del Norte.
+Así que, sé sincero:
+¿llamarías a eso "ningún peligro"?
+Dímelo en los comentarios.
+Volveremos a esa respuesta.
+El paracaídas de la segunda bomba nunca se abrió.
+Golpeó un campo empapado a más de setecientas millas por hora, y desapareció en el lodo.
+Días después, el equipo de recuperación excavó hasta su interruptor Armado/Seguro.
+El oficial a cargo, el teniente Jack ReVelle, nunca olvidó ese momento.
+Su sargento dijo: "Teniente, encontramos el interruptor de armado".
+ReVelle dijo: "Genial".
+Y el sargento dijo:
+"No tan genial.
+Está en armado".
+El impacto había girado el selector.
+Pero también había destrozado los contactos internos, y sin paracaídas, el temporizador nunca activó la batería de alto voltaje.
+Esa bomba no podía haber explotado.
+Lo que deja el dato más extraño de esta historia.
+La bomba que estuvo más cerca…
+fue la que estaba en SEGURO.
+En público, la respuesta fue tranquila:
+las armas eran seguras, y nunca hubo ningún peligro.
+Durante medio siglo, esa fue la historia.
+Pero dentro del laboratorio que diseñó esos sistemas de seguridad, un ingeniero no dejaba de volver a Goldsboro.
+En 1969, Parker F.
+Jones, jefe de seguridad de armas nucleares en Sandia, escribió un memorándum de dos páginas.
+Lo tituló:
+"Goldsboro revisitado, o:
+cómo aprendí a desconfiar de la bomba H".
+Su veredicto:
+"un simple interruptor de bajo voltaje, de tecnología de dínamo, se interpuso entre Estados Unidos y una gran catástrofe".
+Su preocupación:
+en una desintegración como esa, un solo cortocircuito pudo haber accionado ese interruptor.
+"La bomba Mark 39 Mod 2", escribió, "no tenía la seguridad adecuada para la alerta aérea en el B-52".
+Ese memorándum se mantuvo en secreto cuarenta y cuatro años, hasta que el periodista Eric Schlosser logró su publicación mediante la Ley de Libertad de Información.
+En 1963, según un documento desclasificado, el secretario de Defensa Robert McNamara lo dijo así:
+"por el más mínimo margen de suerte, literalmente porque dos cables no se cruzaron, se evitó una explosión nuclear".
+Entonces, ¿qué fue:
+"ningún peligro" o "a un interruptor de la catástrofe"?
+Los documentos dicen que ambas versiones son demasiado simples.
+El interruptor hizo exactamente aquello para lo que fue construido.
+Pero el accidente había hecho, por casualidad, casi todo lo que una tripulación debía hacer a propósito.
+Y una seguridad que depende de un último paso tiene que funcionar todas y cada una de las veces.
+Sandia recomendó quitar los cables que habían arrancado esos pasadores.
+Y las armas de Estados Unidos se rediseñaron con una regla que los laboratorios llaman "siempre, nunca":
+funcionar siempre que se ordene, nunca cuando no.
+La alerta aérea siguió volando hasta 1968, cuando otro B-52 con bombas de hidrógeno se estrelló en Groenlandia.
+¿Y la segunda bomba?
+Los equipos excavaron durante semanas, entre lodo y agua subterránea, y recuperaron su núcleo nuclear.
+Pero su secundario, el corazón de la etapa de hidrógeno, nunca fue encontrado.
+Investigadores estimaron después que está a unos ciento ochenta pies de profundidad.
+Por sí solo, no puede explotar.
+En 1962, el gobierno pagó a la familia dueña del terreno mil dólares por una servidumbre:
+un círculo de cuatrocientos pies de diámetro, donde nadie puede excavar sin permiso.
+Hoy sigue siendo un campo de cultivo.
+Con un anillo de árboles en el centro.
+Más de sesenta años después, parte de una bomba de hidrógeno estadounidense sigue allá abajo.
+La historia tiene una versión oficial:
+nunca hubo ningún peligro.
+Las notas al pie dicen que una bomba de hidrógeno hizo casi todo para lo que fue construida, y un interruptor dijo que no.
+Así que la próxima vez que oigas "nunca hubo ningún peligro", revisa las notas al pie.
+Próximamente en Declassified:
+el plan que firmaron los generales más altos de Estados Unidos para fingir ataques contra su propio país.
