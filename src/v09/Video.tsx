@@ -103,14 +103,14 @@ const PH = 1000, PW = (PH * 1275) / 1650;
 /** the highlighted line, cut out of the real scan and lifted toward the camera (quality-10 "3D pop-out") */
 const PopLine: React.FC<{ id: string; r: Rect; k: number; T: number; at: number }> = ({ id, r, k, T, at }) => {
   const [x0, y0, x1, y1] = r;
-  const padX = 0.012, padY = 0.006;
-  const X0 = Math.max(0, x0 - padX), X1 = Math.min(1, x1 + padX), Y0 = Math.max(0, y0 - padY), Y1 = Math.min(1, y1 + padY);
-  const CW = 1620, kk = CW / ((X1 - X0) * PW), CH = (Y1 - Y0) * PH * kk;
+  const padX = 0.02, padY = 0.03; // a little of the page around the line, so it reads as torn from the document
+  const X0 = Math.max(0, x0 - padX), X1 = Math.min(0.9, x1 + padX), Y0 = Math.max(0, y0 - padY), Y1 = Math.min(1, y1 + padY);
+  const CW = 1700, kk = CW / ((X1 - X0) * PW), CH = (Y1 - Y0) * PH * kk;
   const ink = ramp(T, at + 0.1, 0.8, easeIO);
   return (
     <>
       <AbsoluteFill style={{ background: `rgba(6,5,4,${0.55 * k})` }} />
-      <div style={{ position: "absolute", left: 960 - CW / 2, top: 540 - CH / 2, width: CW, height: CH, overflow: "hidden", opacity: k, transform: `perspective(1800px) translateZ(${lerp(-160, 0, k)}px) rotateX(${lerp(14, 2, k)}deg) rotateZ(-0.6deg)`, boxShadow: "0 50px 110px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.08)", background: C.paper }}>
+      <div style={{ position: "absolute", left: 960 - CW / 2, top: 540 - CH / 2, width: CW, height: CH, overflow: "hidden", opacity: k, transform: `perspective(1800px) translateZ(${lerp(-160, 0, k)}px) rotateX(${lerp(14, 2, k)}deg) rotateZ(-0.6deg)`, boxShadow: "0 50px 110px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.08)", background: "#ece7dc" }}>
         <Img src={staticFile(`v09/img/${id}.jpg`)} style={{ position: "absolute", left: -X0 * PW * kk, top: -Y0 * PH * kk, width: PW * kk, height: PH * kk, filter: "sepia(0.2) contrast(1.12) brightness(1.0)" }} />
         <div style={{ position: "absolute", left: (x0 - X0) * PW * kk, top: (y0 - Y0) * PH * kk, width: (x1 - x0) * PW * kk * ink, height: (y1 - y0) * PH * kk, background: "rgba(200,42,32,0.22)", mixBlendMode: "multiply", borderBottom: `4px solid ${C.redInk}` }} />
       </div>
@@ -210,7 +210,8 @@ const Map: React.FC<{ T: number; pr: Proj; pr2?: Proj; mv?: [number, number]; bo
   const bp = ramp(T, border, 1.6, easeIO);
   const cr = crimson >= 0 ? ramp(T, crimson, 0.9) : 0;
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 80% at 50% 45%, #13202f 0%, #0a101c 75%)" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 80% at 50% 45%, #13202f 0%, #0a101c 75%)", perspective: 2400 }}>
+      <AbsoluteFill style={{ transform: `rotateX(${6 + 3 * Math.sin(T * 0.21)}deg) rotateZ(${0.6 * Math.sin(T * 0.13)}deg) scale(${1.05 + 0.012 * Math.sin(T * 0.17)})`, transformOrigin: "50% 60%" }}>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
@@ -218,6 +219,10 @@ const Map: React.FC<{ T: number; pr: Proj; pr2?: Proj; mv?: [number, number]; bo
           </pattern>
           <clipPath id="canada"><polygon points={pts(P, [[-141, 75], [-141, 60.3], ...ALASKA.slice(2), [-130, 55.9], [-130, 54.5], [-123.3, 49], ...BORDER, ...CANADA_EAST, [-141, 78]])} /></clipPath>
         </defs>
+        <defs>
+          <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(239,230,210,0.06)" strokeWidth="1" /></pattern>
+        </defs>
+        <rect x={-200} y={-200} width={2320} height={1480} fill="url(#grid)" />
         <path d={d} fill="#2a2e2f" stroke="rgba(239,230,210,0.35)" strokeWidth={1.2} />
         {cr > 0 ? <path d={d} clipPath="url(#canada)" fill="url(#hatch)" opacity={cr} /> : null}
         {cr > 0 ? <path d={d} clipPath="url(#canada)" fill="rgba(140,20,40,0.38)" opacity={cr} /> : null}
@@ -264,6 +269,8 @@ const Map: React.FC<{ T: number; pr: Proj; pr2?: Proj; mv?: [number, number]; bo
           </div>
         );
       })}
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%)", pointerEvents: "none" }} />
       {children}
       <Tag T={T} at={0} until={1e9} left>Map: illustration · borders simplified</Tag>
     </AbsoluteFill>
