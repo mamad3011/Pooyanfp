@@ -24,3 +24,12 @@ Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Jo
 - Don't claim "permanent annexation" or 1974 press reaction unless facts.md has a source.
 - Retention target: 70% is unrealistic for 8+ min; aim 45–55% AVD%.
 - Titles must stay true: the 1934 amendment authorized chemical warfare in the war plan; avoid "gas Canada" wording that overstates it.
+
+## Shorts checklist (locked by the owner, 2026-11-09) — every Short, every channel video
+1. 40–60 s (up to ~63 s with the end card); first seconds = fast hard cuts on the narration's words, hook line on screen.
+2. Build curiosity, don't give the whole story away: the payoff lives in the main video.
+3. Last 2 s = END CARD that sends viewers to the main video (title + its real thumbnail + "ON THE CHANNEL").
+4. Very last 0.3 s = the COVER frame (YouTube Shorts only lets you pick a frame: slide to the end). Cover = real photo + 2–3 big words + DECLASSIFIED stamp, different from the main video's thumbnail.
+5. Package every time: title (#Shorts), description with the full-video link, 6 tags, Category Education, AI use No, playlist of the series, not for kids, unpinned comment pointing to the main video (pinning/related video are locked on a new channel), Instagram caption + cover.
+6. Publish 22:30 Tehran (19:00 UTC). Channel page: the newest main video as Channel trailer + Featured video.
+7. Main video thumbnail must NOT reuse the Short's cover (Goldsboro lesson: CTR 0.8%).
