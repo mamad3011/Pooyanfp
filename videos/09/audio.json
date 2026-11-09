@@ -1,39 +1,209 @@
 {
- "_note": "Footnote America · V09 War Plan Red sound plan (part 1, lines 1-22; part 2 to be added). Alvana Audio, CC0 (HoliznaCC0 music, CC0 sfx). Owner's rule: music always under the voice; emotion carried by music changes + hits on the key words (gas, secret, Crimson, Canada, toxic). Mix: node tools/doc-mix.mjs videos/09/audio.json out/v09/mix.wav",
+ "_note": "Footnote America · V09 War Plan Red sound plan (part 1, lines 1-22; part 2 to be added). Alvana Audio, CC0 (HoliznaCC0 music, CC0 sfx). Owner's rule: music always under the voice; emotion carried by music changes + hits on the key words (gas, secret, Crimson, Canada, toxic). Mix: node tools/doc-mix.mjs videos/09/audio.json out/v09/mix.wav · quality-10 pass (2026-11-09): foley auto-cued by tools/fx-cues.py (mix from out/v09/audio.auto.json), effects bus lighter ducking (fxDuck) so foley is audible, riser into + sub-drop on 'chemical', 1.5 s silence after 'fifty years.' before act 2.",
  "vo": "public/v09/vo.wav",
  "voJson": "src/v09/vo.json",
  "musicBase": 0.1,
- "musicLift": 0.17,
- "sfxGain": 0.26,
+ "musicLift": 0.19,
+ "sfxGain": 0.32,
  "music": [
-  ["public/audio/music/horror/tragedy-waiting-to-happen.mp3", 0, 0.3, "E:2+0.5", 1.2],
-  ["public/audio/music/ambient/cave-5.mp3", "S:3-0.7", 1.5, "E:5+0.7", 1.5],
-  ["public/audio/music/horror/abducted.mp3", "S:6-0.9", 1.2, "E:13+0.4", 2],
-  ["public/audio/music/horror/haunted-houses.mp3", "S:14-0.6", 1.2, "E:19+0.3", 1.6],
-  ["public/audio/music/ambient/cave-2.mp3", "S:20-0.4", 1.8, "end", 3]
+  [
+   "public/audio/music/horror/tragedy-waiting-to-happen.mp3",
+   0,
+   0.3,
+   "E:2+0.5",
+   1.2
+  ],
+  [
+   "public/audio/music/ambient/cave-5.mp3",
+   "S:3-0.7",
+   1.5,
+   "E:5+0.7",
+   1.5
+  ],
+  [
+   "public/audio/music/horror/abducted.mp3",
+   "S:6-0.9",
+   1.2,
+   "E:13+0.4",
+   2
+  ],
+  [
+   "public/audio/music/horror/haunted-houses.mp3",
+   "S:14-0.6",
+   1.2,
+   "E:19+0.3",
+   1.6
+  ],
+  [
+   "public/audio/music/ambient/cave-2.mp3",
+   "S:20-0.4",
+   1.8,
+   "E:22+0.25",
+   0.35
+  ]
  ],
  "sfx": [
-  ["public/audio/sfx/paper/slide.wav", "0.1", 0.5, 0.237],
-  ["public/audio/sfx/impact/classic-stamp.wav", "W:1:approved", 0.7, 0.012],
-  ["public/audio/sfx/impact/cinematic-heavy.wav", "W:1:gas.", 0.85, 0.146],
-  ["public/audio/sfx/impact/classic-stamp.wav", "W:2:secret", 0.7, 0.012],
-  ["public/audio/sfx/paper/page-flip.wav", "W:2:Every", 0.6, 0.006],
-  ["public/audio/sfx/impact/distant-boom.wav", "W:2:strike", 0.8, 0.388],
-  ["public/audio/sfx/impact/punchy-short.wav", "W:4:color.", 0.55, 0.01],
-  ["public/audio/sfx/paper/page-flip.wav", "W:5:seven.", 0.6, 0.006],
-  ["public/audio/sfx/impact/classic-stamp.wav", "E:6-0.3", 0.65, 0.012],
-  ["public/audio/sfx/paper/slide.wav", "S:7", 0.5, 0.237],
-  ["public/audio/sfx/impact/classic-stamp.wav", "W:7:signed", 0.7, 0.012],
-  ["public/audio/sfx/impact/distant-boom.wav", "W:9:rivals.", 0.55, 0.388],
-  ["public/audio/sfx/paper/slide.wav", "S:10", 0.5, 0.237],
-  ["public/audio/sfx/impact/cinematic-heavy.wav", "W:14:Canada.", 0.8, 0.146],
-  ["public/audio/sfx/impact/punchy-short.wav", "W:15:Halifax.", 0.6, 0.01],
-  ["public/audio/sfx/paper/slide.wav", "S:16", 0.5, 0.237],
-  ["public/audio/sfx/impact/punchy-short.wav", "W:17:two.", 0.6, 0.01],
-  ["public/audio/sfx/impact/classic-stamp.wav", "W:19:CRIMSON.\"", 0.75, 0.012],
-  ["public/audio/sfx/riser/noise-2s.wav", "W:21:November", 0.45, 1.608],
-  ["public/audio/sfx/impact/cinematic-heavy.wav", "W:21:toxic", 0.85, 0.146],
-  ["public/audio/sfx/riser/downlifter-dark.wav", "E:21+0.2", 0.5, 0.055],
-  ["public/audio/sfx/impact/distant-boom.wav", "W:22:fifty", 0.75, 0.388]
- ]
+  [
+   "public/audio/sfx/paper/slide.wav",
+   "0.1",
+   0.5,
+   0.237
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:1:approved",
+   0.7,
+   0.012
+  ],
+  [
+   "public/audio/sfx/impact/cinematic-heavy.wav",
+   "W:1:gas.",
+   0.85,
+   0.146
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:2:secret",
+   0.7,
+   0.012
+  ],
+  [
+   "public/audio/sfx/paper/page-flip.wav",
+   "W:2:Every",
+   0.6,
+   0.006
+  ],
+  [
+   "public/audio/sfx/impact/distant-boom.wav",
+   "W:2:strike",
+   0.8,
+   0.388
+  ],
+  [
+   "public/audio/sfx/impact/punchy-short.wav",
+   "W:4:color.",
+   0.55,
+   0.01
+  ],
+  [
+   "public/audio/sfx/paper/page-flip.wav",
+   "W:5:seven.",
+   0.6,
+   0.006
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "E:6-0.3",
+   0.65,
+   0.012
+  ],
+  [
+   "public/audio/sfx/paper/slide.wav",
+   "S:7",
+   0.5,
+   0.237
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:7:signed",
+   0.7,
+   0.012
+  ],
+  [
+   "public/audio/sfx/impact/distant-boom.wav",
+   "W:9:rivals.",
+   0.55,
+   0.388
+  ],
+  [
+   "public/audio/sfx/paper/slide.wav",
+   "S:10",
+   0.5,
+   0.237
+  ],
+  [
+   "public/audio/sfx/impact/cinematic-heavy.wav",
+   "W:14:Canada.",
+   0.8,
+   0.146
+  ],
+  [
+   "public/audio/sfx/impact/punchy-short.wav",
+   "W:15:Halifax.",
+   0.6,
+   0.01
+  ],
+  [
+   "public/audio/sfx/paper/slide.wav",
+   "S:16",
+   0.5,
+   0.237
+  ],
+  [
+   "public/audio/sfx/impact/punchy-short.wav",
+   "W:17:two.",
+   0.6,
+   0.01
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:19:CRIMSON.\"",
+   0.75,
+   0.012
+  ],
+  [
+   "public/audio/sfx/riser/noise-2s.wav",
+   "W:21:November",
+   0.45,
+   1.608
+  ],
+  [
+   "public/audio/sfx/impact/cinematic-heavy.wav",
+   "W:21:toxic",
+   0.85,
+   0.146
+  ],
+  [
+   "public/audio/sfx/riser/downlifter-dark.wav",
+   "E:21+0.2",
+   0.5,
+   0.055
+  ],
+  [
+   "public/audio/sfx/impact/distant-boom.wav",
+   "W:22:fifty",
+   0.75,
+   0.388
+  ],
+  [
+   "public/audio/sfx/riser/tension-4s.wav",
+   "W:21:chemical",
+   0.55,
+   3.9
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-long.wav",
+   "W:21:chemical",
+   0.9,
+   0.002
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-short.wav",
+   "W:1:poison",
+   0.7,
+   0.002
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-punch.wav",
+   "W:22:ratify",
+   0.7,
+   0.002
+  ]
+ ],
+ "fxDuck": {
+  "threshold": 0.05,
+  "ratio": 2.5,
+  "attack": 20,
+  "release": 300
+ }
 }

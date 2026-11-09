@@ -8,7 +8,7 @@
 //   "music": [["public/my-doc/m1.wav", "0", 1.5, "S:14+2.5", 3], …]          file, start, fade-in, end, fade-out
 //   "sfx":   [["public/my-doc/sfx/whoosh.wav", "W:16:خیلی+0.5", 0.35, 0.35], …]  file, when the peak lands, volume, peak offset in file
 //   "beds":  [["public/my-doc/sfx/wind.wav", "S:9", "E:13", 0.3], …]           file, start, end, volume
-//   "duck": { threshold, ratio, attack, release } (music under the voice; default 0.05 / 2.5 / 40 / 500), "musicEq": "equalizer=…" (optional),
+//   "duck": { threshold, ratio, attack, release } (music under the voice; default 0.05 / 2.5 / 40 / 500), "fxDuck": same for the effects bus (default 0.03 / 6 / 15 / 350), "musicEq": "equalizer=…" (optional),
 //   "musicBase": 0.12, "musicLift": 0.15, "sfxGain": 0.4, "voGain": 1.0,
 //   "musicKeys": [[0, 0.3], [0.6, 0.2], ["end-2", 0.2], ["end-1", 0.45]] }   optional: music gain curve (replaces base+lift)
 // Times: a number, or a cue string from vo.json: "S:n" line start · "E:n" line end · "W:n:word" word onset
@@ -93,7 +93,8 @@ BEDS.forEach(([, st, en, vol], i) => {
 const fx = [...SFX.map((_, i) => `[s${i}]`), ...BEDS.map((_, i) => `[b${i}]`)];
 if (fx.length) {
   parts.push(`${fx.join("")}amix=inputs=${fx.length}:normalize=0:dropout_transition=0[fx]`);
-  parts.push(`[fx][sc2]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350:makeup=1[fxd]`);
+  const FD = { threshold: 0.03, ratio: 6, attack: 15, release: 350, ...(A.fxDuck ?? {}) }; // "fxDuck" in audio.json: lighter ducking keeps foley audible under the voice
+  parts.push(`[fx][sc2]sidechaincompress=threshold=${FD.threshold}:ratio=${FD.ratio}:attack=${FD.attack}:release=${FD.release}:makeup=1[fxd]`);
 } else parts.push(`anullsrc=r=48000:cl=stereo,atrim=0:${TOTAL}[fxd]`, `[sc2]anullsink`);
 const stems = process.argv.includes("--stems");
 const end = TOTAL.toFixed(3);
