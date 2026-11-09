@@ -3,11 +3,20 @@ import subprocess
 R = "/home/user/Pooyanfp/"; M = R + "public/audio/music/"; S = R + "public/audio/sfx/"
 DUR = 59.7
 # music: (file, timeline start, file offset, timeline end, gain dB, fade in, fade out)
+import sys
+HARD = "--soft" not in sys.argv
 MUSIC = [
- (M + "intro/beginning-4.mp3",                0.0, 0.0, 21.8, -18, 0.05, 0.7),  # hook → the trip: piano with a pulse, starts instantly
- (M + "lofi/happy-but-a-little-off.mp3",     21.2, 8.0, 44.5, -19, 0.5, 0.9),   # the steam «kettle», muddy roads, the mechanic: playful, a little off
- (M + "sad/small-towns-smaller-lives.mp3",   43.9, 6.0, 59.7, -17, 0.9, 2.2),   # the screenshot line → today → goodbye: warm, emotional
+ # hard version: drop from frame 0, dark trap for the tension, the big drop lands on the colour reveal (47.91)
+ (M + "hiphop/hard-mode.mp3",                 0.0, 9.588, 28.6, -17, 0.02, 0.5),   # hook → trip → kettle: drop from frame 0, 100 bpm
+ (M + "horror/tragedy-waiting-to-happen.mp3",28.2, 0.718, 44.6, -18, 0.3, 0.6),   # no roads / stuck / the mechanic: dark, heavy
+ (M + "synthwave/cyber-anxiety.mp3",         44.2, 21.78, 59.7, -16, 0.4, 2.2),   # build → DROP on 47.91 (colour) → CTA
+] if HARD else [
+ (M + "intro/beginning-4.mp3",                0.0, 0.0, 21.8, -18, 0.05, 0.7),
+ (M + "lofi/happy-but-a-little-off.mp3",     21.2, 8.0, 44.5, -19, 0.5, 0.9),
+ (M + "sad/small-towns-smaller-lives.mp3",   43.9, 6.0, 59.7, -17, 0.9, 2.2),
 ]
+if "--nomusic" in sys.argv: MUSIC = [(m[0],)+m[1:4]+(-90,)+m[5:] for m in MUSIC]
+OUT = "out/v12/mix_nomusic.wav" if "--nomusic" in sys.argv else ("out/v12/mix_hard.wav" if HARD else "out/v12/mix.wav")
 SFX = [
  (S + "impact/punchy-short.wav", 0.0, -12), (S + "whoosh/fast-bright.wav", 0.55, -16), (S + "whoosh/fast-bright.wav", 1.7, -16),
  (S + "impact/punchy-short.wav", 2.71, -12), (S + "whoosh/soft-medium.wav", 4.0, -18), (S + "impact/subdrop-short.wav", 5.32, -12),
@@ -34,5 +43,5 @@ fl.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0:duration=longest,ap
 fl.append("[mb][key]sidechaincompress=threshold=0.02:ratio=6:attack=25:release=450:makeup=1[md]")
 fl.append(f"{''.join(sf)}amix=inputs={len(sf)}:normalize=0:duration=longest,apad=whole_dur={DUR}[fx]")
 fl.append(f"[vo][md][fx]amix=inputs=3:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.89,loudnorm=I=-14:TP=-1.0:LRA=11[out]")
-cmd = ["ffmpeg", "-loglevel", "error", "-y"] + inp + ["-filter_complex", ";".join(fl), "-map", "[out]", "-ar", "48000", "-c:a", "pcm_s16le", R + "out/v12/mix.wav"]
+cmd = ["ffmpeg", "-loglevel", "error", "-y"] + inp + ["-filter_complex", ";".join(fl), "-map", "[out]", "-ar", "48000", "-c:a", "pcm_s16le", R + OUT]
 r = subprocess.run(cmd, capture_output=True, text=True); print(r.stderr[-600:] or "mix ok")
