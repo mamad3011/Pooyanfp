@@ -33,3 +33,4 @@ Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Jo
 5. Package every time: title (#Shorts), description with the full-video link, 6 tags, Category Education, AI use No, playlist of the series, not for kids, unpinned comment pointing to the main video (pinning/related video are locked on a new channel), Instagram caption + cover.
 6. Publish 22:30 Tehran (19:00 UTC). Channel page: the newest main video as Channel trailer + Featured video.
 7. Main video thumbnail must NOT reuse the Short's cover (Goldsboro lesson: CTR 0.8%).
+8. Two Shorts from one video must be two DIFFERENT pieces: no shared opening, no shared lines or shots (Goldsboro lesson: A and B both opened on "This is a hydrogen bomb").
