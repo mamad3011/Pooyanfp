@@ -388,20 +388,24 @@ add(S(4) - 0.1, S(5) - 0.2, (T) => (
 
 // 5 · OPEN LOOP 1: page seven, blurred
 add(S(5) - 0.2, S(6) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    <Clips T={T} cuts={[["rt_ottawa", S(5) - 0.2], ["rt_parliament", w(5, "What") - 0.1]]} end={S(6)} dim={0.62} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(8,12,22,0.92) 0%, rgba(8,12,22,0.75) 45%, rgba(8,12,22,0.2) 100%)" }} />
     <Img src={staticFile(`v09/img/${RED_PAGE}.jpg`)} style={{ position: "absolute", left: 1060, top: 90, height: 900, filter: `blur(${lerp(14, 6, ramp(T, w(5, "page"), 1.2))}px) sepia(0.3) brightness(0.8)`, transform: "rotate(2deg)", opacity: ramp(T, S(5), 0.6) }} />
     <Big T={T} at={w(5, "What")} until={w(5, "Their")} size={74} x={140} w={880} y={360} align="left">What if Canada refused to fight?</Big>
     <Big T={T} at={w(5, "page")} size={120} x={140} w={880} y={330} align="left" color={C.red}>Page 7</Big>
     <Lbl T={T} at={w(5, "Hold")} x={140} w={880} y={520} align="left" color={C.cream}>Hold on to that</Lbl>
-  </Navy>
+    <Tag T={T} at={S(5)} until={S(6) - 0.4} top={70}>Ottawa, 1939 · Universal Newsreel</Tag>
+  </>
 ), 0.3);
 
 // 6 · THE COLOURS
 add(S(6) - 0.2, S(7) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    <Clips T={T} cuts={[["d_tophats", S(6) - 0.2], ["ar_steam", w(6, "Japan") - 0.1], ["rt_guards", w(6, "British") - 0.1], ["dc_capitol", w(6, "States") - 0.1], ["rt_parliament", w(6, "Crimson") - 0.1]]} end={S(7)} dim={0.72} />
     <Lbl T={T} at={S(6)} y={180} color={C.cream2}>U.S. color-coded war plans · 1920s–1930s</Lbl>
     <Colors T={T} at={[w(6, "Japan"), w(6, "British"), w(6, "States"), w(6, "Crimson")]} />
-  </Navy>
+  </>
 ), 0.3);
 
 // 7 · APPROVED, MAY 10, 1930 (the real letters)
@@ -416,8 +420,8 @@ add(S(7) - 0.2, S(8) - 0.2, (T) => (
 // 8–9 · WHY? THE RIVALRY
 add(S(8) - 0.2, S(9) - 0.1, (T) => (
   <>
-    <Clip id="d_admirals" T={T} a={S(8) - 0.2} b={S(9)} dim={0.35} />
-    <Big T={T} at={w(8, "Why")} size={84} y={420}>Why plan a war against your <span style={{ color: C.red }}>closest ally</span>?</Big>
+    <Clip id="d_admirals" T={T} a={S(8) - 0.2} b={S(9)} dim={0.6} />
+    <Big T={T} at={w(8, "Why")} size={84} y={420}>Why plan a war against<br />your <span style={{ color: C.red }}>closest ally</span>?</Big>
   </>
 ), 0.3);
 add(S(9) - 0.1, S(10) - 0.2, (T) => (
@@ -523,7 +527,7 @@ add(S(21) - 0.2, S(22) - 0.2, (T) => (
 ), 0.3);
 add(S(22) - 0.2, S(23) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["cws_masks", S(22) - 0.2], ["cws_billow", w(22, "America")], ["cws_squad", w(22, "ratify")]]} end={S(23)} dim={0.35} />
+    <Clips T={T} cuts={[["cws_billow", S(22) - 0.2], ["cws_soldier", w(22, "America")], ["cws_squad", w(22, "ratify")]]} end={S(23)} dim={0.25} />
     <Big T={T} at={w(22, "signed")} until={w(22, "ratify") - 0.2} size={84} y={400}>1925 · <span style={{ color: C.cream2 }}>Geneva Protocol signed</span></Big>
     <Big T={T} at={w(22, "ratify")} size={84} y={400}>1975 · <span style={{ color: C.red }}>ratified</span></Big>
     <Footnote T={T} at={w(22, "signed")} until={S(23) - 0.3} n="²">Geneva Protocol, June 17, 1925 · U.S. ratification Jan. 22, 1975 (Ford statement)</Footnote>
