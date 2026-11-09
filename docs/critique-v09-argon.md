@@ -1,0 +1,25 @@
+# War Plan Red (V09) — external critique ("Argon", 2026-11-09), saved at the owner's request
+Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Johnny Harris / Vox / Fern / MagnatesMedia level).
+
+## What the critic praised (keep)
+- Hook (first 20 s): 9.5/10 — two shocks in 5 s (invade ally + poison gas).
+- Source tags in the corner (NARA · JOINT BOARD 325, PAGE n, red dot) = credibility.
+- Palette: dark navy/charcoal maps, bone-white type, crimson highlights; serif titles + sans for tech info.
+- Narration pace, pauses ("And equals are rivals"), no "hi guys" intro.
+
+## Critique → actions
+1. Page-7 open loop must pay off (it does in part 2, line 1–7 of half2) — make page 7 look SPECIAL: 3D camera over the paper, depth of field, focus on the neutrality line.
+2. Act-2 structure: payoff page 7 → twist Defence Scheme No. 1 (Brown, 1921) → 1974 declassification + closing line. (Already the half2 script; stick to facts.md, don't add unsourced claims.)
+3. Static stretches: colour cards (0:54–1:04, Crimson card late), typed documents held 12–14 s (1:36–1:48, 2:44–2:58). Rule: no shot static > ~5–6 s; a pattern interrupt every 15–20 s.
+   Doc tools: 3D tilt/perspective, pop-out of the highlighted line toward camera with shadow, hand-drawn red circles/underlines, blurred related footage behind the paper, split-screen doc | footage.
+4. Maps: subtle paper/military grid texture, glow on red cities, 3D tilt & pan, aggressive red arrows.
+5. Sound design (biggest upgrade): audible foley — marker squeak on every highlight, stamp hits, typewriter clacks on dates/cards, paper slides, soft whooshes on map moves, low riser into "But the change…" and sub-drop/boom on "chemical warfare"; dynamic dark-ambient score that shifts at peaks.
+6. End of part 1 ("…fifty years."): 1.5 s full silence, then act 2 starts with a new music theme (pulse/ticking, faster).
+7. Strategy: total 8–12 min (mid-rolls need 8:00+); bridge to next video at the end (session time).
+8. Packaging angles: Title "The Declassified Plan to Invade Canada" / "America's Secret 1930 Plan…"; thumbnail = dark US–Canada map with red arrows + typed page with "CHEMICAL WARFARE" highlighted + SECRET stamp; or gas-mask soldiers + 3 words ("PAGE 7: INVADE").
+
+## Our corrections to the critique (accuracy rules win)
+- Brown's targets per our sources: Seattle, Spokane, Portland, Fargo, Great Falls → Minneapolis, Albany, Maine (not Detroit).
+- Don't claim "permanent annexation" or 1974 press reaction unless facts.md has a source.
+- Retention target: 70% is unrealistic for 8+ min; aim 45–55% AVD%.
+- Titles must stay true: the 1934 amendment authorized chemical warfare in the war plan; avoid "gas Canada" wording that overstates it.
