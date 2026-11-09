@@ -1,4 +1,5 @@
-# War Plan Red (V09) — external critique ("Argon", 2026-11-09), saved at the owner's request
+# Quality standard 10/10 — LOCKED by the channel owner (2026-11-09) for every video from now on
+Source: external critique ("Argon") of War Plan Red part 1. Applies to V09 and all future videos and Shorts.
 Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Johnny Harris / Vox / Fern / MagnatesMedia level).
 
 ## What the critic praised (keep)
