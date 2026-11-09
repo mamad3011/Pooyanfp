@@ -98,8 +98,25 @@ const PageNo: React.FC<{ T: number; at: number; until: number; n: string }> = ({
 // ---------- the declassified pages ----------
 // rect = [x0, y0, x1, y1] as fractions of the scan (1275 × 1650); measured on the NARA scans (out/v09/g*.jpg grids)
 type Rect = [number, number, number, number];
-type HL = { r: Rect; at: number; dur?: number };
+type HL = { r: Rect; at: number; dur?: number; nopop?: boolean };
 const PH = 1000, PW = (PH * 1275) / 1650;
+/** the highlighted line, cut out of the real scan and lifted toward the camera (quality-10 "3D pop-out") */
+const PopLine: React.FC<{ id: string; r: Rect; k: number; T: number; at: number }> = ({ id, r, k, T, at }) => {
+  const [x0, y0, x1, y1] = r;
+  const padX = 0.012, padY = 0.006;
+  const X0 = Math.max(0, x0 - padX), X1 = Math.min(1, x1 + padX), Y0 = Math.max(0, y0 - padY), Y1 = Math.min(1, y1 + padY);
+  const CW = 1620, kk = CW / ((X1 - X0) * PW), CH = (Y1 - Y0) * PH * kk;
+  const ink = ramp(T, at + 0.1, 0.8, easeIO);
+  return (
+    <>
+      <AbsoluteFill style={{ background: `rgba(6,5,4,${0.55 * k})` }} />
+      <div style={{ position: "absolute", left: 960 - CW / 2, top: 540 - CH / 2, width: CW, height: CH, overflow: "hidden", opacity: k, transform: `perspective(1800px) translateZ(${lerp(-160, 0, k)}px) rotateX(${lerp(14, 2, k)}deg) rotateZ(-0.6deg)`, boxShadow: "0 50px 110px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.08)", background: C.paper }}>
+        <Img src={staticFile(`v09/img/${id}.jpg`)} style={{ position: "absolute", left: -X0 * PW * kk, top: -Y0 * PH * kk, width: PW * kk, height: PH * kk, filter: "sepia(0.2) contrast(1.12) brightness(1.0)" }} />
+        <div style={{ position: "absolute", left: (x0 - X0) * PW * kk, top: (y0 - Y0) * PH * kk, width: (x1 - x0) * PW * kk * ink, height: (y1 - y0) * PH * kk, background: "rgba(200,42,32,0.22)", mixBlendMode: "multiply", borderBottom: `4px solid ${C.redInk}` }} />
+      </div>
+    </>
+  );
+};
 /** a real page of the plan on the desk; the camera moves from rect `from` to rect `to`; red ink grows on the highlighted lines */
 const Doc: React.FC<{ id: string; T: number; a: number; b: number; from?: Rect; to?: Rect; hl?: HL[]; stamp?: { at: number; text: string; x: number; y: number } ; o?: number }> = ({
   id, T, a, b, from = [0, 0, 1, 1], to, hl = [], stamp, o = 1,
@@ -113,8 +130,16 @@ const Doc: React.FC<{ id: string; T: number; a: number; b: number; from?: Rect; 
   const A = cam(from), B = cam(to ?? from);
   const s = lerp(A.s, B.s, t), cx = lerp(A.cx, B.cx, t), cy = lerp(A.cy, B.cy, t);
   const ent = ease(clamp01((T - a) / 0.8));
+  // quality-10: the page never sits flat; a slow 3D camera drift (tilt eases out over the shot, side alternates per page)
+  const side = (id.charCodeAt(id.length - 1) % 2) ? 1 : -1;
+  const rx = lerp(9, 2.5, t), ry = side * lerp(7, 1.5, t), rz = side * lerp(-1.2, 0.3, t);
+  // pop-out: a highlighted line (≥ 30% of the page wide) lifts off the paper toward the camera for ~2 s
+  const pops = hl.map((h, i) => ({ h, i, end: Math.min(h.at + 2.6, ...hl.slice(i + 1).map((x) => x.at + 0.2), b - 0.2) })).filter(({ h }) => h.r[2] - h.r[0] >= 0.3 && !h.nopop);
+  const live = pops.find(({ h, end }) => T >= h.at + 0.45 && T < end);
+  const pk = live ? inOut(T, live.h.at + 0.45, live.end, 0.35, 0.3) : 0;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, #1a1712 0%, #0b0a08 75%)`, opacity: o }}>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, #1a1712 0%, #0b0a08 75%)`, opacity: o, perspective: 2600 }}>
+      <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${1 + 0.06 * (1 - t)})` }}>
       <div style={{ position: "absolute", left: 960, top: 540, width: PW, height: PH, transformOrigin: "0 0", transform: `scale(${s}) translate(${-cx}px, ${-cy + (1 - ent) * 12}px)`, boxShadow: "0 40px 120px rgba(0,0,0,0.75)" }}>
         <Img src={staticFile(`v09/img/${id}.jpg`)} style={{ width: PW, height: PH, filter: "sepia(0.18) contrast(1.06) brightness(0.96)" }} />
         {hl.map((h, i) => {
@@ -129,7 +154,9 @@ const Doc: React.FC<{ id: string; T: number; a: number; b: number; from?: Rect; 
           <div style={{ position: "absolute", left: stamp.x * PW, top: stamp.y * PH, transform: `translate(-50%,-50%) rotate(-9deg) scale(${lerp(1.7, 1, ramp(T, stamp.at, 0.22))})`, opacity: ramp(T, stamp.at, 0.15), fontFamily: COND, fontWeight: 600, fontSize: 44, letterSpacing: "0.1em", color: "rgba(176,30,24,0.88)", border: "4px solid rgba(176,30,24,0.88)", padding: "0 14px", whiteSpace: "nowrap" }}>{stamp.text}</div>
         ) : null}
       </div>
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+      {live && pk > 0 ? <PopLine id={id} r={live.h.r} k={pk} T={T} at={live.h.at + 0.45} /> : null}
       <Tag T={T} at={a + 0.4} until={b} left>NARA · Joint Board 325, Serial 435 · declassified Feb. 4, 1974</Tag>
     </AbsoluteFill>
   );
