@@ -102,14 +102,22 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 262.62, id: "w1color", oy: 0.8, z: [1.25, 1.4] },
     ],
   },
-  // 3 · two bombs → never fully found → 180 feet down → the easement, still there (≈ 54 s)
+  // 3 · v2 (2026-11-10, after the Short-B data: open on motion + a self-contained line, ~43 s, the ending loops into the opening)
+  // "More than sixty years later… still down there" → two bombs, one in a tree, the other never fully found → the secondary,
+  // 180 feet down, cannot explode → $1,000 easement → "a ring of trees in the middle" ⟲
   c: {
-    segs: [[130.8, 143.4], [390.9, 432.1]],
-    kicker: "B-52 crash · North Carolina · 1961",
-    accent: ["two", "hydrogen", "bombs.", "tree.", "never", "found.", "still", "today.", "eighty", "feet", "down.", "cannot", "thousand", "dollars", "permission.", "ring", "trees", "there."],
-    end: 0.7,
+    segs: [[426.62, 432.0], [130.82, 140.95], [397.98, 410.2], [410.7, 426.25]],
+    kicker: "Goldsboro, North Carolina · 1961",
+    accent: ["sixty", "American", "hydrogen", "still", "there.", "two", "bombs.", "tree.", "never", "found.", "secondary,", "180", "feet", "cannot", "thousand", "dollars", "permission.", "ring", "trees"],
+    end: 0.4,
     shots: [
-      { t: 130.8, id: "b52_overhead", from: 2, ox: 0.48 },
+      { t: 426.62, id: "farm_aerial", from: 0.5, ox: 0.55 },
+      { t: 427.6, id: "easement", ox: 0.5, z: [1.0, 1.08] },
+      { t: 428.6, id: "farm_aerial", from: 2.5, ox: 0.45 },
+      { t: 429.1, id: "w1color", oy: 0.35, z: [1.0, 1.1] },
+      { t: 430.3, id: "pit", ox: 0.5, z: [1.0, 1.1] },
+      { t: 431.0, id: "easement", ox: 0.5, oy: 0.6, z: [1.25, 1.4] },
+      { t: 130.82, id: "b52_overhead", from: 2, ox: 0.48 },
       { t: 131.72, id: "b52_takeoff_sac", from: 10, ox: 0.55 },
       { t: 132.68, id: "w1color", oy: 0.3, z: [1.0, 1.1] },
       { t: 133.3, id: "w1", oy: 0.55, z: [1.05, 1.15] },
@@ -119,11 +127,6 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 137.45, id: "w1color", oy: 0.15, z: [1.1, 1.2] },
       { t: 138.82, id: "farm_aerial", ox: 0.45 },
       { t: 139.78, id: "farm_tractor", ox: 0.55 },
-      { t: 140.45, id: "farm_combine", ox: 0.5 },
-      { t: 141.25, id: "easement", ox: 0.5, z: [1.0, 1.06] },
-      { t: 142.1, id: "easement", oy: 0.7, z: [1.3, 1.4] },
-      { t: 390.9, id: "pit", ox: 0.5, z: [1.0, 1.08] },
-      { t: 392.45, id: "cleanup", ox: 0.35, fill: ["pit", "cleanup"] },
       { t: 397.98, id: "pit", ox: 0.55, z: [1.0, 1.1] },
       { t: 399.45, id: "cleanup", ox: 0.4, z: [1.0, 1.1] },
       { t: 401.45, id: "pit", ox: 0.38, z: [1.2, 1.3] },
@@ -131,14 +134,12 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 404.8, id: "farm_combine", ox: 0.5 },
       { t: 405.9, id: "traj2", ox: 0.6, oy: 0.65, z: [1.0, 1.12] },
       { t: 407.95, id: "w1color", oy: 0.5, z: [1.0, 1.1] },
-      { t: 410.65, id: "sd4", oy: 0.2, fill: ["sd1", "sd3", "sd6"] },
+      { t: 410.7, id: "sd4", oy: 0.2, fill: ["sd1", "sd3", "sd6"] },
       { t: 417.25, id: "easement", ox: 0.5, fill: ["farm_aerial", "easement"] },
       { t: 422.1, id: "easement", ox: 0.5, z: [1.0, 1.08] },
       { t: 423.45, id: "farm_aerial", from: 2, ox: 0.6 },
       { t: 424.55, id: "easement", ox: 0.5, oy: 0.55, z: [1.25, 1.35] },
       { t: 425.6, id: "easement", ox: 0.5, oy: 0.6, z: [1.0, 1.06] },
-      { t: 426.65, id: "farm_aerial", from: 3, fill: ["easement", "farm_tractor", "w1"] },
-      { t: 431.35, id: "w1color", oy: 0.45, z: [1.1, 1.2] },
     ],
   },
 };
@@ -229,12 +230,20 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
   const f = useCurrentFrame();
   const T = f / FPS;
   const tl = timeline(cfg);
-  const shots = expand(cfg).map((s) => ({ s, a: tl.toShort(s.t) }));
+  // segments can run out of film order (v2 cold opens): keep shots inside a segment, ordered on the Short clock
+  const shots = expand(cfg).filter((s) => cfg.segs.some(([a, bb]) => s.t >= a - 1e-6 && s.t < bb)).map((s) => ({ s, a: tl.toShort(s.t) })).sort((x, y) => x.a - y.a);
   let i = shots.length - 1;
   while (i > 0 && T < shots[i].a) i--;
   const b = i + 1 < shots.length ? shots[i + 1].a : tl.len + 1;
   // words inside the cut, on the short's clock; chunks of ≤ 3, broken after punctuation
   const words = WORDS.filter((w) => cfg.segs.some(([a, bb]) => w.s >= a && w.s < bb)).map((w) => ({ w: w.w, s: tl.toShort(w.s), e: tl.toShort(Math.min(w.e, cfg.segs.find(([a, bb]) => w.s >= a && w.s < bb)![1])) }));
+  // spoken numbers that split badly across caption chunks ("…hundred | and eighty feet") are shown as digits
+  for (let i = 0; i + 2 < words.length; i++) {
+    if (words[i].w === "hundred" && words[i + 1].w === "and" && words[i + 2].w === "eighty") {
+      if (i > 0 && words[i - 1].w === "a") { words[i - 1] = { ...words[i - 1], w: "180", e: words[i + 2].e }; words.splice(i, 3); }
+      else { words[i] = { ...words[i], w: "180", e: words[i + 2].e }; words.splice(i + 1, 2); }
+    }
+  }
   const chunks: (typeof words)[] = [];
   let cur: typeof words = [];
   for (const w of words) {
