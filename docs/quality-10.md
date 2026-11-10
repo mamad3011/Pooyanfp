@@ -34,3 +34,6 @@ Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Jo
 6. Publish 22:30 Tehran (19:00 UTC). Channel page: the newest main video as Channel trailer + Featured video.
 7. Main video thumbnail must NOT reuse the Short's cover (Goldsboro lesson: CTR 0.8%).
 8. Two Shorts from one video must be two DIFFERENT pieces: no shared opening, no shared lines or shots (Goldsboro lesson: A and B both opened on "This is a hydrogen bomb").
+9. Data lesson (Goldsboro Short B, Nov 10): 1,275 views then flat after ~4 h; stayed-to-watch 61.3% (swiped 38.7%), avg view 0:37 of 0:56 (~66%), 0 subs.
+   → The first second decides: open on MOTION + the strongest self-contained line (no static cover frame at the start, no line that needs context like "The second bomb…"). Cover only as the last frame.
+   → Target: stayed-to-watch ≥ 70%, avg % viewed ≥ 80%. Prefer 30–45 s with an ending that loops into the opening.
