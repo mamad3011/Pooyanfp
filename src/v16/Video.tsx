@@ -22,7 +22,7 @@ Promise.all(
 // ── palette: Zagros earth, one accent (kilim madder red) ──
 const INK = "#120e0a", SAND = "#efe3cc", OCHRE = "#d9a54e", RED = "#c23b2c", DUST = "rgba(239,227,204,0.62)";
 const W = 1080, H = 1920, FPS = 30;
-const GRAIN = true; // film grain is added in the final ffmpeg pass (much faster than an SVG turbulence per frame)
+const GRAIN = true; // SVG film grain on every frame
 
 const VO = narration(voRaw as never);
 const w = (line: number, word: string, occ = 1, edge: "s" | "e" = "s") => wordAt(VO, line, word, occ, edge);
@@ -366,7 +366,7 @@ const Strata: React.FC<{ a: number; b: number }> = ({ a, b }) => {
           const deep = i === layers.length - 1;
           return (
             <div key={i} style={{ position: "absolute", left: 0, top, width: W, height: l.h, background: `repeating-linear-gradient(${i % 2 ? 12 : -8}deg, ${l.c} 0 18px, rgba(0,0,0,0.12) 18px 22px), ${l.c}`, borderTop: "3px solid rgba(0,0,0,0.35)" }}>
-              {l.label && <div style={{ position: "absolute", right: 60, top: deep ? 470 : 40, direction: "rtl", font: `40px "${BLACK}"`, color: deep ? OCHRE : DUST }}>{l.label}</div>}
+              {l.label && <div style={{ position: "absolute", right: 60, top: deep ? 580 : 40, direction: "rtl", font: `40px "${BLACK}"`, color: deep ? OCHRE : DUST }}>{l.label}</div>}
               {deep && (
                 <svg width={W} height={l.h} style={{ position: "absolute", inset: 0 }}>
                   <ellipse cx={540} cy={300} rx={380} ry={120} fill={OCHRE} opacity={0.18 + 0.3 * glow} filter="blur(30px)" />
@@ -585,10 +585,28 @@ export const V16Video: React.FC<{ times?: number[] }> = ({ times }) => {
   return <Frame t={times ? times[f] ?? 0 : f / fps} />;
 };
 
+
+/** reel cover (1080×1920; the 4:5 middle is what the grid shows) */
+export const V16Cover: React.FC = () => (
+  <FootageTime.Provider value={2.0}>
+    <AbsoluteFill style={{ background: INK }}>
+      <Photo p={P.arches} a={0} b={10} focus={[0.5, 0.5]} z={[1.08, 1.08]} grade="contrast(1.12) saturate(1.05) sepia(0.15) brightness(0.95)" />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,7,5,0.2) 0%, rgba(10,7,5,0.1) 30%, rgba(10,7,5,0.55) 62%, rgba(10,7,5,0.9) 100%)" }} />
+      <div style={{ position: "absolute", left: 0, width: W, top: 1010, textAlign: "center", direction: "rtl", font: `700 196px/1.2 "${NASKH}"`, color: SAND, textShadow: "0 10px 50px rgba(0,0,0,0.8)" }}>شهرِ خالی</div>
+      <div style={{ position: "absolute", left: W / 2, top: 1330, transform: "translateX(-50%) rotate(-4deg)", direction: "rtl", whiteSpace: "nowrap", font: `92px "${BLACK}"`, color: RED, border: `8px double ${RED}`, padding: "4px 34px 12px", borderRadius: 12, background: "rgba(10,7,5,0.55)" }}>جمعیت: ۰</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 300, textAlign: "center", direction: "rtl", font: `46px "${BLACK}"`, color: INK }}>
+        <span style={{ background: OCHRE, padding: "6px 26px 12px", borderRadius: 12 }}>دهدشت · بلادشاپور</span>
+      </div>
+      <Vignette strength={0.45} />
+    </AbsoluteFill>
+  </FootageTime.Provider>
+);
+
 export const V16_LOOK = [0.5, 2.6, 4.6, 6.4, 8.2, 10.5, 12.4, 14.7, 16.6, 19.9, 21.2, 24.8, 27.0, 29.8, 34.4, 37.9, 40.0, 43.6, 47.6, 49.3, 51.6, 55.0, 57.9, 61.5, 66.4, 69.9];
 export const V16Comps: React.FC = () => (
   <>
     <Composition id="V16-Silent" component={V16Video} durationInFrames={Math.round(V16_END * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="V16-Cover" component={V16Cover} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="V16-Look" component={V16Video} durationInFrames={V16_LOOK.length} fps={FPS} width={W} height={H} defaultProps={{ times: V16_LOOK }} />
   </>
 );
