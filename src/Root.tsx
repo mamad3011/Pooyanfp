@@ -32,6 +32,7 @@ import { V13Edit, V13Look, V13_FPS, V13_FRAMES, V13_LOOK } from "./v13/Edit";
 import { V15Video, V15Look, V15_FPS, V15_FRAMES, V15_LOOK } from "./v15/Video";
 import { StoryD1, StoryD2, StoryD3, StoryD4, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D_FPS } from "./stories/Daily";
 import { V15Cover, V15CoverB } from "./v15/Cover";
+import { V16Comps } from "./v16/Video";
 import { V15Footage, V15FootageLook, V15F_FPS, V15F_FRAMES, V15F_LOOK } from "./v15/Footage";
 import { StoryS1, StoryS2, StoryS3, StoryS4, StoryS5, S1_DUR, S2_DUR, S3_DUR, S4_DUR, S5_DUR, ST_FPS } from "./v15/Stories";
 import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
@@ -80,6 +81,7 @@ export const RemotionRoot: React.FC = () => {
       {/* v2 · Art Motion: 36 moving-painting styles (Art-<Style>) + 9 explainer grammars (Explainer-<Style>) + Art-Story / Art-Poem / Art-Journey.
           Card: styles/art-motion.md. Your video: cp src/art-starter/StoryVideo.tsx src/v01/Video.tsx → import { V01 } from "./v01/Video"; <V01 /> */}
       <ArtMotionCompositions />
+      <V16Comps />
       <FootageReelComps />
       {/* publishing stills (PUBLISH.md): YouTube thumbnail, reel/Short cover, Instagram carousel (frame i = slide i). Pass your text with --props */}
       <Composition id="Publish-Thumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={THUMB_SAMPLE} />

@@ -21,3 +21,5 @@ videos/_search/
 # footage downloads and caches (rebuilt by tools/footage.mjs get; sources in videos/NN/footage/CREDITS.md)
 videos/*/footage/cache/
 public/v15/footage/
+# V16 narration is rebuilt by: python3 tools/vo-from-take.py uploads/v16/vo-aran.mp3 src/v16/words.json public/v16/vo.wav src/v16/vo.json (flags in videos/16/direction.md)
+public/v16/vo.wav
