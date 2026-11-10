@@ -29,7 +29,9 @@ SFX = [
  (S+"impact/punch-medium-002.wav",46.82,-9),(S+"impact/punch-medium-003.wav",47.26,-8),(S+"foley-v09/marker.wav",47.45,-10),
  (S+"mechanical/clock-tick-tock.wav",48.1,-19),(S+"notification/notify-ding.wav",49.56,-13),(S+"whoosh/fast-bright.wav",51.45,-15),
 ]
-OUT = R + ("out/v15/mix_nomusic.wav" if "--nomusic" in sys.argv else "out/v15/mix.wav")
+if "--footage" in sys.argv:  # footage cut: no calendar page-flips (scrapyard + odometer there), extra whooshes on the new cuts
+    SFX = [x for x in SFX if x[0] != S+"paper/page-flip.wav"] + [(S+"whoosh/fast-bright.wav",0.92,-16),(S+"transition/whoosh-hit-1.wav",1.58,-15),(S+"whoosh/fast-bright.wav",10.55,-16),(S+"whoosh/fast-bright.wav",16.35,-16),(S+"whoosh/fast-bright.wav",41.25,-16),(S+"whoosh/fast-bright.wav",47.95,-16),(S+"impact/soft-thump.wav",37.6,-12)]
+OUT = R + ("out/v15/mix_footage.wav" if "--footage" in sys.argv else "out/v15/mix_nomusic.wav" if "--nomusic" in sys.argv else "out/v15/mix.wav")
 inp = ["-i", R + "public/v15/vo.wav"]; fl = []; n = 1; mus = []; sf = []
 for f, t, off, end, g, fi, fo in MUSIC:
     d = end - t; inp += ["-i", f]

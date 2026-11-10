@@ -1,0 +1,326 @@
+{
+ "video": "15",
+ "orient": "vertical",
+ "note": "For each shot write need (what must literally be on screen for this sentence), 2-4 English queries (concrete first, then broader), kind (video|image), look (modern = today's colour HD footage, archive = old film and historical pictures, any), min (shortest side in px, optional) and avoid. Then: footage find <NN>.",
+ "shots": [
+  {
+   "id": "s01",
+   "line": 1,
+   "text": "لاستیکت هم مثلِ شیر… تاریخِ انقضا داره.",
+   "t0": 0.007,
+   "t1": 3.292,
+   "dur": 3.28,
+   "clips": 2,
+   "kind": "video",
+   "look": "modern",
+   "need": "milk carton/bottle then a car tyre rolling close-up",
+   "queries": [
+    "pouring milk glass close up",
+    "milk bottle",
+    "car tire rolling close up",
+    "car wheel spinning"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s02",
+   "line": 2,
+   "text": "فقط کسی بهت نگفته کجاش نوشته… آخرِ ویدیو امتحانت می‌کنم.",
+   "t0": 3.487,
+   "t1": 7.414,
+   "dur": 3.93,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "a person looking closely at a car tyre sidewall, searching",
+   "queries": [
+    "mechanic inspecting car tire",
+    "man checking car tire",
+    "car tire close up"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s03",
+   "line": 3,
+   "text": "عموم لاستیک رو با لگد چک می‌کنه.",
+   "t0": 7.496,
+   "t1": 9.582,
+   "dur": 2.09,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "someone kicking or tapping a car tyre with the foot",
+   "queries": [
+    "man kicks car tire",
+    "foot kicking tire",
+    "checking car tire"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s04",
+   "line": 4,
+   "text": "یه لگد می‌زنه، می‌گه: «سالمه.»",
+   "t0": 9.76,
+   "t1": 11.972,
+   "dur": 2.21,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "man next to his car, satisfied, thumbs up",
+   "queries": [
+    "man thumbs up car",
+    "man standing next to car smiling",
+    "mechanic thumbs up"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s05",
+   "line": 5,
+   "text": "لاستیکش… از نوه‌ش بزرگ‌تره.",
+   "t0": 12.406,
+   "t1": 14.563,
+   "dur": 2.16,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "an old grandfather with a small grandchild",
+   "queries": [
+    "grandfather with grandson",
+    "old man with child",
+    "grandparent playing with grandchild"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s06",
+   "line": 6,
+   "text": "لاستیک با سال پیر می‌شه، نه با کیلومتر…",
+   "t0": 14.715,
+   "t1": 17.313,
+   "dur": 2.6,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "car parked unused for a long time / calendar pages / odometer",
+   "queries": [
+    "parked car time lapse",
+    "car dashboard odometer",
+    "calendar pages flipping"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s07",
+   "line": 7,
+   "text": "مثلِ پاک‌کنِ کهنه، سفت و ترک‌خورده.",
+   "t0": 17.457,
+   "t1": 20.096,
+   "dur": 2.64,
+   "clips": 1,
+   "kind": "video",
+   "look": "any",
+   "need": "old cracked rubber tyre close-up",
+   "queries": [
+    "cracked old tire",
+    "worn tire close up",
+    "old tyre"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s08",
+   "line": 8,
+   "text": "رو دیواره‌ش دنبالِ «دی، اُ، تی» بگرد.",
+   "t0": 20.25,
+   "t1": 22.51,
+   "dur": 2.26,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "close-up of tyre sidewall lettering",
+   "queries": [
+    "tire sidewall close up",
+    "tire sidewall text",
+    "new tires close up"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s09",
+   "line": 9,
+   "text": "چهار تا عددِ آخرش: دو تای اول هفته، دو تای آخر سال.",
+   "t0": 22.72,
+   "t1": 26.54,
+   "dur": 3.82,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "tyre sidewall numbers close-up",
+   "queries": [
+    "tire sidewall close up",
+    "tire numbers"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s10",
+   "line": 10,
+   "text": "دو، سه، دو، یک… یعنی سالِ ۲۰۲۱.",
+   "t0": 26.88,
+   "t1": 29.792,
+   "dur": 2.91,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "calendar / year",
+   "queries": [
+    "calendar pages",
+    "calendar"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s11",
+   "line": 11,
+   "text": "مرسدس و فورد می‌گن: شیش سال.",
+   "t0": 30.478,
+   "t1": 32.347,
+   "dur": 1.87,
+   "clips": 1,
+   "kind": "video",
+   "look": "any",
+   "need": "car factory assembly line",
+   "queries": [
+    "car factory assembly line robots",
+    "car assembly line",
+    "automobile factory"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s12",
+   "line": 12,
+   "text": "میشلن می‌گه: ده سال، دیگه تمومه.",
+   "t0": 32.574,
+   "t1": 35.04,
+   "dur": 2.47,
+   "clips": 1,
+   "kind": "video",
+   "look": "any",
+   "need": "tyre factory / tyres being made",
+   "queries": [
+    "tire factory production",
+    "tire manufacturing",
+    "rubber tire factory"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s13",
+   "line": 13,
+   "text": "لاستیکِ نو هم… شاید دو سال تو انبار خاک خورده باشه.",
+   "t0": 35.257,
+   "t1": 38.6,
+   "dur": 3.34,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "warehouse full of stacked tyres",
+   "queries": [
+    "tire warehouse stacks",
+    "stack of tires",
+    "tires shop shelves"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s14",
+   "line": 14,
+   "text": "پولِ نو می‌دی… لاستیکِ کهنه می‌بری.",
+   "t0": 38.717,
+   "t1": 41.198,
+   "dur": 2.48,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "hands counting cash money",
+   "queries": [
+    "counting cash money hands",
+    "paying cash money",
+    "money bills"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s15",
+   "line": 15,
+   "text": "لاستیک رو با لگد قضاوت نکن… با تاریخش.",
+   "t0": 41.576,
+   "t1": 44.737,
+   "dur": 3.16,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "car driving on a highway, wheels close",
+   "queries": [
+    "car wheel driving road close up",
+    "car driving highway",
+    "car tires on road"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s16",
+   "line": 16,
+   "text": "امتحان: صفر، سه، یک، هشت.",
+   "t0": 45.072,
+   "t1": 47.733,
+   "dur": 2.66,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "tyre close-up (quiz)",
+   "queries": [
+    "car tire close up"
+   ],
+   "avoid": "",
+   "picks": []
+  },
+  {
+   "id": "s17",
+   "line": 17,
+   "text": "می‌شه باهاش رفت مسافرت؟ تو کامنت بنویس.",
+   "t0": 48.04,
+   "t1": 50.544,
+   "dur": 2.5,
+   "clips": 1,
+   "kind": "video",
+   "look": "modern",
+   "need": "car driving on a road trip",
+   "queries": [
+    "road trip car driving",
+    "car driving mountain road"
+   ],
+   "avoid": "",
+   "picks": []
+  }
+ ]
+}

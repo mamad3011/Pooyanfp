@@ -1,0 +1,432 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v15/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 59.24,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.448,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "8426",
+   "title": "Pouring milk in a glass close up",
+   "page": "https://mixkit.co/free-stock-video/pouring-milk-in-a-glass-close-up-8426/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Pouring milk in a glass close up · Mixkit · Mixkit Free License",
+   "shot": "s01"
+  },
+  "s01b": {
+   "file": "v15/footage/s01b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 23.257,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.448,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "33491",
+   "title": "Car wheel turning in the snow, top view",
+   "page": "https://mixkit.co/free-stock-video/car-wheel-turning-in-the-snow-top-view-33491/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car wheel turning in the snow, top view · Mixkit · Mixkit Free License",
+   "shot": "s01"
+  },
+  "s02a": {
+   "file": "v15/footage/s02a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.458,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.375,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "50",
+   "title": "Red sports car side view ",
+   "page": "https://mixkit.co/free-stock-video/red-sports-car-side-view-50/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Red sports car side view  · Mixkit · Mixkit Free License",
+   "shot": "s02"
+  },
+  "s04a": {
+   "file": "v15/footage/s04a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "49026",
+   "title": "Happy man showing thumbs up",
+   "page": "https://mixkit.co/free-stock-video/happy-man-showing-thumbs-up-49026/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Happy man showing thumbs up · Mixkit · Mixkit Free License",
+   "shot": "s04"
+  },
+  "s05a": {
+   "file": "v15/footage/s05a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 46.28,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "22958",
+   "title": "Grandfather and grandson repairing a toy plane",
+   "page": "https://mixkit.co/free-stock-video/grandfather-and-grandson-repairing-a-toy-plane-22958/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Grandfather and grandson repairing a toy plane · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s06a": {
+   "file": "v15/footage/s06a.mp4",
+   "kind": "video",
+   "w": 2050,
+   "h": 1080,
+   "dur": 20.133,
+   "fps": 60,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-damaged-cars-in-the-scrapyard-2543",
+   "title": "Damaged cars in the scrapyard",
+   "page": "https://coverr.co/videos/damaged-cars-in-the-scrapyard-21y0qvd9pf",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Damaged cars in the scrapyard · Coverr · Coverr License",
+   "shot": "s06"
+  },
+  "s06b": {
+   "file": "v15/footage/s06b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 34.24,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.26,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "17613",
+   "title": "Car speed dashboard",
+   "page": "https://mixkit.co/free-stock-video/car-speed-dashboard-17613/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car speed dashboard · Mixkit · Mixkit Free License",
+   "shot": "s06"
+  },
+  "s13a": {
+   "file": "v15/footage/s13a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.64,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.438,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "47468",
+   "title": "Pile of car tyres in a service store",
+   "page": "https://mixkit.co/free-stock-video/pile-of-car-tyres-in-a-service-store-47468/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Pile of car tyres in a service store · Mixkit · Mixkit Free License",
+   "shot": "s07"
+  },
+  "s14a": {
+   "file": "v15/footage/s14a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.56,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.604,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-calculating-expenses-with-cash-and-calculator",
+   "title": "Close-Up of Woman Counting US Dollar Bills at Home",
+   "page": "https://coverr.co/videos/calculating-expenses-with-cash-and-calculator",
+   "author": "",
+   "year": 2024,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Close-Up of Woman Counting US Dollar Bills at Home · Coverr · Coverr License",
+   "shot": "s14"
+  },
+  "s15a": {
+   "file": "v15/footage/s15a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 11.4,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "47836",
+   "title": "Close up of a four-wheel drive going off road through the mud",
+   "page": "https://mixkit.co/free-stock-video/close-up-of-a-four-wheel-drive-going-off-road-through-47836/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Close up of a four-wheel drive going off road through the mud · Mixkit · Mixkit Free License",
+   "shot": "s15"
+  },
+  "s17a": {
+   "file": "v15/footage/s17a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 55,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "48489",
+   "title": "POV driving along straight road towards mountains",
+   "page": "https://mixkit.co/free-stock-video/pov-driving-along-straight-road-towards-mountains-48489/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "POV driving along straight road towards mountains · Mixkit · Mixkit Free License",
+   "shot": "s17"
+  }
+ },
+ "shots": {
+  "s01": {
+   "t0": 0.007,
+   "t1": 3.292,
+   "text": "لاستیکت هم مثلِ شیر… تاریخِ انقضا داره."
+  },
+  "s02": {
+   "t0": 3.487,
+   "t1": 7.414,
+   "text": "فقط کسی بهت نگفته کجاش نوشته… آخرِ ویدیو امتحانت می‌کنم."
+  },
+  "s03": {
+   "t0": 7.496,
+   "t1": 9.582,
+   "text": "عموم لاستیک رو با لگد چک می‌کنه."
+  },
+  "s04": {
+   "t0": 9.76,
+   "t1": 11.972,
+   "text": "یه لگد می‌زنه، می‌گه: «سالمه.»"
+  },
+  "s05": {
+   "t0": 12.406,
+   "t1": 14.563,
+   "text": "لاستیکش… از نوه‌ش بزرگ‌تره."
+  },
+  "s06": {
+   "t0": 14.715,
+   "t1": 17.313,
+   "text": "لاستیک با سال پیر می‌شه، نه با کیلومتر…"
+  },
+  "s07": {
+   "t0": 17.457,
+   "t1": 20.096,
+   "text": "مثلِ پاک‌کنِ کهنه، سفت و ترک‌خورده."
+  },
+  "s08": {
+   "t0": 20.25,
+   "t1": 22.51,
+   "text": "رو دیواره‌ش دنبالِ «دی، اُ، تی» بگرد."
+  },
+  "s09": {
+   "t0": 22.72,
+   "t1": 26.54,
+   "text": "چهار تا عددِ آخرش: دو تای اول هفته، دو تای آخر سال."
+  },
+  "s10": {
+   "t0": 26.88,
+   "t1": 29.792,
+   "text": "دو، سه، دو، یک… یعنی سالِ ۲۰۲۱."
+  },
+  "s11": {
+   "t0": 30.478,
+   "t1": 32.347,
+   "text": "مرسدس و فورد می‌گن: شیش سال."
+  },
+  "s12": {
+   "t0": 32.574,
+   "t1": 35.04,
+   "text": "میشلن می‌گه: ده سال، دیگه تمومه."
+  },
+  "s13": {
+   "t0": 35.257,
+   "t1": 38.6,
+   "text": "لاستیکِ نو هم… شاید دو سال تو انبار خاک خورده باشه."
+  },
+  "s14": {
+   "t0": 38.717,
+   "t1": 41.198,
+   "text": "پولِ نو می‌دی… لاستیکِ کهنه می‌بری."
+  },
+  "s15": {
+   "t0": 41.576,
+   "t1": 44.737,
+   "text": "لاستیک رو با لگد قضاوت نکن… با تاریخش."
+  },
+  "s16": {
+   "t0": 45.072,
+   "t1": 47.733,
+   "text": "امتحان: صفر، سه، یک، هشت."
+  },
+  "s17": {
+   "t0": 48.04,
+   "t1": 50.544,
+   "text": "می‌شه باهاش رفت مسافرت؟ تو کامنت بنویس."
+  }
+ }
+}
