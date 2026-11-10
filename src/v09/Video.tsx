@@ -45,6 +45,17 @@ const Clips: React.FC<{ T: number; cuts: [string, number][]; end: number; dim?: 
   return <Clip id={id} T={T} a={a} b={b} dim={dim} z0={z[0]} z1={z[1]} />;
 };
 
+/** quality-10 pattern interrupt: a real-film cutaway laid over a long document stretch, with its source tag */
+const CutAway: React.FC<{ T: number; id: string; a: number; b: number; tag: string; from?: number; dim?: number }> = ({ T, id, a, b, tag, from = 0, dim = 0.12 }) => {
+  if (T < a - 0.01 || T > b + 0.3) return null;
+  const k = inOut(T, a, b, 0.18, 0.25);
+  return (
+    <AbsoluteFill style={{ opacity: k }}>
+      <Clip id={id} T={T} a={a} b={b} from={from} dim={dim} z0={1.04} z1={1.12} />
+      <Tag T={T} at={a + 0.1} until={b} top={70}>{tag}</Tag>
+    </AbsoluteFill>
+  );
+};
 const Navy: React.FC<{ T: number; dust?: boolean; children?: React.ReactNode }> = ({ T, dust = true, children }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, ${C.bg2} 0%, ${C.bg} 70%)` }}>
     {dust ? <Dust T={T} n={36} o={0.4} /> : null}
@@ -572,9 +583,11 @@ add(S(22) - 0.2, S(23) - 0.2, (T) => (
 // 23–24 · PAGE SEVEN… first, page six
 add(S(23) - 0.2, S(25) - 0.2, (T) => (
   <>
-    <Doc id="nara011" T={T} a={S(23) - 0.2} b={S(24)} from={[0.12, 0.56, 0.95, 0.7]} to={[0.12, 0.6, 0.95, 0.68]} hl={[{ r: [0.16, 0.627, 0.94, 0.656], at: w(23, "Quebec") - 0.2, dur: 1.4 }, { r: [0.16, 0.656, 0.94, 0.682], at: w(23, "act") - 0.6 }]} />
+    <Doc id="nara011" T={T} a={S(23) - 0.2} b={S(24)} from={[0.12, 0.56, 0.95, 0.7]} to={[0.12, 0.6, 0.95, 0.68]} hl={[{ r: [0.16, 0.627, 0.94, 0.656], at: w(23, "Quebec") - 0.2, dur: 1.4 }]} />
     {T >= S(24) - 0.2 ? <Doc id="nara011" T={T} a={S(24) - 0.2} b={S(25)} from={[0.12, 0.7, 0.95, 0.86]} to={[0.12, 0.78, 0.95, 0.85]} hl={[{ r: [0.16, 0.805, 0.94, 0.835], at: w(24, "money") - 0.3, dur: 1.4 }]} /> : null}
     <PageNo T={T} at={S(23)} until={S(25) - 0.3} n="page 6" />
+    <CutAway T={T} id="rt_troop" a={w(23, "matter") - 0.1} b={S(24) - 0.25} tag="Canadian troops, 1939 · Universal Newsreel" />
+    <CutAway T={T} id="rt_crowds" a={S(24) - 0.15} b={w(24, "wrote") - 0.1} tag="Canada, May 1939 · Universal Newsreel" />
   </>
 ), 0.3);
 
@@ -607,12 +620,13 @@ add(S(29) - 0.2, S(30) - 0.2, (T) => (
 
 // 30–31 · DEFENCE SCHEME No. 1
 add(S(30) - 0.2, S(32) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    <Clips T={T} cuts={[["rt_guards", S(30) - 0.2], ["rt_troop", S(31) - 0.3]]} end={S(32)} dim={0.74} />
     <Big T={T} at={w(30, "Nine")} until={S(31) - 0.2} size={150} y={360}>1921</Big>
     <Big T={T} at={w(30, "not")} until={S(31) - 0.2} size={60} y={580} italic color={C.red}>…not a defense.</Big>
     {T >= S(31) - 0.3 ? <Scheme T={T} at={S(31) - 0.3} /> : null}
     <Footnote T={T} at={w(31, "Brown")} until={S(32) - 0.4} n="³">R. A. Preston, The Defence of the Undefended Border (McGill-Queen’s, 1977)</Footnote>
-  </Navy>
+  </>
 ), 0.35);
 
 // 32 · THE MATH
@@ -620,7 +634,8 @@ add(S(32) - 0.2, S(33) - 0.2, (T) => {
   const k = ramp(T, w(32, "ten") - 0.3, 1.2, easeIO);
   return (
     <>
-      <Clip id="dc_crowd" T={T} a={S(32) - 0.2} b={S(33)} dim={0.6} />
+      <Clips T={T} cuts={[["ford_skyline", S(32) - 0.2], ["ford_city", w(32, "Canada")]]} end={S(33)} dim={0.66} />
+      <Tag T={T} at={S(32)} until={S(33) - 0.2} top={70}>U.S. city film, 1918 · Ford Educational Library · NARA</Tag>
       <div style={{ position: "absolute", left: 360, top: 420, width: 1200 }}>
         {[["United States · 1920 census", 106, "#2d5fa8"], ["Canada · 1921 census", 8.8, "#8c1430"]].map(([n, v, col], i) => (
           <div key={i} style={{ marginBottom: 46, opacity: ramp(T, w(32, "America") + i * 0.3, 0.5) }}>
@@ -692,14 +707,16 @@ add(S(40) - 0.2, S(41) - 0.2, (T) => (
 // 41–42 · OGDENSBURG · RAINBOW
 add(S(41) - 0.2, S(42) - 0.2, (T) => (
   <Map T={T} pr={NA} pr2={EAST} mv={[S(41), w(41, "Ogdensburg") + 0.3]} border={0} pins={[{ name: "Ogdensburg", at: w(41, "Ogdensburg"), color: C.cream, size: 32 }, { name: "Kingston", at: w(41, "Ogdensburg") + 0.3, color: C.cream2, size: 22, dy: -30 }]}>
-    <Lbl T={T} at={w(41, "August")} y={110} color={C.cream}>Aug. 1940 · Roosevelt and Mackenzie King</Lbl>
+    <Lbl T={T} at={w(41, "August")} until={w(41, "joint") - 0.2} y={110} color={C.cream}>Aug. 1940 · Roosevelt and Mackenzie King</Lbl>
+    <Big T={T} at={w(41, "joint") - 0.1} until={w(41, "Together") - 0.2} size={58} y={150} italic>Permanent Joint Board on Defence</Big>
     <Big T={T} at={w(41, "Together")} size={110} y={820}>Together.</Big>
   </Map>
 ), 0.3);
 add(S(42) - 0.2, S(43) - 0.2, (T) => {
   const m = ramp(T, w(42, "Rainbow") - 0.2, 1.0, easeIO);
   return (
-    <Navy T={T}>
+    <>
+      <Clips T={T} cuts={[["d_battleship3", S(42) - 0.2], ["d_battleship2", w(42, "alongside") - 0.6]]} end={S(43)} dim={0.74} />
       <div style={{ position: "absolute", left: 360, top: 360, width: 1200, height: 160, display: "flex" }}>
         {["#d9822b", "#b3261e", "#2d5fa8", "#8c1430", "#c9a227", "#3c8a5a", "#6b4fa0"].map((c, i) => (
           <div key={i} style={{ flex: 1, background: c, opacity: i < 4 ? 1 : m, transform: `scaleY(${i < 4 ? 1 : m})` }} />
@@ -707,7 +724,7 @@ add(S(42) - 0.2, S(43) - 0.2, (T) => {
       </div>
       <Big T={T} at={w(42, "Rainbow")} size={110} y={170}>Rainbow</Big>
       <Big T={T} at={w(42, "alongside")} size={60} y={600} italic>Alongside Britain. <span style={{ color: C.red }}>Not against it.</span></Big>
-    </Navy>
+    </>
   );
 }, 0.3);
 

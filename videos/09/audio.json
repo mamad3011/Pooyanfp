@@ -1,5 +1,5 @@
 {
- "_note": "Footnote America · V09 War Plan Red sound plan (part 1, lines 1-22; part 2 to be added). Alvana Audio, CC0 (HoliznaCC0 music, CC0 sfx). Owner's rule: music always under the voice; emotion carried by music changes + hits on the key words (gas, secret, Crimson, Canada, toxic). Mix: node tools/doc-mix.mjs videos/09/audio.json out/v09/mix.wav · quality-10 pass (2026-11-09): foley auto-cued by tools/fx-cues.py (mix from out/v09/audio.auto.json), effects bus lighter ducking (fxDuck) so foley is audible, riser into + sub-drop on 'chemical', 1.5 s silence after 'fifty years.' before act 2.",
+ "_note": "Footnote America · V09 War Plan Red sound plan (part 1, lines 1-22; part 2 to be added). Alvana Audio, CC0 (HoliznaCC0 music, CC0 sfx). Owner's rule: music always under the voice; emotion carried by music changes + hits on the key words (gas, secret, Crimson, Canada, toxic). Mix: node tools/doc-mix.mjs videos/09/audio.json out/v09/mix.wav · quality-10 pass (2026-11-09): foley auto-cued by tools/fx-cues.py (mix from out/v09/audio.auto.json), effects bus lighter ducking (fxDuck) so foley is audible, riser into + sub-drop on 'chemical', 1.5 s silence after 'fifty years.' before act 2. · Part 2 (2026-11-10): act-2 themes cave-3 (page 7) → tension-in-the-air (Brown's strike) → seasons-change (the world changes) → cave-4 (close); hits on enemy / not a defense / strikes first / CANADIAN / APPROVED / declassified / twice.",
  "vo": "public/v09/vo.wav",
  "voJson": "src/v09/vo.json",
  "musicBase": 0.1,
@@ -40,6 +40,34 @@
    1.8,
    "E:22+0.25",
    0.35
+  ],
+  [
+   "public/audio/music/ambient/cave-3.mp3",
+   "S:23-0.1",
+   1.2,
+   "E:28+0.6",
+   1.5
+  ],
+  [
+   "public/audio/music/horror/tension-in-the-air.mp3",
+   "S:29-0.5",
+   1.5,
+   "E:36+0.6",
+   1.8
+  ],
+  [
+   "public/audio/music/sad/seasons-change.mp3",
+   "S:37-0.4",
+   2.0,
+   "E:42+0.6",
+   2.0
+  ],
+  [
+   "public/audio/music/ambient/cave-4.mp3",
+   "S:43-0.4",
+   1.8,
+   "end",
+   3.0
   ]
  ],
  "sfx": [
@@ -198,6 +226,120 @@
    "W:22:ratify",
    0.7,
    0.002
+  ],
+  [
+   "public/audio/sfx/paper/page-flip.wav",
+   "W:23:Now,",
+   0.6,
+   0.006
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-short.wav",
+   "W:26:advantageous",
+   0.6,
+   0.002
+  ],
+  [
+   "public/audio/sfx/impact/cinematic-heavy.wav",
+   "W:27:enemy.",
+   0.75,
+   0.146
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:28:Halifax,",
+   0.55,
+   0.012
+  ],
+  [
+   "public/audio/sfx/riser/tension-4s.wav",
+   "W:30:not",
+   0.45,
+   3.9
+  ],
+  [
+   "public/audio/sfx/impact/distant-boom.wav",
+   "W:30:defense.",
+   0.7,
+   0.388
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:31:signs",
+   0.65,
+   0.012
+  ],
+  [
+   "public/audio/sfx/impact/punchy-short.wav",
+   "W:32:brutal.",
+   0.55,
+   0.01
+  ],
+  [
+   "public/audio/sfx/impact/distant-boom.wav",
+   "W:33:first.",
+   0.75,
+   0.388
+  ],
+  [
+   "public/audio/sfx/whoosh/fast-bright.wav",
+   "W:33:Seattle,",
+   0.4,
+   0.111
+  ],
+  [
+   "public/audio/sfx/whoosh/fast-bright.wav",
+   "W:33:Fargo",
+   0.4,
+   0.111
+  ],
+  [
+   "public/audio/sfx/whoosh/fast-bright.wav",
+   "W:33:Albany.",
+   0.4,
+   0.111
+  ],
+  [
+   "public/audio/sfx/whoosh/fast-bright.wav",
+   "W:33:Maine.",
+   0.4,
+   0.111
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-punch.wav",
+   "W:36:Canadian.",
+   0.8,
+   0.002
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:37:down,",
+   0.65,
+   0.012
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:37:Red.",
+   0.75,
+   0.012
+  ],
+  [
+   "public/audio/sfx/riser/downlifter-dark.wav",
+   "W:38:world",
+   0.45,
+   0.055
+  ],
+  [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:43:declassified.",
+   0.7,
+   0.012
+  ],
+  [
+   "public/audio/sfx/impact/subdrop-long.wav",
+   "W:44:twice.",
+   0.75,
+   0.002
   ]
  ],
  "fxDuck": {
@@ -205,5 +347,6 @@
   "ratio": 2.5,
   "attack": 20,
   "release": 300
- }
+ },
+ "length": 506.6
 }
