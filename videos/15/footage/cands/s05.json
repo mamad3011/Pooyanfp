@@ -1,0 +1,634 @@
+{
+ "shot": "s05",
+ "text": "لاستیکش… از نوه‌ش بزرگ‌تره.",
+ "need": "an old grandfather with a small grandchild",
+ "queries": [
+  "grandfather with grandson",
+  "old man with child",
+  "grandparent playing with grandchild"
+ ],
+ "kind": "video",
+ "items": [
+  {
+   "source": "mixkit",
+   "id": "23753",
+   "kind": "video",
+   "title": "Grandfather and grandson working on a project",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/grandfather-and-grandson-working-on-a-project-23753/",
+   "thumb": "https://assets.mixkit.co/videos/23753/23753-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/23753/23753-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/23753/23753-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/23753/23753-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Grandfather and grandson working on a project · Mixkit · Mixkit Free License",
+   "q": "grandfather with grandson"
+  },
+  {
+   "source": "mixkit",
+   "id": "6049",
+   "kind": "video",
+   "title": "Elderly man reading a book to children",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/elderly-man-reading-a-book-to-children-6049/",
+   "thumb": "https://assets.mixkit.co/videos/6049/6049-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/6049/6049-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/6049/6049-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/6049/6049-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Elderly man reading a book to children · Mixkit · Mixkit Free License",
+   "q": "old man with child"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-couple-playing-a-board-game-outdoors-7378",
+   "kind": "video",
+   "title": "A couple playing a board game outdoors",
+   "desc": "Close-up shot of both a girl and guy's hands moving dice and drawing cards while playing a board game.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-couple-playing-a-board-game-outdoors-aowlqoi6jr",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-couple-playing-a-board-game-outdoors-7378/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-couple-playing-a-board-game-outdoors-7378/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 13.471792,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-couple-playing-a-board-game-outdoors-7378/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A couple playing a board game outdoors · Coverr · Coverr License",
+   "q": "grandparent playing with grandchild"
+  },
+  {
+   "source": "mixkit",
+   "id": "22958",
+   "kind": "video",
+   "title": "Grandfather and grandson repairing a toy plane",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/grandfather-and-grandson-repairing-a-toy-plane-22958/",
+   "thumb": "https://assets.mixkit.co/videos/22958/22958-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/22958/22958-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/22958/22958-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/22958/22958-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Grandfather and grandson repairing a toy plane · Mixkit · Mixkit Free License",
+   "q": "grandfather with grandson"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-old-man-drawing-in-a-notebook-7324",
+   "kind": "video",
+   "title": "Old man drawing in a notebook",
+   "desc": "Medium shot of an old man drawing in a notebook.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/old-man-drawing-in-a-notebook-fdeenmpsi1",
+   "thumb": "https://cdn.coverr.co/videos/coverr-old-man-drawing-in-a-notebook-7324/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-old-man-drawing-in-a-notebook-7324/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 20.083333,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-old-man-drawing-in-a-notebook-7324/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Old man drawing in a notebook · Coverr · Coverr License",
+   "q": "old man with child"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-loving-couple-playing-a-board-game-7432",
+   "kind": "video",
+   "title": "A loving couple playing a board game",
+   "desc": "Panning shot of a girl moving a piece in a board game she’s playing with her boyfriend in the middle of a field.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-loving-couple-playing-a-board-game-dxlj5yinf5",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-loving-couple-playing-a-board-game-7432/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-loving-couple-playing-a-board-game-7432/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 8.466792,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-loving-couple-playing-a-board-game-7432/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A loving couple playing a board game · Coverr · Coverr License",
+   "q": "grandparent playing with grandchild"
+  },
+  {
+   "source": "mixkit",
+   "id": "23686",
+   "kind": "video",
+   "title": "Grandfather and grandson repairing the toy plane",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/grandfather-and-grandson-repairing-the-toy-plane-23686/",
+   "thumb": "https://assets.mixkit.co/videos/23686/23686-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/23686/23686-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/23686/23686-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/23686/23686-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Grandfather and grandson repairing the toy plane · Mixkit · Mixkit Free License",
+   "q": "grandfather with grandson"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-man-shows-a-bow-to-a-woman-5861",
+   "kind": "video",
+   "title": "A Man Shows a Bow to a Woman",
+   "desc": "A man happily shows his successful attempt of a making a bow to a woman.",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-man-shows-a-bow-to-a-woman",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-man-shows-a-bow-to-a-woman-5861/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-man-shows-a-bow-to-a-woman-5861/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 11.666667,
+   "year": 2023,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-man-shows-a-bow-to-a-woman-5861/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A Man Shows a Bow to a Woman · Coverr · Coverr License",
+   "q": "old man with child"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-couple-having-fun-while-playing-a-board-game-335",
+   "kind": "video",
+   "title": "A couple having fun while playing a board game",
+   "desc": "Tracking shot of a girl moving a piece in a board game with a natural coastal scene in the background.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-couple-having-fun-while-playing-a-board-game-0e5m7ezuqn",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-couple-having-fun-while-playing-a-board-game-335/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-couple-having-fun-while-playing-a-board-game-335/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 8.091417,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-couple-having-fun-while-playing-a-board-game-335/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A couple having fun while playing a board game · Coverr · Coverr License",
+   "q": "grandparent playing with grandchild"
+  },
+  {
+   "source": "mixkit",
+   "id": "22978",
+   "kind": "video",
+   "title": "Grandfather and grandson repairing a bicycle",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/grandfather-and-grandson-repairing-a-bicycle-22978/",
+   "thumb": "https://assets.mixkit.co/videos/22978/22978-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/22978/22978-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/22978/22978-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/22978/22978-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Grandfather and grandson repairing a bicycle · Mixkit · Mixkit Free License",
+   "q": "grandfather with grandson"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-man-taking-in-a-view-from-his-hotel-room-2737",
+   "kind": "video",
+   "title": "A man taking in a view from his hotel room",
+   "desc": "Rear-view, medium shot of a senior man taking in a view from a hotel room.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-man-taking-in-a-view-from-his-hotel-room-xigbleyswq",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-man-taking-in-a-view-from-his-hotel-room-2737/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-man-taking-in-a-view-from-his-hotel-room-2737/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 16.349667,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-man-taking-in-a-view-from-his-hotel-room-2737/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A man taking in a view from his hotel room · Coverr · Coverr License",
+   "q": "old man with child"
+  },
+  {
+   "source": "mixkit",
+   "id": "36555",
+   "kind": "video",
+   "title": "Boy playing with his grandmother around a tree",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/boy-playing-with-his-grandmother-around-a-tree-36555/",
+   "thumb": "https://assets.mixkit.co/videos/36555/36555-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/36555/36555-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/36555/36555-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/36555/36555-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Boy playing with his grandmother around a tree · Mixkit · Mixkit Free License",
+   "q": "grandparent playing with"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-grandfather-and-granddaughter-browsing-on-a-laptop-2321",
+   "kind": "video",
+   "title": " Grandfather and granddaughter browsing on a laptop ",
+   "desc": "Close-up shot of a grandfather and his granddaughter browsing on a laptop. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/grandfather-and-granddaughter-browsing-on-a-laptop-moprbn0oav",
+   "thumb": "https://cdn.coverr.co/videos/coverr-grandfather-and-granddaughter-browsing-on-a-laptop-2321/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-grandfather-and-granddaughter-browsing-on-a-laptop-2321/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 18.416667,
+   "year": 2020,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-grandfather-and-granddaughter-browsing-on-a-laptop-2321/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": " Grandfather and granddaughter browsing on a laptop  · Coverr · Coverr License",
+   "q": "grandfather with grandson"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-mature-man-using-a-laptop-1093",
+   "kind": "video",
+   "title": "A mature man using a laptop",
+   "desc": "Close-up shot of a senior man scrolling through a page using his fingers on a touchpad.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-mature-man-using-a-laptop-nzijib9oho",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-mature-man-using-a-laptop-1093/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-mature-man-using-a-laptop-1093/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 12.595917,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-mature-man-using-a-laptop-1093/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A mature man using a laptop · Coverr · Coverr License",
+   "q": "old man with child"
+  },
+  {
+   "source": "mixkit",
+   "id": "35985",
+   "kind": "video",
+   "title": "Children sharing moments with their grandparents",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/children-sharing-moments-with-their-grandparents-35985/",
+   "thumb": "https://assets.mixkit.co/videos/35985/35985-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/35985/35985-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/35985/35985-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/35985/35985-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Children sharing moments with their grandparents · Mixkit · Mixkit Free License",
+   "q": "grandparent playing with"
+  },
+  {
+   "source": "mixkit",
+   "id": "23428",
+   "kind": "video",
+   "title": "Man with kids making a video at home",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/man-with-kids-making-a-video-at-home-23428/",
+   "thumb": "https://assets.mixkit.co/videos/23428/23428-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/23428/23428-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/23428/23428-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/23428/23428-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Man with kids making a video at home · Mixkit · Mixkit Free License",
+   "q": "man with child"
+  },
+  {
+   "source": "mixkit",
+   "id": "6549",
+   "kind": "video",
+   "title": "Young girls playing Chess",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/young-girls-playing-chess-6549/",
+   "thumb": "https://assets.mixkit.co/videos/6549/6549-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/6549/6549-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/6549/6549-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/6549/6549-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Young girls playing Chess · Mixkit · Mixkit Free License",
+   "q": "grandparent playing with"
+  }
+ ]
+}

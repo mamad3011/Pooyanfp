@@ -1,0 +1,368 @@
+{
+ "shot": "s07",
+ "text": "مثلِ پاک‌کنِ کهنه، سفت و ترک‌خورده.",
+ "need": "old cracked rubber tyre close-up",
+ "queries": [
+  "cracked old tire",
+  "worn tire close up",
+  "old tyre"
+ ],
+ "kind": "video",
+ "items": [
+  {
+   "source": "commons",
+   "id": "File:Border Patrol Agents Shoot Man Who Hit Another Agent With a Wooden Club.webm",
+   "kind": "video",
+   "title": "Border Patrol Agents Shoot Man Who Hit Another Agent With a Wooden Club",
+   "desc": "Las Cruces, New Mexico — On April 2, 2023, at around 8:37 p.m., a Border Patrol agent observed a white Nissan Rogue sports utility vehicle circumvent a U.S. Border Patrol checkpoint located on Interstate 10, approximately 23 miles west of Las Cruces, New Mexico, and began to follow. After traveling approximately 7.6 miles west on C001, the driver of the SUV approached a closed vehicle gate near a ",
+   "page": "https://commons.wikimedia.org/wiki/File:Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/960px--Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.jpg",
+   "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.240p.vp9.webm",
+   "w": 1920,
+   "h": 1080,
+   "dur": 1065.0810000000001,
+   "year": 2023,
+   "author": "USBP",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm",
+     "w": 1920,
+     "h": 1080,
+     "size": 189742171,
+     "mime": "video/webm",
+     "label": "original"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.240p.vp9.webm",
+     "w": 426,
+     "h": 240,
+     "mime": "video/webm",
+     "label": "240p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.360p.mpeg4.mov",
+     "w": 640,
+     "h": 360,
+     "mime": "video/quicktime",
+     "label": "360p.mpeg4.mov"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.480p.vp9.webm",
+     "w": 854,
+     "h": 480,
+     "mime": "video/webm",
+     "label": "480p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm/Border_Patrol_Agents_Shoot_Man_Who_Hit_Another_Agent_With_a_Wooden_Club.webm.1080p.vp9.webm",
+     "w": 1920,
+     "h": 1080,
+     "mime": "video/webm",
+     "label": "1080p.vp9.webm"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Border Patrol Agents Shoot Man Who Hit Another Agent With a Wooden Club · USBP · Wikimedia Commons · Public domain",
+   "q": "worn tire"
+  },
+  {
+   "source": "europeana",
+   "id": "/2051906/data_euscreenXL_https___www_openbeelden_nl_media_684142",
+   "kind": "video",
+   "title": "Demonstration with Michelin super balloon tyre",
+   "desc": "- Car drives without any shocks over obstacles, including railroad tracks and various sharp objects; - Various shots of brake tests; - Various title(s)/entitle(s).",
+   "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_684142",
+   "thumb": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.openbeelden.nl%2Fimages%2F684497%2FDemonstratie_met_Michelin_super_ballon_band_%25280_46%2529.png&type=VIDEO",
+   "preview": "https://www.openbeelden.nl/files/06/84/684168.684141.WEEKNUMMER330-HRE00016B65_2063480_2157000.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "Polygoon-Profilti (producent)",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://www.openbeelden.nl/files/06/84/684168.684141.WEEKNUMMER330-HRE00016B65_2063480_2157000.mp4",
+     "label": "original"
+    }
+   ],
+   "provider": "Netherlands Institute for Sound & Vision",
+   "notes": [],
+   "flags": [],
+   "credit": "Demonstration with Michelin super balloon tyre · Polygoon-Profilti (producent) · Europeana · Public domain",
+   "q": "tyre"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-outdoor-workout-prep",
+   "kind": "video",
+   "title": "Close-Up of a Woman Tying her Shoelaces behind Dumbbells",
+   "desc": "A close-up shot of an athletic young woman tying her white shoes while squatting on the cobblestone path next to two blue dumbbells, preparing for an active outdoor exercise session.",
+   "tags": "",
+   "page": "https://coverr.co/videos/outdoor-workout-prep",
+   "thumb": "https://cdn.coverr.co/videos/coverr-outdoor-workout-prep/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-outdoor-workout-prep/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 15.72,
+   "year": 2024,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-outdoor-workout-prep/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close-Up of a Woman Tying her Shoelaces behind Dumbbells · Coverr · Coverr License",
+   "q": "worn tire close up"
+  },
+  {
+   "source": "mixkit",
+   "id": "47468",
+   "kind": "video",
+   "title": "Pile of car tyres in a service store",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/pile-of-car-tyres-in-a-service-store-47468/",
+   "thumb": "https://assets.mixkit.co/videos/47468/47468-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/47468/47468-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/47468/47468-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/47468/47468-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Pile of car tyres in a service store · Mixkit · Mixkit Free License",
+   "q": "tyre"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-ready-for-travel-solo-suitcase",
+   "kind": "video",
+   "title": "Close-Up of a Person with a Suitcase Ready to Travel",
+   "desc": "A close-up shot of a black suitcase and an individual in a black quilted coat. The individual is standing ready against a blurred outdoor background, suggesting the start of a journey.",
+   "tags": "",
+   "page": "https://coverr.co/videos/ready-for-travel-solo-suitcase",
+   "thumb": "https://cdn.coverr.co/videos/coverr-ready-for-travel-solo-suitcase/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-ready-for-travel-solo-suitcase/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 13.6,
+   "year": 2024,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-ready-for-travel-solo-suitcase/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close-Up of a Person with a Suitcase Ready to Travel · Coverr · Coverr License",
+   "q": "worn tire close up"
+  },
+  {
+   "source": "mixkit",
+   "id": "47839",
+   "kind": "video",
+   "title": "Close up of the tyres of an off road SUV",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/close-up-of-the-tyres-of-an-off-road-suv-47839/",
+   "thumb": "https://assets.mixkit.co/videos/47839/47839-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/47839/47839-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/47839/47839-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/47839/47839-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close up of the tyres of an off road SUV · Mixkit · Mixkit Free License",
+   "q": "tyre"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr--07-022-22-girl-with-analog-camera_0002-7798",
+   "kind": "video",
+   "title": "Close-up adjusting a vintage camera",
+   "desc": "A close-up shot of a young photographer adjusting a retro Yashica-D camera, sitting on the beach.",
+   "tags": "",
+   "page": "https://coverr.co/videos/close-up-adjusting-a-vintage-camera-yoende2cqd",
+   "thumb": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0002-7798/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0002-7798/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 36.161125,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr--07-022-22-girl-with-analog-camera_0002-7798/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close-up adjusting a vintage camera · Coverr · Coverr License",
+   "q": "worn tire close up"
+  },
+  {
+   "source": "mixkit",
+   "id": "47835",
+   "kind": "video",
+   "title": "Close up of large SUV tyres driving off road",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/close-up-of-large-suv-tyres-driving-off-road-47835/",
+   "thumb": "https://assets.mixkit.co/videos/47835/47835-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/47835/47835-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/47835/47835-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/47835/47835-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close up of large SUV tyres driving off road · Mixkit · Mixkit Free License",
+   "q": "tyre"
+  },
+  {
+   "source": "mixkit",
+   "id": "45540",
+   "kind": "video",
+   "title": "Close up of the tyres of a safari truck ",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/close-up-of-the-tyres-of-a-safari-truck-45540/",
+   "thumb": "https://assets.mixkit.co/videos/45540/45540-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/45540/45540-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/45540/45540-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/45540/45540-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Close up of the tyres of a safari truck  · Mixkit · Mixkit Free License",
+   "q": "tyre"
+  }
+ ]
+}

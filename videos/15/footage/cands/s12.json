@@ -1,0 +1,337 @@
+{
+ "shot": "s12",
+ "text": "میشلن می‌گه: ده سال، دیگه تمومه.",
+ "need": "tyre factory / tyres being made",
+ "queries": [
+  "tire factory production",
+  "tire manufacturing",
+  "rubber tire factory"
+ ],
+ "kind": "video",
+ "items": [
+  {
+   "source": "coverr",
+   "id": "coverr-rolling-a-tire-in-the-gym-5278",
+   "kind": "video",
+   "title": "Rolling a tire in the gym",
+   "desc": "Slow-motion shot of a man rolling a tire in the gym. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/rolling-a-tire-in-the-gym-72zfa92tv3",
+   "thumb": "https://cdn.coverr.co/videos/coverr-rolling-a-tire-in-the-gym-5278/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-rolling-a-tire-in-the-gym-5278/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 12.708333,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-rolling-a-tire-in-the-gym-5278/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Rolling a tire in the gym · Coverr · Coverr License",
+   "q": "tire factory production"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-man-rolling-a-tire-in-the-gym-8853",
+   "kind": "video",
+   "title": "Man rolling a tire in the gym",
+   "desc": "Slow-motion shot of a man rolling a tire in the gym. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/man-rolling-a-tire-in-the-gym-hksxjmhmgr",
+   "thumb": "https://cdn.coverr.co/videos/coverr-man-rolling-a-tire-in-the-gym-8853/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-man-rolling-a-tire-in-the-gym-8853/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 24.333333,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-man-rolling-a-tire-in-the-gym-8853/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Man rolling a tire in the gym · Coverr · Coverr License",
+   "q": "tire manufacturing"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr--07-022-22-gardening_0033-9754",
+   "kind": "video",
+   "title": "A woman rinsing rubber boots",
+   "desc": "A medium shot of a woman rinsing off rubber boots under a faucet on her croft.",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-woman-rinsing-rubber-boots-ckghefrbeo",
+   "thumb": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0033-9754/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0033-9754/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 17.726042,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0033-9754/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A woman rinsing rubber boots · Coverr · Coverr License",
+   "q": "rubber tire factory"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-putting-wood-on-a-machine-8859",
+   "kind": "video",
+   "title": "Putting wood on a machine ",
+   "desc": "Close-up shot of a factory worker putting planks of wood on a machine.",
+   "tags": "",
+   "page": "https://coverr.co/videos/putting-wood-on-a-machine-m50djxrkos",
+   "thumb": "https://cdn.coverr.co/videos/coverr-putting-wood-on-a-machine-8859/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-putting-wood-on-a-machine-8859/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.847167,
+   "year": 2019,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-putting-wood-on-a-machine-8859/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Putting wood on a machine  · Coverr · Coverr License",
+   "q": "tire factory production"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-athlete-doing-a-tire-flip-exercise-6897",
+   "kind": "video",
+   "title": "Athlete doing a tire flip exercise",
+   "desc": "Slow-motion shot of an athlete doing a tire flip exercise. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/athlete-doing-a-tire-flip-exercise-1ridxenp7d",
+   "thumb": "https://cdn.coverr.co/videos/coverr-athlete-doing-a-tire-flip-exercise-6897/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-athlete-doing-a-tire-flip-exercise-6897/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 18.291667,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-athlete-doing-a-tire-flip-exercise-6897/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Athlete doing a tire flip exercise · Coverr · Coverr License",
+   "q": "tire manufacturing"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr--07-022-22-gardening_0029-4764",
+   "kind": "video",
+   "title": "A woman in rubber boots walking on a farm",
+   "desc": "Close-up shot of a woman in rubber boots walking through a small farm.",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-woman-in-rubber-boots-walking-on-a-farm-n0zbkwdep9",
+   "thumb": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0029-4764/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0029-4764/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 21.187833,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0029-4764/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A woman in rubber boots walking on a farm · Coverr · Coverr License",
+   "q": "rubber tire factory"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-forklift-carrying-wood-8191",
+   "kind": "video",
+   "title": "Forklift carrying wood ",
+   "desc": "A side view of a forklift carrying wood in a factory. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/forklift-carrying-wood-zzyjdp7q2v",
+   "thumb": "https://cdn.coverr.co/videos/coverr-forklift-carrying-wood-8191/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-forklift-carrying-wood-8191/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 11.378033,
+   "year": 2019,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-forklift-carrying-wood-8191/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Forklift carrying wood  · Coverr · Coverr License",
+   "q": "tire factory production"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr--07-022-22-gardening_0028-5366",
+   "kind": "video",
+   "title": "A woman in rubber boots walks on a croft",
+   "desc": "Back view of a female gardener in rubber boots.",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-woman-in-rubber-boots-walks-on-a-croft-rc7wtlq4nm",
+   "thumb": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0028-5366/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0028-5366/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 13.138125,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr--07-022-22-gardening_0028-5366/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A woman in rubber boots walks on a croft · Coverr · Coverr License",
+   "q": "rubber tire factory"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-forklift-in-a-factory-2015",
+   "kind": "video",
+   "title": "Forklift in a factory ",
+   "desc": "A slow-motion shot of a forklift being used to move wood in a factory. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/forklift-in-a-factory-skmg7cxcwx",
+   "thumb": "https://cdn.coverr.co/videos/coverr-forklift-in-a-factory-2015/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-forklift-in-a-factory-2015/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 16.249567,
+   "year": 2019,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-forklift-in-a-factory-2015/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Forklift in a factory  · Coverr · Coverr License",
+   "q": "tire factory production"
+  }
+ ]
+}
