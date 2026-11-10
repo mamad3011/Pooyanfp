@@ -1,0 +1,84 @@
+// Daily «keep the page alive» stories for earlier posts: reel clip / covers + a question with answer chips (reply in DMs).
+import React from "react";
+import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { C, FA, FAB, LAT, Red } from "../v15/Video";
+
+export const D_FPS = 30;
+const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const p = (T: number, a: number, d: number) => clamp((T - a) / d);
+const outB = (x: number) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+const Card: React.FC<{ T: number; at: number; q: React.ReactNode; chips: string[]; foot: string; y?: number }> = ({ T, at, q, chips, foot, y = 1080 }) => (
+  <div style={{ position: "absolute", left: 70, right: 70, top: y, opacity: p(T, at, 0.15), transform: `translateY(${(1 - outB(p(T, at, 0.4))) * 120}px)` }}>
+    <div style={{ background: "rgba(11,11,12,0.86)", borderRadius: 44, padding: "40px 36px 44px", border: "3px solid rgba(244,241,234,0.15)", boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
+      <div style={{ fontFamily: FA, fontSize: 70, color: C.ink, textAlign: "center", direction: "rtl", lineHeight: 1.25 }}>{q}</div>
+      <div style={{ display: "flex", justifyContent: "center", gap: 20, marginTop: 34, direction: "rtl", flexWrap: "wrap" }}>
+        {chips.map((c, j) => (
+          <div key={c} style={{ background: "rgba(244,241,234,0.1)", border: "3px solid rgba(244,241,234,0.35)", borderRadius: 36, padding: "10px 34px 18px", fontFamily: FA, fontSize: 54, color: C.ink,
+            transform: `scale(${outB(p(T, at + 0.5 + j * 0.25, 0.3))})` }}>{c}</div>))}
+      </div>
+      <div style={{ fontFamily: FAB, fontSize: 40, color: "rgba(244,241,234,0.62)", textAlign: "center", direction: "rtl", marginTop: 30, opacity: p(T, at + 1.4, 0.3) }}>{foot}</div>
+    </div>
+  </div>
+);
+const Brand: React.FC = () => (
+  <div style={{ position: "absolute", top: 120, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 14, alignItems: "center" }}>
+    <Img src={staticFile("v08/bg-logo.png")} style={{ width: 54, height: 54, borderRadius: 27 }} />
+    <div style={{ fontFamily: LAT, fontSize: 24, letterSpacing: 6, color: C.ink, textShadow: "0 2px 10px rgba(0,0,0,0.8)" }}>BLACK GARAGE</div>
+  </div>
+);
+
+// d1 · V12: hook clip + «چه رنگی بود؟»
+export const D1_DUR = 11;
+export const StoryD1: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r12.mp4")} volume={(f) => (f / D_FPS < 7 ? 1 : Math.max(0, 1 - (f / D_FPS - 7) / 2))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.5 * p(T, 6.6, 0.5)})` }} />
+    <Card T={T} at={6.8} q={<>اولین ماشینِ ایران <Red>چه رنگی</Red> بود؟</>} chips={["مشکی", "زرد", "سفید"]} foot="جوابتو دایرکت بده · ریلزش تو پیجه 👆" />
+  </AbsoluteFill>);
+};
+
+// d2 · V10: «کدوم ماشینِ گاراژِ شاه؟»
+export const D2_DUR = 11;
+export const StoryD2: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r10.mp4")} startFrom={Math.round(12 * 30)} volume={(f) => (f / D_FPS < 6 ? 0.9 : Math.max(0, 0.9 - (f / D_FPS - 6) / 2))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.5 * p(T, 5.6, 0.5)})` }} />
+    <Card T={T} at={5.8} q={<>فقط <Red>یکیش</Red> مالِ تو بشه… کدوم؟</>} chips={["بوگاتی", "مازراتی", "مرسدس"]} foot="تو دایرکت بگو 📩" />
+  </AbsoluteFill>);
+};
+
+// d3 · throwback: Pars / 206 / Xantia covers
+export const D3_DUR = 9;
+export const StoryD3: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const cov = ["cover-pars", "cover-206", "cover-xantia"];
+  return (<AbsoluteFill style={{ background: "#0b0b0c" }}>
+    <div style={{ position: "absolute", top: 260, left: 40, right: 40, display: "flex", gap: 20, direction: "rtl" }}>
+      {cov.map((c, j) => { const k = outB(p(T, 0.15 + j * 0.25, 0.4)); return (
+        <div key={c} style={{ flex: 1, height: 600, borderRadius: 30, overflow: "hidden", transform: `translateY(${(1 - k) * 200}px) rotate(${(j - 1) * 3 * (1 - p(T, 3, 3))}deg)`, opacity: clamp(k), boxShadow: "0 20px 50px rgba(0,0,0,0.6)" }}>
+          <Img src={staticFile(`stories/${c}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.05 + T * 0.012})` }} />
+        </div>); })}
+    </div>
+    <Brand />
+    <Card T={T} at={1.2} y={960} q={<>کدوم بیشتر برات <Red>خاطره</Red> داره؟</>} chips={["پارس", "۲۰۶", "زانتیا"]} foot="بگو تو دایرکت · قسمتاش تو پیجه 👆" />
+  </AbsoluteFill>);
+};
+
+// d4 · V12 answer
+export const D4_DUR = 8;
+export const StoryD4: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <Img src={staticFile("stories/c12.jpg")} style={{ width: 1080, height: 1920, objectFit: "cover", transform: `scale(${1.04 + T * 0.02})`, filter: "brightness(0.32) blur(8px)" }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 760, left: 60, right: 60, textAlign: "center", direction: "rtl" }}>
+      <div style={{ fontFamily: FAB, fontSize: 54, color: "rgba(244,241,234,0.75)", opacity: p(T, 0.2, 0.3) }}>جوابِ دیروز:</div>
+      <div style={{ fontFamily: FA, fontSize: 170, color: "#F5C518", transform: `scale(${outB(p(T, 0.7, 0.4))})`, textShadow: "0 16px 50px rgba(0,0,0,0.9)" }}>زرد</div>
+      <div style={{ fontFamily: FA, fontSize: 60, color: C.ink, opacity: p(T, 1.6, 0.3), textShadow: "0 8px 30px rgba(0,0,0,0.9)" }}>با خط‌های آبی و نشانِ شاه</div>
+      <div style={{ fontFamily: FAB, fontSize: 42, color: "rgba(244,241,234,0.7)", marginTop: 40, opacity: p(T, 2.6, 0.3) }}>کی درست گفته بود؟ 👀</div>
+    </div>
+  </AbsoluteFill>);
+};
