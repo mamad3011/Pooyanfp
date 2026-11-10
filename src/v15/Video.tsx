@@ -8,7 +8,7 @@ export const V15_DUR = 52.3;
 export const V15_FRAMES = Math.round(V15_DUR * V15_FPS);
 export const V15_LOOK = [0.05, 0.6, 1.5, 2.3, 3.0, 4.2, 6.3, 8.3, 8.9, 10.2, 11.6, 13.3, 15.6, 16.8, 18.0, 19.4, 21.3, 22.2, 23.6, 25.2, 26.4, 27.6, 29.3, 31.9, 33.6, 34.5, 36.2, 37.8, 39.4, 40.5, 42.5, 44.3, 46.0, 47.4, 48.8, 50.4, 52.0];
 
-const LAT = "V15Lat", FA = "V15Fa", FAB = "V15FaB";
+export const LAT = "V15Lat", FA = "V15Fa", FAB = "V15FaB";
 const fh = delayRender("v15 fonts");
 Promise.all(
   [[LAT, "v04/fonts/InterDisplay-BlackItalic.otf"], [FA, "fonts/Vazirmatn-Black.ttf"], [FAB, "fonts/Vazirmatn-Bold.ttf"]].map(([fam, file]) =>
@@ -16,7 +16,7 @@ Promise.all(
   ),
 ).then(() => continueRender(fh));
 
-const C = { ink: "#F4F1EA", red: "#E3262C", dim: "rgba(244,241,234,0.62)", bg: "#0B0B0C", green: "#3DDC84", amber: "#FFB020" };
+export const C = { ink: "#F4F1EA", red: "#E3262C", dim: "rgba(244,241,234,0.62)", bg: "#0B0B0C", green: "#3DDC84", amber: "#FFB020" };
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const p = (T: number, a: number, d: number) => clamp((T - a) / d);
 const outQ = (x: number) => 1 - Math.pow(1 - x, 4);
@@ -77,7 +77,7 @@ const Photo: React.FC<{ s: Shot; T: number }> = ({ s, T }) => {
   );
 };
 
-const Head: React.FC<{ T: number; at: number; text: React.ReactNode; y?: number; size?: number; color?: string; out?: number; sub?: React.ReactNode }> = ({ T, at, text, y = 300, size = 104, color = C.ink, out = 99, sub }) => {
+export const Head: React.FC<{ T: number; at: number; text: React.ReactNode; y?: number; size?: number; color?: string; out?: number; sub?: React.ReactNode }> = ({ T, at, text, y = 300, size = 104, color = C.ink, out = 99, sub }) => {
   if (T < at || T > out + 0.2) return null;
   const k = outB(p(T, at, 0.28)), o = p(T, at, 0.12) * (1 - p(T, out, 0.18));
   return (
@@ -88,10 +88,10 @@ const Head: React.FC<{ T: number; at: number; text: React.ReactNode; y?: number;
   );
 };
 
-const Red: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.red }}>{children}</span>;
+export const Red: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.red }}>{children}</span>;
 
 // red marker circle that draws itself
-const Marker: React.FC<{ T: number; at: number; cx: number; cy: number; rx: number; ry: number; rot?: number; dur?: number }> = ({ T, at, cx, cy, rx, ry, rot = -6, dur = 0.45 }) => {
+export const Marker: React.FC<{ T: number; at: number; cx: number; cy: number; rx: number; ry: number; rot?: number; dur?: number }> = ({ T, at, cx, cy, rx, ry, rot = -6, dur = 0.45 }) => {
   if (T < at) return null;
   const k = outQ(p(T, at, dur)), L = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) * 1.12;
   return (
@@ -129,7 +129,7 @@ const Rings: React.FC<{ T: number; at: number; x: number; y: number }> = ({ T, a
 };
 
 // ── 3D tyre (code-built): tread, sidewall with embossed DOT code, alloy rim, light sweep
-const Tire: React.FC<{ T: number; code: string; hi?: number; rot?: number; ry?: number; rx?: number; scale?: number; x?: number; y?: number; glow?: string; old?: number }> = ({ T, code, hi = 0, rot = 0, ry = -22, rx = 8, scale = 1, x = 540, y = 960, glow = C.red, old = 0 }) => {
+export const Tire: React.FC<{ T: number; code: string; hi?: number; rot?: number; ry?: number; rx?: number; scale?: number; x?: number; y?: number; glow?: string; old?: number }> = ({ T, code, hi = 0, rot = 0, ry = -22, rx = 8, scale = 1, x = 540, y = 960, glow = C.red, old = 0 }) => {
   const id = `t${code}`;
   const sweep = (T * 40) % 360;
   const pre = "DOT  4B  3X  KLM  ";
@@ -179,7 +179,7 @@ const Tire: React.FC<{ T: number; code: string; hi?: number; rot?: number; ry?: 
   );
 };
 
-const Bg: React.FC<{ T: number; tint?: string }> = ({ T, tint = "rgba(227,38,44,0.10)" }) => (
+export const Bg: React.FC<{ T: number; tint?: string }> = ({ T, tint = "rgba(227,38,44,0.10)" }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 90% 60% at 50% ${45 + Math.sin(T * 0.8) * 6}%, #1d1d21 0%, #0b0b0c 70%)` }}>
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 35% at ${50 + Math.sin(T * 0.6) * 20}% 85%, ${tint}, transparent 70%)` }} />
     {/* asphalt-ish grain lines */}
