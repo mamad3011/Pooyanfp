@@ -18,3 +18,6 @@ public/v13/f.mp4
 public/v15/reel.mp4
 public/stories/
 videos/_search/
+# footage downloads and caches (rebuilt by tools/footage.mjs get; sources in videos/NN/footage/CREDITS.md)
+videos/*/footage/cache/
+public/v15/footage/
