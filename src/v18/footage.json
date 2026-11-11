@@ -1,0 +1,72 @@
+{
+ "clips": {
+  "s06a": {
+   "file": "v18/footage/s06a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 34.08,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "8533",
+   "title": "Grey smoke cloud drifts on black background",
+   "page": "https://mixkit.co/free-stock-video/grey-smoke-cloud-drifts-on-black-background-8533/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Grey smoke cloud drifts on black background · Mixkit · Mixkit Free License",
+   "shot": "s06"
+  }
+ },
+ "shots": {
+  "s01": {
+   "t0": null,
+   "t1": null,
+   "text": "۲۰۰۵: BMW یه موتورِ V10، مثلِ فرمول یکِ اون دوران، گذاشت تو یه سدان."
+  },
+  "s02": {
+   "t0": null,
+   "t1": null,
+   "text": "این شاهکار ساخته شد…"
+  },
+  "s03": {
+   "t0": null,
+   "t1": null,
+   "text": "V10 · ۵ لیتر"
+  },
+  "s04": {
+   "t0": null,
+   "t1": null,
+   "text": "۵۰۷ اسب"
+  },
+  "s05": {
+   "t0": null,
+   "t1": null,
+   "text": "۸۲۵۰ دور"
+  },
+  "s06": {
+   "t0": null,
+   "t1": null,
+   "text": "۴.۷ ثانیه تا ۱۰۰"
+  },
+  "s07": {
+   "t0": null,
+   "t1": null,
+   "text": "نمره بده ۱ تا ۱۰"
+  }
+ }
+}
