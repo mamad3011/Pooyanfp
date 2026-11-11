@@ -33,6 +33,7 @@ Sources (footnotes)
 ³ Richard A. Preston, The Defence of the Undefended Border (McGill-Queen's, 1977).
 Franklin D. Roosevelt, Queen's University, Kingston, Aug. 18, 1938. Ogdensburg Agreement, Aug. 18, 1940.
 Film: Universal Newsreel and U.S. Army/Navy films (public domain) via the National Archives and the Internet Archive; Chemical Warfare Service training film, NARA 111-M-138; Ford Educational Library street films, NARA. Maps are illustrations, borders simplified.
+Thumbnail: Adm. Charles F. Hughes, portrait by E. McAshan, U.S. Navy (public domain, Wikimedia Commons); he signed the 1930 Joint Board letter as Senior Member.
 
 Watch next: America Accidentally Dropped Two H-Bombs on Itself → https://youtu.be/9H5x2NC4YT8
 
