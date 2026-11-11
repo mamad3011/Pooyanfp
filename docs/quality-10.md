@@ -46,3 +46,14 @@ Data: 3,800 Short viewers → ~5 views on the main video. From now on every Shor
 3. Never give away the payoff/twist of the main video in the Short.
 4. Still obeys the retention rules above: motion + strongest self-contained line in second 1, 30–45 s, no static frame at the start, cover only as the last frame.
 5. Title/description/first comment repeat the question and point to the main video.
+
+## Production upgrades to top-level (LOCKED by the owner, 2026-11-11) — every video from now on
+Benchmark (Nov 11 audit vs Johnny Harris / Vox / Fern / Historigraph): research ~90%, editing & picture ~80%, personality & brand ~50% of top level. These close the gap:
+1. **Channel signature.** Fixed spoken opener/closer line in every long video (e.g. "This is Footnote America. We read the file."), a 2–3 s signature sting (same musical motif every episode, under the voice), one thumbnail template (DECLASSIFIED stamp, crimson + navy, Oswald, real document or photo), same lower-thirds and source-tag style.
+2. **Pace: a visual change every 3–5 s** across the whole video (not only the cold open): cut, cutaway, pop-out, camera move, map move, text card. The fx-cues / static audit must find no stretch > 5 s without change.
+3. **Real maps.** NASA/USGS satellite imagery (public domain) as the map base with 3D tilt/pan, hand-drawn style lines and arrows; flat vector maps only for diagrams.
+4. **Footage depth via the NFP footage add-on.** A new shot for every sentence where possible; never reuse the same clip twice in one video unless it is a deliberate callback; every source credited.
+5. **"Why it matters today" ending.** The last 15–25 s connect the story to today (what it means now, what's still there, what it teaches), then the bridge to the next video.
+6. **Narration rights.** Before monetization the VO must come from a paid ElevenLabs plan (free plan = no commercial use). Directed VO text (tone tags, pauses) for every script.
+7. **Packaging tests.** Three thumbnail options per long video (Test & Compare when available); title options A/B/C in publish.md.
+All earlier locks still apply: viral formula v3, quality-10 sections above, Shorts checklist + trailers rule, model policy, footage add-on, CHANNEL.md, emotional voice/music rules, Iranian Persian in chat.
