@@ -607,9 +607,9 @@ const Bars: React.FC<{ t: number }> = ({ t }) => {
     </g>
   );
   return (
-    <AbsoluteFill style={{ transform: `translateX(${glitch(t, a)}px)` }}>
+    <AbsoluteFill style={{ transformOrigin: "540px 900px", transform: `translateX(${glitch(t, a)}px) scale(${1 + 0.07 * eIO(io(t, a, b))})` }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #0f2236 0%, #04070d 72%)" }} />
-      <Kicker text="بازدهِ سالانه · ۱۹۹۱ تا ۱۹۹۶" at={a} y={330} until={b} />
+      <Kicker text="بازدهِ سالانه · ۱۹۹۱ تا ۱۹۹۶" at={a} y={330} until={w(9, "عقب") - 0.05} />
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
         <line x1={110} x2={970} y1={base} y2={base} stroke={`${ICE}66`} strokeWidth={3} />
         {bar(620, 17.9, ICE, "بازار", "")}
@@ -622,7 +622,7 @@ const Bars: React.FC<{ t: number }> = ({ t }) => {
           <line x1={455} x2={485} y1={base - 11.4 * sc} y2={base - 11.4 * sc} stroke={AMB} strokeWidth={5} />
         </g>
       </svg>
-      {gap > 0 && <Stamp text={`سالی ${fa("6.5")}٪ عقب‌تر`} at={w(9, "عقب")} x={330} y={540} rot={-4} size={66} color={AMB} />}
+      {gap > 0 && <Stamp text={`سالی ${fa("6.5")}٪ عقب‌تر`} at={w(9, "عقب")} x={340} y={455} rot={-4} size={64} color={AMB} />}
       <Source text="Barber & Odean · Journal of Finance · 2000" ltr at={a + 0.2} until={b} y={1278} />
     </AbsoluteFill>
   );
