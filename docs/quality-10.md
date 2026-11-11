@@ -37,3 +37,12 @@ Applies to V09 and every future video. Owner's goal: move from 9/10 to 10/10 (Jo
 9. Data lesson (Goldsboro Short B, Nov 10): 1,275 views then flat after ~4 h; stayed-to-watch 61.3% (swiped 38.7%), avg view 0:37 of 0:56 (~66%), 0 subs.
    → The first second decides: open on MOTION + the strongest self-contained line (no static cover frame at the start, no line that needs context like "The second bomb…"). Cover only as the last frame.
    → Target: stayed-to-watch ≥ 70%, avg % viewed ≥ 80%. Prefer 30–45 s with an ending that loops into the opening.
+
+## Shorts = trailers for the main video (LOCKED by the owner, 2026-11-11)
+Data: 3,800 Short viewers → ~5 views on the main video. From now on every Short:
+1. Tells the most gripping part, but ENDS ON AN OPEN QUESTION whose answer is only in the main video
+   (the last spoken line or the last on-screen line is the question; e.g. "So who was planning to strike first?").
+2. The last 1–2 s show the question big, plus "THE ANSWER: FULL VIDEO ON THE CHANNEL" (and the main video's real thumbnail).
+3. Never give away the payoff/twist of the main video in the Short.
+4. Still obeys the retention rules above: motion + strongest self-contained line in second 1, 30–45 s, no static frame at the start, cover only as the last frame.
+5. Title/description/first comment repeat the question and point to the main video.
