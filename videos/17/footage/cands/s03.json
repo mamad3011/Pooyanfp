@@ -1,0 +1,430 @@
+{
+ "shot": "s03",
+ "text": "تا آخر بمون؛ یه عدد نشونت می‌دم که باورت نمی‌شه.",
+ "need": "gas pump display numbers rolling",
+ "queries": [
+  "gas pump display numbers",
+  "fuel price display gas station"
+ ],
+ "kind": "video",
+ "items": [
+  {
+   "source": "coverr",
+   "id": "coverr-rv-park-and-gas-station-8995",
+   "kind": "video",
+   "title": "RV park and gas station",
+   "desc": "Cinematic shot of an empty gas station in America, with a sign near it that says 'RV park open'.",
+   "tags": "",
+   "page": "https://coverr.co/videos/rv-park-and-gas-station",
+   "thumb": "https://cdn.coverr.co/videos/coverr-rv-park-and-gas-station-8995/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-rv-park-and-gas-station-8995/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 18.269,
+   "year": 2019,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-rv-park-and-gas-station-8995/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "RV park and gas station · Coverr · Coverr License",
+   "q": "gas pump display numbers"
+  },
+  {
+   "source": "commons",
+   "id": "File:Freedom Fuel Network Gas Station Has Arrived.webm",
+   "kind": "video",
+   "title": "Freedom Fuel Network Gas Station Has Arrived",
+   "desc": "FREEDOM FUEL HAS ARRIVED. ⛽️🇺🇸 The FIRST Freedom Fuel Network gas station has LANDED in Philadelphia, lowering the price at the pump to $3.47 for our 47th President. President Trump is leading the charge to lower gas prices this summer - putting more money in your pocket. 🔥",
+   "page": "https://commons.wikimedia.org/wiki/File:Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/960px--Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.jpg",
+   "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.360p.mpeg4.mov",
+   "w": 3840,
+   "h": 2026,
+   "dur": 77.848,
+   "year": 2026,
+   "author": "The White House",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm",
+     "w": 3840,
+     "h": 2026,
+     "size": 38410703,
+     "mime": "video/webm",
+     "label": "original"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.240p.vp9.webm",
+     "w": 426,
+     "h": 224,
+     "mime": "video/webm",
+     "label": "240p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.360p.mpeg4.mov",
+     "w": 640,
+     "h": 338,
+     "mime": "video/quicktime",
+     "label": "360p.mpeg4.mov"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.480p.vp9.webm",
+     "w": 854,
+     "h": 450,
+     "mime": "video/webm",
+     "label": "480p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm/Freedom_Fuel_Network_Gas_Station_Has_Arrived.webm.1080p.vp9.webm",
+     "w": 1920,
+     "h": 1014,
+     "mime": "video/webm",
+     "label": "1080p.vp9.webm"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Freedom Fuel Network Gas Station Has Arrived · The White House · Wikimedia Commons · Public domain",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-an-exhibition-of-a-dodge-magnum-383-4597",
+   "kind": "video",
+   "title": "An exhibition of a Dodge Magnum 383",
+   "desc": "Front view, close-up shot of the grill of a vintage Dodge Magnum 383 at a car market.\\n",
+   "tags": "",
+   "page": "https://coverr.co/videos/an-exhibition-of-a-dodge-magnum-383-zvmpmjzytc",
+   "thumb": "https://cdn.coverr.co/videos/coverr-an-exhibition-of-a-dodge-magnum-383-4597/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-an-exhibition-of-a-dodge-magnum-383-4597/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 14.82,
+   "year": 2022,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-an-exhibition-of-a-dodge-magnum-383-4597/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "An exhibition of a Dodge Magnum 383 · Coverr · Coverr License",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-stove-1451",
+   "kind": "video",
+   "title": "Stove",
+   "desc": "Close-up shot of a stove.",
+   "tags": "",
+   "page": "https://coverr.co/videos/stove-j9pwv9qgep",
+   "thumb": "https://cdn.coverr.co/videos/coverr-stove-1451/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-stove-1451/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 22.188833,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-stove-1451/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Stove · Coverr · Coverr License",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-man-checks-the-oil-level-of-a-car-2799",
+   "kind": "video",
+   "title": "Man checks the oil level of a car",
+   "desc": "Still shot of a man checking the oil level of a car. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/man-checks-the-oil-level-of-a-car-jyscateypt",
+   "thumb": "https://cdn.coverr.co/videos/coverr-man-checks-the-oil-level-of-a-car-2799/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-man-checks-the-oil-level-of-a-car-2799/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 14.458333,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-man-checks-the-oil-level-of-a-car-2799/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Man checks the oil level of a car · Coverr · Coverr License",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-dripping-tap-8483",
+   "kind": "video",
+   "title": "Dripping tap",
+   "desc": "Close-up shot of a dripping tap. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/dripping-tap-5gsdk9dqz2",
+   "thumb": "https://cdn.coverr.co/videos/coverr-dripping-tap-8483/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-dripping-tap-8483/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 18.143125,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-dripping-tap-8483/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Dripping tap · Coverr · Coverr License",
+   "q": "gas pump display"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-checking-the-oil-level-of-a-car-6558",
+   "kind": "video",
+   "title": "Checking the oil level of a car",
+   "desc": "Close-up shot of someone checking the oil level of a car. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/checking-the-oil-level-of-a-car-ocsvzemseb",
+   "thumb": "https://cdn.coverr.co/videos/coverr-checking-the-oil-level-of-a-car-6558/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-checking-the-oil-level-of-a-car-6558/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 18.458333,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-checking-the-oil-level-of-a-car-6558/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Checking the oil level of a car · Coverr · Coverr License",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-a-boiling-kettle-8401",
+   "kind": "video",
+   "title": "A boiling kettle",
+   "desc": "Close-up shot of a boiling kettle. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/a-boiling-kettle-aq79sx5tgo",
+   "thumb": "https://cdn.coverr.co/videos/coverr-a-boiling-kettle-8401/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-a-boiling-kettle-8401/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 13.013,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-a-boiling-kettle-8401/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "A boiling kettle · Coverr · Coverr License",
+   "q": "gas pump display"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-man-checks-car-engine-oil-6827",
+   "kind": "video",
+   "title": "Man checks car engine oil",
+   "desc": "Close-up shot of a man checking the car engine oil. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/man-checks-car-engine-oil-wshmey7fhs",
+   "thumb": "https://cdn.coverr.co/videos/coverr-man-checks-car-engine-oil-6827/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-man-checks-car-engine-oil-6827/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 19.875,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-man-checks-car-engine-oil-6827/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Man checks car engine oil · Coverr · Coverr License",
+   "q": "fuel price display gas station"
+  },
+  {
+   "source": "commons",
+   "id": "File:President Biden Addresses the Nation - Oct 20, 2023.webm",
+   "kind": "video",
+   "title": "President Biden Addresses the Nation - Oct 20, 2023",
+   "desc": "Remarks by President Biden on the Unites States’ Response to Hamas’s Terrorist Attacks Against Israel and Russia’s Ongoing Brutal War Against Ukraine",
+   "page": "https://commons.wikimedia.org/wiki/File:President_Biden_Addresses_the_Nation_-_Oct_20,_2023.webm",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/960px--President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.jpg",
+   "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.240p.vp9.webm",
+   "w": 1920,
+   "h": 1080,
+   "dur": 908.701,
+   "year": 2023,
+   "author": "The White House",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm",
+     "w": 1920,
+     "h": 1080,
+     "size": 181627765,
+     "mime": "video/webm",
+     "label": "original"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.240p.vp9.webm",
+     "w": 426,
+     "h": 240,
+     "mime": "video/webm",
+     "label": "240p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.360p.mpeg4.mov",
+     "w": 640,
+     "h": 360,
+     "mime": "video/quicktime",
+     "label": "360p.mpeg4.mov"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.480p.vp9.webm",
+     "w": 854,
+     "h": 480,
+     "mime": "video/webm",
+     "label": "480p.vp9.webm"
+    },
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm/President_Biden_Addresses_the_Nation_-_Oct_20%2C_2023.webm.1080p.vp9.webm",
+     "w": 1920,
+     "h": 1080,
+     "mime": "video/webm",
+     "label": "1080p.vp9.webm"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "President Biden Addresses the Nation - Oct 20, 2023 · The White House · Wikimedia Commons · Public domain",
+   "q": "fuel price display"
+  }
+ ]
+}

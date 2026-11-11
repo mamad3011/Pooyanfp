@@ -1,0 +1,179 @@
+{
+ "shot": "s12",
+ "text": "از زمانِ پیکان و کاربراتور؛",
+ "need": "Paykan / Hillman Hunter, a carburettor",
+ "queries": [
+  "Hillman Hunter",
+  "carburetor",
+  "Paykan"
+ ],
+ "kind": "image",
+ "items": [
+  {
+   "source": "archive",
+   "id": "C-1943-2019",
+   "kind": "image",
+   "title": "CARBURETOR LAB - KISSLE'S DRAWING",
+   "desc": "",
+   "page": "https://archive.org/details/C-1943-2019",
+   "thumb": "https://archive.org/services/img/C-1943-2019",
+   "preview": null,
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": 1943,
+   "author": "NASA/Glenn Research Center",
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (U.S. federal government work)",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [],
+   "notes": [],
+   "flags": [],
+   "credit": "CARBURETOR LAB - KISSLE'S DRAWING · NASA/Glenn Research Center · Internet Archive · Public domain (U.S. federal government work)",
+   "q": "carburetor"
+  },
+  {
+   "source": "commons",
+   "id": "File:Iranian gunboat Paykan.jpg",
+   "kind": "image",
+   "title": "Iranian gunboat Paykan",
+   "desc": "ویژه‌نامه دومین سالگرد جنگ تحمیلی، روزنامه جمهوری اسلامی، قسمت دوم، یکشنبه، ۲۸ شهریور ۱۳۶۱",
+   "page": "https://commons.wikimedia.org/wiki/File:Iranian_gunboat_Paykan.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Iranian_gunboat_Paykan.jpg/960px-Iranian_gunboat_Paykan.jpg",
+   "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Iranian_gunboat_Paykan.jpg/1280px-Iranian_gunboat_Paykan.jpg",
+   "w": 4184,
+   "h": 1458,
+   "dur": 0,
+   "year": 1982,
+   "author": "Staff of the newspaper",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Iranian_gunboat_Paykan.jpg",
+     "w": 4184,
+     "h": 1458,
+     "size": 1216786,
+     "mime": "image/jpeg",
+     "label": "original"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Iranian gunboat Paykan · Staff of the newspaper · Wikimedia Commons · Public domain",
+   "q": "Paykan"
+  },
+  {
+   "source": "archive",
+   "id": "NIX-C-1943-02019",
+   "kind": "image",
+   "title": "CARBURETOR LAB - KISSLE?S DRAWING",
+   "desc": "",
+   "page": "https://archive.org/details/NIX-C-1943-02019",
+   "thumb": "https://archive.org/services/img/NIX-C-1943-02019",
+   "preview": null,
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": 1947,
+   "author": "NASA/Glenn Research Center (NASA-GRC)",
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (U.S. federal government work)",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [],
+   "notes": [],
+   "flags": [],
+   "credit": "CARBURETOR LAB - KISSLE?S DRAWING · NASA/Glenn Research Center (NASA-GRC) · Internet Archive · Public domain (U.S. federal government work)",
+   "q": "carburetor"
+  },
+  {
+   "source": "commons",
+   "id": "File:Carter-carburetor-1950-jpg.40806.webp",
+   "kind": "image",
+   "title": "Carter-carburetor-1950-jpg.40806",
+   "desc": "Logo of Carter Carburetor Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Carter-carburetor-1950-jpg.40806.webp",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/48/Carter-carburetor-1950-jpg.40806.webp",
+   "preview": "https://upload.wikimedia.org/wikipedia/commons/4/48/Carter-carburetor-1950-jpg.40806.webp",
+   "w": 340,
+   "h": 73,
+   "dur": 0,
+   "year": 1950,
+   "author": "Carter Carbureter Company",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Carter-carburetor-1950-jpg.40806.webp",
+     "w": 340,
+     "h": 73,
+     "size": 5858,
+     "mime": "image/webp",
+     "label": "original"
+    }
+   ],
+   "notes": [
+    "trademarked"
+   ],
+   "flags": [],
+   "credit": "Carter-carburetor-1950-jpg.40806 · Carter Carbureter Company · Wikimedia Commons · Public domain",
+   "q": "carburetor"
+  },
+  {
+   "source": "europeana",
+   "id": "/235/_nhhbqln",
+   "kind": "image",
+   "title": "Dąbrowskie Basin. Carburetor",
+   "desc": "was made on the basis of measurements from 1925-1926",
+   "page": "https://www.europeana.eu/item/235/_nhhbqln",
+   "thumb": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fsbc.org.pl%2FContent%2F401821%2F181_535_002.pdf&type=IMAGE",
+   "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fsbc.org.pl%2FContent%2F401821%2F181_535_002.pdf&type=IMAGE",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": 1929,
+   "author": "Silesian Digital Library",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://sbc.org.pl/Content/401821/181_535_002.pdf",
+     "label": "original"
+    }
+   ],
+   "provider": "Silesian Digital Library",
+   "notes": [],
+   "flags": [],
+   "credit": "Dąbrowskie Basin. Carburetor · Silesian Digital Library · Europeana · Public domain",
+   "q": "carburetor"
+  }
+ ]
+}
