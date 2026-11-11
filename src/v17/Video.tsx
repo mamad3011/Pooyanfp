@@ -178,7 +178,7 @@ const Gate: React.FC<{ T: number }> = ({ T }) => {
 
 const Overlays: React.FC<{ T: number }> = ({ T }) => (
   <>
-    <Plate T={T} at={-1} out={3.3} size={88}>خلاص تو سرازیری = <Red>بنزین ذخیره؟</Red></Plate>
+    <Plate T={T} at={-1} out={3.3} size={84}>خلاص = <Red>ذخیره‌ی بنزین؟</Red></Plate>
     {T >= 3.38 && T < 4.87 ? <div style={{ position: "absolute", top: 760, left: 0, right: 0, textAlign: "center", transform: `scale(${lerp(1.8, 1, outQ(p(T, 3.4, 0.16)))}) rotate(-4deg)`, opacity: p(T, 3.4, 0.08) }}>
       <span style={{ fontFamily: FA, fontSize: 150, color: "#fff", background: C.red, padding: "0 40px 24px", borderRadius: 30, boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}>می‌سوزونه!</span></div> : null}
     {T >= 4.87 && T < 8.34 ? (<>
@@ -194,7 +194,7 @@ const Overlays: React.FC<{ T: number }> = ({ T }) => (
     <Plate T={T} at={26.93} out={28.85} size={90}>این باور از <Red>کجا</Red> اومده؟</Plate>
     <Plate T={T} at={28.92} out={30.88} size={88}>دوره‌ی <Red>کاربراتور</Red></Plate>
     {T >= 30.9 && T < 33.15 ? <Plate T={T} at={30.95} y={1450} size={84}>قطعِ خودکارِ بنزین: <Red>نداشت</Red></Plate> : null}
-    <Plate T={T} at={33.25} y={330} size={92}>ترمزِ موتور: <Red>هیچی</Red></Plate>
+    <Plate T={T} at={33.25} out={36.05} y={330} size={92}>ترمزِ موتور: <Red>هیچی</Red></Plate>
     {T >= 40.75 && T < 44.6 ? (<>
       <AbsoluteFill style={{ background: "rgba(0,0,0,0.55)" }} />
       <Gate T={T} />
