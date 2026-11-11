@@ -82,3 +82,14 @@ export const StoryD4: React.FC = () => {
     </div>
   </AbsoluteFill>);
 };
+
+// d5 · V17 coasting reel teaser: the hook with sound + «ریلزِ جدید»
+export const D5_DUR = 10;
+export const StoryD5: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r17.mp4")} volume={(f) => (f / D_FPS < 8 ? 1 : Math.max(0, 1 - (f / D_FPS - 8) / 2))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.45 * p(T, 7.6, 0.5)})` }} />
+    <Card T={T} at={7.8} q={<>تو هم تو سرازیری <Red>خلاص</Red> می‌کنی؟</>} chips={["آره 😅", "نه"]} foot="جوابش تو ریلزِ جدیده 👆" />
+  </AbsoluteFill>);
+};
