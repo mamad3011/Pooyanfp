@@ -1,0 +1,481 @@
+{
+ "shot": "s11",
+ "text": "پس این باور از کجا اومده؟",
+ "need": "old cars in a street, nostalgia",
+ "queries": [
+  "vintage cars street",
+  "old car driving 1970s",
+  "classic car street"
+ ],
+ "kind": "video",
+ "items": [
+  {
+   "source": "europeana",
+   "id": "/2051906/data_euscreenXL_https___www_openbeelden_nl_media_789504",
+   "kind": "video",
+   "title": "Rallye of Monte Carlo",
+   "desc": "Footage of the race and some of the participants, including Mr. Versteegh from Venlo and a ladies team led by Mrs. de Boer. -Div. shots of cars arriving through the street and being followed to the end by the camera that swings with them 23\"; -busy boulevard, decorated with flags 10\"; -cameras of Ve",
+   "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_789504",
+   "thumb": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.openbeelden.nl%2Fimages%2F842421%2FRallye_van_monte_carlo_%25280_00%2529.png&type=VIDEO",
+   "preview": "https://www.openbeelden.nl/files/07/89/789508.WEEKNUMMER300-HRE0000E19B_1966440_2035720.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "Polygoon-Profilti (producent)",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://www.openbeelden.nl/files/07/89/789508.WEEKNUMMER300-HRE0000E19B_1966440_2035720.mp4",
+     "label": "original"
+    }
+   ],
+   "provider": "Netherlands Institute for Sound & Vision",
+   "notes": [],
+   "flags": [],
+   "credit": "Rallye of Monte Carlo · Polygoon-Profilti (producent) · Europeana · Public domain",
+   "q": "cars street"
+  },
+  {
+   "source": "europeana",
+   "id": "/2051906/data_euscreenXL_https___www_openbeelden_nl_media_55590",
+   "kind": "video",
+   "title": "No petrol...and still driving",
+   "desc": "Demonstrated are to Haarlem two ways to drive car without gasoline. The constructor Maus Gatsonides has developed a wood gas generator that is mounted on the back of the car and is fired by beech blocks. Another manufacturer has mounted a gas balloon on top of his Citroen \"Traction Avant\" which he f",
+   "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_55590",
+   "thumb": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.openbeelden.nl%2Fimages%2F603436%2FGeen_benzine%25E2%2580%25A6en_toch_autorijden_%25280_46%2529.png&type=VIDEO",
+   "preview": "https://www.openbeelden.nl/files/55/55602.55589.BG_34121.ogv",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "Polygoon-Profilti (producer)",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://www.openbeelden.nl/files/55/55602.55589.BG_34121.ogv",
+     "label": "original"
+    }
+   ],
+   "provider": "Netherlands Institute for Sound & Vision",
+   "notes": [],
+   "flags": [],
+   "credit": "No petrol...and still driving · Polygoon-Profilti (producer) · Europeana · Public domain",
+   "q": "car driving"
+  },
+  {
+   "source": "mixkit",
+   "id": "4190",
+   "kind": "video",
+   "title": "Classic car in the street at La habana",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/classic-car-in-the-street-at-la-habana-4190/",
+   "thumb": "https://assets.mixkit.co/videos/4190/4190-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/4190/4190-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/4190/4190-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/4190/4190-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Classic car in the street at La habana · Mixkit · Mixkit Free License",
+   "q": "classic car street"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-vintage-car-on-the-street-5900",
+   "kind": "video",
+   "title": "Vintage car on the street",
+   "desc": "A close-up, panning shot of a black, vintage car on the street.",
+   "tags": "",
+   "page": "https://coverr.co/videos/vintage-car-on-the-street-1ujbcvoyye",
+   "thumb": "https://cdn.coverr.co/videos/coverr-vintage-car-on-the-street-5900/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-vintage-car-on-the-street-5900/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 23.106417,
+   "year": 2020,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-vintage-car-on-the-street-5900/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Vintage car on the street · Coverr · Coverr License",
+   "q": "vintage cars street"
+  },
+  {
+   "source": "europeana",
+   "id": "/2051906/data_euscreenXL_https___www_openbeelden_nl_media_55525",
+   "kind": "video",
+   "title": "Driving Licence Examination",
+   "desc": "Manoeuvring a car in the city under supervision as a demonstration of driving skills. - reversing, turning, parking, man walks along and takes notes.",
+   "page": "https://www.europeana.eu/item/2051906/data_euscreenXL_https___www_openbeelden_nl_media_55525",
+   "thumb": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fwww.openbeelden.nl%2Fimages%2F604271%2FExamen_rijbewijs_%25280_29%2529.png&type=VIDEO",
+   "preview": "https://www.openbeelden.nl/files/55/55535.55524.WEEKNUMMER272-HRE0001C9C5.ogv",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "Polygoon-Profilti (producer)",
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://www.openbeelden.nl/files/55/55535.55524.WEEKNUMMER272-HRE0001C9C5.ogv",
+     "label": "original"
+    }
+   ],
+   "provider": "Netherlands Institute for Sound & Vision",
+   "notes": [],
+   "flags": [],
+   "credit": "Driving Licence Examination · Polygoon-Profilti (producer) · Europeana · Public domain",
+   "q": "car driving"
+  },
+  {
+   "source": "mixkit",
+   "id": "4191",
+   "kind": "video",
+   "title": "Classic car parked in the street of a town",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/classic-car-parked-in-the-street-of-a-town-4191/",
+   "thumb": "https://assets.mixkit.co/videos/4191/4191-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/4191/4191-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/4191/4191-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/4191/4191-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Classic car parked in the street of a town · Mixkit · Mixkit Free License",
+   "q": "classic car street"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-driving-near-the-beach-6722",
+   "kind": "video",
+   "title": "Driving near the beach",
+   "desc": "Aerial shot of a car driving near the beach. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/driving-near-the-beach-123urgybil",
+   "thumb": "https://cdn.coverr.co/videos/coverr-driving-near-the-beach-6722/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-driving-near-the-beach-6722/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 9.884875,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-driving-near-the-beach-6722/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Driving near the beach · Coverr · Coverr License",
+   "q": "old car driving 1970s"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-red-ford-gt-car-7551",
+   "kind": "video",
+   "title": "Red Ford GT car",
+   "desc": "Aerial shot of a red Ford GT car driving on the street. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/red-ford-gt-car-cwb9g2dcn0",
+   "thumb": "https://cdn.coverr.co/videos/coverr-red-ford-gt-car-7551/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-red-ford-gt-car-7551/360p.mp4",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12.4124,
+   "year": 2020,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-red-ford-gt-car-7551/1080p.mp4",
+     "w": 1920,
+     "h": 1080,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Red Ford GT car · Coverr · Coverr License",
+   "q": "classic car street"
+  },
+  {
+   "source": "mixkit",
+   "id": "72",
+   "kind": "video",
+   "title": "Dashboard of a car",
+   "desc": "A cars dashboard view while a person is driving in the city traffic.",
+   "page": "https://mixkit.co/free-stock-video/dashboard-of-a-car-72/",
+   "thumb": "https://assets.mixkit.co/videos/72/72-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/72/72-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/72/72-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/72/72-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Dashboard of a car · Mixkit · Mixkit Free License",
+   "q": "car driving"
+  },
+  {
+   "source": "mixkit",
+   "id": "45257",
+   "kind": "video",
+   "title": "VIew out of a car window driving beside a mountain",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/view-out-of-a-car-window-driving-beside-a-mountain-45257/",
+   "thumb": "https://assets.mixkit.co/videos/45257/45257-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/45257/45257-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/45257/45257-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/45257/45257-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "VIew out of a car window driving beside a mountain · Mixkit · Mixkit Free License",
+   "q": "car driving"
+  },
+  {
+   "source": "mixkit",
+   "id": "4189",
+   "kind": "video",
+   "title": "Driving a classic convertible car",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/driving-a-classic-convertible-car-4189/",
+   "thumb": "https://assets.mixkit.co/videos/4189/4189-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/4189/4189-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/4189/4189-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/4189/4189-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Driving a classic convertible car · Mixkit · Mixkit Free License",
+   "q": "classic car street"
+  },
+  {
+   "source": "mixkit",
+   "id": "5017",
+   "kind": "video",
+   "title": "Classic red sports car",
+   "desc": "",
+   "page": "https://mixkit.co/free-stock-video/classic-red-sports-car-5017/",
+   "thumb": "https://assets.mixkit.co/videos/5017/5017-thumb-360-0.jpg",
+   "preview": "https://assets.mixkit.co/videos/5017/5017-360.mp4",
+   "w": 0,
+   "h": 0,
+   "dur": 0,
+   "year": null,
+   "author": "",
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://assets.mixkit.co/videos/5017/5017-1080.mp4",
+     "label": "1080p"
+    },
+    {
+     "url": "https://assets.mixkit.co/videos/5017/5017-720.mp4",
+     "label": "720p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Classic red sports car · Mixkit · Mixkit Free License",
+   "q": "classic car street"
+  },
+  {
+   "source": "coverr",
+   "id": "coverr-moving-car-on-an-empty-road-5120",
+   "kind": "video",
+   "title": "Moving car on an empty road",
+   "desc": "Panning shot of a moving car on an empty road. ",
+   "tags": "",
+   "page": "https://coverr.co/videos/moving-car-on-an-empty-road-kk342mfqex",
+   "thumb": "https://cdn.coverr.co/videos/coverr-moving-car-on-an-empty-road-5120/thumbnail?width=640",
+   "preview": "https://cdn.coverr.co/videos/coverr-moving-car-on-an-empty-road-5120/360p.mp4",
+   "w": 3840,
+   "h": 2160,
+   "dur": 11.845167,
+   "year": 2021,
+   "author": "",
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "files": [
+    {
+     "url": "https://cdn.coverr.co/videos/coverr-moving-car-on-an-empty-road-5120/1080p.mp4",
+     "w": 3840,
+     "h": 2160,
+     "label": "1080p"
+    }
+   ],
+   "notes": [],
+   "flags": [],
+   "credit": "Moving car on an empty road · Coverr · Coverr License",
+   "q": "classic car street"
+  }
+ ]
+}

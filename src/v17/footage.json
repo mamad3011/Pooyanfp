@@ -1,0 +1,597 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v17/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.382,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.802,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "52427",
+   "title": "A red sports car traveling along a curvy asphalt road at dawn",
+   "page": "https://mixkit.co/free-stock-video/a-red-sports-car-traveling-along-a-curvy-asphalt-road-52427/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A red sports car traveling along a curvy asphalt road at dawn · Mixkit · Mixkit Free License",
+   "shot": "s01"
+  },
+  "s02a": {
+   "file": "v17/footage/s02a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.141,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.292,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "31961",
+   "title": "Man's hand taking the fuel nozzle at the gas station",
+   "page": "https://mixkit.co/free-stock-video/mans-hand-taking-the-fuel-nozzle-at-the-gas-station-31961/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Man's hand taking the fuel nozzle at the gas station · Mixkit · Mixkit Free License",
+   "shot": "s02"
+  },
+  "s03a": {
+   "file": "v17/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 17.958,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "72",
+   "title": "Dashboard of a car",
+   "page": "https://mixkit.co/free-stock-video/dashboard-of-a-car-72/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Dashboard of a car · Mixkit · Mixkit Free License",
+   "shot": "s01"
+  },
+  "s04a": {
+   "file": "v17/footage/s04a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.015,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "41555",
+   "title": "Man driving a car between trees through a forest",
+   "page": "https://mixkit.co/free-stock-video/man-driving-a-car-between-trees-through-a-forest-41555/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Man driving a car between trees through a forest · Mixkit · Mixkit Free License",
+   "shot": "s04"
+  },
+  "s05a": {
+   "file": "v17/footage/s05a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.292,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "65",
+   "title": "Closeup of sports car engine",
+   "page": "https://mixkit.co/free-stock-video/closeup-of-sports-car-engine-65/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Closeup of sports car engine · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s06a": {
+   "file": "v17/footage/s06a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.427,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-pressing-the-gas-pedal-7608",
+   "title": "Pressing the gas pedal",
+   "page": "https://coverr.co/videos/pressing-the-gas-pedal-4s8fmvrrmb",
+   "author": "",
+   "year": 2019,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Pressing the gas pedal · Coverr · Coverr License",
+   "shot": "s06"
+  },
+  "s09a": {
+   "file": "v17/footage/s09a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 18.28,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.281,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "24815",
+   "title": "Dashboard while revving an engine",
+   "page": "https://mixkit.co/free-stock-video/dashboard-while-revving-an-engine-24815/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Dashboard while revving an engine · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s10a": {
+   "file": "v17/footage/s10a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12.52,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "20858",
+   "title": "Fuel meter on a car dashboard",
+   "page": "https://mixkit.co/free-stock-video/fuel-meter-on-a-car-dashboard-20858/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Fuel meter on a car dashboard · Mixkit · Mixkit Free License",
+   "shot": "s09"
+  },
+  "s11a": {
+   "file": "v17/footage/s11a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.8,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.302,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4190",
+   "title": "Classic car in the street at La habana",
+   "page": "https://mixkit.co/free-stock-video/classic-car-in-the-street-at-la-habana-4190/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Classic car in the street at La habana · Mixkit · Mixkit Free License",
+   "shot": "s11"
+  },
+  "s12a": {
+   "file": "v17/footage/s12a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.3,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.302,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4191",
+   "title": "Classic car parked in the street of a town",
+   "page": "https://mixkit.co/free-stock-video/classic-car-parked-in-the-street-of-a-town-4191/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Classic car parked in the street of a town · Mixkit · Mixkit Free License",
+   "shot": "s11"
+  },
+  "s13a": {
+   "file": "v17/footage/s13a.jpg",
+   "kind": "image",
+   "w": 3000,
+   "h": 2400,
+   "focus": [
+    0.502,
+    0.385
+   ],
+   "source": "archive",
+   "id": "C-1943-2019",
+   "title": "CARBURETOR LAB - KISSLE'S DRAWING",
+   "page": "https://archive.org/details/C-1943-2019",
+   "author": "NASA/Glenn Research Center",
+   "year": 1943,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (U.S. federal government work)",
+    "url": "",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "CARBURETOR LAB - KISSLE'S DRAWING · NASA/Glenn Research Center · Internet Archive · Public domain (U.S. federal government work)",
+   "shot": "s12"
+  },
+  "s14a": {
+   "file": "v17/footage/s14a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 24.292,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.646,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-curvy-mountain-road-9336",
+   "title": "Curvy mountain road",
+   "page": "https://coverr.co/videos/curvy-mountain-road-zcxbgh2lvg",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Curvy mountain road · Coverr · Coverr License",
+   "shot": "s14"
+  },
+  "s17a": {
+   "file": "v17/footage/s17a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 44.586,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.417,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-hand-on-a-steering-wheel-51",
+   "title": "Hand on a steering wheel",
+   "page": "https://coverr.co/videos/hand-on-a-steering-wheel-hrup2fwk9p",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Hand on a steering wheel · Coverr · Coverr License",
+   "shot": "s17"
+  },
+  "s18a": {
+   "file": "v17/footage/s18a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 31.667,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.667,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "22504",
+   "title": "Senior man using his phone",
+   "page": "https://mixkit.co/free-stock-video/senior-man-using-his-phone-22504/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Senior man using his phone · Mixkit · Mixkit Free License",
+   "shot": "s18"
+  },
+  "s19a": {
+   "file": "v17/footage/s19a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.125,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.438,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "21888",
+   "title": "Grandfather sharing a video",
+   "page": "https://mixkit.co/free-stock-video/grandfather-sharing-a-video-21888/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Grandfather sharing a video · Mixkit · Mixkit Free License",
+   "shot": "s19"
+  },
+  "s20a": {
+   "file": "v17/footage/s20a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 20.36,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "20039",
+   "title": "Car driving through the road in the mountains",
+   "page": "https://mixkit.co/free-stock-video/car-driving-through-the-road-in-the-mountains-20039/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car driving through the road in the mountains · Mixkit · Mixkit Free License",
+   "shot": "s20"
+  }
+ },
+ "shots": {
+  "s01": {
+   "t0": 0.025,
+   "t1": 3.343,
+   "text": "خلاص کردن تو سرازیری، بنزین ذخیره نمی‌کنه…"
+  },
+  "s02": {
+   "t0": 3.376,
+   "t1": 4.816,
+   "text": "بنزین می‌سوزونه."
+  },
+  "s03": {
+   "t0": 4.865,
+   "t1": 8.344,
+   "text": "تا آخر بمون؛ یه عدد نشونت می‌دم که باورت نمی‌شه."
+  },
+  "s04": {
+   "t0": 8.354,
+   "t1": 12.216,
+   "text": "بابام تو هر سرازیری خلاص می‌کرد و می‌گفت: «مفت داریم می‌ریم!»"
+  },
+  "s05": {
+   "t0": 12.23,
+   "t1": 14.838,
+   "text": "ولی تو ماشینِ انژکتوری، قضیه برعکسه."
+  },
+  "s06": {
+   "t0": 14.87,
+   "t1": 19.62,
+   "text": "تو دنده که پاتو از رو گاز برداری، کامپیوترِ ماشین تزریقِ بنزین رو قطع می‌کنه."
+  },
+  "s07": {
+   "t0": 19.65,
+   "t1": 20.605,
+   "text": "یعنی مصرف…"
+  },
+  "s08": {
+   "t0": 21.293,
+   "t1": 22.367,
+   "text": "صفر."
+  },
+  "s09": {
+   "t0": 22.453,
+   "t1": 25.14,
+   "text": "ولی تو خلاص، موتور باید روشن بمونه…"
+  },
+  "s10": {
+   "t0": 25.175,
+   "t1": 26.842,
+   "text": "پس داره بنزین می‌سوزونه."
+  },
+  "s11": {
+   "t0": 26.93,
+   "t1": 28.866,
+   "text": "پس این باور از کجا اومده؟"
+  },
+  "s12": {
+   "t0": 28.92,
+   "t1": 30.896,
+   "text": "از زمانِ پیکان و کاربراتور؛"
+  },
+  "s13": {
+   "t0": 30.907,
+   "t1": 33.085,
+   "text": "اون موقع قطعِ بنزین در کار نبود."
+  },
+  "s14": {
+   "t0": 33.215,
+   "t1": 36.096,
+   "text": "تازه، تو خلاص ترمزِ موتور نداری."
+  },
+  "s15": {
+   "t0": 36.153,
+   "t1": 38.163,
+   "text": "همه‌ی بار می‌افته رو لنت‌ها…"
+  },
+  "s16": {
+   "t0": 38.193,
+   "t1": 40.73,
+   "text": "و لنتِ داغ، کمتر می‌گیره."
+  },
+  "s17": {
+   "t0": 40.78,
+   "t1": 43.85,
+   "text": "تو سرازیری: دنده، نه خلاص."
+  },
+  "s18": {
+   "t0": 44.71,
+   "t1": 46.29,
+   "text": "بابام هنوز قبول نکرده."
+  },
+  "s19": {
+   "t0": 46.61,
+   "t1": 49.28,
+   "text": "بفرستش برای کسی که تو سرازیری خلاص می‌کنه…"
+  },
+  "s20": {
+   "t0": 49.305,
+   "t1": 51.43,
+   "text": "تو هم خلاص می‌کردی؟ کامنت کن."
+  }
+ }
+}
