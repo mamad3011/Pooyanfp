@@ -1,0 +1,180 @@
+{
+ "clips": {
+  "bell": {
+   "file": "v19/footage/bell.jpg",
+   "kind": "image",
+   "w": 2400,
+   "h": 2166,
+   "focus": [
+    0.472,
+    0.52
+   ],
+   "source": "wellcome",
+   "id": "bm52p3tx",
+   "title": "The anatomy of the brain, explained in a series of engravings / By Charles Bell.",
+   "page": "https://wellcomecollection.org/works/be9879j5",
+   "author": "Charles Bell",
+   "year": null,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "The anatomy of the brain, explained in a series of engravings / By Charles Bell. · Charles Bell · Wellcome Collection · Public domain",
+   "shot": "s01"
+  },
+  "dissect": {
+   "file": "v19/footage/dissect.jpg",
+   "kind": "image",
+   "w": 1492,
+   "h": 1330,
+   "focus": [
+    0.625,
+    0.367
+   ],
+   "source": "europeana",
+   "id": "/9200579/s4v4y48p",
+   "title": "Dissection made through the bill. B. corpus callsoum, and the formix. E. showing the basal ganglia brain stem and cerebellum.",
+   "page": "https://www.europeana.eu/item/9200579/s4v4y48p",
+   "author": "Wellcome Collection",
+   "year": null,
+   "licence": {
+    "code": "by",
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "verdict": "credit",
+    "attr": true,
+    "sa": false
+   },
+   "credit": "Dissection made through the bill. B. corpus callsoum, and the formix. E. showing the basal ganglia brain stem and cerebellum. · Wellcome Collection · Europeana · CC BY 4.0",
+   "shot": "s03"
+  },
+  "trader": {
+   "file": "v19/footage/trader.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.009,
+   "fps": 23.976,
+   "in": 3,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.719,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-broker-works-with-a-cryptocurrency-candlestick-chart-9867",
+   "title": "A broker works with a cryptocurrency candlestick chart",
+   "page": "https://coverr.co/videos/a-broker-works-with-a-cryptocurrency-candlestick-chart-x6ypgqevpd",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A broker works with a cryptocurrency candlestick chart · Coverr · Coverr License",
+   "shot": "s02"
+  },
+  "writer": {
+   "file": "v19/footage/writer.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.009,
+   "fps": 23.976,
+   "in": 11,
+   "out": 20,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-broker-working-with-a-candlestick-chart-7524",
+   "title": "A broker working with a candlestick chart",
+   "page": "https://coverr.co/videos/a-broker-working-with-a-candlestick-chart-mpc4m0fmdr",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A broker working with a candlestick chart · Coverr · Coverr License",
+   "shot": "s11"
+  },
+  "brush": {
+   "file": "v19/footage/brush.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 18.986,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.438,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "36105",
+   "title": "Man brushing his teeth in a very close shot",
+   "page": "https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Man brushing his teeth in a very close shot · Mixkit · Mixkit Free License",
+   "shot": "s06"
+  },
+  "headache": {
+   "file": "v19/footage/headache.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.72,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.615,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "15794",
+   "title": "Closeup of man with headache rubbing temples",
+   "page": "https://mixkit.co/free-stock-video/closeup-of-man-with-headache-rubbing-temples-15794/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Closeup of man with headache rubbing temples · Mixkit · Mixkit Free License",
+   "shot": "s08"
+  }
+ }
+}
