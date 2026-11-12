@@ -1,4 +1,4 @@
-# Footnote America · Video 19 · Declassified, Ep. 3 · Project Iceworm · script v1 (viral formula v3)
+# Footnote America · Video 20 · Declassified, Ep. 3 · Project Iceworm · script v1 (viral formula v3)
 **Format:** YouTube 16:9 · English · ≈ 8:00 (996 words; Bill ≈ 0.447 s/word + beats) · style "Footnote Archive" (src/v05, src/v09) + NFP footage add-on · facts: `facts.md`.
 **VO of record:** `vo-text/part1.txt` + `vo-text/part2.txt` (directed, ElevenLabs Bill v4, stability 50, similarity 75, like V09). Plain text: `vo-text/vo-plain.txt`.
 **Signature:** opener "Today, we read the file. This is Footnote America." · closer "We read the file. This is Footnote America." · red ✱ + numbered footnotes · counter: "DEPTH: 0 → 100 FT" ticking as the story goes under the ice.
