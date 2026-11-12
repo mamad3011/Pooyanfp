@@ -44,16 +44,16 @@ const pop = (t: number, at: number, d = 0.38) => eBack(io(t, at, at + d));
 type Enter = { kind: "circle" | "push" | "tear" | "cut"; x?: number; y?: number };
 type Scene = { id: string; a: number; dark: boolean; enter: Enter };
 const SC: Scene[] = [
-  { id: "s1", a: 0, dark: true, enter: { kind: "cut" } },
-  { id: "s2", a: ls(2), dark: false, enter: { kind: "circle", x: 540, y: 800 } },
-  { id: "s3", a: ls(3), dark: true, enter: { kind: "push" } },
-  { id: "s4", a: ls(4), dark: false, enter: { kind: "circle", x: 900, y: 400 } },
-  { id: "s5", a: ls(5) - 0.15, dark: true, enter: { kind: "cut" } },
-  { id: "s6", a: ls(6), dark: false, enter: { kind: "circle", x: 540, y: 760 } },
-  { id: "s7", a: ls(7), dark: true, enter: { kind: "push" } },
-  { id: "s8", a: ls(8), dark: false, enter: { kind: "tear" } },
-  { id: "s9", a: ls(9), dark: true, enter: { kind: "circle", x: 180, y: 1500 } },
-  { id: "s10", a: ls(10), dark: false, enter: { kind: "push" } },
+  { id: "s1", a: 0, dark: false, enter: { kind: "cut" } },
+  { id: "s2", a: ls(2), dark: true, enter: { kind: "circle", x: 540, y: 800 } },
+  { id: "s3", a: ls(3), dark: false, enter: { kind: "push" } },
+  { id: "s4", a: ls(4), dark: true, enter: { kind: "circle", x: 900, y: 400 } },
+  { id: "s5", a: ls(5) - 0.15, dark: false, enter: { kind: "cut" } },
+  { id: "s6", a: ls(6), dark: true, enter: { kind: "circle", x: 540, y: 760 } },
+  { id: "s7", a: ls(7), dark: false, enter: { kind: "push" } },
+  { id: "s8", a: ls(8), dark: true, enter: { kind: "tear" } },
+  { id: "s9", a: ls(9), dark: false, enter: { kind: "circle", x: 180, y: 1500 } },
+  { id: "s10", a: ls(10), dark: true, enter: { kind: "push" } },
   { id: "s11", a: ls(11) - 0.05, dark: true, enter: { kind: "cut" } },
   { id: "s12", a: ls(12), dark: false, enter: { kind: "tear" } },
 ];
