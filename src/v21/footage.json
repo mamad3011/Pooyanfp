@@ -1,0 +1,264 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v21/footage/s01a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3840,
+   "focus": [
+    0.5,
+    0.46
+   ],
+   "source": "nasa",
+   "id": "as11-40-5877",
+   "title": "Apollo 11 Mission image - Astronaut bootprint on the lunar surface",
+   "page": "https://images.nasa.gov/details/as11-40-5877",
+   "author": "JSC",
+   "year": 2009,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Apollo 11 Mission image - Astronaut bootprint on the lunar surface · JSC · NASA · Public domain (NASA)",
+   "shot": "s01"
+  },
+  "s02a": {
+   "file": "v21/footage/s02a.jpg",
+   "kind": "image",
+   "w": 1825,
+   "h": 1884,
+   "focus": [
+    0.547,
+    0.417
+   ],
+   "source": "nasa",
+   "id": "as11-40-5902",
+   "title": "Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module",
+   "page": "https://images.nasa.gov/details/as11-40-5902",
+   "author": "JSC",
+   "year": 1969,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Astronaut Edwin Aldrin walks on lunar surface near leg of Lunar Module · JSC · NASA · Public domain (NASA)",
+   "shot": "s02"
+  },
+  "s03a": {
+   "file": "v21/footage/s03a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 486,
+   "focus": [
+    0.623,
+    0.5
+   ],
+   "source": "nasa",
+   "id": "jsc2004e52779",
+   "title": "jsc2004e52779 - Panorama view of Apollo 17 lunar surface photos for Station 6 taken during the third moonwalk of the mission by Apollo 17 commander Eugene Cernan and lunar module pilot Harrison (Jack) Schmitt. The panoramas were built by combining Apollo 1",
+   "page": "https://images.nasa.gov/details/jsc2004e52779",
+   "author": "JSC",
+   "year": 2019,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "jsc2004e52779 - Panorama view of Apollo 17 lunar surface photos for Station 6 taken during the third moonwalk of the mission by Apollo 17 commander Eugene Cernan and lunar module pilot Harrison (Jack) Schmitt. The panoramas were built by combining Apollo 1 · JSC · NASA · Public domain (NASA)",
+   "shot": "s03"
+  },
+  "s04a": {
+   "file": "v21/footage/s04a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3858,
+   "focus": [
+    0.552,
+    0.418
+   ],
+   "source": "nasa",
+   "id": "as14-64-9127",
+   "title": "Close-up view of lunar soil and boot prints made by Apollo 14 crew",
+   "page": "https://images.nasa.gov/details/as14-64-9127",
+   "author": "JSC",
+   "year": 1971,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Close-up view of lunar soil and boot prints made by Apollo 14 crew · JSC · NASA · Public domain (NASA)",
+   "shot": "s04"
+  },
+  "s05a": {
+   "file": "v21/footage/s05a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3840,
+   "focus": [
+    0.391,
+    0.533
+   ],
+   "source": "nasa",
+   "id": "AS17-134-20384",
+   "title": "Astronaut Harrison Schmitt next to deployed U.S. flag on lunar surface",
+   "page": "https://images.nasa.gov/details/AS17-134-20384",
+   "author": "JSC",
+   "year": 1972,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Astronaut Harrison Schmitt next to deployed U.S. flag on lunar surface · JSC · NASA · Public domain (NASA)",
+   "shot": "s05"
+  },
+  "s08a": {
+   "file": "v21/footage/s08a.jpg",
+   "kind": "image",
+   "w": 2799,
+   "h": 3000,
+   "focus": [
+    0.5,
+    0.438
+   ],
+   "source": "nasa",
+   "id": "6900956",
+   "title": "Saturn Apollo Program",
+   "page": "https://images.nasa.gov/details/6900956",
+   "author": "MSFC",
+   "year": 1969,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Saturn Apollo Program · MSFC · NASA · Public domain (NASA)",
+   "shot": "s08"
+  },
+  "s07a": {
+   "file": "v21/footage/s07a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3840,
+   "focus": [
+    0.589,
+    0.356
+   ],
+   "source": "nasa",
+   "id": "as15-86-11602",
+   "title": "Astronaut James Irwin works at Lunar Roving Vehicle during Apollo 15 EVA",
+   "page": "https://images.nasa.gov/details/as15-86-11602",
+   "author": "JSC",
+   "year": 1971,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Astronaut James Irwin works at Lunar Roving Vehicle during Apollo 15 EVA · JSC · NASA · Public domain (NASA)",
+   "shot": "s07"
+  },
+  "s09a": {
+   "file": "v21/footage/s09a.jpg",
+   "kind": "image",
+   "w": 3000,
+   "h": 3000,
+   "focus": [
+    0.427,
+    0.418
+   ],
+   "source": "nasa",
+   "id": "as17-134-20425",
+   "title": "Astronaut Harrison Schmitt collects lunar rake samples during EVA",
+   "page": "https://images.nasa.gov/details/as17-134-20425",
+   "author": "JSC",
+   "year": 1972,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Astronaut Harrison Schmitt collects lunar rake samples during EVA · JSC · NASA · Public domain (NASA)",
+   "shot": "s09"
+  },
+  "s10a": {
+   "file": "v21/footage/s10a.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3840,
+   "focus": [
+    0.5,
+    0.351
+   ],
+   "source": "nasa",
+   "id": "as11-44-6549",
+   "title": "View of Earth rising over Moon's horizon taken from Apollo 11 spacecraft",
+   "page": "https://images.nasa.gov/details/as11-44-6549",
+   "author": "JSC",
+   "year": 1969,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "View of Earth rising over Moon's horizon taken from Apollo 11 spacecraft · JSC · NASA · Public domain (NASA)",
+   "shot": "s10"
+  },
+  "s09b": {
+   "file": "v21/footage/s09b.jpg",
+   "kind": "image",
+   "w": 3750,
+   "h": 2466,
+   "focus": [
+    0.563,
+    0.495
+   ],
+   "source": "nasa",
+   "id": "S69-60487",
+   "title": "Lunar Samples - Apollo 12 (Core and #12073)",
+   "page": "https://images.nasa.gov/details/S69-60487",
+   "author": "1996-98 AccuSoft Inc., All right",
+   "year": 1969,
+   "licence": {
+    "code": "gov",
+    "name": "Public domain (NASA)",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Lunar Samples - Apollo 12 (Core and #12073) · 1996-98 AccuSoft Inc., All right · NASA · Public domain (NASA)",
+   "shot": "s09"
+  }
+ }
+}
