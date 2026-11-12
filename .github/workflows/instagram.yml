@@ -1,0 +1,39 @@
+# NFP Publisher · Instagram — our own Instagram connection (Black Garage, @blackgarage.media), no Composio.
+# Started by Claude (GitHub API: workflow_dispatch) or by hand: Actions → Instagram publisher → Run workflow.
+# Secret: IG_ACCESS_TOKEN (Settings → Secrets and variables → Actions). Setup: publisher/SETUP-INSTAGRAM-FA.md
+name: Instagram publisher
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Command, e.g.  whoami  ·  reel videos/x/x.mp4 --caption videos/NN/caption.txt --comment videos/NN/tags.txt"
+        required: true
+        default: whoami
+  schedule:
+    - cron: "17 6 1 * *" # monthly: extend the 60-day token
+permissions:
+  contents: read
+concurrency:
+  group: instagram-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: publisher
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Run
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ARGS: ${{ github.event_name == 'schedule' && 'refresh' || inputs.args }}
+        run: |
+          case "$ARGS" in story*) command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null);; esac
+          read -ra A <<< "$ARGS"
+          node publisher/instagram.mjs "${A[@]}"
