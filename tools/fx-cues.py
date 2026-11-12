@@ -43,16 +43,23 @@ for m in re.finditer(r"<(Big|Lbl)\b[^>]*?\bat=\{([^}]+)\}[^>]*>(.*?)</\1>", code
     if re.search(r"\b1[89]\d\d\b|\d+\s*:\s*\d+|\d{1,3},\d{3}", m[3]):
         t = ev(m[2]);  cues.append(("type", t)) if t is not None else None
 # 3 · scene starts: add(a, b, (T) => ( <Map / <Doc
-for m in re.finditer(r"add\(([^,]+),[^\n]*\n\s*(?:<>\s*\n\s*)?<(Map|Doc|Navy)\b", code):
+for m in re.finditer(r"add\(([^,]+),[^\n]*\n\s*(?:<>\s*\n\s*)?<(Map|Geo|Doc|Navy)\b", code):
     t = ev(m[1])
     if t is not None:
-        cues.append(("whoosh" if m[2] == "Map" else "paper", t))
+        cues.append(("whoosh" if m[2] in ("Map", "Geo") else "paper", t))
+# 4 · V20+: typed date cards, typed quotes, slammed stamps
+for m in re.finditer(r"<(DateCard|TypeQuote|Stamp)\b[^>]*?\bat=\{([^}]+)\}", code):
+    t = ev(m[2])
+    if t is not None:
+        cues.append(({"DateCard": "type", "TypeQuote": "typing", "Stamp": "stamp"})[m[1]], t))
 
 FILES = {
     "marker": ("public/audio/sfx/foley-v09/marker.wav", 0.55, 0.12),
     "type": ("public/audio/sfx/foley-v09/type-burst.wav", 0.5, 0.01),
     "whoosh": ("public/audio/sfx/whoosh/soft-medium.wav", 0.45, 0.32),
     "paper": ("public/audio/sfx/paper/paper-03.wav", 0.5, 0.176),
+    "typing": ("public/audio/sfx/data/typing-terminal.wav", 0.4, 0.05),
+    "stamp": ("public/audio/sfx/impact/classic-stamp.wav", 0.7, 0.012),
 }
 A = json.load(open(aj))
 def tsec(v):

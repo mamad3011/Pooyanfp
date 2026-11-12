@@ -1,0 +1,35 @@
+{
+ "clips": {
+  "polaris": {
+   "file": "v20/footage/polaris.mp4",
+   "kind": "video",
+   "w": 1440,
+   "h": 1080,
+   "dur": 12.012,
+   "fps": 29.97,
+   "in": 20,
+   "out": 32,
+   "audio": false,
+   "focus": [
+    0.776,
+    0.417
+   ],
+   "source": "archive",
+   "id": "1960-07-21_missile_milestone",
+   "title": "Missile Milestone. First Polaris Firing By Submerged U-Boat, 1960/07/21",
+   "page": "https://archive.org/details/1960-07-21_missile_milestone",
+   "author": "",
+   "year": 1960,
+   "licence": {
+    "code": "newsreel",
+    "name": "Public domain (Universal Newsreels, given to the public in 1976)",
+    "url": "http://creativecommons.org/licenses/publicdomain/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Missile Milestone. First Polaris Firing By Submerged U-Boat, 1960/07/21 · Internet Archive · Public domain (Universal Newsreels, given to the public in 1976)",
+   "shot": "polaris-missile-submarine-launch-video"
+  }
+ }
+}

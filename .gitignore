@@ -32,3 +32,7 @@ public/v18/ai/
 videos/19/reel.mp4
 public/v19/footage/
 public/v09/film.mp4
+# V20 clips and joined narration are rebuilt by videos/20/cut-clips.sh (+ B-52 from public/v05/clips, polaris via footage.mjs) and videos/20/build-vo.py
+public/v20/clips/
+public/v20/footage/
+public/v20/vo.wav
