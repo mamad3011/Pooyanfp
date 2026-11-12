@@ -16,7 +16,7 @@ export PATH="$HOME/.local/bin:$PATH"
 |---|---|
 | آپلود | `YOUTUBE_UPLOAD_VIDEO` (title, description, tags, categoryId, privacyStatus, videoFilePath = مسیر کامل فایل محلی) |
 | ویرایش عنوان/توضیحات/برچسب/حریم | `YOUTUBE_UPDATE_VIDEO` (video_id, …) |
-| تامبنیل | `YOUTUBE_UPDATE_THUMBNAIL` (videoId, thumbnailUrl **عمومی**؛ ریپو خصوصی است، پس لینک گیت‌هاب کار نمی‌کند — تست نشده) |
+| تامبنیل | `YOUTUBE_UPDATE_THUMBNAIL` (videoId, thumbnailUrl **عمومی**؛ ریپو خصوصی است، پس لینک گیت‌هاب کار نمی‌کند — تست نشده؛ 2026-11-12: آپلود باینری با proxy و composio run هم invalidImage می‌دهد، تامبنیل را صاحب کانال دستی می‌گذارد) |
 | زیرنویس | `YOUTUBE_UPLOAD_CAPTION_TRACK` |
 | پلی‌لیست | `YOUTUBE_CREATE_PLAYLIST`، `YOUTUBE_ADD_VIDEO_TO_PLAYLIST` |
 | آمار | `YOUTUBE_GET_CHANNEL_STATISTICS`، `YOUTUBE_QUERY_ANALYTICS` |
