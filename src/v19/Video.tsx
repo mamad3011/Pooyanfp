@@ -5,6 +5,7 @@ import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { C, FA, FAB, LAT, Red } from "../v15/Video";
 import vo from "./vo.json";
+import { FootageTime, Media, type FootageClip } from "../footage/footage";
 
 export const V19_FPS = 30;
 // [start, end] of each narration line — provisional until the voice arrives, then taken from vo.json
@@ -78,6 +79,45 @@ const Slip: React.FC<{ T: number; at: number; title: string; sub: string; amount
     </div>
   );
 };
+// real footage background (vertical crops in public/v19/footage, Mixkit/Coverr free licence)
+const clip = (n: string): FootageClip => ({ file: `v19/footage/${n}_v.mp4`, kind: "video", w: 1080, h: 1920 });
+const Foot: React.FC<{ T: number; n: string; t0: number; len: number; dim?: number; grade?: "vivid" | "film" | "cool" | "warm" }> = ({ T, n, t0, len, dim = 0.45, grade = "vivid" }) => (
+  <FootageTime.Provider value={T}>
+    <AbsoluteFill><Media clip={clip(n)} t0={t0} len={len} w={1080} h={1920} grade={grade} push={0.08} /></AbsoluteFill>
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,${dim + 0.2}) 0%, rgba(0,0,0,${dim}) 45%, rgba(0,0,0,${dim + 0.3}) 100%)` }} />
+  </FootageTime.Provider>
+);
+// a framed real photo (Commons) that drops in, tilted, with a slow push
+const Photo: React.FC<{ T: number; at: number; n: string; y: number; w: number; h: number; rot?: number; pos?: string; credit?: string }> = ({ T, at, n, y, w, h, rot = -3, pos = "50% 50%", credit }) => {
+  if (T < at) return null;
+  const k = outB(p(T, at, 0.45));
+  return (
+    <div style={{ position: "absolute", left: (1080 - w) / 2, top: y, width: w, height: h, borderRadius: 30, overflow: "hidden", opacity: p(T, at, 0.12),
+      transform: `translateY(${(1 - k) * 140}px) rotate(${lerp(rot * 2.5, rot, k)}deg) scale(${lerp(0.9, 1, k)})`, boxShadow: "0 40px 90px rgba(0,0,0,0.7), 0 0 0 10px #f4f1ea" }}>
+      <Img src={img(n)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${1.04 + (T - at) * 0.018})` }} />
+      {credit ? <div style={{ position: "absolute", right: 14, bottom: 10, fontFamily: LAT, fontSize: 14, color: "rgba(255,255,255,0.7)", textShadow: "0 1px 4px #000" }}>{credit}</div> : null}
+    </div>
+  );
+};
+// labelled month row (one cell = one month)
+const Row: React.FC<{ T: number; at: number; dur: number; n: number; fill: number; color: string; y: number; label: React.ReactNode; value: React.ReactNode; size?: number }> = ({ T, at, dur, n, fill, color, y, label, value, size = 44 }) => {
+  if (T < at - 0.05) return null;
+  const done = fill * p(T, at, dur);
+  return (
+    <div style={{ position: "absolute", top: y, left: 60, right: 60, direction: "rtl", opacity: p(T, at, 0.15), transform: `translateX(${(1 - outQ(p(T, at, 0.35))) * -80}px)` }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
+        <span style={{ fontFamily: FAB, fontSize: 40, color: C.ink }}>{label}</span>
+        <span style={{ fontFamily: FA, fontSize: 74, color, opacity: p(T, at + dur - 0.2, 0.2) }}>{value}</span>
+      </div>
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        {Array.from({ length: n }).map((_, i) => { const f = clamp(done - i);
+          return <div key={i} style={{ width: size, height: size, borderRadius: 7, background: "#1b1b20", border: "2px solid #2b2b33", overflow: "hidden", position: "relative" }}>
+            <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: `${f * 100}%`, background: color, boxShadow: f > 0 ? `0 0 12px ${color}` : undefined }} /></div>; })}
+      </div>
+    </div>
+  );
+};
+const US = "#3FA9F5", AE = "#19B36B";
 // month grid: n cells (cols per row), filled over [at, at+dur]; labels per row (years)
 const Months: React.FC<{ T: number; at: number; dur: number; n: number; cols: number; color: string; top: number; size: number; years?: boolean; fill?: number }> = ({ T, at, dur, n, cols, color, top, size, years, fill = n }) => {
   const done = fill * p(T, at, dur);
@@ -99,12 +139,13 @@ const Months: React.FC<{ T: number; at: number; dur: number; n: number; cols: nu
 export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const f = useCurrentFrame();
   const T = times ? times[Math.min(f, times.length - 1)] : f / V19_FPS;
-  const scene = T < S(2) - 0.05 ? 0 : T < S(3) ? 1 : T < S(4) ? 2 : T < S(5) ? 3 : T < S(6) ? 4 : T < S(7) ? 5 : T < S(8) ? 6 : T < S(9) ? 7 : T < S(10) ? 8 : 9;
-  const sceneStart = [0, S(2), S(3), S(4), S(5), S(6), S(7), S(8), S(9), S(10)][scene];
+  const starts = [0, S(2), S(3), S(4), S(5), S(6), S(7), S(8), S(9) - 0.3, S(10), S(11) - 0.3, S(12), S(13) - 0.2, S(14) - 0.15, S(15)];
+  let scene = 0; for (let i = 1; i < starts.length; i++) if (T >= starts[i] - (i === 1 ? 0.05 : 0)) scene = i;
+  const sceneStart = starts[scene];
   const e = T - sceneStart;
   const tx = scene > 0 ? (1 - outQ(clamp(e / 0.22))) * (scene % 2 ? 700 : -700) : 0;
   const blur = scene > 0 ? (1 - outQ(clamp(e / 0.2))) * 26 : 0;
-  const hits = [W(1, 6), S(5) + 1.2, E(5) - 0.3, W(8, 1), W(9, 6)];
+  const hits = [W(1, 6), S(5) + 1.2, E(5) - 0.3, W(8, 1), W(13, 5, 2.9), W(14, 12, 5.6)];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 20 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -178,26 +219,99 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <Head T={T} at={W(8, 1, 0.6) - 0.05} y={1060} size={150}><span style={{ color: "#9FB6FF" }}>۵.۵ ماه</span></Head>
     </>);
   } else if (scene === 8) {
-    // the two bars: Germany 5.5 vs Iran 120 (Iran runs off the screen)
-    const g = outQ(p(T, S(9) + 0.2, 0.6)), r = outQ(p(T, W(9, 4, 2.0) - 0.1, 1.8));
-    const unit = 9; // px per month
+    // USA: real NYC street → «آمریکا چی؟» → Venue photo + price
+    const card = W(9, 2, 1.1) - 0.1;
+    body = (<>
+      <Foot T={T} n="usa1" t0={S(9) - 0.3} len={E(9) - S(9) + 0.6} dim={T < card ? 0.3 : 0.62} />
+      <Flag c={["#B22234", "#FFFFFF", "#3C3B6E"]} y={250} T={T} at={S(9) - 0.2} />
+      <Head T={T} at={S(9) - 0.15} out={card - 0.1} y={760} size={150}>🇺🇸 آمریکا چی؟</Head>
+      <Tag T={T} at={card} text="ارزون‌ترین ماشینِ صفرِ آمریکا · ۲۰۲۶" y={290} size={40} />
+      <Photo T={T} at={card} n="venue.jpg" y={420} w={900} h={700} rot={-3} pos="55% 60%" />
+      <Tag T={T} at={W(9, 5, 2.7) - 0.05} text="هیوندای ونیو" y={1190} size={46} />
+      <Count T={T} at={W(9, 7, 3.9) - 0.1} dur={Math.max(1.0, E(9) - W(9, 7, 3.9) - 0.15)} to={22150} prefix="$" suffix="دلار" y={1300} size={130} color="#8FD0FF" />
+      <Tag T={T} at={E(9) - 0.4} text="با هزینه‌ی تحویل · بدونِ مالیات" y={1490} size={34} bg="rgba(0,0,0,0.35)" color="rgba(244,241,234,0.8)" />
+    </>);
+  } else if (scene === 9) {
+    // USA: federal minimum vs California, in months
+    body = (<>
+      <Foot T={T} n="usa2" t0={S(10)} len={E(10) - S(10) + 0.4} dim={0.7} grade="cool" />
+      <Head T={T} at={S(10)} y={300} size={76}>حقوقِ یه کارگر 🇺🇸</Head>
+      <Row T={T} at={S(10) + 0.2} dur={Math.max(1.2, W(10, 6, 3.0) - S(10))} n={18} fill={17.6} color={US} y={560} size={46}
+        label={<>حداقلِ فدرال · ۷.۲۵$ ساعتی</>} value={<>حدود ۱۷ ماه</>} />
+      <Row T={T} at={W(10, 9, 3.8) - 0.1} dur={Math.max(0.9, W(10, 11, 5.0) - W(10, 9, 3.8) + 0.3)} n={18} fill={7.6} color="#FFC94A" y={900} size={46}
+        label={<>کالیفرنیا · ۱۶.۹۰$ ساعتی</>} value={<>حدود ۸ ماه</>} />
+      <Tag T={T} at={W(10, 7, 3.4)} text="۳۰ ایالت حداقل حقوقِ بالاتر از فدرال دارن" y={1300} size={38} bg="rgba(63,169,245,0.18)" />
+    </>);
+  } else if (scene === 10) {
+    // Dubai: real skyline → «دبی؟» → Pegas photo + price
+    const card = W(11, 1, 0.9) - 0.1;
+    body = (<>
+      <Foot T={T} n="dubai1" t0={S(11) - 0.3} len={E(11) - S(11) + 0.6} dim={T < card ? 0.25 : 0.62} grade="warm" />
+      <Flag c={["#00732F", "#FFFFFF", "#000000"]} y={250} T={T} at={S(11) - 0.2} />
+      <Head T={T} at={S(11) - 0.15} out={card - 0.1} y={760} size={170}>🇦🇪 دبی؟</Head>
+      <Tag T={T} at={card} text="ارزون‌ترین سدانِ صفر · امارات ۲۰۲۶" y={290} size={40} />
+      <Photo T={T} at={card} n="pegas.jpg" y={420} w={900} h={700} rot={3} pos="60% 55%" />
+      <Tag T={T} at={card + 0.25} text="کیا پگاس" y={1190} size={46} />
+      <Count T={T} at={W(11, 3, 1.8) - 0.1} dur={Math.max(1.0, E(11) - W(11, 3, 1.8) - 0.15)} to={50000} suffix="درهم" y={1300} size={130} color="#7FE3AE" />
+      <Tag T={T} at={E(11) - 0.4} text="قیمتِ نمایندگی‌ها: ۴۶ تا ۵۳ هزار" y={1490} size={34} bg="rgba(0,0,0,0.35)" color="rgba(244,241,234,0.8)" />
+    </>);
+  } else if (scene === 11) {
+    // Emirati minimum wage → ~8 months
+    const sw = W(12, 7, 2.9) - 0.1;
+    body = (<><Bg T={T} tint="rgba(25,179,107,0.14)" />
+      <Head T={T} at={S(12)} y={330} size={84}>حقوقِ یه اماراتی 🇦🇪</Head>
+      {T < sw + 0.2 ? <div style={{ opacity: 1 - p(T, sw, 0.2) }}><Slip T={T} at={S(12) + 0.2} title="عقدِ کار · ۲۰۲۶" sub="حداقل حقوق · فقط شهروندانِ اماراتی" amount={6000} unit="درهم" accent={AE} amtAt={W(12, 4, 1.8) - 0.45} /></div> : null}
+      {T >= sw ? (<>
+        <Months T={T} at={sw + 0.1} dur={Math.max(0.8, E(12) - sw - 0.2)} n={9} cols={9} color={AE} top={820} size={96} fill={8.3} />
+        <Head T={T} at={W(12, 9, 4.0) - 0.05} y={1020} size={150}><span style={{ color: "#7FE3AE" }}>حدودِ ۸ ماه</span></Head>
+      </>) : null}
+    </>);
+  } else if (scene === 12) {
+    // the twist: foreign workers in Dubai have no minimum wage
+    const no = W(13, 5, 2.9) - 0.05;
+    body = (<>
+      <Foot T={T} n={T < no ? "work2" : "work1"} t0={T < no ? S(13) - 0.2 : no} len={T < no ? no - S(13) + 0.2 : E(13) - no + 0.6} dim={0.5} grade="film" />
+      <Head T={T} at={S(13)} y={330} size={92}>ولی کارگرِ <Red>خارجی</Red></Head>
+      <Head T={T} at={W(13, 3, 1.6) - 0.05} y={460} size={78}>تو دبی…</Head>
+      {T >= no ? (
+        <div style={{ position: "absolute", left: 90, right: 90, top: 880, transform: `rotate(-6deg) scale(${lerp(1.8, 1, outQ(p(T, no, 0.18)))})`, opacity: p(T, no, 0.08) }}>
+          <div style={{ border: `12px solid ${C.red}`, borderRadius: 28, padding: "24px 20px 36px", textAlign: "center", direction: "rtl", background: "rgba(0,0,0,0.35)" }}>
+            <div style={{ fontFamily: FAB, fontSize: 52, color: "#f4f1ea" }}>حداقلِ حقوق</div>
+            <div style={{ fontFamily: FA, fontSize: 170, color: C.red, lineHeight: 1.05 }}>نداره</div>
+          </div>
+        </div>) : null}
+      <Tag T={T} at={no + 0.9} text="حداقل حقوق در امارات فقط برای اماراتی‌هاست" y={1420} size={38} bg="rgba(227,38,44,0.3)" />
+    </>);
+  } else if (scene === 13) {
+    // verdict: Germany 5.5 · USA ≤17.6 · UAE ~8 · Iran 120 (runs off the screen)
+    const u = 30; // px per month
+    const bars: { at: number; m: number; c: string; f: string; l: string }[] = [
+      { at: S(14) - 0.1, m: 5.5, c: "#5B82FF", f: "🇩🇪", l: "۵.۵ ماه" },
+      { at: W(14, 5, 1.8) - 0.1, m: 17.6, c: US, f: "🇺🇸", l: "۸ تا ۱۷ ماه" },
+      { at: W(14, 7, 2.4) - 0.1, m: 8.3, c: AE, f: "🇦🇪", l: "حدود ۸ ماه" },
+      { at: W(14, 12, 5.6) - 0.05, m: 120, c: C.red, f: "🇮🇷", l: "۱۰ سال" },
+    ];
     body = (<><Bg T={T} />
-      <div style={{ position: "absolute", left: 230, bottom: 380, width: 220, height: 5.5 * unit * 6 * g, background: "#5B82FF", borderRadius: "18px 18px 0 0", boxShadow: "0 0 30px rgba(91,130,255,0.6)" }} />
-      <div style={{ position: "absolute", left: 630, bottom: 380, width: 220, height: 120 * unit * 6 * r, background: `linear-gradient(0deg, ${C.red}, #ff6a6a)`, borderRadius: "18px 18px 0 0", boxShadow: "0 0 40px rgba(227,38,44,0.6)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1560, display: "flex", justifyContent: "space-around", direction: "rtl", fontFamily: FA, fontSize: 64 }}>
-        <span style={{ color: C.ink }}>🇮🇷 <Red>۱۰ سال</Red></span><span style={{ color: C.ink }}>🇩🇪 <span style={{ color: "#9FB6FF" }}>۵.۵ ماه</span></span>
-      </div>
-      <Head T={T} at={S(9) + 0.3} y={230} size={80}>۵.۵ ماه… در برابرِ <Red>۱۰ سال</Red></Head>
+      <Head T={T} at={W(14, 8, 3.0) - 0.05} out={W(14, 11, 4.9) - 0.15} y={300} size={86}>زیرِ <span style={{ color: "#8FD0FF" }}>دو سال</span>…</Head>
+      <Head T={T} at={W(14, 11, 4.9) - 0.05} y={300} size={110}>ایران؟</Head>
+      {bars.map((b, i) => { const k = outQ(p(T, b.at, i === 3 ? 1.6 : 0.6)); const x = 70 + i * 245;
+        return (<React.Fragment key={b.f}>
+          <div style={{ position: "absolute", left: x, bottom: 330, width: 200, height: b.m * u * k, background: i === 3 ? `linear-gradient(0deg, ${C.red}, #ff6a6a)` : b.c, borderRadius: "16px 16px 0 0", boxShadow: `0 0 30px ${b.c}88`, opacity: p(T, b.at, 0.1) }} />
+          <div style={{ position: "absolute", left: x - 20, width: 240, bottom: 200, textAlign: "center", direction: "rtl", opacity: p(T, b.at, 0.2) }}>
+            <div style={{ fontSize: 54 }}>{b.f}</div>
+            <div style={{ fontFamily: FA, fontSize: i === 3 ? 58 : 40, color: i === 3 ? C.red : C.ink }}>{b.l}</div>
+          </div>
+        </React.Fragment>); })}
     </>);
   } else {
     body = (<><Bg T={T} />
-      <Car n="p207_cut.png" x={540} y={1050} w={900} T={T} at={S(10)} from={-1} />
-      <Head T={T} at={S(10) + 0.2} y={320} size={88}>تو <Red>چند سال</Red> طول می‌کشه</Head>
-      <Head T={T} at={S(10) + 0.6} y={460} size={88}>ماشین‌دار شی؟ 👇</Head>
+      <Car n="p207_cut.png" x={540} y={1050} w={900} T={T} at={S(15)} from={-1} />
+      <Head T={T} at={S(15) + 0.2} y={320} size={88}>تو <Red>چند سال</Red> طول می‌کشه</Head>
+      <Head T={T} at={S(15) + 0.6} y={460} size={88}>ماشین‌دار شی؟ 👇</Head>
       <div style={{ position: "absolute", top: 700, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 18, direction: "rtl" }}>
-        {["۵ سال", "۱۰ سال", "هیچ‌وقت 😅"].map((c, i) => <span key={c} style={{ fontFamily: FA, fontSize: 52, color: C.ink, background: "rgba(255,255,255,0.08)", border: "3px solid rgba(255,255,255,0.3)", borderRadius: 36, padding: "8px 30px 16px", transform: `scale(${outB(p(T, S(10) + 1.0 + i * 0.2, 0.3))})` }}>{c}</span>)}
+        {["۵ سال", "۱۰ سال", "هیچ‌وقت 😅"].map((c, i) => <span key={c} style={{ fontFamily: FA, fontSize: 52, color: C.ink, background: "rgba(255,255,255,0.08)", border: "3px solid rgba(255,255,255,0.3)", borderRadius: 36, padding: "8px 30px 16px", transform: `scale(${outB(p(T, S(15) + 1.0 + i * 0.2, 0.3))})` }}>{c}</span>)}
       </div>
-      <div style={{ position: "absolute", top: 1560, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, opacity: p(T, S(10) + 1.5, 0.3) }}>
+      <div style={{ position: "absolute", top: 1560, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, opacity: p(T, S(15) + 1.5, 0.3) }}>
         <Img src={staticFile("v08/bg-logo.png")} style={{ width: 70, height: 70, borderRadius: 35 }} />
         <div style={{ fontFamily: LAT, fontSize: 28, letterSpacing: 8, color: C.ink }}>BLACK GARAGE</div>
       </div>
@@ -211,7 +325,7 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <div style={{ width: 8, height: 8, borderRadius: 4, background: C.red }} />
         <div style={{ fontFamily: FAB, fontSize: 26, color: C.ink, direction: "rtl" }}>عدد و رقم #۳</div>
       </div>
-      <div style={{ position: "absolute", left: 40, bottom: 56, fontFamily: LAT, fontSize: 14, letterSpacing: 2, color: "rgba(244,241,234,0.38)" }}>PRICES: 20 ABAN 1405 / NOV 2026 · PHOTOS: WIKIMEDIA COMMONS (CC0)</div>
+      <div style={{ position: "absolute", left: 40, bottom: 56, fontFamily: LAT, fontSize: 14, letterSpacing: 2, color: "rgba(244,241,234,0.38)" }}>PRICES: 20 ABAN 1405 / NOV 2026 · PHOTOS: WIKIMEDIA COMMONS (CC0 / PD / CC BY-SA 4.0 ETHAN LLAMAS) · FOOTAGE: MIXKIT · COVERR</div>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, transparent 58%, rgba(0,0,0,0.5) 100%)", pointerEvents: "none" }} />
     </AbsoluteFill>
   );

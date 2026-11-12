@@ -40,6 +40,9 @@ export const V19Cover: React.FC = () => (
       </div>
     </div>
     <div style={{ position: "absolute", left: 470, top: 1060, width: 140, height: 140, borderRadius: 70, background: "#111", color: "#FFD21F", fontFamily: LAT, fontSize: 56, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>VS</div>
+    <div style={{ position: "absolute", top: 1700, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: FA, fontSize: 52, color: "#fff", background: "#111", padding: "6px 34px 14px", borderRadius: 40, direction: "rtl", transform: "rotate(-2deg)" }}>+ 🇺🇸 آمریکا و 🇦🇪 دبی</div>
+    </div>
     <Stripe top={1820} />
   </AbsoluteFill>
 );

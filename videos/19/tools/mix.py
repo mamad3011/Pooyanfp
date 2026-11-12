@@ -9,20 +9,32 @@ st = lambda i: L[i][0]
 _W = vo.get("words", [])
 def w(i, k, d=0.0):  # start of the k-th word of line i (aligned narration)
     ws = [x for x in _W if x["line"] == i + 1]; return ws[k]["s"] if k < len(ws) else st(i) + d
-DAH, PANJ, DAH2 = w(1, 6, 3.9), w(8, 1, 1.1), w(9, 6, 2.9)
+DAH, PANJ = w(1, 6, 3.9), w(8, 1, 1.1)
+NO, IRAN, DAH2 = w(13, 5, 2.9), w(14, 11, 4.9), w(14, 12, 5.6)
+en = lambda i: L[i][1]
 HAS_VO = os.path.exists(R + "public/v19/vo.wav") and "--novo" not in sys.argv
-MUSIC = [  # file, start, file offset, end, gain dB, fade in, fade out
- (M + "horror/tension-in-the-air.mp3", 0.0, 0.0, DAH - 0.35, -12, 0.02, 0.3),  # silence before «ده سال»
- (M + "synthwave/cyber-anxiety.mp3", st(2) - 0.2, 0.0, st(5) + 0.1, -14, 0.3, 0.4),
- (M + "sad/all-the-way-sad.mp3", st(5), 0.0, st(6) - 0.1, -12, 0.4, 0.4),
- (M + "calm/night-driving.mp3", st(6) - 0.2, 4.0, PANJ - 0.45, -14, 0.3, 0.4),  # held breath on «یعنی…»
- (M + "sad/seasons-change.mp3", st(9) - 0.1, 0.0, DUR, -12, 0.3, 1.5),
+MUSIC = [  # file, start, file offset, end, gain dB, fade in, fade out — a fresh theme per act, silences before the surprises
+ (M + "horror/tension-in-the-air.mp3", 0.0, 0.0, DAH - 0.35, -12, 0.02, 0.3),            # hook · silence before «ده سال»
+ (M + "synthwave/cyber-anxiety.mp3", st(2) - 0.2, 0.0, st(5) + 0.1, -14, 0.3, 0.4),        # Iran numbers
+ (M + "sad/all-the-way-sad.mp3", st(5), 0.0, st(6) - 0.1, -12, 0.4, 0.4),                   # 120 months
+ (M + "calm/night-driving.mp3", st(6) - 0.2, 4.0, PANJ - 0.45, -14, 0.3, 0.4),             # Germany · held breath on «یعنی…»
+ (M + "synthwave/50-over-the-speed-limit.mp3", st(9) - 0.3, 0.0, en(10) + 0.3, -16, 0.15, 0.4),  # USA
+ (M + "lofi/happy-but-a-little-off.mp3", st(11) - 0.3, 0.0, en(12) + 0.2, -15, 0.15, 0.4),  # Dubai
+ (M + "horror/tragedy-waiting-to-happen.mp3", st(13) - 0.2, 0.0, en(13) + 0.5, -15, 0.3, 0.5),  # the twist
+ (M + "sad/seasons-change.mp3", st(14) - 0.15, 0.0, IRAN - 0.45, -13, 0.3, 0.3),          # verdict · silence before «ایران؟»
+ (M + "calm/you-loved-me-once.mp3", st(15) - 0.3, 0.0, DUR, -15, 0.6, 1.5),                 # warm CTA
 ]
 SFX = [(S + "impact/subdrop-short.wav", DAH, -9), (S + "impact/cinematic-heavy.wav", DAH, -12), (S + "transition/whoosh-hit-1.wav", st(2) - 0.05, -14),
        (S + "keyboard/key-004.wav", st(2) + 0.4, -12), (S + "keyboard/key-007.wav", st(2) + 0.7, -12), (S + "money/cash-register.wav", L[3][1] - 0.25, -13),
        (S + "paper/slide.wav", st(4) + 0.2, -10), (S + "mechanical/clock-tick-tock.wav", st(5) + 0.3, -16), (S + "impact/subdrop-long.wav", L[5][1] - 0.35, -9),
        (S + "transition/whoosh-hit-1.wav", st(6) - 0.05, -14), (S + "paper/slide.wav", st(7) + 0.2, -10), (S + "pop/pop-3.wav", PANJ, -10),
-       (S + "riser/tension-4s.wav", DAH2 - 4.0, -17), (S + "impact/cinematic-heavy.wav", DAH2, -10), (S + "notification/notify-ding.wav", st(10) + 1.0, -13)]
+       (S + "transition/whoosh-hit-1.wav", st(9) - 0.3, -13), (S + "paper/page-flip.wav", w(9, 2, 1.1) - 0.1, -12), (S + "money/cash-register.wav", en(9) - 0.25, -14),
+       (S + "pop/pop-3.wav", w(10, 9, 3.8) - 0.1, -13),
+       (S + "transition/whoosh-hit-1.wav", st(11) - 0.3, -13), (S + "paper/page-flip.wav", w(11, 1, 0.9) - 0.1, -12), (S + "money/cash-register.wav", en(11) - 0.25, -14),
+       (S + "paper/slide.wav", st(12) + 0.2, -10), (S + "pop/pop-3.wav", w(12, 9, 4.0) - 0.05, -11),
+       (S + "impact/classic-stamp.wav", NO - 0.02, -7), (S + "impact/subdrop-short.wav", NO, -12),
+       (S + "riser/tension-4s.wav", IRAN - 4.2, -18), (S + "impact/cinematic-heavy.wav", DAH2, -9), (S + "impact/subdrop-long.wav", DAH2, -10),
+       (S + "notification/notify-ding.wav", st(15) + 1.0, -13)]
 inp = []; fl = []; n = 0; mus = []; sf = []
 if HAS_VO:
     inp += ["-i", R + "public/v19/vo.wav"]; n = 1

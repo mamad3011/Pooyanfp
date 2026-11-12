@@ -1,0 +1,190 @@
+{
+ "clips": {
+  "dubai1": {
+   "file": "v19/footage/dubai1.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.12,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "28704",
+   "title": "Highway in the Dubai marina on a sunny day",
+   "page": "https://mixkit.co/free-stock-video/highway-in-the-dubai-marina-on-a-sunny-day-28704/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Highway in the Dubai marina on a sunny day · Mixkit · Mixkit Free License",
+   "shot": "dubai-skyline-traffic-video"
+  },
+  "dubai2": {
+   "file": "v19/footage/dubai2.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.04,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.521,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "28602",
+   "title": "Dubai's skyscrapers and suburbs landscape",
+   "page": "https://mixkit.co/free-stock-video/dubais-skyscrapers-and-suburbs-landscape-28602/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Dubai's skyscrapers and suburbs landscape · Mixkit · Mixkit Free License",
+   "shot": "dubai-skyline-traffic-video"
+  },
+  "usa1": {
+   "file": "v19/footage/usa1.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.367,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.573,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4000",
+   "title": "Busy street in the city",
+   "page": "https://mixkit.co/free-stock-video/busy-street-in-the-city-4000/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Busy street in the city · Mixkit · Mixkit Free License",
+   "shot": "new-york-street-traffic-yellow-taxi-video"
+  },
+  "usa2": {
+   "file": "v19/footage/usa2.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 26.7,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.542,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4272",
+   "title": "Traffic light directing traffic",
+   "page": "https://mixkit.co/free-stock-video/traffic-light-directing-traffic-4272/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Traffic light directing traffic · Mixkit · Mixkit Free License",
+   "shot": "new-york-street-traffic-yellow-taxi-video"
+  },
+  "work1": {
+   "file": "v19/footage/work1.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 30.867,
+   "fps": 60,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "10030",
+   "title": "Crane and construction workers at the top of a building",
+   "page": "https://mixkit.co/free-stock-video/crane-and-construction-workers-at-the-top-of-a-building-10030/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Crane and construction workers at the top of a building · Mixkit · Mixkit Free License",
+   "shot": "construction-workers-building-site-video"
+  },
+  "work2": {
+   "file": "v19/footage/work2.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 25.025,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.401,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "600",
+   "title": "Man in hard hat watching drone fly",
+   "page": "https://mixkit.co/free-stock-video/man-in-hard-hat-watching-drone-fly-600/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Man in hard hat watching drone fly · Mixkit · Mixkit Free License",
+   "shot": "construction-workers-building-site-video"
+  }
+ }
+}
