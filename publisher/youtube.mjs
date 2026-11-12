@@ -50,7 +50,8 @@ const readMeta = () => { const m = flag("--meta"); return m ? JSON.parse(fs.read
 let TOKEN = null;
 async function token() {
   if (TOKEN) return TOKEN;
-  const { YT_CLIENT_ID: id, YT_CLIENT_SECRET: secret, YT_REFRESH_TOKEN: refresh } = process.env;
+  const clean = (v) => (v || "").replace(/[^A-Za-z0-9_\-\/.]/g, "");
+  const id = clean(process.env.YT_CLIENT_ID), secret = clean(process.env.YT_CLIENT_SECRET), refresh = clean(process.env.YT_REFRESH_TOKEN);
   if (!id || !secret || !refresh) die("missing secrets YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN (publisher/SETUP-FA.md)");
   const r = await fetch(TOKEN_URL, {
     method: "POST",
@@ -186,6 +187,8 @@ async function diag() {
     const notes = [];
     if (t !== v) notes.push("has spaces/newlines at the ends");
     if (/["'\s]/.test(t)) notes.push("contains quotes or spaces inside");
+    const odd = [...t].map((ch, i) => [ch, i]).filter(([ch]) => !/[A-Za-z0-9_\-\/.]/.test(ch));
+    if (odd.length) notes.push(`${odd.length} unusual char(s): ` + odd.slice(0, 5).map(([ch, i]) => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")} at ${i}/${t.length}`).join(", "));
     return `${name}: length ${t.length}${notes.length ? " · " + notes.join(", ") : ""}`;
   };
   const { YT_CLIENT_ID: id = "", YT_CLIENT_SECRET: sec = "", YT_REFRESH_TOKEN: rt = "" } = process.env;
