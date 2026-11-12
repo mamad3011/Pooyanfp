@@ -6,19 +6,23 @@ vo = json.load(open(R + "src/v19/vo.json"))
 L = [(s["start"], s["end"]) for s in vo["segs"]] if vo.get("segs") else [(0, 4.75), (5.0, 8.55), (9.15, 12.35), (12.65, 17.85), (18.1, 22.9), (23.15, 28.3), (28.75, 33.55), (33.85, 37.85), (38.05, 40.4), (40.8, 44.35), (44.95, 50.95)]
 DUR = L[-1][1] + 1.0
 st = lambda i: L[i][0]
+_W = vo.get("words", [])
+def w(i, k, d=0.0):  # start of the k-th word of line i (aligned narration)
+    ws = [x for x in _W if x["line"] == i + 1]; return ws[k]["s"] if k < len(ws) else st(i) + d
+DAH, PANJ, DAH2 = w(1, 6, 3.9), w(8, 1, 1.1), w(9, 6, 2.9)
 HAS_VO = os.path.exists(R + "public/v19/vo.wav") and "--novo" not in sys.argv
 MUSIC = [  # file, start, file offset, end, gain dB, fade in, fade out
- (M + "horror/tension-in-the-air.mp3", 0.0, 0.0, st(2) - 0.1, -12, 0.02, 0.4),
+ (M + "horror/tension-in-the-air.mp3", 0.0, 0.0, DAH - 0.35, -12, 0.02, 0.3),  # silence before «ده سال»
  (M + "synthwave/cyber-anxiety.mp3", st(2) - 0.2, 0.0, st(5) + 0.1, -14, 0.3, 0.4),
  (M + "sad/all-the-way-sad.mp3", st(5), 0.0, st(6) - 0.1, -12, 0.4, 0.4),
- (M + "calm/night-driving.mp3", st(6) - 0.2, 4.0, st(9), -14, 0.3, 0.5),
+ (M + "calm/night-driving.mp3", st(6) - 0.2, 4.0, PANJ - 0.45, -14, 0.3, 0.4),  # held breath on «یعنی…»
  (M + "sad/seasons-change.mp3", st(9) - 0.1, 0.0, DUR, -12, 0.3, 1.5),
 ]
-SFX = [(S + "impact/subdrop-short.wav", st(1) + 0.9, -9), (S + "impact/cinematic-heavy.wav", st(1) + 0.9, -12), (S + "transition/whoosh-hit-1.wav", st(2) - 0.05, -14),
-       (S + "keyboard/key-004.wav", st(2) + 0.4, -12), (S + "keyboard/key-007.wav", st(2) + 0.7, -12), (S + "money/cash-register.wav", st(3) + 0.6, -13),
+SFX = [(S + "impact/subdrop-short.wav", DAH, -9), (S + "impact/cinematic-heavy.wav", DAH, -12), (S + "transition/whoosh-hit-1.wav", st(2) - 0.05, -14),
+       (S + "keyboard/key-004.wav", st(2) + 0.4, -12), (S + "keyboard/key-007.wav", st(2) + 0.7, -12), (S + "money/cash-register.wav", L[3][1] - 0.25, -13),
        (S + "paper/slide.wav", st(4) + 0.2, -10), (S + "mechanical/clock-tick-tock.wav", st(5) + 0.3, -16), (S + "impact/subdrop-long.wav", L[5][1] - 0.35, -9),
-       (S + "transition/whoosh-hit-1.wav", st(6) - 0.05, -14), (S + "paper/slide.wav", st(7) + 0.2, -10), (S + "pop/pop-3.wav", st(8) + 0.4, -11),
-       (S + "riser/tension-4s.wav", st(9) - 0.2, -16), (S + "impact/cinematic-heavy.wav", st(9) + 0.9, -10), (S + "notification/notify-ding.wav", st(10) + 1.0, -13)]
+       (S + "transition/whoosh-hit-1.wav", st(6) - 0.05, -14), (S + "paper/slide.wav", st(7) + 0.2, -10), (S + "pop/pop-3.wav", PANJ, -10),
+       (S + "riser/tension-4s.wav", DAH2 - 4.0, -17), (S + "impact/cinematic-heavy.wav", DAH2, -10), (S + "notification/notify-ding.wav", st(10) + 1.0, -13)]
 inp = []; fl = []; n = 0; mus = []; sf = []
 if HAS_VO:
     inp += ["-i", R + "public/v19/vo.wav"]; n = 1

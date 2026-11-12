@@ -34,6 +34,7 @@ import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, D1_DUR, D2_DUR, D3_DUR, D4
 import { V15Cover, V15CoverB } from "./v15/Cover";
 import { V17Video, V17Look, V17_FPS, V17_FRAMES, V17_LOOK } from "./v17/Video";
 import { V17Cover } from "./v17/Cover";
+import { V19Cover } from "./v19/Cover";
 import { V18Video, V18Look, V18_FPS, V18_FRAMES, V18_LOOK } from "./v18/Video";
 import { V18BVideo, V18BLook, V18B_FPS, V18B_FRAMES, V18B_LOOK } from "./v18/Legend";
 import { V19Video, V19Look, V19_FPS, V19_FRAMES, V19_LOOK } from "./v19/Video";
@@ -134,6 +135,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V15F-Look" component={V15FootageLook} durationInFrames={V15F_LOOK.length} fps={V15F_FPS} width={1080} height={1920} />
       <Composition id="V17-Silent" component={V17Video} durationInFrames={V17_FRAMES} fps={V17_FPS} width={1080} height={1920} />
       <Composition id="V19-Silent" component={V19Video} durationInFrames={V19_FRAMES} fps={V19_FPS} width={1080} height={1920} />
+      <Composition id="V19-Cover" component={V19Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V19-Look" component={V19Look} durationInFrames={V19_LOOK.length} fps={V19_FPS} width={1080} height={1920} />
       <Composition id="V18B-Silent" component={V18BVideo} durationInFrames={V18B_FRAMES} fps={V18B_FPS} width={1080} height={1920} />
       <Composition id="V18B-Look" component={V18BLook} durationInFrames={V18B_LOOK.length} fps={V18B_FPS} width={1080} height={1920} />

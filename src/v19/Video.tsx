@@ -15,6 +15,9 @@ export const V19_DUR = LINES[LINES.length - 1][1] + 1.0;
 export const V19_FRAMES = Math.round(V19_DUR * V19_FPS);
 export const V19_LOOK = LINES.flatMap(([a, b]) => [a + 0.3, (a + b) / 2, b - 0.1]);
 const S = (i: number) => LINES[i][0], E = (i: number) => LINES[i][1];
+// start of the k-th word of line i (0-based) from the aligned narration; fallback = line start + d
+const VW = ((vo as { words?: { w: string; s: number; line: number }[] }).words ?? []);
+const W = (i: number, k: number, d = 0) => { const ws = VW.filter((x) => x.line === i + 1); return ws[k] ? ws[k].s : S(i) + d; };
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const p = (T: number, a: number, d: number) => clamp((T - a) / d);
@@ -60,7 +63,7 @@ const Flag: React.FC<{ c: string[]; y: number; T: number; at: number }> = ({ c, 
   </div>
 );
 // payslip card
-const Slip: React.FC<{ T: number; at: number; title: string; sub: string; amount: number; unit: string; accent: string }> = ({ T, at, title, sub, amount, unit, accent }) => {
+const Slip: React.FC<{ T: number; at: number; title: string; sub: string; amount: number; unit: string; accent: string; amtAt?: number }> = ({ T, at, title, sub, amount, unit, accent, amtAt }) => {
   const k = outB(p(T, at, 0.45));
   return (
     <div style={{ position: "absolute", left: 120, right: 120, top: 640, perspective: 1300, opacity: p(T, at, 0.15) }}>
@@ -70,7 +73,7 @@ const Slip: React.FC<{ T: number; at: number; title: string; sub: string; amount
           <div style={{ width: 22, height: 22, borderRadius: 11, background: accent }} />
         </div>
         <div style={{ fontFamily: FAB, fontSize: 36, color: "#6b6558", marginTop: 18 }}>{sub}</div>
-        <div style={{ fontFamily: FA, fontSize: 112, color: "#111", marginTop: 14 }}>{grp(amount * outQ(p(T, at + 0.2, 1.0)))} <span style={{ fontSize: 46, color: "#555" }}>{unit}</span></div>
+        <div style={{ fontFamily: FA, fontSize: 112, color: "#111", marginTop: 14 }}>{grp(amount * outQ(p(T, amtAt ?? at + 0.2, 1.0)))} <span style={{ fontSize: 46, color: "#555" }}>{unit}</span></div>
       </div>
     </div>
   );
@@ -101,7 +104,7 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const e = T - sceneStart;
   const tx = scene > 0 ? (1 - outQ(clamp(e / 0.22))) * (scene % 2 ? 700 : -700) : 0;
   const blur = scene > 0 ? (1 - outQ(clamp(e / 0.2))) * 26 : 0;
-  const hits = [S(1) + 0.9, S(5) + 1.2, E(5) - 0.3, S(8) + 0.5, S(9) + 0.4];
+  const hits = [W(1, 6), S(5) + 1.2, E(5) - 0.3, W(8, 1), W(9, 6)];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 20 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -122,14 +125,14 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <Flag c={["#239F40", "#FFFFFF", "#DA0000"]} y={990} T={T} at={S(1)} />
         <Tag T={T} at={S(1)} text="🇮🇷 کارگرِ ایرانی" y={1030} size={46} />
         <Car n="p207_cut.png" x={540} y={1170} w={760} T={T} at={S(1) + 0.1} from={-1} />
-        <Head T={T} at={S(1) + 0.9} y={1520} size={130}><Red>۱۰ سال</Red></Head>
+        <Head T={T} at={W(1, 6) - 0.05} y={1520} size={130}><Red>۱۰ سال</Red></Head>
       </>) : null}
     </>);
   } else if (scene === 1) {
     body = (<>
       <Bg T={T} />
       <Head T={T} at={S(2)} y={360} size={92}>باور نمی‌کنی؟</Head>
-      <Head T={T} at={S(2) + 1.0} y={520} size={70}>بیا <Red>عددها</Red> رو ببینیم 🧾</Head>
+      <Head T={T} at={W(2, 2) - 0.05} y={520} size={70}>بیا <Red>عددها</Red> رو ببینیم 🧾</Head>
       {/* calculator */}
       <div style={{ position: "absolute", left: 300, top: 820, width: 480, height: 640, borderRadius: 40, background: "#18181c", border: "3px solid #2c2c33", transform: `rotate(${lerp(-8, -3, outQ(p(T, S(2), 0.5)))}deg) scale(${outB(p(T, S(2) + 0.2, 0.4))})`, boxShadow: "0 40px 80px rgba(0,0,0,0.6)" }}>
         <div style={{ margin: 30, height: 130, borderRadius: 18, background: "#0d1310", fontFamily: LAT, fontSize: 84, color: "#9cf5c2", textAlign: "right", padding: "18px 26px" }}>{Math.floor(random(`c${Math.floor(T * 12)}`) * 99999)}</div>
@@ -142,12 +145,12 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <Flag c={["#239F40", "#FFFFFF", "#DA0000"]} y={250} T={T} at={S(3)} />
       <Tag T={T} at={S(3)} text="ارزون‌ترین ۲۰۷ · قیمتِ بازار · ۲۰ آبان ۱۴۰۵" y={290} size={40} />
       <Car n="p207_cut.png" x={540} y={560} w={980} T={T} at={S(3)} from={-1} />
-      <Count T={T} at={S(3) + 0.6} dur={2.4} to={2650000000} suffix="تومان" y={1180} size={104} />
+      <Count T={T} at={W(3, 5, 2.6) - 0.1} dur={Math.max(1.2, E(3) - W(3, 5, 2.6) - 0.2)} to={2650000000} suffix="تومان" y={1180} size={104} />
     </>);
   } else if (scene === 3) {
     body = (<><Bg T={T} />
       <Head T={T} at={S(4)} y={330} size={84}>حقوقِ یه کارگر 🇮🇷</Head>
-      <Slip T={T} at={S(4) + 0.2} title="فیشِ حقوق · ۱۴۰۵" sub="حداقل دستمزد + همه‌ی مزایا" amount={22000000} unit="تومان" accent={IR} />
+      <Slip T={T} at={S(4) + 0.2} title="فیشِ حقوق · ۱۴۰۵" sub="حداقل دستمزد + همه‌ی مزایا" amount={22000000} unit="تومان" accent={IR} amtAt={W(4, 8, 3.4) - 0.1} />
     </>);
   } else if (scene === 4) {
     const fin = T > E(5) - 0.35;
@@ -161,22 +164,22 @@ export const V19Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <Flag c={["#111", "#DD0000", "#FFCE00"]} y={250} T={T} at={S(6)} />
       <Tag T={T} at={S(6)} text="ارزون‌ترین ماشینِ صفرِ آلمان · ۲۰۲۶" y={290} size={40} />
       <Car n="sandero_cut.png" x={540} y={470} w={860} T={T} at={S(6)} />
-      <Count T={T} at={S(6) + 1.6} dur={1.8} to={12790} suffix="یورو" y={1240} size={120} color="#9FB6FF" />
-      <Tag T={T} at={S(6) + 1.8} text="داچیا ساندرو" y={1420} size={42} />
+      <Count T={T} at={W(6, 7, 3.5) - 0.1} dur={Math.max(1.0, E(6) - W(6, 7, 3.5) - 0.2)} to={12790} suffix="یورو" y={1240} size={120} color="#9FB6FF" />
+      <Tag T={T} at={W(6, 5, 2.6) - 0.05} text="داچیا ساندرو" y={1420} size={42} />
     </>);
   } else if (scene === 6) {
     body = (<><Bg T={T} tint="rgba(46,91,255,0.14)" />
       <Head T={T} at={S(7)} y={330} size={84}>حقوقِ یه کارگر 🇩🇪</Head>
-      <Slip T={T} at={S(7) + 0.2} title="Lohnabrechnung · 2026" sub="حداقل دستمزد (ناخالص، تمام‌وقت)" amount={2343} unit="یورو" accent={DE} />
+      <Slip T={T} at={S(7) + 0.2} title="Lohnabrechnung · 2026" sub="حداقل دستمزد (ناخالص، تمام‌وقت)" amount={2343} unit="یورو" accent={DE} amtAt={W(7, 5, 2.4) - 0.1} />
     </>);
   } else if (scene === 7) {
     body = (<><Bg T={T} tint="rgba(46,91,255,0.16)" />
-      <Months T={T} at={S(8) + 0.2} dur={Math.max(0.8, E(8) - S(8) - 0.2)} n={6} cols={6} color="#5B82FF" top={760} size={130} fill={5.5} />
-      <Head T={T} at={S(8) + 0.5} y={1060} size={150}><span style={{ color: "#9FB6FF" }}>۵.۵ ماه</span></Head>
+      <Months T={T} at={S(8) + 0.1} dur={Math.max(0.8, W(8, 1, 0.6) - S(8) + 0.3)} n={6} cols={6} color="#5B82FF" top={760} size={130} fill={5.5} />
+      <Head T={T} at={W(8, 1, 0.6) - 0.05} y={1060} size={150}><span style={{ color: "#9FB6FF" }}>۵.۵ ماه</span></Head>
     </>);
   } else if (scene === 8) {
     // the two bars: Germany 5.5 vs Iran 120 (Iran runs off the screen)
-    const g = outQ(p(T, S(9) + 0.2, 0.6)), r = outQ(p(T, S(9) + 0.9, 1.6));
+    const g = outQ(p(T, S(9) + 0.2, 0.6)), r = outQ(p(T, W(9, 4, 2.0) - 0.1, 1.8));
     const unit = 9; // px per month
     body = (<><Bg T={T} />
       <div style={{ position: "absolute", left: 230, bottom: 380, width: 220, height: 5.5 * unit * 6 * g, background: "#5B82FF", borderRadius: "18px 18px 0 0", boxShadow: "0 0 30px rgba(91,130,255,0.6)" }} />
