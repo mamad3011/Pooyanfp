@@ -1,0 +1,39 @@
+# NFP Publisher · YouTube — our own YouTube connection (own Google Cloud project and quota, no Composio).
+# Started by Claude from the cloud session (GitHub API: workflow_dispatch) or by hand: Actions → YouTube publisher → Run workflow.
+# Secrets (Settings → Secrets and variables → Actions): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+# Setup guide: publisher/SETUP-FA.md · commands: publisher/youtube.mjs
+name: YouTube publisher
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Command, e.g.  whoami  ·  upload videos/v05-goldsboro/V05-Goldsboro-1080p-YouTube.mp4 --meta videos/05/youtube.json"
+        required: true
+        default: whoami
+permissions:
+  contents: read
+concurrency:
+  group: youtube-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: publisher
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          read -ra A <<< "$ARGS"
+          node publisher/youtube.mjs "${A[@]}"
