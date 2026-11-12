@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+// NFP Publisher · YouTube — our own connection to the YouTube Data API v3 (no Composio, our own Google Cloud quota).
+// Runs in GitHub Actions (.github/workflows/youtube.yml); secrets come from the repository's Actions secrets:
+//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (setup: publisher/SETUP-FA.md)
+// Never prints a token. No npm packages (Node 22 fetch).
+//
+// Commands
+//   whoami                                   channel name, id, subscribers, videos (connection test)
+//   videos [n]                               the last n uploads (id, privacy, title)
+//   upload <video.mp4> --meta <meta.json>    resumable upload + thumbnail + captions + playlist from the meta file
+//   update <videoId> --meta <meta.json>      change title / description / tags / category / privacy / publishAt only
+//   thumb <videoId> <image.png|jpg>          custom thumbnail (channel must be phone-verified)
+//   caption <videoId> <lang> <file.srt> [name]
+//   playlist <videoId> <playlistId>
+//   privacy <videoId> <private|unlisted|public> [--at 2026-11-20T17:30:00Z]   (--at = scheduled publish, needs private)
+//
+// meta.json: { "title", "description", "tags": [], "categoryId": "27", "defaultLanguage": "en",
+//              "privacy": "private", "publishAt": null, "madeForKids": false,
+//              "thumbnail": "videos/05/thumb.png", "playlistId": "PL…",
+//              "captions": [{ "lang": "en", "name": "English", "file": "videos/05/subtitles.srt" }] }
+// Paths are relative to the repository root. In Actions the repo is a sparse checkout; files are pulled on demand.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const G = process.env.YT_TEST_BASE || "https://www.googleapis.com"; // test hook (local mock server)
+const API = `${G}/youtube/v3`;
+const UP = `${G}/upload/youtube/v3`;
+const TOKEN_URL = process.env.YT_TEST_BASE ? `${G}/token` : "https://oauth2.googleapis.com/token";
+const argv = process.argv.slice(2);
+const flag = (k, d = null) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+const pos = argv.filter((x, i) => !x.startsWith("--") && !argv[i - 1]?.startsWith("--"));
+const [cmd, ...rest] = pos;
+const summary = (s) => { if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + "\n"); };
+const out = (o) => { console.log(JSON.stringify(o, null, 2)); };
+const die = (m) => { console.error("✗ " + m); summary("✗ " + m); process.exit(1); };
+
+// ── files: pull on demand from a sparse checkout (Actions); plain read elsewhere
+function need(p) {
+  if (!p) return p;
+  if (!fs.existsSync(p) && process.env.GITHUB_ACTIONS) {
+    try { execFileSync("git", ["sparse-checkout", "add", p], { stdio: "inherit" }); } catch {}
+  }
+  if (!fs.existsSync(p)) die(`file not found: ${p}`);
+  return p;
+}
+const readMeta = () => { const m = flag("--meta"); return m ? JSON.parse(fs.readFileSync(need(m), "utf8")) : {}; };
+
+// ── auth
+let TOKEN = null;
+async function token() {
+  if (TOKEN) return TOKEN;
+  const { YT_CLIENT_ID: id, YT_CLIENT_SECRET: secret, YT_REFRESH_TOKEN: refresh } = process.env;
+  if (!id || !secret || !refresh) die("missing secrets YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN (publisher/SETUP-FA.md)");
+  const r = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: "refresh_token" }),
+  });
+  const j = await r.json();
+  if (!j.access_token) die(`token refresh failed: ${j.error || r.status} ${j.error_description || ""} — if "invalid_grant", the refresh token expired or was revoked: make a new one (SETUP-FA.md step 5)`);
+  TOKEN = j.access_token;
+  return TOKEN;
+}
+async function call(method, url, body, headers = {}) {
+  const h = { authorization: `Bearer ${await token()}`, ...headers };
+  if (body && !(body instanceof Uint8Array) && typeof body !== "string") { h["content-type"] = "application/json"; body = JSON.stringify(body); }
+  const r = await fetch(url, { method, headers: h, body });
+  const text = await r.text();
+  let j = null; try { j = text ? JSON.parse(text) : {}; } catch { j = { raw: text.slice(0, 300) }; }
+  if (!r.ok) {
+    const reason = j?.error?.errors?.[0]?.reason || j?.error?.status || r.status;
+    die(`${method} ${url.split("?")[0]} → ${r.status} ${reason}: ${j?.error?.message || text.slice(0, 200)}`);
+  }
+  return { j, r };
+}
+
+// ── pieces
+async function thumb(videoId, file) {
+  const buf = fs.readFileSync(need(file));
+  const type = /\.png$/i.test(file) ? "image/png" : "image/jpeg";
+  if (buf.length > 2 * 1024 * 1024) die(`thumbnail over 2 MB (${(buf.length / 1048576).toFixed(1)} MB): export a JPG`);
+  await call("POST", `${UP}/thumbnails/set?videoId=${videoId}&uploadType=media`, new Uint8Array(buf), { "content-type": type });
+  console.log(`✓ thumbnail ${file}`);
+}
+async function caption(videoId, lang, file, name = lang) {
+  const body = fs.readFileSync(need(file));
+  const B = "nfp" + Date.now();
+  const meta = JSON.stringify({ snippet: { videoId, language: lang, name, isDraft: false } });
+  const parts = Buffer.concat([
+    Buffer.from(`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${B}\r\nContent-Type: application/octet-stream\r\n\r\n`),
+    body, Buffer.from(`\r\n--${B}--`),
+  ]);
+  await call("POST", `${UP}/captions?part=snippet&uploadType=multipart`, new Uint8Array(parts), { "content-type": `multipart/related; boundary=${B}` });
+  console.log(`✓ caption ${lang} (${name})`);
+}
+async function addToPlaylist(videoId, playlistId) {
+  await call("POST", `${API}/playlistItems?part=snippet`, { snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } } });
+  console.log(`✓ playlist ${playlistId}`);
+}
+function snippetFrom(m, base = {}) {
+  const s = { ...base };
+  for (const k of ["title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage"]) if (m[k] !== undefined) s[k] = m[k];
+  if (!s.categoryId) s.categoryId = "27"; // Education
+  return s;
+}
+function statusFrom(m, base = {}) {
+  const st = { ...base };
+  if (m.privacy) st.privacyStatus = m.privacy;
+  if (m.publishAt) { st.privacyStatus = "private"; st.publishAt = m.publishAt; }
+  if (m.madeForKids !== undefined) st.selfDeclaredMadeForKids = !!m.madeForKids;
+  return st;
+}
+async function extras(videoId, m) {
+  if (m.thumbnail) await thumb(videoId, m.thumbnail);
+  for (const c of m.captions || []) await caption(videoId, c.lang, c.file, c.name || c.lang);
+  if (m.playlistId) await addToPlaylist(videoId, m.playlistId);
+}
+
+// ── commands
+async function whoami() {
+  const { j } = await call("GET", `${API}/channels?part=snippet,statistics&mine=true`);
+  const c = j.items?.[0];
+  if (!c) die("no channel on this Google account (pick the channel when you authorize)");
+  const o = { channel: c.snippet.title, id: c.id, handle: c.snippet.customUrl, subscribers: c.statistics.subscriberCount, videos: c.statistics.videoCount };
+  out(o); summary(`✓ connected: **${o.channel}** (${o.handle}) · ${o.subscribers} subscribers · ${o.videos} videos`);
+}
+async function videos(n = 10) {
+  const { j: ch } = await call("GET", `${API}/channels?part=contentDetails&mine=true`);
+  const up = ch.items[0].contentDetails.relatedPlaylists.uploads;
+  const { j } = await call("GET", `${API}/playlistItems?part=snippet,status&maxResults=${n}&playlistId=${up}`);
+  const rows = j.items.map((x) => ({ id: x.snippet.resourceId.videoId, privacy: x.status.privacyStatus, title: x.snippet.title }));
+  out(rows); summary(rows.map((r) => `- ${r.id} · ${r.privacy} · ${r.title}`).join("\n"));
+}
+async function upload(file) {
+  const m = readMeta();
+  if (!m.title) die("meta needs a title");
+  const buf = fs.readFileSync(need(file));
+  const body = { snippet: snippetFrom(m), status: statusFrom({ privacy: "private", ...m }) };
+  const t = await token();
+  const init = await fetch(`${UP}/videos?uploadType=resumable&part=snippet,status`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${t}`, "content-type": "application/json; charset=UTF-8", "x-upload-content-type": "video/*", "x-upload-content-length": String(buf.length) },
+    body: JSON.stringify(body),
+  });
+  if (!init.ok) { const e = await init.text(); die(`upload start → ${init.status}: ${e.slice(0, 300)}`); }
+  const loc = init.headers.get("location");
+  console.log(`… uploading ${path.basename(file)} (${(buf.length / 1048576).toFixed(1)} MB)`);
+  const put = await fetch(loc, { method: "PUT", headers: { "content-type": "video/*", "content-length": String(buf.length) }, body: new Uint8Array(buf) });
+  const v = await put.json().catch(() => ({}));
+  if (!put.ok || !v.id) die(`upload → ${put.status}: ${JSON.stringify(v).slice(0, 300)}`);
+  console.log(`✓ uploaded https://youtu.be/${v.id} · ${v.status?.privacyStatus}${v.status?.publishAt ? " · publishAt " + v.status.publishAt : ""}`);
+  if (v.status?.uploadStatus === "rejected") die(`rejected: ${v.status.rejectionReason}`);
+  await extras(v.id, m);
+  summary(`✓ **${m.title}** → https://youtu.be/${v.id} (${v.status?.privacyStatus})`);
+  out({ id: v.id, url: `https://youtu.be/${v.id}`, privacy: v.status?.privacyStatus });
+}
+async function update(videoId) {
+  const m = readMeta();
+  const { j } = await call("GET", `${API}/videos?part=snippet,status&id=${videoId}`);
+  const cur = j.items?.[0];
+  if (!cur) die(`video ${videoId} not found on this channel`);
+  const snippet = snippetFrom(m, { title: cur.snippet.title, description: cur.snippet.description, tags: cur.snippet.tags, categoryId: cur.snippet.categoryId, defaultLanguage: cur.snippet.defaultLanguage });
+  const status = statusFrom(m, { privacyStatus: cur.status.privacyStatus, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids });
+  await call("PUT", `${API}/videos?part=snippet,status`, { id: videoId, snippet, status });
+  console.log(`✓ updated ${videoId}`);
+  await extras(videoId, m);
+  summary(`✓ updated https://youtu.be/${videoId}`);
+}
+async function privacy(videoId, p) {
+  const { j } = await call("GET", `${API}/videos?part=status&id=${videoId}`);
+  const cur = j.items?.[0]; if (!cur) die(`video ${videoId} not found`);
+  const at = flag("--at");
+  const status = { privacyStatus: at ? "private" : p, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids };
+  if (at) status.publishAt = at;
+  await call("PUT", `${API}/videos?part=status`, { id: videoId, status });
+  console.log(`✓ ${videoId} → ${at ? "scheduled " + at : p}`);
+  summary(`✓ https://youtu.be/${videoId} → ${at ? "scheduled " + at : p}`);
+}
+
+const run = {
+  whoami, videos: () => videos(+rest[0] || 10), upload: () => upload(rest[0]), update: () => update(rest[0]),
+  thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
+  playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
+}[cmd];
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos upload update thumb caption playlist privacy"}`);
+await run();

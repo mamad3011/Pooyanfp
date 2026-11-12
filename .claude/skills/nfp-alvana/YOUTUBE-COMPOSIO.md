@@ -42,3 +42,10 @@ export PATH="$HOME/.local/bin:$PATH"
 - اینستاگرام حالت Private ندارد: **قدم ۲ (publish) فقط با تأیید صریح کاربر.** قدم ۱ چیزی منتشر نمی‌کند.
 - تست ۲۰۲۶-۱۱-۰۶: ساخت کانتینر ریلز از فایل محلی ✅، پردازش متا FINISHED ✅، منتشر نشد.
 - ✗ (2026-11-11) آپلود ویدیو از راه Composio موفق شد ولی یوتیوب هر دو بار در کمتر از یک دقیقه ویدیو را حذف کرد («Deleted video»). پس آپلود فقط از اپ یا Studio خود صاحب کانال؛ بقیه (متادیتا، زیرنویس، پلی‌لیست، کامنت) با Composio.
+
+## ناشر اختصاصی خودمان (NFP Publisher) · جایگزین کامپوزیو برای یوتیوب
+- چرا: کامپوزیو از پروژه‌ی گوگلِ مشترک همه‌ی کاربرانش استفاده می‌کند و سهمیه‌ی روزانه‌اش زود تمام می‌شود (خطای 429 روی آپلود، و در زیرنویس‌های چندزبانه). پروژه‌ی گوگل خودمان سهمیه‌ی جدا دارد.
+- کد: `publisher/youtube.mjs` · اجرا: GitHub Actions، `.github/workflows/youtube.yml` (workflow_dispatch با ورودی `args`) · کلیدها: Actions secrets `YT_CLIENT_ID`، `YT_CLIENT_SECRET`، `YT_REFRESH_TOKEN` · راه‌اندازی کاربر: `publisher/SETUP-FA.md`.
+- از جلسه‌ی ابری: ابزار GitHub MCP `actions_run_trigger` (workflow `youtube.yml`، ref `main`، inputs `{"args":"whoami"}`)، بعد `actions_list`/`get_job_logs` برای نتیجه. فایل‌ها باید روی main باشند (deliver).
+- دستورها: `whoami` · `videos 10` · `upload <mp4> --meta <json>` · `update <id> --meta <json>` · `thumb <id> <img>` · `caption <id> <lang> <srt> [name]` · `playlist <id> <PL>` · `privacy <id> public|unlisted|private [--at ISO]`.
+- تا Audit گوگل: آپلود API قفل Private می‌ماند؛ کاربر فایل را از اپ یوتیوب آپلود کند و بقیه (`update`، `thumb`، `caption`، `privacy`) با ناشر.
