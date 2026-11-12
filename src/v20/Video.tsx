@@ -625,7 +625,7 @@ add(S(23) - 0.2, S(24) - 0.2, (T) => (
 // 24 · Air Force bombers, Navy submarines, the Army?
 add(S(24) - 0.2, S(25) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["cu_officer", S(24) - 0.2], ["b52_fly", w(24, "Air") - 0.1], ["polaris", w(24, "Navy") - 0.1], ["cu_briefing", w(24, "Army", 1) - 0.1]]} end={S(25)} />
+    <Clips T={T} cuts={[["cu_officer", S(24) - 0.2], ["b52_takeoff_sac", w(24, "Air") - 0.1], ["polaris", w(24, "Navy") - 0.1], ["cu_briefing", w(24, "Army", 1) - 0.1]]} end={S(25)} />
     <Lbl T={T} at={w(24, "Air")} until={w(24, "Navy") - 0.1} y={130} color={C.cream}>Air Force · bombers</Lbl>
     <Lbl T={T} at={w(24, "Navy")} until={w(24, "Army", 1) - 0.1} y={130} color={C.cream}>Navy · Polaris, first submerged launch, July 1960</Lbl>
     <Lbl T={T} at={w(24, "Army", 1)} y={130} color={C.red}>Army · ?</Lbl>
@@ -753,7 +753,7 @@ add(S(38) - 0.2, S(39) - 0.2, (T) => (
 // 39 · Jan. 1968: the Thule B-52 crash; "There are no nuclear weapons in Greenland."
 add(S(39) - 0.2, S(40) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["b52_fly", S(39) - 0.2], ["engines", w(39, "four") - 0.1]]} end={w(39, "crashed") - 0.1} />
+    <Clips T={T} cuts={[["b52_overhead", S(39) - 0.2], ["engines", w(39, "four") - 0.1]]} end={w(39, "crashed") - 0.1} />
     {T >= w(39, "crashed") - 0.1 ? <Geo T={T} g="northwest" cam={[[1.25, ...GPX("northwest", [76.53, -69.3])] as [number, number, number]]} pins={[{ name: "B-52 crash · Jan. 21, 1968", ll: [76.53, -69.35], at: w(39, "crashed"), color: C.red }]} /> : null}
     <DateCard T={T} at={S(39) - 0.1} until={w(39, "carrying") - 0.2} text="JAN. 1968" y={140} x={140} />
     {T >= w(39, "There") - 0.3 ? (

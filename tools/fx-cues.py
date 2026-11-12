@@ -51,7 +51,7 @@ for m in re.finditer(r"add\(([^,]+),[^\n]*\n\s*(?:<>\s*\n\s*)?<(Map|Geo|Doc|Navy
 for m in re.finditer(r"<(DateCard|TypeQuote|Stamp)\b[^>]*?\bat=\{([^}]+)\}", code):
     t = ev(m[2])
     if t is not None:
-        cues.append(({"DateCard": "type", "TypeQuote": "typing", "Stamp": "stamp"})[m[1]], t))
+        cues.append(({"DateCard": "type", "TypeQuote": "typing", "Stamp": "stamp"}[m[1]], t))
 
 FILES = {
     "marker": ("public/audio/sfx/foley-v09/marker.wav", 0.55, 0.12),
