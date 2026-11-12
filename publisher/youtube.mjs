@@ -192,6 +192,7 @@ async function diag() {
     return `${name}: length ${t.length}${notes.length ? " · " + notes.join(", ") : ""}`;
   };
   const { YT_CLIENT_ID: id = "", YT_CLIENT_SECRET: sec = "", YT_REFRESH_TOKEN: rt = "" } = process.env;
+  const cl = (v) => v.replace(/[^A-Za-z0-9_\-\/.]/g, "");
   const lines = [
     shape("YT_CLIENT_ID", id) + (id.trim().endsWith(".apps.googleusercontent.com") ? " · ends with .apps.googleusercontent.com ✓" : " · ✗ should end with .apps.googleusercontent.com") + (id.trim().startsWith("982876488708-") ? " · project 982876488708 ✓" : " · ✗ not the NFP Publisher client"),
     shape("YT_CLIENT_SECRET", sec) + (sec.trim().startsWith("GOCSPX-") ? " · starts GOCSPX- ✓" : " · ✗ should start with GOCSPX-"),
@@ -199,9 +200,9 @@ async function diag() {
   ];
   try {
     const r = await fetch(TOKEN_URL, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ client_id: id.trim(), client_secret: sec.trim(), refresh_token: rt.trim(), grant_type: "refresh_token" }) });
+      body: new URLSearchParams({ client_id: cl(id), client_secret: cl(sec), refresh_token: cl(rt), grant_type: "refresh_token" }) });
     const j = await r.json().catch(() => ({}));
-    lines.push(`token endpoint (trimmed values): ${r.status} ${j.access_token ? "OK ✓" : (j.error || "") + " · " + (j.error_description || "")}`);
+    lines.push(`token endpoint (after removing unusual chars): ${r.status} ${j.access_token ? "OK ✓" : (j.error || "") + " · " + (j.error_description || "")}`);
   } catch (e) { lines.push(`token endpoint: network error ${e.message}`); }
   console.log(lines.join("\n")); summary(lines.map((l) => "- " + l).join("\n"));
 }
