@@ -178,8 +178,33 @@ async function privacy(videoId, p) {
   summary(`✓ https://youtu.be/${videoId} → ${at ? "scheduled " + at : p}`);
 }
 
+async function diag() {
+  // shape checks only: never prints a secret, only lengths and safe markers
+  const shape = (name, v) => {
+    if (!v) return `${name}: MISSING`;
+    const t = v.trim();
+    const notes = [];
+    if (t !== v) notes.push("has spaces/newlines at the ends");
+    if (/["'\s]/.test(t)) notes.push("contains quotes or spaces inside");
+    return `${name}: length ${t.length}${notes.length ? " · " + notes.join(", ") : ""}`;
+  };
+  const { YT_CLIENT_ID: id = "", YT_CLIENT_SECRET: sec = "", YT_REFRESH_TOKEN: rt = "" } = process.env;
+  const lines = [
+    shape("YT_CLIENT_ID", id) + (id.trim().endsWith(".apps.googleusercontent.com") ? " · ends with .apps.googleusercontent.com ✓" : " · ✗ should end with .apps.googleusercontent.com") + (id.trim().startsWith("982876488708-") ? " · project 982876488708 ✓" : " · ✗ not the NFP Publisher client"),
+    shape("YT_CLIENT_SECRET", sec) + (sec.trim().startsWith("GOCSPX-") ? " · starts GOCSPX- ✓" : " · ✗ should start with GOCSPX-"),
+    shape("YT_REFRESH_TOKEN", rt) + (rt.trim().startsWith("1//") ? " · starts 1// ✓" : rt.trim().startsWith("ya29.") ? " · ✗ this is an ACCESS token (ya29.), not the refresh token" : rt.trim().startsWith("4/") ? " · ✗ this is the AUTHORIZATION CODE (4/…), not the refresh token" : " · ✗ should start with 1//"),
+  ];
+  try {
+    const r = await fetch(TOKEN_URL, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: id.trim(), client_secret: sec.trim(), refresh_token: rt.trim(), grant_type: "refresh_token" }) });
+    const j = await r.json().catch(() => ({}));
+    lines.push(`token endpoint (trimmed values): ${r.status} ${j.access_token ? "OK ✓" : (j.error || "") + " · " + (j.error_description || "")}`);
+  } catch (e) { lines.push(`token endpoint: network error ${e.message}`); }
+  console.log(lines.join("\n")); summary(lines.map((l) => "- " + l).join("\n"));
+}
+
 const run = {
-  whoami, videos: () => videos(+rest[0] || 10), upload: () => upload(rest[0]), update: () => update(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), upload: () => upload(rest[0]), update: () => update(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
