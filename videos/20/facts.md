@@ -50,3 +50,18 @@ Rule: WRITING.md §3. Key claims need two independent sources. Sources read this
 | 27 | July 1995: State Dept told Denmark the U.S. had deployed nuclear weapons in Greenland 1958–1965 | D Part I; earlier search (nukestrat) | ✓ 2 | keep "not officially told until 1995" |
 | 28 | Jan 21, 1968 B-52 crash near Thule, four 1.1-megaton bombs; Jan 22 Danish Foreign Ministry: "There are no nuclear weapons in Greenland." | D Part I Doc 18 + Doc 22 | ✓ primary | keep "the next day" |
 | 29 | Goldsboro bombs fell Jan 24, 1961 (bridge to V05) | V05 facts | ✓ | keep |
+
+**v2 (2026-11-12): primary engineering source now in hand** → `sources/CRREL-TR174-Camp-Century-1965.pdf` (E. F. Clark, U.S. Army CRREL Technical Report 174, Oct 1965, 66 pp., unclassified, public domain; copy from icedrill.org; OCR in `sources/CRREL-TR174-ocr.txt`).
+| # | Claim in script | Source (page) | Conf. | Decision |
+|---|---|---|---|---|
+| 30 | Construction started June 1959, completed Oct 1960 | CRREL p.29–30 ("started in June of 1959, and completed in October 1960") | ✓ primary | keep |
+| 31 | Site 138 miles east of Camp Tuto (ice-cap edge near Thule), along the Tuto–Site II trail | CRREL p.25 | ✓ primary | "about a hundred and forty miles inland" (replaces 150 mi from Thule) |
+| 32 | Name: camp first suggested 100 miles from the ice-cap edge → "Camp Century" (R. Philippe); avoid names of people (Danish aversion to "obituary" maps) | CRREL p.25 | ✓ primary | keep |
+| 33 | Design: 100 personnel year-round; 10-year design life; quarters, mess hall, labs, 10-bed infirmary, theater, library, chapel | CRREL p.27 | ✓ primary | keep (design criteria, "blueprint called for") |
+| 34 | PM-2A built by ALCO, installed summer 1960, initial criticality Oct 2, 1960; 2,000 kW gross electric (1,560 net), 10,000 kW thermal | CRREL p.49–50 | ✓ primary (OSTI snippet says Oct 3) | say "In October 1960", "two thousand kilowatts" |
+| 35 | Radioactive liquid waste discharged into the ice cap; Danish–American agreement permits up to 50 mCi/yr | CRREL p.50 footnote | ✓ primary | keep, without the number |
+| 36 | PM-2A ran until July 9, 1963; removal approved Aug 2, 1963 (end of year-round operations); disassembled and shipped summer 1964; residual radiation "considerably higher than had been anticipated" | CRREL p.50–51 | ✓ primary | keep |
+| 37 | Trenches closing ~30 in. gross vertical closure per year on average; heat made snow deform faster "by several fold"; ~20,000 cu yd of snow to trim per year | CRREL p.41–43 | ✓ primary | keep |
+| 38 | The report mentions missiles once (intro: ICBMs as a reason the Arctic matters); no mention of Iceworm | CRREL OCR grep (1 hit, p.1) | ✓ primary | keep |
+| 39 | Iceworm end date varies (1962 / 1963 / 1966 by source) | A, search results | ~ | VO no longer gives a year ("Iceworm quietly died") |
+| 40 | Camp abandoned/decommissioned by 1967 | C (AGU, UZH) | ✓ | keep "by 1967, abandoned" |

@@ -1,8 +1,8 @@
 # Footnote America · Video 20 · Declassified, Ep. 3 · Project Iceworm · script v1 (viral formula v3)
-**Format:** YouTube 16:9 · English · ≈ 8:00 (996 words; Bill ≈ 0.447 s/word + beats) · style "Footnote Archive" (src/v05, src/v09) + NFP footage add-on · facts: `facts.md`.
+**Format:** YouTube 16:9 · English · ≈ 8:45 (1,150 words, v2; Bill ≈ 0.447 s/word + beats) · style "Footnote Archive" (src/v05, src/v09) + NFP footage add-on · facts: `facts.md`.
 **VO of record:** `vo-text/part1.txt` + `vo-text/part2.txt` (directed, ElevenLabs Bill v4, stability 50, similarity 75, like V09). Plain text: `vo-text/vo-plain.txt`.
 **Signature:** opener "Today, we read the file. This is Footnote America." · closer "We read the file. This is Footnote America." · red ✱ + numbered footnotes · counter: "DEPTH: 0 → 100 FT" ticking as the story goes under the ice.
-**Open questions:** Q1 (0:45) what was it really for? → 3:10 Iceworm · Q2 (0:10) what's still down there? → 6:50 · Q3 (4:50) will the plan survive? → the ice.
+**Open questions (v2):** Q1 (0:15) how do you hide a missile base from your own ally? → cover story + 1957 note + Iceworm scale (to 3:40) · Q2 (0:10) what's still down there? → 6:50 · Q3 (4:50) will the plan survive? → the ice.
 
 ## 0. Packaging (before the click)
 - **Titles (A/B/C):** A ⭐ "America Hid a Nuclear City Under Greenland's Ice" · B "The Secret U.S. Missile Plan Under Greenland (Declassified)" · C "Project Iceworm: 600 Nukes Under the Ice"
@@ -11,10 +11,10 @@
 
 ## 1. Hook (0:00–0:04)
 **Visual:** NASA 2024 radar image of the buried grid (glowing), snap to Army film of the reactor control room. Text: "1960 · GREENLAND".
-**VO:** In 1960, the U.S. Army switched on a nuclear reactor... inside the Greenland ice sheet. Officially, it was for science.
+**VO (v2):** Under this ice, the U.S. Army planned to hide six hundred nuclear missiles. On the territory of a NATO ally. Who was never asked.
 
 ## 2. Promise (0:04–0:12)
-**VO:** It wasn't. The real plan stayed secret for thirty-seven years. And part of it is still down there. / Today, we read the file. This is Footnote America.
+**VO (v2):** To pull it off, the Army built a city inside the ice, with its own nuclear reactor, and called it science. Secret for almost forty years; part of that city is still down there. / Today, we read the file. This is Footnote America.
 **Card:** DECLASSIFIED · EP. 3 · PROJECT ICEWORM (signature sting under the voice).
 
 ## 3. Value 1 (0:12–0:45): the City Under the Ice
@@ -50,3 +50,8 @@
 
 ## 10. Final invite (7:40–8:00 + 15 s end screen)
 **VO:** We read the file. This is Footnote America. / Bridge → Goldsboro (1961): end screen video = "America Accidentally Dropped Two H-Bombs on Itself".
+
+## v2 notes (2026-11-12)
+- Hook now leads with the climax (600 missiles, ally never asked), per viral formula step 1.
+- New primary details from the Army's own 1965 CRREL report (facts #30–38): chapel/theater blueprint, the name 'Century', 2,000 kW, radioactive waste water into the ice, 30 in./year tunnel closure, 20,000 cu yd of snow a year, report never mentions Iceworm.
+- On-screen: CRREL report pages and figures (trench photos, reactor cutaway, layout map) = real documents.
