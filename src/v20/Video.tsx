@@ -758,8 +758,8 @@ add(S(39) - 0.2, S(40) - 0.2, (T) => (
     <DateCard T={T} at={S(39) - 0.1} until={w(39, "carrying") - 0.2} text="JAN. 1968" y={140} x={140} />
     {T >= w(39, "There") - 0.3 ? (
       <Navy T={T}>
-        <Big T={T} at={w(39, "There") - 0.3} size={86} y={380} italic>“There are no nuclear weapons in Greenland.”</Big>
-        <Lbl T={T} at={w(39, "There")} y={560} color={C.cream2}>Danish Foreign Ministry, Jan. 22, 1968 · U.S. Embassy telegram 2835 · National Security Archive</Lbl>
+        <Big T={T} at={w(39, "There") - 0.3} size={86} y={330} italic>“There are no nuclear weapons in Greenland.”</Big>
+        <Lbl T={T} at={w(39, "There")} y={600} color={C.cream2}>Danish Foreign Ministry, Jan. 22, 1968 · U.S. Embassy telegram 2835 · National Security Archive</Lbl>
       </Navy>
     ) : null}
     <Tag T={T} at={S(39)} until={w(39, "crashed")} top={70}>U.S. Air Force B-52 film · public domain</Tag>
@@ -841,7 +841,7 @@ add(S(49) - 0.2, S(50) - 0.2, (T) => (
   <Navy T={T}>
     <DateCard T={T} at={w(49, "twenty", 1) - 0.1} text="2090" sub="melt could overtake snowfall · business-as-usual climate" y={160} x={560} color={C.red} />
     <Big T={T} at={w(49, "matter") - 0.6} size={70} y={560} italic>“it&apos;s only a matter of time before the wastes melt out.”</Big>
-    <Lbl T={T} at={w(49, "matter")} y={720} color={C.cream2}>William Colgan, lead author · AGU, Aug. 2016</Lbl>
+    <Lbl T={T} at={w(49, "matter")} y={770} color={C.cream2}>William Colgan, lead author · AGU, Aug. 2016</Lbl>
   </Navy>
 ), 0.35);
 
@@ -849,8 +849,9 @@ add(S(49) - 0.2, S(50) - 0.2, (T) => (
 add(S(50) - 0.2, S(51) - 0.2, (T) => (
   <>
     <Photo id="nasa-campcentury_aerial_radar_lrg" T={T} a={S(50) - 0.2} b={S(51)} from={[0.0, 0.0, 1.0, 0.7]} to={[0.0, 0.45, 0.7, 0.98]} tag="NASA/JPL-Caltech · UAVSAR radar, April 2024" />
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 420, opacity: ramp(T, w(50, "We") - 0.5, 0.5), background: "linear-gradient(180deg, rgba(6,10,18,0.88) 0%, rgba(6,10,18,0.7) 60%, rgba(6,10,18,0) 100%)" }} />
     <Big T={T} at={w(50, "We") - 0.2} size={62} y={110} italic>“We were looking for the bed of the ice, and out pops Camp Century.”</Big>
-    <Lbl T={T} at={w(50, "We") + 0.5} y={260} color={C.cream}>Alex Gardner, NASA Jet Propulsion Laboratory</Lbl>
+    <Lbl T={T} at={w(50, "We") + 0.5} y={300} color={C.cream}>Alex Gardner, NASA Jet Propulsion Laboratory</Lbl>
   </>
 ), 0.3);
 
@@ -859,8 +860,8 @@ add(S(51) - 0.2, S(52) - 0.2, (T) => (
   <>
     <Geo T={T} g="greenland" cam={[[1.2, 1200, 600], [0.8, 1200, 675]]} mv={[S(51), E(51)]} />
     <Shade o={0.55} side="all" />
-    <Big T={T} at={w(51, "ice") - 0.2} until={w(51, "memory") - 0.6} size={92} y={400} italic>The Army bet that the ice is forever.</Big>
-    <Big T={T} at={w(51, "memory") - 0.5} size={92} y={400}>The ice&apos;s own memory says <span style={{ color: C.red }}>it isn&apos;t.</span></Big>
+    <Big T={T} at={w(51, "ice") - 0.2} until={w(51, "memory") - 0.6} size={80} y={410} x={60} w={1800} italic>The Army bet that the ice is forever.</Big>
+    <Big T={T} at={w(51, "memory") - 0.5} size={80} y={410} x={60} w={1800}>The ice&apos;s own memory says <span style={{ color: C.red }}>it isn&apos;t.</span></Big>
   </>
 ), 0.4);
 
@@ -888,7 +889,7 @@ add(S(54) - 0.2, END, (T) => (
     <div style={{ position: "absolute", left: 560, top: 260, width: 800, height: 450, opacity: ramp(T, w(54, "wait") - 0.3, 0.5), boxShadow: "0 30px 90px rgba(0,0,0,0.8)", border: `3px solid ${C.cream}` }}>
       <Img src={staticFile("v20/img/next-goldsboro.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </div>
-    <Big T={T} at={w(54, "North") - 0.2} size={58} y={760}>The H-Bomb That Almost Went Off in North Carolina</Big>
+    <Big T={T} at={w(54, "North") - 0.2} size={50} y={770} x={60} w={1800}>The H-Bomb That Almost Went Off in North Carolina</Big>
   </Navy>
 ), 0.3);
 add(END, V20_TOTAL_SEC, (T) => (
