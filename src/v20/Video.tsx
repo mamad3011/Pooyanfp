@@ -261,7 +261,7 @@ const Geo: React.FC<{ T: number; g: GeoKey; cam: [number, number, number][]; mv?
     <AbsoluteFill style={{ background: "#080c16", overflow: "hidden", perspective: 2400 }}>
       <AbsoluteFill style={{ transform: `rotateX(${5 + 2 * Math.sin(T * 0.19)}deg)`, transformOrigin: "50% 60%" }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: 2400, height: 1350, transformOrigin: "0 0", transform: `translate(${960 - cx * s}px, ${540 - cy * s}px) scale(${s})` }}>
-          <Img src={staticFile(`v20/geo/${g}.jpg`)} style={{ width: 2400, height: 1350, filter: `saturate(${lerp(0.85, 1.25, gp)}) contrast(1.05) brightness(0.92)` }} />
+          <Img src={staticFile(`v20/geo/${g}.jpg`)} style={{ width: 2400, height: 1350, filter: `saturate(${lerp(0.9, 1.25, gp)}) contrast(1.12) brightness(0.8)` }} />
           {gp > 0 ? <div style={{ position: "absolute", inset: 0, background: "rgba(70,140,60,0.55)", mixBlendMode: "multiply", opacity: gp, maskImage: `url(${staticFile(`v20/geo/${g}.jpg`)})` }} /> : null}
           <svg width={2400} height={1350} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
             {polys.map((p, i) => {
@@ -299,6 +299,7 @@ const Geo: React.FC<{ T: number; g: GeoKey; cam: [number, number, number][]; mv?
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,9,16,0.72) 0%, rgba(6,9,16,0) 26%)", pointerEvents: "none" }} />
       {children}
       <Tag T={T} at={0} until={1e9} left>{tag}</Tag>
     </AbsoluteFill>
@@ -358,7 +359,7 @@ const Missiles: React.FC<{ T: number; at: number; iceAt: number }> = ({ T, at: a
   };
   return (
     <AbsoluteFill>
-      <svg width={1920} height={1080}>
+      <svg width={1920} height={1080} style={{ transform: "translateY(-110px)" }}>
         {body([200, 160, 120], 700, "MINUTEMAN", "U.S. Air Force · 3 stages", k1, "#9aa4b0")}
         {body([200, 160], 1220, "ICEMAN", "U.S. Army proposal · 2 stages", k2, C.red)}
       </svg>
@@ -648,18 +649,18 @@ add(S(26) - 0.2, S(27) - 0.2, (T) => (
 ), 0.3);
 
 // 27–28 · 600 missiles, 4 miles apart, moved around; three Denmarks under the ice
-const ICE_C: LL = [76.2, -50];
+const ICE_C: LL = [76.6, -53];
 const grid: LL[] = (() => {
   const ps: LL[] = []; const n = 24, m = 25; // 600 firing positions (illustration)
   for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) ps.push([ICE_C[0] + (i - n / 2) * 0.11, ICE_C[1] + (j - m / 2) * 0.42]);
   return ps;
 })();
-const dkPolys = [[74.7, -56], [76.6, -42], [78.4, -55]].flatMap((c) => dkAt(c as LL));
+const dkPolys = [[78.6, -43], [75.3, -37], [71.9, -43]].flatMap((c) => dkAt(c as LL));
 add(S(27) - 0.2, S(29) - 0.2, (T) => (
   <>
     <Geo T={T} g="greenland" cam={[[1.1, ...GPX("greenland", ICE_C)] as [number, number, number], [0.8, 1200, 520]]} mv={[S(28), w(28, "Denmark.") + 0.3]}
       dots={{ ps: grid, at: S(27) - 0.1, dur: 2.4, drift: T > w(27, "moved") ? 1 : 0, r: 2.4 }}
-      polys={dkPolys.map((p) => ({ ps: p, at: w(28, "three") - 0.1, fill: "rgba(239,230,210,0.18)", color: C.cream }))}
+      polys={dkPolys.map((p) => ({ ps: p, at: w(28, "three") - 0.1, fill: "rgba(10,16,28,0.42)", color: C.red }))}
       pins={[{ name: "Camp Century", at: S(27), size: 24 }]} tag="Satellite: NASA Blue Marble · Iceworm layout = illustration · Denmark drawn to scale" />
     <Lbl T={T} at={w(27, "four")} until={w(27, "So") - 0.1} y={120} color={C.cream}>Up to 600 missiles · launch sites 4 miles apart</Lbl>
     <Big T={T} at={w(27, "never") - 0.2} until={S(28) - 0.1} size={70} y={110} italic>So Moscow would never know where they were.</Big>
@@ -697,7 +698,7 @@ add(S(31) - 0.2, S(33) - 0.2, (T) => (
 // 33 · 30 inches a year; 20,000 cubic yards a year
 add(S(33) - 0.2, S(34) - 0.2, (T) => (
   <>
-    <Doc id="crrel-p44" T={T} a={S(33) - 0.2} b={w(33, "Every") - 0.1} from={[0.08, 0.06, 0.95, 0.3]} to={[0.1, 0.1, 0.9, 0.22]} hl={[{ r: [0.09, 0.154, 0.75, 0.17], at: w(33, "thirty") - 0.2, dur: 1.2 }]} />
+    <Doc id="crrel-p44" T={T} a={S(33) - 0.2} b={w(33, "Every") - 0.1} from={[0.08, 0.06, 0.95, 0.3]} to={[0.1, 0.1, 0.9, 0.22]} hl={[{ r: [0.09, 0.154, 0.75, 0.17], at: w(33, "thirty") - 0.2, dur: 1.2, nopop: true }]} />
     {T >= w(33, "Every") - 0.1 ? <Doc id="crrel-p49" T={T} a={w(33, "Every") - 0.1} b={S(34)} from={[0.08, 0.5, 0.95, 0.72]} to={[0.12, 0.56, 0.9, 0.68]} hl={[{ r: [0.09, 0.62, 0.84, 0.636], at: w(33, "twenty") - 0.2, dur: 1.2 }]} /> : null}
     <CutAway T={T} id="cu_saw" a={w(33, "crews") - 0.1} b={w(33, "twenty") - 0.3} tag={FILM} from={2} />
   </>
