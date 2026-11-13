@@ -84,12 +84,31 @@ const Ln: React.FC<{ d: string; w?: number; c?: string; o?: number; fill?: strin
   const { z, sw, boil } = useContext(Cam);
   const width = (sw * w) / z;
   const da = dash ? dash.map((x) => x / z).join(" ") : undefined;
-  const jx = (random(`jx${boil}${d.length}`) - 0.5) * (1.6 / z);
-  const jy = (random(`jy${boil}${d.length}`) - 0.5) * (1.6 / z);
+  const j = (k: string) => (random(`${k}${boil}${d.length}${d.charCodeAt(5) || 0}`) - 0.5) * (2.6 / z);
   return (
     <g>
       <path d={d} fill={fill} stroke={c} strokeOpacity={o} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={da} />
-      {sk && fill === "none" ? <path d={d} fill="none" stroke={c} strokeOpacity={o * 0.42} strokeWidth={width * 0.7} strokeLinecap="round" strokeLinejoin="round" transform={`translate(${jx} ${jy})`} /> : null}
+      {sk && fill === "none" ? (
+        <>
+          <path d={d} fill="none" stroke={c} strokeOpacity={o * 0.45} strokeWidth={width * 0.62} strokeLinecap="round" strokeLinejoin="round" transform={`translate(${j("a")} ${j("b")})`} />
+          <path d={d} fill="none" stroke={c} strokeOpacity={o * 0.28} strokeWidth={width * 0.42} strokeLinecap="round" strokeLinejoin="round" transform={`translate(${j("c")} ${j("e")})`} />
+        </>
+      ) : null}
+    </g>
+  );
+};
+const Hatch: React.FC<{ d: string; o?: number; alt?: boolean; transform?: string }> = ({ d, o = 0.22, alt, transform }) => {
+  const { z } = useContext(Cam);
+  const id = `${alt ? "h2" : "h1"}-${Math.round(z * 100)}`;
+  const sp = 7 / z;
+  return (
+    <g transform={transform}>
+      <defs>
+        <pattern id={id} patternUnits="userSpaceOnUse" width={sp} height={sp} patternTransform={`rotate(${alt ? -38 : 38})`}>
+          <line x1={0} y1={0} x2={0} y2={sp} stroke={INK} strokeWidth={1.25 / z} />
+        </pattern>
+      </defs>
+      <path d={d} fill={`url(#${id})`} opacity={o} />
     </g>
   );
 };
@@ -199,6 +218,21 @@ const Head: React.FC<{ who: "m" | "g"; fc: Face; f: number; small: boolean; dir:
     );
   });
   const my = (who === "m" ? 14 : 15) + oy;
+  const extras = small ? null : (
+    <g>
+      <Ln d={`M${ox + 1} ${oy + 3} q 3.5 4 -1 6.5`} w={0.6} sk={false} o={0.85} />
+      {who === "g" ? (
+        <>
+          {[-1, 1].map((sd) => (
+            <Ln key={sd} d={`M${sd * ex + ox + sd * 3.5} ${ey + oy - 5} l ${sd * 3} -3 M${sd * ex + ox + sd * 1} ${ey + oy - 6} l ${sd * 1.5} -3.6`} w={0.5} sk={false} />
+          ))}
+          {[-1, 1].map((sd) => (
+            <Ln key={`c${sd}`} d={`M${sd * 15 + ox - 3} ${11 + oy} l 2.5 -3 M${sd * 15 + ox} ${11.5 + oy} l 2.5 -3 M${sd * 15 + ox + 3} ${12 + oy} l 2.5 -3`} w={0.4} o={0.55} sk={false} />
+          ))}
+        </>
+      ) : null}
+    </g>
+  );
   let mouth: React.ReactNode = null;
   if (!small) {
     if ((fc.grit ?? 0) > 0.3) {
@@ -245,10 +279,12 @@ const Head: React.FC<{ who: "m" | "g"; fc: Face; f: number; small: boolean; dir:
           />
           <Ln d="M-37 6 C -42 -32 -22 -46 0 -46 C 22 -46 42 -32 37 6 C 35 26 18 36 0 38 C -18 36 -35 26 -37 6 Z" fill={BG} w={1} sk={false} />
           <Ln d="M-37 6 C -42 -32 -22 -46 0 -46 C 22 -46 42 -32 37 6 C 35 26 18 36 0 38 C -18 36 -35 26 -37 6" w={1} />
+          <Hatch d="M-37 6 C -42 -32 -22 -46 0 -46 C 22 -46 42 -32 37 6 C 35 26 18 36 0 38 C -18 36 -35 26 -37 6 Z" o={0.4} alt />
           <Ln d="M-27 -24 Q 0 -36 27 -24" w={0.55} o={0.6} sk={false} />
           <ellipse cx={0} cy={3} rx={25} ry={28} fill={BG} />
           <Ln d="M0 -25 C 16 -25 25 -12 25 3 C 25 20 14 31 0 31 C -14 31 -25 20 -25 3 C -25 -12 -16 -25 0 -25 Z" w={0.9} />
           <Ln d={P([[back * 6, 34], [back * 12, 31], [back * 9, 39]])} w={0.8} sk={false} />
+          {!small ? <Ln d="M-17 -21 q 7 2 12 9 M-9 -24 q 8 2 13 10 M-1 -25 q 7 1 11 8 M6 -24 q 5 2 8 6" w={0.55} /> : null}
         </>
       ) : (
         <>
@@ -256,9 +292,11 @@ const Head: React.FC<{ who: "m" | "g"; fc: Face; f: number; small: boolean; dir:
           <Ln d="M0 -32 C 18 -32 32 -18 32 0 C 32 18 18 32 0 32 C -18 32 -32 18 -32 0 C -32 -18 -18 -32 0 -32 Z" w={1} />
           <path d="M-31 -6 C -33 -30 -14 -42 4 -40 C 22 -38 33 -26 31 -6 C 24 -18 10 -23 -6 -25 C -16 -26 -26 -19 -31 -6 Z" fill={INK} opacity={0.9} />
           {!small ? <Ln d="M-31 -3 q -6 4 0 10 M31 -3 q 6 4 0 10" w={0.7} sk={false} /> : null}
+          {!small ? <path d="M-18 -30 q 10 -6 22 -4 M-10 -35 q 12 -4 24 1 M8 -36 q 9 2 16 9" stroke={BG} strokeWidth={1.4} fill="none" strokeLinecap="round" /> : null}
         </>
       )}
       {eyes}
+      {extras}
       {mouth}
       {tear > 0.02 && !small ? (
         <path d={`M${-ex + ox - 2} ${ey + oy + 6 + tear * 26} q 5 8 0 12 q -5 -4 0 -12 Z`} fill={INK} opacity={cl(1.4 - tear)} />
@@ -299,13 +337,17 @@ const Figure: React.FC<{ p: Pose; f: number }> = ({ p, f }) => {
           {p.who === "m" ? (
             <>
               <rect x={-14} y={-94} width={28} height={100} rx={12} fill={BG} />
+              <Hatch d="M-14 -82 Q -14 -94 -2 -94 L 2 -94 Q 14 -94 14 -82 L 14 -6 Q 14 6 2 6 L -2 6 Q -14 6 -14 -6 Z" o={0.26} />
               <Ln d="M-14 -82 Q -14 -94 -2 -94 L 2 -94 Q 14 -94 14 -82 L 14 -6 Q 14 6 2 6 L -2 6 Q -14 6 -14 -6 Z" w={1} />
+              <Ln d="M-7 -94 L 0 -84 L 7 -94" w={0.6} sk={false} />
               <Ln d="M-13 -4 L 13 -4" w={0.6} o={0.7} sk={false} />
             </>
           ) : (
             <>
               <path d="M-11 -88 L 11 -88 L 40 34 Q 0 44 -40 34 Z" fill={BG} />
+              <Hatch d="M-11 -88 L 11 -88 L 40 34 Q 0 44 -40 34 Z" o={0.34} />
               <Ln d="M-11 -88 L 11 -88 L 40 34 Q 0 44 -40 34 Z" w={1} />
+              <Ln d="M-4 -40 L -12 30 M 10 -20 L 16 32" w={0.45} o={0.5} sk={false} />
               <Ln d="M-15 -60 Q 0 -54 15 -60" w={0.55} o={0.55} sk={false} />
             </>
           )}
@@ -314,8 +356,13 @@ const Figure: React.FC<{ p: Pose; f: number }> = ({ p, f }) => {
       {arms.map(([elb, hand], i) => (
         <g key={i}>
           <Ln d={P([sh, elb, hand])} w={1} />
-          <circle cx={hand[0]} cy={hand[1]} r={5.2 * s} fill={BG} />
-          <Ln d={`M${hand[0] + 5.2 * s} ${hand[1]} a ${5.2 * s} ${5.2 * s} 0 1 0 -0.01 0 Z`} w={0.9} sk={false} />
+          <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${(Math.atan2(hand[1] - elb[1], hand[0] - elb[0]) * 180) / Math.PI})`}>
+            <>
+              <path d="M-3 -4.6 C 3 -6 8.5 -4 8.5 0 C 8.5 4 3 5.6 -3 4.6 C -5 4 -5 -4 -3 -4.6 Z" fill={BG} transform={`scale(${s})`} />
+              <Ln d={`M${-3 * s} ${-4.6 * s} C ${3 * s} ${-6 * s} ${8.5 * s} ${-4 * s} ${8.5 * s} 0 C ${8.5 * s} ${4 * s} ${3 * s} ${5.6 * s} ${-3 * s} ${4.6 * s}`} w={0.85} sk={false} />
+              <Ln d={`M${1 * s} ${(i ? 4.6 : -4.6) * s} q ${3 * s} ${(i ? 4 : -4) * s} ${6 * s} ${(i ? 2.5 : -2.5) * s}`} w={0.7} sk={false} />
+            </>
+          </g>
           {i === 0 && (p.bangle ?? 0) > 0.5 ? (
             <g filter="url(#glow)">
               <ellipse
@@ -501,7 +548,8 @@ function standPose(f: number): Pose {
   const yank = f >= 345 && f < 405 ? kf(f, [[346, 0], [350, 1], [358, 0.7], [370, 0]], EOUT) : 0;
   const back = f >= 345 && f < 405 ? kf(f, [[356, 0], [372, 1], [404, 0.8]]) : f >= 1012 && f < 1030 ? kf(f, [[1012, 0], [1017, 0.8], [1024, 0.3]]) : 0;
   const slide = f >= 345 && f < 2000 && f < 405 ? kf(f, [[346, 0], [356, 16]], EOUT) : 0;
-  const hip: V2 = [GX - 30 + yank * 10 - back * 10 + slide, GROUND - 82 - yank * 9 + back * 4];
+  const breathe = Math.sin(f * 0.13) * 0.8;
+  const hip: V2 = [GX - 30 + yank * 10 - back * 10 + slide, GROUND - 82 - yank * 9 + back * 4 + breathe];
   const lean = -0.05 + yank * 0.24 - back * 0.3;
   const sh: V2 = [hip[0] + Math.sin(lean) * 76 * s, hip[1] - Math.cos(lean) * 76 * s];
   const pl = f >= 515 && f < 618 ? 1.6 : 1;
@@ -690,12 +738,33 @@ const Glint: React.FC<{ x: number; y: number; f: number; at: number; r: number }
 };
 
 // rope: thick chalk line with braid dashes when close
-const Rope: React.FC<{ d: string }> = ({ d }) => {
-  const { z } = useContext(Cam);
+const Rope: React.FC<{ pts: V2[]; lin?: boolean }> = ({ pts, lin }) => {
+  const { z, sw } = useContext(Cam);
+  const d = lin ? P(pts) : S(pts);
+  let ticks = "";
+  if (z > 2.4) {
+    const sp = 7 / z;
+    const r = (sw * 1.7) / z / 2;
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1];
+      const [x1, y1] = pts[i];
+      const L = Math.hypot(x1 - x0, y1 - y0);
+      if (L < 1e-6) continue;
+      const tx = (x1 - x0) / L;
+      const ty = (y1 - y0) / L;
+      for (let t = sp - acc; t < L; t += sp) {
+        const cx = x0 + tx * t;
+        const cy = y0 + ty * t;
+        ticks += `M${(cx - ty * r + tx * r * 0.7).toFixed(2)} ${(cy + tx * r + ty * r * 0.7).toFixed(2)} L${(cx + ty * r - tx * r * 0.7).toFixed(2)} ${(cy - tx * r - ty * r * 0.7).toFixed(2)} `;
+      }
+      acc = (acc + L) % sp;
+    }
+  }
   return (
     <g>
-      <Ln d={d} w={1.5} />
-      {z > 2.5 ? <Ln d={d} w={0.55} c={BG} dash={[5, 6]} sk={false} /> : null}
+      <Ln d={d} w={1.7} />
+      {ticks ? <path d={ticks} stroke={BG} strokeWidth={(sw * 0.45) / z} strokeLinecap="round" opacity={0.85} /> : null}
     </g>
   );
 };
@@ -722,6 +791,7 @@ const Cliff: React.FC<{ f: number }> = ({ f }) => {
   return (
     <g>
       <path d={d} fill={BG} />
+      <Hatch d={P(FACE.map(([x, y]) => [x + 3, y] as V2)) + " L 760 330 L 760 1580 Z"} o={0.13} />
       <Ln d={P(FACE)} w={1.1} />
       <Ln d={S(top)} w={1} />
       <Ln d={hatch.join(" ")} w={0.6} o={0.55} sk={false} />
@@ -749,6 +819,7 @@ const Ground: React.FC = () => {
   return (
     <g>
       <rect x={-400} y={GROUND} width={1010} height={800} fill={BG} />
+      <Hatch d={`M-400 ${GROUND + 6} L 606 ${GROUND + 6} L 606 ${GROUND + 70} L -400 ${GROUND + 70} Z`} o={0.1} alt />
       <Ln d={S([[-400, GROUND + 1], [-100, GROUND - 1], [200, GROUND + 1.5], [606, GROUND]])} w={1.1} />
       <Ln d={tufts.join(" ")} w={0.6} o={0.7} sk={false} />
       <Ln d="M60 1600 l 22 8 M240 1612 l 30 10 M430 1598 l 18 7 M140 1640 l 26 9 M520 1630 l 24 8" w={0.5} o={0.4} sk={false} />
@@ -806,6 +877,7 @@ const HerCliff: React.FC<{ f: number }> = ({ f }) => {
       </defs>
       <g clipPath="url(#c2)">
         <path d={d} fill={BG} />
+        <Hatch d={P(FACE2.map(([x, y]) => [x - 3, y] as V2)) + " L 90 560 L 90 1580 Z"} o={0.13} alt />
         <Ln d={P(FACE2)} w={1.1} />
         <Ln d={S(top)} w={1} />
         <Ln d={hatch.join(" ")} w={0.6} o={0.55} sk={false} />
@@ -839,22 +911,22 @@ const World: React.FC<{ f: number }> = ({ f }) => {
   const endArrive = isHook ? 60 : 811;
   const endEnter = isHook ? 52 : 803;
   // his side
-  if (f >= 105 && f < SNIP) ropes.push(<Rope key="his" d={P([ROPE_R, harness])} />);
+  if (f >= 105 && f < SNIP) ropes.push(<Rope key="his" lin pts={([ROPE_R, harness])} />);
   if (f >= SNIP && f < 800) {
     const t = f - SNIP;
     const cutX = 680 - t * t * 9;
     const cutPt: V2 = [Math.max(ROPE_R[0], cutX), lerp(224.8, ROPE_R[1], cl((680 - cutX) / 350)) + t * 1.5];
-    if (cutX > ROPE_R[0]) ropes.push(<Rope key="hisFly" d={S([ROPE_R, [lerp(ROPE_R[0], cutPt[0], 0.5), lerp(ROPE_R[1], cutPt[1], 0.5) + t * 3], cutPt])} />);
+    if (cutX > ROPE_R[0]) ropes.push(<Rope key="hisFly" pts={([ROPE_R, [lerp(ROPE_R[0], cutPt[0], 0.5), lerp(ROPE_R[1], cutPt[1], 0.5) + t * 3], cutPt])} />);
   }
   if (f >= SNIP) {
     const t = cl((f - SNIP) / 10);
-    ropes.push(<Rope key="stub" d={S([[724, 238], [697, 229.5], [684 + t * 4, 227 + t * 16]])} />);
+    ropes.push(<Rope key="stub" pts={([[724, 238], [697, 229.5], [684 + t * 4, 227 + t * 16]])} />);
   }
   // her side
   if (f < 958 || f >= 2000) {
     if (!afterCut) {
       const jit = isHook ? Math.sin(f * 2.1) * 0.6 : 0;
-      ropes.push(<Rope key="herUp" d={P([ROPE_L, [GX + jit, herTopHand[1]]])} />);
+      ropes.push(<Rope key="herUp" lin pts={([ROPE_L, [GX + jit, herTopHand[1]]])} />);
     } else {
       const t = f - cutAt;
       const endY = f < endEnter ? -1 : kf(f, [[endEnter, isHook ? 1270 : 1290], [endArrive, herTopHand[1]]], EIN);
@@ -864,32 +936,32 @@ const World: React.FC<{ f: number }> = ({ f }) => {
         const pts: V2[] = [];
         for (let y = topY; y <= herTopHand[1]; y += 8) pts.push([GX + Math.sin(y * 0.06 + f * 0.7) * A * cl((herTopHand[1] - y) / 60), y]);
         pts.push([GX, herTopHand[1]]);
-        if (pts.length > 1) ropes.push(<Rope key="slack" d={S(pts)} />);
+        if (pts.length > 1) ropes.push(<Rope key="slack" pts={(pts)} />);
       } else {
         // fallen rope: drapes from hands down into the pile
         const k = win(f, endArrive, endArrive + 10);
-        ropes.push(<Rope key="drape" d={S([herTopHand, [GX + 8 + k * 4, herTopHand[1] + 40], [GX + 14, GROUND - 40], [pileX - 4, GROUND - 4]])} />);
+        ropes.push(<Rope key="drape" pts={([herTopHand, [GX + 8 + k * 4, herTopHand[1] + 40], [GX + 14, GROUND - 40], [pileX - 4, GROUND - 4]])} />);
       }
     }
-    ropes.push(<Rope key="herLow" d={S([herTopHand, herLowHand, [GX + 6, herLowHand[1] + 40], [GX + 18, GROUND - 30], [pileX - 10, GROUND - 6]])} />);
+    ropes.push(<Rope key="herLow" pts={([herTopHand, herLowHand, [GX + 6, herLowHand[1] + 40], [GX + 18, GROUND - 30], [pileX - 10, GROUND - 6]])} />);
   }
   // her throw + own rope
   if (f >= 958) {
     const thr = win(f, 992, 1010);
     const hand = her.hands[1];
     if (thr <= 0) {
-      ropes.push(<Rope key="coilHand" d={S([her.hands[0], [GX - 4, her.hands[0][1] + 26], [GX + 12, GROUND - 26], [pileX - 10, GROUND - 6]])} />);
+      ropes.push(<Rope key="coilHand" pts={([her.hands[0], [GX - 4, her.hands[0][1] + 26], [GX + 12, GROUND - 26], [pileX - 10, GROUND - 6]])} />);
       ropes.push(<Coil key="coilArm" x={GX} y={her.hands[0][1] + 8} n={3 * win(f, 960, 986) + 0.01} />);
     } else if (f < 1010) {
       const e = EOUT(thr);
       const end: V2 = [lerp(hand[0], HOOK2[0], e), lerp(hand[1], HOOK2[1], e) - Math.sin(Math.PI * e) * 120];
-      ropes.push(<Rope key="flying" d={S([hand, [lerp(hand[0], end[0], 0.5) + 30, lerp(hand[1], end[1], 0.5) + 40 * (1 - e)], end])} />);
-      ropes.push(<Rope key="tail" d={S([hand, [GX + 8, GROUND - 30], [pileX - 10, GROUND - 6]])} />);
+      ropes.push(<Rope key="flying" pts={([hand, [lerp(hand[0], end[0], 0.5) + 30, lerp(hand[1], end[1], 0.5) + 40 * (1 - e)], end])} />);
+      ropes.push(<Rope key="tail" pts={([hand, [GX + 8, GROUND - 30], [pileX - 10, GROUND - 6]])} />);
     } else {
       const att: V2 = f >= 1024 ? [her.hip[0], her.hip[1] - 6] : her.hands[0];
       const sag = f < 1016 ? 30 * (1 - win(f, 1010, 1016)) : 0;
-      ropes.push(<Rope key="taut" d={S([HOOK2, [lerp(HOOK2[0], att[0], 0.5) + sag, lerp(HOOK2[1], att[1], 0.5)], att])} />);
-      ropes.push(<Rope key="tail2" d={S([att, [att[0] + 10, att[1] + 60], [pileX - 20, GROUND - 20], [pileX - 10, GROUND - 6]])} />);
+      ropes.push(<Rope key="taut" pts={([HOOK2, [lerp(HOOK2[0], att[0], 0.5) + sag, lerp(HOOK2[1], att[1], 0.5)], att])} />);
+      ropes.push(<Rope key="tail2" pts={([att, [att[0] + 10, att[1] + 60], [pileX - 20, GROUND - 20], [pileX - 10, GROUND - 6]])} />);
     }
   }
   const pileN = f < 105 ? 2 + 3 * win(f, 58, 74) : f >= 795 ? 2 + 4 * win(f, 810, 830) * (1 - win(f, 960, 990) * 0.5) : 2;
@@ -1090,6 +1162,24 @@ const ScreenText: React.FC<{ f: number }> = ({ f }) => {
   return <g>{nodes}</g>;
 };
 
+// floating chalk dust + old eraser smears (screen space)
+const Dust2: React.FC<{ f: number }> = ({ f }) => (
+  <g>
+    {[[150, 300, 820, 380], [700, 1500, 1050, 1380], [80, 1200, 420, 1100]].map(([x0, y0, x1, y1], i) => (
+      <path key={i} d={`M${x0} ${y0} Q ${(x0 + x1) / 2} ${y0 - 120} ${x1} ${y1}`} stroke="#ffffff" strokeOpacity={0.014} strokeWidth={90} fill="none" strokeLinecap="round" />
+    ))}
+    {Array.from({ length: 34 }).map((_, i) => {
+      const sx = random(`dx${i}`) * 1080;
+      const sy = random(`dy${i}`) * 1920;
+      const sp = 0.15 + random(`ds${i}`) * 0.35;
+      const x = (sx + Math.sin(f * 0.02 + i) * 30 + f * sp * 0.6) % 1080;
+      const y = (sy - f * sp + 1920 * 4) % 1920;
+      const r = 1 + random(`dr${i}`) * 2.2;
+      return <circle key={i} cx={x} cy={y} r={r} fill={INK} opacity={0.1 + random(`do${i}`) * 0.22} />;
+    })}
+  </g>
+);
+
 // eraser smear transition (hook → flashback)
 const Eraser: React.FC<{ f: number }> = ({ f }) => {
   const t = win(f, 96, 114);
@@ -1157,6 +1247,7 @@ export const V25Video: React.FC<{ times?: number[] }> = ({ times }) => {
             <ScreenText f={f} />
           </Cam.Provider>
         </g>
+        <Dust2 f={f} />
         <Eraser f={f} />
         <rect width={1080} height={1920} fill="url(#vig)" />
       </svg>
