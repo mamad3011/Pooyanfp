@@ -67,7 +67,7 @@ function build(withMusic, out, lufs) {
     labels.push(`[s${i}]`);
     idx++;
   });
-  parts.push(`${labels.join("")}amix=inputs=${labels.length}:normalize=0:duration=longest,atrim=0:${DUR},loudnorm=I=${lufs}:TP=-1.5:LRA=11[a]`);
+  parts.push(`${labels.join("")}amix=inputs=${labels.length}:normalize=0:duration=longest,atrim=0:${DUR},loudnorm=I=${lufs}:TP=-1.5:LRA=11,alimiter=limit=0.72:level=disabled,aresample=48000[a]`);
   execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", parts.join(";"), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out], { stdio: "inherit" });
   console.log("wrote", out);
 }
