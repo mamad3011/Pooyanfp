@@ -1,0 +1,2 @@
+- «Cars drifting around a race track at twilight and night as viewed from FPV drone» — anotherview, Wikimedia Commons, CC BY 3.0 (2160p transcode). On screen + caption.
+- Music: self-made drift-phonk (videos/26/tools/phonk.py, no third-party audio). SFX: Alvana Audio (CC0).
