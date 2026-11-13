@@ -299,3 +299,34 @@ export const Mark: React.FC<{ name?: string; y?: number; o?: number }> = ({ name
     </text>
   </g>
 );
+
+// joints, for props and riders
+export function joints(p: Pose) {
+  const s = p.s ?? 1;
+  const lean = p.lean ?? 0;
+  const tilt = p.tilt ?? 0;
+  const sh: V2 = [p.hip[0] + Math.sin(lean) * DIM.torso * s, p.hip[1] - Math.cos(lean) * DIM.torso * s];
+  const nk: V2 = [sh[0] + Math.sin(lean) * DIM.neck * s, sh[1] - Math.cos(lean) * DIM.neck * s];
+  const head: V2 = [nk[0] + Math.sin(lean + tilt) * DIM.head * s, nk[1] - Math.cos(lean + tilt) * DIM.head * s];
+  return { sh, head, headR: DIM.head * s, legLen: DIM.leg * 2 * s, torso: DIM.torso * s };
+}
+
+// run cycle (faster, longer stride, pumping arms)
+export function running(x: number, phase: number, dir: number, s = 1, gold = false): Pose {
+  const p = phase * Math.PI * 2;
+  const stride = 44 * s;
+  const lift = 30 * s;
+  const hipY = FLOOR - DIM.leg * 2 * s * 0.9 - Math.abs(Math.sin(p)) * 8 * s;
+  const lean = dir * 0.28;
+  const foot = (k: number): V2 => {
+    const q = p + k * Math.PI;
+    return [x + Math.sin(q) * stride * dir + dir * 6 * s, FLOOR - Math.max(0, Math.cos(q)) * lift];
+  };
+  const shX = x + Math.sin(lean) * DIM.torso * s;
+  const shY = hipY - Math.cos(lean) * DIM.torso * s;
+  const hand = (k: number): V2 => {
+    const q = p + (1 - k) * Math.PI;
+    return [shX + Math.sin(q) * 46 * s * dir, shY + 60 * s - Math.cos(q) * 18 * s];
+  };
+  return { hip: [x, hipY], s, lean, hands: [hand(0), hand(1)], feet: [foot(0), foot(1)], armB: [dir, dir], legB: [-dir, -dir], gold };
+}

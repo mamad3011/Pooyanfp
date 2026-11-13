@@ -39,6 +39,7 @@ import { V23Cover } from "./v23/Cover";
 import { V26Edit, V26Look, V26_FPS, V26_FRAMES, V26_LOOK } from "./v26/Edit";
 import { V24Edit, V24Look, V24_FPS, V24_FRAMES, V24_LOOK } from "./v24/Edit";
 import { ZehnTest } from "./zehn/Test";
+import { ZehnEp01, ZehnEp01Look, ZE01_FRAMES, ZE01_LOOK } from "./zehn/Ep01";
 import { V25Video, V25Look, V25Cover, V25_FPS, V25_FRAMES, V25_LOOK } from "./v25/Video";
 import { V23Video, V23Look, V23_FPS, V23_FRAMES, V23_LOOK } from "./v23/Video";
 import { V18Video, V18Look, V18_FPS, V18_FRAMES, V18_LOOK } from "./v18/Video";
@@ -156,6 +157,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V26-Look" component={V26Look} durationInFrames={V26_LOOK.length} fps={V26_FPS} width={1080} height={1920} />
       <Composition id="V24-Silent" component={V24Edit} durationInFrames={V24_FRAMES} fps={V24_FPS} width={1080} height={1920} />
       <Composition id="V24-Look" component={V24Look} durationInFrames={V24_LOOK.length} fps={V24_FPS} width={1080} height={1920} />
+      <Composition id="Zehn01-Silent" component={ZehnEp01} durationInFrames={ZE01_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Zehn01-Look" component={ZehnEp01Look} durationInFrames={ZE01_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="Zehn-Test" component={ZehnTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="V25-Silent" component={V25Video} durationInFrames={V25_FRAMES} fps={V25_FPS} width={1080} height={1920} />
       <Composition id="V25-Cover" component={V25Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
