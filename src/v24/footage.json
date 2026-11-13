@@ -1,0 +1,97 @@
+{
+ "clips": {
+  "gt3": {
+   "file": "v24/footage/gt3.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.96,
+   "fps": 50,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-rear-view-of-a-porsche-gt3-3421",
+   "title": "Rear view of a Porsche GT3",
+   "page": "https://coverr.co/videos/rear-view-of-a-porsche-gt3-7r58aamkjs",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Rear view of a Porsche GT3 · Coverr · Coverr License",
+   "shot": "porsche-video"
+  },
+  "turbos": {
+   "file": "v24/footage/turbos.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.1,
+   "fps": 50,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.427,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-rear-view-of-a-porsche-911-turbo-s-9150",
+   "title": "Rear view of a Porsche 911 Turbo S",
+   "page": "https://coverr.co/videos/rear-view-of-a-porsche-911-turbo-s-xgfticw6wt",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Rear view of a Porsche 911 Turbo S · Coverr · Coverr License",
+   "shot": "porsche-video"
+  },
+  "white": {
+   "file": "v24/footage/white.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.098,
+   "fps": 59.94,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.188,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-parking-a-white-porsche-5544",
+   "title": "Parking a white Porsche",
+   "page": "https://coverr.co/videos/parking-a-white-porsche-atuwksiljc",
+   "author": "",
+   "year": 2020,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Parking a white Porsche · Coverr · Coverr License",
+   "shot": "porsche-video"
+  }
+ }
+}
