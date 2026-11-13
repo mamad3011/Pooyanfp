@@ -93,3 +93,14 @@ export const StoryD5: React.FC = () => {
     <Card T={T} at={7.8} q={<>تو هم تو سرازیری <Red>خلاص</Red> می‌کنی؟</>} chips={["آره 😅", "نه"]} foot="جوابش تو ریلزِ جدیده 👆" />
   </AbsoluteFill>);
 };
+
+// d6 · V19 «۵ ماه یا ۱۰ سال؟» teaser: the hook with sound + «تو چند سال؟»
+export const D6_DUR = 13.5;
+export const StoryD6: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r19.mp4")} volume={(f) => (f / D_FPS < 9.8 ? 1 : Math.max(0, 1 - (f / D_FPS - 9.8) / 1.5))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 9.6, 0.4)})` }} />
+    <Card T={T} at={9.7} y={1000} q={<>تو <Red>چند سال</Red> طول می‌کشه ماشین‌دار شی؟</>} chips={["زیر ۵ سال", "۱۰ سال", "هیچ‌وقت 😅"]} foot="ریلزش تو پیجه 👆 · جوابتو دایرکت بده" />
+  </AbsoluteFill>);
+};
