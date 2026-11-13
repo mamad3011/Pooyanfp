@@ -5,13 +5,13 @@ import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { EIN, EIO, EOUT, FB, FLOOR, FT, GOLD, Mark, V2, cl, kf, lerp, skeleton, win } from "./kit";
-import { GL, GLYPHS, GR, PAPERS, T_LAND, T_TAKE, WX, camAt, gold, white } from "./Ep01";
+import { GLYPHS } from "./Ep01";
+import { GL, GR, PAPERS, T_LAND, T_TAKE, WX, camAt, gold, white, whiteZ } from "./ep01v3";
 import { K, buildStage, camera3, project, to3 } from "./stage3d";
 
 export const Z3_FRAMES = 330;
-export const Z3_LOOK = [0, 40, 84, 110, 132, 158, 176, 186, 200, 236, 270, 329];
+export const Z3_LOOK = [4, 30, 60, 82, 104, 140, 156, 170, 180, 192, 204, 230, 290];
 
-const whiteZ = (f: number) => (f < 72 ? 0 : -0.55 * EIO(win(f, 72, 90)));
 
 function paperPos(i: number, f: number): V2 | null {
   const t = PAPERS[i];
@@ -42,7 +42,12 @@ const World: React.FC<{ f: number }> = ({ f }) => {
       gold: gold(f),
       white: white(f),
       whiteZ: whiteZ(f),
-      ghosts: f >= T_TAKE && f < T_LAND ? [4, 8, 12].map((d) => gold(f - d)) : [],
+      ghosts: (() => {
+        const a = gold(f).hip;
+        const b = gold(f - 1).hip;
+        const v = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        return v > 7 ? [0.35, 0.7, 1.05].map((d) => gold(f - d * (f >= T_TAKE && f < T_LAND ? 2.2 : 1.2))) : [];
+      })(),
       papers: PAPERS.map((_, i) => paperPos(i, f)),
       focus: fo.p,
       focusRange: fo.range,
@@ -72,7 +77,7 @@ const Overlay: React.FC<{ f: number }> = ({ f }) => {
       </text>,
     );
     const gx = G.hip[0] / K;
-    const b = P(gx, 0.01, 0.9);
+    const b = P(gx, -0.42, 1.32);
     nodes.push(
       <text key="lg" x={b.x} y={b.y} fontFamily={FB} fontSize={30 * b.s * 20} fill={GOLD} textAnchor="middle" direction="rtl" opacity={labO * (gx < 9 ? 1 : 0)}>
         عمل

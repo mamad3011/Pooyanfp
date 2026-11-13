@@ -10,14 +10,14 @@ export const to3 = (p: V2, z = 0) => new THREE.Vector3(p[0] / K, (FLOOR - p[1]) 
 
 // ---------- camera (shared with the SVG overlay) ----------
 export type Cam2 = { cx: number; cy: number; z: number };
-export const FOV = 26;
+export const FOV = 20;
 export function camera3(c: Cam2, aspect = 1080 / 1920) {
   const cam = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 200);
   const hVis = 1920 / c.z / K; // metres visible at the subject plane
   const D = hVis / 2 / Math.tan(((FOV / 2) * Math.PI) / 180);
-  const elev = (9 * Math.PI) / 180;
+  const elev = (4.5 * Math.PI) / 180;
   const target = new THREE.Vector3(c.cx / K, (FLOOR - c.cy) / K, 0);
-  cam.position.set(target.x - D * 0.06, target.y + D * Math.sin(elev), D * Math.cos(elev));
+  cam.position.set(target.x, target.y + D * Math.sin(elev), D * Math.cos(elev));
   cam.lookAt(target);
   cam.updateMatrixWorld();
   cam.updateProjectionMatrix();
@@ -106,6 +106,66 @@ function poseRig(rig: Rig, p: Pose, z: number, visible = true) {
   });
 }
 
+// ---------- toon rig: round tubes, solid head with a gap, two-tone torso ----------
+type Toon = ReturnType<typeof makeToon>;
+function makeToon(limbM: THREE.Material, bodyM: THREE.Material, backM: THREE.Material, shadows = true) {
+  const g = new THREE.Group();
+  const sph = new THREE.SphereGeometry(1, 36, 24);
+  const cyl = new THREE.CylinderGeometry(1, 1, 1, 32, 1, true);
+  const mk = (geo: THREE.BufferGeometry, m: THREE.Material) => {
+    const me = new THREE.Mesh(geo, m);
+    me.castShadow = shadows;
+    me.receiveShadow = false;
+    g.add(me);
+    return me;
+  };
+  const limb = () => ({ a: mk(cyl, limbM), b: mk(cyl, limbM), j0: mk(sph, limbM), j1: mk(sph, limbM), j2: mk(sph, limbM) });
+  return { g, head: mk(sph, bodyM), torso: mk(cyl, bodyM), tTop: mk(sph, bodyM), tBot: mk(sph, bodyM), back: mk(cyl, backM), bTop: mk(sph, backM), bBot: mk(sph, backM), armN: limb(), armF: limb(), legN: limb(), legF: limb() };
+}
+function poseToon(t: Toon, p: Pose, z: number, visible = true) {
+  t.g.visible = visible;
+  if (!visible) return;
+  const k = skeleton(p);
+  const s = (p.s ?? 1) / 1.2;
+  const rl = 0.052 * s;
+  const rt = 0.082 * s;
+  const hip = to3(k.hip, z);
+  const sh = to3(k.sh, z);
+  const spine = new THREE.Vector3().subVectors(sh, hip).normalize();
+  const tB = hip.clone().addScaledVector(spine, 0.03);
+  const tT = sh.clone().addScaledVector(spine, -0.02);
+  seg(t.torso, tT, tB, rt);
+  ball(t.tTop, tT, rt);
+  ball(t.tBot, tB, rt);
+  const dir = (p.lean ?? 0) < -0.001 ? -1 : 1;
+  const back = new THREE.Vector3(spine.y * dir, -spine.x * dir, 0).multiplyScalar(-1).normalize();
+  const off = back.clone().multiplyScalar(rt * 0.42).add(new THREE.Vector3(0, 0, rt * 0.2));
+  const bT = tT.clone().add(off);
+  const bB = tB.clone().add(off);
+  seg(t.back, bT, bB, rt * 0.68);
+  ball(t.bTop, bT, rt * 0.68);
+  ball(t.bBot, bB, rt * 0.68);
+  const hd = new THREE.Vector3().subVectors(to3(k.head, z), to3(k.neckTop, z)).normalize().lerp(spine, 0.5).normalize();
+  ball(t.head, sh.clone().addScaledVector(hd, 0.215 * s), 0.118 * s);
+  const limbs: [Toon["armN"], V2, V2, V2, number][] = [
+    [t.armN, k.sho[0], k.elbows[0], k.hands[0], 0.1],
+    [t.armF, k.sho[1], k.elbows[1], k.hands[1], -0.1],
+    [t.legN, k.hips[0], k.knees[0], k.feet[0], 0.07],
+    [t.legF, k.hips[1], k.knees[1], k.feet[1], -0.07],
+  ];
+  limbs.forEach(([L, a2, b2, c2, dz], i) => {
+    const r = i < 2 ? rl * 0.9 : rl;
+    const a = to3(a2, z + dz * s);
+    const b = to3(b2, z + dz * s);
+    const c = to3(c2, z + dz * s);
+    seg(L.a, a, b, r);
+    seg(L.b, b, c, r);
+    ball(L.j0, a, r);
+    ball(L.j1, b, r);
+    ball(L.j2, c, r);
+  });
+}
+
 // ---------- rock slab with a jagged gap face ----------
 function hash(x: number, y: number) {
   const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -139,7 +199,7 @@ function noise(y: number, z: number) {
 function slab(x0: number, x1: number, jagX: number, mats: THREE.Material[]) {
   const w = x1 - x0;
   const h = 16;
-  const d = 30;
+  const d = 22;
   const geo = new THREE.BoxGeometry(w, h, d, 3, 110, 160);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   const faceX = jagX > x0 + w / 2 ? w / 2 : -w / 2;
@@ -155,7 +215,7 @@ function slab(x0: number, x1: number, jagX: number, mats: THREE.Material[]) {
   }
   geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, mats);
-  m.position.set(x0 + w / 2, -h / 2, -d / 2 + 16);
+  m.position.set(x0 + w / 2, -h / 2, -d / 2 + 1.3);
   m.receiveShadow = true;
   m.castShadow = true;
   return m;
@@ -166,9 +226,9 @@ export function buildStage(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   gl.toneMapping = THREE.NoToneMapping;
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  const bg = new THREE.Color("#121214");
+  const bg = new THREE.Color("#262628");
   scene.background = bg;
-  scene.fog = new THREE.Fog(bg, 16, 46);
+  scene.fog = new THREE.Fog(bg, 30, 80);
   const pm = new THREE.PMREMGenerator(gl);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.32;
@@ -179,21 +239,21 @@ export function buildStage(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   camera.updateProjectionMatrix();
 
   // materials
-  const top = new THREE.MeshStandardMaterial({ color: "#47474C", roughness: 0.38, metalness: 0.05 });
-  const rock = new THREE.MeshStandardMaterial({ color: "#2C2C30", roughness: 0.92, metalness: 0 });
-  const front = new THREE.MeshStandardMaterial({ color: "#36363A", roughness: 0.85 });
+  const top = new THREE.MeshStandardMaterial({ color: "#5B5B5E", roughness: 0.9, metalness: 0 });
+  const rock = new THREE.MeshStandardMaterial({ color: "#242426", roughness: 0.95, metalness: 0 });
+  const front = new THREE.MeshStandardMaterial({ color: "#3A3A3D", roughness: 0.9 });
   const mats = [rock, rock, top, rock, front, rock];
   scene.add(slab(-40, gapL, gapL, mats));
   scene.add(slab(gapR, 60, gapR, mats));
 
   // cyclorama wall far behind, catches a soft halo
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(140, 50), new THREE.MeshStandardMaterial({ color: "#2A2A2E", roughness: 1 }));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(140, 50), new THREE.MeshStandardMaterial({ color: "#2E2E31", roughness: 1 }));
   wall.position.set(5, 10, -14);
   wall.receiveShadow = true;
   scene.add(wall);
 
   // lights
-  const key = new THREE.SpotLight("#FFF6E8", 5.2, 0, 0.42, 0.9, 0);
+  const key = new THREE.SpotLight("#FFF8EE", 3.2, 0, 0.5, 0.95, 0);
   key.position.set(1.5, 11, 8);
   key.target.position.set(4, 0.5, 0);
   key.castShadow = true;
@@ -210,16 +270,21 @@ export function buildStage(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   const rim = new THREE.DirectionalLight("#CFD8FF", 1.1);
   rim.position.set(-3, 5, -7);
   scene.add(rim);
-  scene.add(new THREE.HemisphereLight("#ffffff", "#1a1a1a", 0.32));
+  scene.add(new THREE.HemisphereLight("#ffffff", "#2a2a2a", 1.1));
 
   // rigs
-  const white = new THREE.MeshPhysicalMaterial({ color: "#D9D9D9", roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25 });
-  const gold = new THREE.MeshPhysicalMaterial({ color: "#EAA21C", metalness: 0.5, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.18 });
-  const ghostM = new THREE.MeshBasicMaterial({ color: "#F2B33A", transparent: true, opacity: 0.12, depthWrite: false });
-  const rW = makeRig(white);
-  const rG = makeRig(gold);
-  const ghosts = [0, 1, 2].map(() => makeRig(ghostM, false));
+  const toonM = (c: string) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, metalness: 0, emissive: c, emissiveIntensity: 0.16 });
+  const W_ = toonM("#F1F1F1");
+  const Y_ = toonM("#F5C214");
+  const rW = makeToon(W_, W_, Y_);
+  const rG = makeToon(Y_, W_, Y_);
+  const ghostMats = [0.26, 0.16, 0.09].map((o) => ({
+    y: new THREE.MeshBasicMaterial({ color: "#F5C214", transparent: true, opacity: o, depthWrite: false }),
+    w: new THREE.MeshBasicMaterial({ color: "#F1F1F1", transparent: true, opacity: o, depthWrite: false }),
+  }));
+  const ghosts = ghostMats.map((m) => makeToon(m.y, m.w, m.y, false));
   scene.add(rW.g, rG.g, ...ghosts.map((r) => r.g));
+  void makeRig;
 
   // crumpled paper balls
   const paperGeo = new THREE.IcosahedronGeometry(1, 2);
@@ -247,8 +312,8 @@ export function buildStage(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   const dof = new DepthOfFieldEffect(camera, { focusDistance: 10, focusRange: 4, bokehScale: 2.6, resolutionScale: 0.6 });
   dof.target = new THREE.Vector3();
   composer.addPass(new EffectPass(camera, dof));
-  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.92, luminanceSmoothing: 0.15, intensity: 0.35, radius: 0.7 });
-  const vignette = new VignetteEffect({ darkness: 0.6, offset: 0.3 });
+  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.95, luminanceSmoothing: 0.1, intensity: 0.2, radius: 0.7 });
+  const vignette = new VignetteEffect({ darkness: 0.5, offset: 0.35 });
   composer.addPass(new EffectPass(camera, bloom, vignette, new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC })));
   const noiseFx = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY, premultiply: false });
   noiseFx.blendMode.opacity.value = 0.14;
@@ -270,9 +335,10 @@ export function buildStage(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
       camera.position.copy(c.cam.position);
       camera.quaternion.copy(c.cam.quaternion);
       camera.updateMatrixWorld();
-      poseRig(rG, o.gold, 0);
-      poseRig(rW, o.white, o.whiteZ);
-      ghosts.forEach((r, i) => poseRig(r, o.ghosts[i] ?? o.gold, 0, !!o.ghosts[i]));
+      poseToon(rG, o.gold, 0);
+      poseToon(rW, o.white, o.whiteZ);
+      ghosts.forEach((r, i) => poseToon(r, o.ghosts[i] ?? o.gold, 0, !!o.ghosts[i]));
+      void poseRig;
       papers.forEach((m, i) => {
         const p = o.papers[i];
         m.visible = !!p;
