@@ -12,38 +12,38 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["nasa-campcentury_pho_1966_lrg", "crrel-p04"]);
-const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12 };
+const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_vessel: 10, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12 };
 const ARMY = "U.S. Army film \u201cCity Under the Ice\u201d \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
   // 1 · "The Army called it science": hook (line 1) + the city and its reactor (line 2) + the newsreels (line 12)
   //     → ends on the open question "So how do you hide a missile base from your own ally?" (line 13, first sentence)
   a: {
-    segs: [[0.45, 9.99], [11.45, 18.59], [102.69, 106.61], [107.21, 109.95]],
+    segs: [[0.4, 9.99], [11.39, 18.59], [102.63, 106.61], [107.15, 109.95]],
     kicker: "Project Iceworm \u00b7 Greenland, 1960",
-    accent: ["ice,", "six", "hundred", "nuclear", "missiles.", "never", "asked.", "city", "reactor.", "science.", "Ice.\"", "hide", "ally?"],
+    accent: ["ice,", "600", "nuclear", "missiles.", "never", "asked.", "city", "reactor.", "science.", "Ice.\"", "hide", "ally?"],
     end: 0.35,
     shots: [
-      { t: 0.45, id: "cu_whiteout", from: 3, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
+      { t: 0.4, id: "cu_whiteout", from: 3, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
       { t: 1.9, id: "cu_trench", from: 1, ox: 0.5, tag: ARMY },
       { t: 3.1, id: "cu_trenchwide", from: 0.5, ox: 0.45 },
-      { t: 4.05, id: "polaris", from: 2, ox: 0.5, z: [1.0, 1.08], tag: "Universal Newsreel, 1960 \u00b7 PD" },
+      { t: 4.05, id: "polaris", from: 4, ox: 0.5, z: [1.0, 1.08], tag: "Universal Newsreel, 1960 \u00b7 PD" },
       { t: 5.85, id: "film", from: 6.0, ox: 0.55, z: [1.05, 1.14], tag: "Satellite: NASA Blue Marble" },
       { t: 7.2, id: "cu_flags", from: 1, ox: 0.5, tag: ARMY },
       { t: 8.6, id: "cu_card", from: 6, ox: 0.5, oy: 0.5, z: [1.0, 1.06], tag: ARMY },
-      { t: 11.4, id: "cu_blower", from: 2, ox: 0.55, tag: ARMY },
+      { t: 11.39, id: "cu_blower", from: 2, ox: 0.55, tag: ARMY },
       { t: 12.55, id: "cu_archbuild", from: 3, ox: 0.5 },
       { t: 13.3, id: "cu_trucktunnel", from: 2, ox: 0.5, z: [1.0, 1.12] },
       { t: 14.45, id: "cu_aerial", from: 4, ox: 0.5, z: [1.05, 1.15] },
       { t: 14.95, id: "cu_pm2a", from: 1, ox: 0.5, tag: ARMY },
-      { t: 15.95, id: "cu_core", from: 2, ox: 0.5 },
+      { t: 15.95, id: "cu_vessel", from: 3, ox: 0.5 },
       { t: 17.0, id: "cu_lab", from: 1, ox: 0.45, tag: ARMY },
       { t: 17.95, id: "cu_xray", from: 1, ox: 0.5 },
-      { t: 102.69, id: "cu_mess", from: 1, ox: 0.5, tag: ARMY },
+      { t: 102.63, id: "cu_mess", from: 1, ox: 0.5, tag: ARMY },
       { t: 103.85, id: "cu_crew", from: 1, ox: 0.5 },
       { t: 104.4, id: "cu_aerial", from: 9, ox: 0.5, z: [1.0, 1.12], tag: ARMY },
       { t: 107.15, id: "cu_lounge", from: 2, ox: 0.5, tag: ARMY },
-      { t: 108.3, id: "cu_portal", from: 1, ox: 0.5 },
+      { t: 108.3, id: "cu_reactorbox", from: 4, ox: 0.5 },
       { t: 109.1, id: "cu_tunnel", from: 2, ox: 0.5, z: [1.0, 1.1] },
     ],
   },
@@ -141,7 +141,19 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
   while (i > 0 && T < shots[i].a) i--;
   const b = i + 1 < shots.length ? shots[i + 1].a : tl.len + 1;
   // words inside the cut, on the short's clock; chunks of ≤ 3, broken after punctuation
-  const words = WORDS.filter((w) => cfg.segs.some(([a, bb]) => w.s >= a && w.s < bb)).map((w) => ({ w: w.w, s: tl.toShort(w.s), e: tl.toShort(Math.min(w.e, cfg.segs.find(([a, bb]) => w.s >= a && w.s < bb)![1])) }));
+  const words = WORDS.filter((w) => cfg.segs.some(([a, bb]) => w.s >= a && w.s < bb)).map((w) => { const sg = cfg.segs.findIndex(([a, bb]) => w.s >= a && w.s < bb); return { w: w.w, s: tl.toShort(w.s), e: tl.toShort(Math.min(w.e, cfg.segs[sg][1])), sg }; }).sort((x, y) => x.s - y.s);
+  for (let i = 0; i + 1 < words.length; i++) if (words[i].w === "six" && words[i + 1].w === "hundred") { words[i] = { ...words[i], w: "600", e: words[i + 1].e }; words.splice(i + 1, 1); }
+  // spoken years as digits ("nineteen thirty." → "1930.")
+  const TENS: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70 };
+  const ONES: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+  for (let i = 0; i + 1 < words.length; i++) {
+    if (words[i].w.toLowerCase() !== "nineteen") continue;
+    const m = words[i + 1].w.match(/^([a-z]+)(?:-([a-z]+))?([.,;:!?]*)$/i);
+    if (!m || !(m[1].toLowerCase() in TENS)) continue;
+    const yy = 1900 + TENS[m[1].toLowerCase()] + (m[2] ? ONES[m[2].toLowerCase()] ?? 0 : 0);
+    words[i] = { ...words[i], w: `${yy}${m[3]}`, e: words[i + 1].e };
+    words.splice(i + 1, 1);
+  }
   // spoken numbers that split badly across caption chunks ("…hundred | and eighty feet") are shown as digits
   for (let i = 0; i + 2 < words.length; i++) {
     if (words[i].w === "hundred" && words[i + 1].w === "and" && words[i + 2].w === "eighty") {
@@ -151,10 +163,15 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
   }
   const chunks: (typeof words)[] = [];
   let cur: typeof words = [];
-  for (const w of words) {
+  const PUNCT = /[.,;:!?"”…]$/;
+  words.forEach((w, n) => {
+    if (cur.length && cur[0].sg !== w.sg) { chunks.push(cur); cur = []; } // never across a cut
     cur.push(w);
-    if (cur.length >= 3 || /[.,;:!?"”…]$/.test(w.w)) { chunks.push(cur); cur = []; }
-  }
+    const nx = words[n + 1];
+    // break after punctuation or 3 words, but never leave one orphan word before the sentence ends ("What do you | do?")
+    const orphan = cur.length >= 3 && nx && nx.sg === w.sg && !PUNCT.test(w.w) && PUNCT.test(nx.w);
+    if ((cur.length >= 3 && !orphan) || PUNCT.test(w.w) || cur.length >= 4) { chunks.push(cur); cur = []; }
+  });
   if (cur.length) chunks.push(cur);
   const ci = chunks.findIndex((c, n) => T >= c[0].s - 0.08 && T < (chunks[n + 1]?.[0].s ?? 1e9) - 0.08 && T < c[c.length - 1].e + 0.9);
   const chunk = ci >= 0 ? chunks[ci] : null;
