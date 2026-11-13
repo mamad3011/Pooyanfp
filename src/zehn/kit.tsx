@@ -13,11 +13,13 @@ export const WHITE = "#ECECEC";
 export const WHITE_D = "#9C9C9C";
 export const FT = "ZehnText";
 export const FB = "ZehnBold";
+export const FHW = "ZehnHand";
+export const FM = "ZehnMed";
 
 if (typeof window !== "undefined") {
   const h = delayRender("zehn fonts");
   Promise.all(
-    ([[FT, "fonts/Vazirmatn-Regular.ttf"], [FB, "fonts/Vazirmatn-Bold.ttf"]] as const).map(([fam, file]) =>
+    ([[FT, "fonts/Vazirmatn-Regular.ttf"], [FB, "fonts/Vazirmatn-Bold.ttf"], [FHW, "fonts/PlaypenSansArabic.ttf"], [FM, "fonts/Vazirmatn-SemiBold.ttf"]] as const).map(([fam, file]) =>
       new FontFace(fam, `url('${staticFile(file)}') format('truetype')`).load().then((ff) => {
         document.fonts.add(ff);
       }),
@@ -299,3 +301,91 @@ export const Mark: React.FC<{ name?: string; y?: number; o?: number }> = ({ name
     </text>
   </g>
 );
+
+// joints, for props and riders
+export function joints(p: Pose) {
+  const s = p.s ?? 1;
+  const lean = p.lean ?? 0;
+  const tilt = p.tilt ?? 0;
+  const sh: V2 = [p.hip[0] + Math.sin(lean) * DIM.torso * s, p.hip[1] - Math.cos(lean) * DIM.torso * s];
+  const nk: V2 = [sh[0] + Math.sin(lean) * DIM.neck * s, sh[1] - Math.cos(lean) * DIM.neck * s];
+  const head: V2 = [nk[0] + Math.sin(lean + tilt) * DIM.head * s, nk[1] - Math.cos(lean + tilt) * DIM.head * s];
+  return { sh, head, headR: DIM.head * s, legLen: DIM.leg * 2 * s, torso: DIM.torso * s };
+}
+
+// run cycle (faster, longer stride, pumping arms)
+export function running(x: number, phase: number, dir: number, s = 1, gold = false): Pose {
+  const p = phase * Math.PI * 2;
+  const stride = 44 * s;
+  const lift = 30 * s;
+  const hipY = FLOOR - DIM.leg * 2 * s * 0.9 - Math.abs(Math.sin(p)) * 8 * s;
+  const lean = dir * 0.28;
+  const foot = (k: number): V2 => {
+    const q = p + k * Math.PI;
+    return [x + Math.sin(q) * stride * dir + dir * 6 * s, FLOOR - Math.max(0, Math.cos(q)) * lift];
+  };
+  const shX = x + Math.sin(lean) * DIM.torso * s;
+  const shY = hipY - Math.cos(lean) * DIM.torso * s;
+  const hand = (k: number): V2 => {
+    const q = p + (1 - k) * Math.PI;
+    return [shX + Math.sin(q) * 46 * s * dir, shY + 60 * s - Math.cos(q) * 18 * s];
+  };
+  return { hip: [x, hipY], s, lean, hands: [hand(0), hand(1)], feet: [foot(0), foot(1)], armB: [dir, dir], legB: [-dir, -dir], gold };
+}
+
+// full 2D skeleton (same math as <Mannequin>) — feeds the 3D rig
+export function skeleton(p: Pose) {
+  const s = p.s ?? 1;
+  const lean = p.lean ?? 0;
+  const tilt = p.tilt ?? 0;
+  const up = (L: number): V2 => [Math.sin(lean) * L, -Math.cos(lean) * L];
+  const add = (a: V2, b: V2): V2 => [a[0] + b[0], a[1] + b[1]];
+  const sh = add(p.hip, up(DIM.torso * s));
+  const neckTop = add(sh, up(DIM.neck * s));
+  const head: V2 = [neckTop[0] + Math.sin(lean + tilt) * DIM.head * s, neckTop[1] - Math.cos(lean + tilt) * DIM.head * s];
+  const ab = p.armB ?? [1, -1];
+  const lb = p.legB ?? [1, -1];
+  const sho: [V2, V2] = [add(sh, [-9 * s * Math.cos(lean), -9 * s * Math.sin(lean)]), add(sh, [9 * s * Math.cos(lean), 9 * s * Math.sin(lean)])];
+  const hips: [V2, V2] = [
+    [p.hip[0] - 6 * s, p.hip[1]],
+    [p.hip[0] + 6 * s, p.hip[1]],
+  ];
+  const arms = p.hands.map((h, i) => ik(sho[i], h, DIM.arm * s, DIM.arm * s, ab[i]));
+  const legs = p.feet.map((ft, i) => ik(hips[i], ft, DIM.leg * s, DIM.leg * s, lb[i]));
+  return { hip: p.hip, sh, neckTop, head, sho, hips, elbows: [arms[0][0], arms[1][0]] as [V2, V2], hands: [arms[0][1], arms[1][1]] as [V2, V2], knees: [legs[0][0], legs[1][0]] as [V2, V2], feet: [legs[0][1], legs[1][1]] as [V2, V2], lean };
+}
+
+// ---------- flat stick figure (the reel language: round-cap thick strokes, solid head with a gap, two-tone torso) ----------
+export const FLAT = { y: "#F4C21B", yD: "#D9A90E", w: "#F2F2F2", wD: "#CFCFCF" };
+export const FlatFigure: React.FC<{ p: Pose; limbs: "y" | "w"; o?: number; facing?: number }> = ({ p, limbs, o = 1, facing = 1 }) => {
+  const k = skeleton(p);
+  const s = p.s ?? 1;
+  const r = 21 * s; // head radius
+  const wl = 15 * s; // limb width
+  const wt = 25 * s; // torso width
+  const near = limbs === "y" ? FLAT.y : FLAT.w;
+  const far = limbs === "y" ? FLAT.yD : FLAT.wD;
+  const line = (a: V2[], c: string, w: number, key: string) => (
+    <path key={key} d={"M" + a.map((q) => `${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join(" L")} stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  );
+  // torso from hip to shoulder; back half yellow
+  const sp: V2 = [k.sh[0] - k.hip[0], k.sh[1] - k.hip[1]];
+  const L = Math.hypot(sp[0], sp[1]) || 1;
+  const n: V2 = [(-sp[1] / L) * -facing, (sp[0] / L) * -facing]; // points to the back
+  const off = (q: V2, d: number): V2 => [q[0] + n[0] * d, q[1] + n[1] * d];
+  const hipT: V2 = [k.hip[0] + (sp[0] / L) * 4 * s, k.hip[1] + (sp[1] / L) * 4 * s];
+  const shT: V2 = [k.sh[0] - (sp[0] / L) * 3 * s, k.sh[1] - (sp[1] / L) * 3 * s];
+  // head sits just off the shoulders with a small gap
+  const hd: V2 = [k.sh[0] + (sp[0] / L) * (r + 9 * s) + Math.sin((p.tilt ?? 0)) * 4 * s, k.sh[1] + (sp[1] / L) * (r + 9 * s)];
+  return (
+    <g opacity={o}>
+      {line([k.hips[1], k.knees[1], k.feet[1]], far, wl, "lf")}
+      {line([k.sho[1], k.elbows[1], k.hands[1]], far, wl * 0.92, "af")}
+      {line([hipT, shT], FLAT.w, wt, "t")}
+      {line([off(hipT, wt * 0.26), off(shT, wt * 0.26)], FLAT.y, wt * 0.48, "t2")}
+      {line([k.hips[0], k.knees[0], k.feet[0]], near, wl, "ln")}
+      {line([k.sho[0], k.elbows[0], k.hands[0]], near, wl * 0.92, "an")}
+      <circle cx={hd[0]} cy={hd[1]} r={r} fill={FLAT.w} />
+    </g>
+  );
+};
