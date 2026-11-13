@@ -48,10 +48,19 @@
 ## 10. Final invite (7:35–8:00)
 **Visual:** end screen → V20 Project Iceworm ("The Army had another secret…"), closer line with ✱.
 
-## Shorts (3, vertical, 35–45 s, each a trailer to this video)
-1. **"The FBI's Roswell telegram has one strange line"** (hook = page + "had not borne out this belief"; loop ending back to page).
-2. **"The Roswell debris had flowers on it"** (tape → toy company → Top Secret Mogul).
-3. **"The Air Force dropped 67 dummies over New Mexico"** (bodies → dummy footage).
+## Shorts (3, vertical, 30–45 s, trailers: each ends on an OPEN QUESTION, never the twist; no shared opening/lines/shots)
+1. **"The FBI's 1947 UFO telegram"** · sec 1: motion on the pink page + "an object purporting to be a flying disc was recovered near Roswell" · body: hexagonal, balloon, "weather balloon"… then "had not borne out this belief" + "special plane" · last line on screen: **"SO WHAT DID WRIGHT FIELD FIND?"** + full-video card.
+2. **"The Roswell debris had flowers on it"** · sec 1: ranch + "Rubber strips. Tinfoil. Tough paper. Sticks." · Brazel's 5 pounds, scotch tape, tape printed with flowers, "not like any weather balloon he'd seen" · end: **"WHY WOULD A FLYING SAUCER HAVE FLOWERED TAPE?"** (Mogul stays in the main video).
+3. **"Two documents survived"** · sec 1: "DESTROYED" stamp slamming on RAAF records · GAO 1995: only two 1947 records; messages 1946–49 destroyed; nobody knows who, when, on whose authority · end: **"SO WHAT WAS THE ARMY HIDING?"**
+Cover = last 0.3 s, different from main thumbnail (Shorts checklist §4, §7).
+
+## 10/10 checklist for this video (docs/quality-10.md)
+- Hook: two shocks in the first 10 s (FBI "flying disc recovered" + Pentagon put it out) ✓ · signature opener/closer ✓ · sting under "This is Footnote America".
+- Loops: Q1 the line → 2:40 · Q2 flowers → 5:20 · Q3 Wright Field → 5:50 · all paid off ✓.
+- Picture: change every 3–5 s; teletype never held > 5 s (3D tilt, pop-out lines, marker circles, depth of field); New Mexico on NASA/USGS satellite base with 3D tilt (Roswell, Alamogordo, Fort Worth, Wright Field arcs); no clip reused.
+- Sound: marker squeak on every underline, teletype clatter under the header, stamp hits on URGENT / DESTROYED / TOP SECRET, paper slides, whoosh on map moves, low riser into "But that same day…", 1.5 s full silence before "Just not what you think", new music theme for act 2 (Mogul: pulse/ticking), sub-drop on "It was just pointed at Moscow".
+- Ending: why it matters today (2026 releases, black bars) → bridge to V20 Iceworm ✓. Length ≈ 8:10 (mid-rolls).
+- Packaging: 3 thumbnails in the template (DECLASSIFIED stamp, crimson + navy, Oswald, real document) + titles A/B/C; Short covers differ from the thumbnails.
 
 ## Footage list (all US government, public domain unless noted)
 - FBI 62-HQ-83894 sec. 1 scans (letters, clippings, teletypes, disc photos) · USAF 1995 report PDF (Mogul photos, Atch 25–26) · USAF 1997 report + film 341-ROSWELL-1 (archive.org, NARA) · NARA 341-ROSWELL-8 "Project Thunderstorm" (1947 weather flights) · DoD 2020 UAP videos · NASA/Landsat for maps · footage add-on for ranch, desert, 1940s phone/teletype.
