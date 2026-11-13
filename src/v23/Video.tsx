@@ -4,6 +4,8 @@
 import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { C, FA, FAB, LAT } from "../v15/Video";
+import cue from "../../public/audio/music/hiphop/hard-mode.json";
+const KICKS = (cue as { kicks: number[] }).kicks.map((k) => k - 2.395).filter((k) => k > 7.1 && k < 34);
 
 export const V23_FPS = 30;
 export const V23_DUR = 36;
@@ -75,9 +77,13 @@ const Photo: React.FC<{ T: number; t0: number; len: number; n: string; fx?: [num
 const Num: React.FC<{ T: number; at: number; v: string; unit: string; y?: number; color?: string; size?: number; sub?: string }> = ({ T, at, v, unit, y = 1330, color = "#fff", size = 300, sub }) => {
   if (T < at) return null;
   const k = outE(p(T, at, 0.22));
+  const fa2n = (x: string) => +x.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+  const m = v.match(/[۰-۹]+/); const q = outQ(p(T, at, 0.32));
+  const shown = m ? v.replace(m[0], String(Math.round(fa2n(m[0]) * q)).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])) : v;
+  const off = 16 * (1 - p(T, at, 0.28));
   return (
     <div style={{ position: "absolute", top: y, left: 0, right: 0, textAlign: "center", direction: "rtl", transform: `scale(${lerp(1.6, 1, k)})`, opacity: p(T, at, 0.06) }}>
-      <div style={{ fontFamily: FA, fontSize: size, lineHeight: 1, color, textShadow: "0 20px 60px rgba(0,0,0,0.9)" }}>{v}</div>
+      <div style={{ fontFamily: FA, fontSize: size, lineHeight: 1, color, textShadow: `${off}px 0 0 rgba(255,30,70,0.75), ${-off}px 0 0 rgba(0,210,255,0.75), 0 20px 60px rgba(0,0,0,0.9)` }}>{shown}</div>
       <div style={{ fontFamily: FAB, fontSize: size * 0.2, color: GOLD, marginTop: 6, letterSpacing: 1, textShadow: "0 6px 20px rgba(0,0,0,0.9)" }}>{unit}</div>
       {sub ? <div style={{ fontFamily: FAB, fontSize: 40, color: "rgba(255,255,255,0.75)", marginTop: 10, opacity: p(T, at + 0.3, 0.2) }}>{sub}</div> : null}
     </div>
@@ -106,8 +112,8 @@ export const V23Video: React.FC<{ times?: number[] }> = ({ times }) => {
   if (T < B[2]) {
     body = (<>
       <Stage T={T} t0={0} n="hero_black" w={1180} push={0.1} sweep={[0.5, 2.9]} />
-      <Line T={T} at={0.35} y={330} size={58} color={GOLD}>NISSAN PATROL · ۲۰۲۵</Line>
-      <Line T={T} at={1.2} y={420} size={120}>دیگه <span style={{ color: C.red, textDecoration: "line-through", textDecorationThickness: 10 }}>V8</span> نداره.</Line>
+      <Line T={T} at={0.1} y={330} size={58} color={GOLD}>NISSAN PATROL · ۲۰۲۵</Line>
+      <Line T={T} at={0.45} y={420} size={120}>دیگه <span style={{ color: C.red, textDecoration: "line-through", textDecorationThickness: 10 }}>V8</span> نداره.</Line>
     </>);
   } else if (T < 6.85) {
     const i = Math.min(STUTTER.length - 1, Math.floor((T - B[2]) / (BEAT / 2)));
@@ -181,7 +187,8 @@ export const V23Video: React.FC<{ times?: number[] }> = ({ times }) => {
     body = (<>
       <Stage T={T} t0={B[13]} n="hero_black" w={1200} push={0.07} sweep={[0.2, 2.0]} />
       <div style={{ position: "absolute", top: 300, left: 0, right: 0, textAlign: "center", opacity: p(T, B[13] + 0.1, 0.3) }}>
-        <div style={{ fontFamily: LAT, fontSize: 104, letterSpacing: 18, color: "#fff", transform: `scale(${lerp(1.08, 1, outE(p(T, B[13], 0.6)))})` }}>PATROL</div>
+        <div style={{ fontFamily: LAT, fontSize: 104, letterSpacing: lerp(60, 18, outE(p(T, B[13], 0.9))), color: "#fff", display: "flex", justifyContent: "center" }}>
+          {"PATROL".split("").map((c, i) => <span key={i} style={{ opacity: p(T, B[13] + i * BEAT / 4, 0.12), filter: `blur(${(1 - p(T, B[13] + i * BEAT / 4, 0.2)) * 12}px)` }}>{c}</span>)}</div>
         <div style={{ fontFamily: LAT, fontSize: 30, letterSpacing: 12, color: GOLD, marginTop: 6 }}>NISSAN · Y63</div>
       </div>
       <Line T={T} at={B[13] + 2 * BEAT} y={1560} size={80}><Gold>V8</Gold> یا <Gold>V6</Gold>؟ کامنت کن 👇</Line>
@@ -197,10 +204,19 @@ export const V23Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const amp = slams.reduce((a, h) => a + (T >= h && T < h + 0.35 ? (h === DROP ? 26 : 14) * (1 - (T - h) / 0.35) : 0), 0);
   const n = Math.floor(T * 60), jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
   const cuts = [DROP, B[4], B[5], B[6], B[7], B[8], B[11], B[13], ...[3, 4, 5, 6, 7, 8, 9, 10].map(half)];
+  const kick = KICKS.reduce((a, k) => a + (T >= k && T < k + 0.25 ? Math.exp(-(T - k) * 14) : 0), 0);
+  let whipX = 0, whipB = 0;
+  cuts.forEach((c, i) => { const dir = i % 2 ? 1 : -1;
+    if (T >= c - 0.1 && T < c) { const q = (T - c + 0.1) / 0.1; whipX = dir * -260 * q * q; whipB = 22 * q; }
+    if (T >= c && T < c + 0.12) { const q = 1 - (T - c) / 0.12; whipX = dir * 260 * q * q; whipB = 22 * q; } });
+  const box = T < DROP ? 210 * (T < 6.85 ? 1 : 1) : 210 * (1 - outE(p(T, DROP, 0.25)));
+  const streakAt = [DROP, B[14]].find((h) => T >= h && T < h + 0.6);
   const flash = cuts.reduce((a, c) => Math.max(a, T >= c && T < c + 0.12 ? (c === DROP ? 0.9 : 0.35) * (1 - (T - c) / 0.12) : 0), 0);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `translate(${jx}px, ${jy}px) scale(${1 + amp / 900})` }}>{body}</AbsoluteFill>
+      <AbsoluteFill style={{ transform: `translate(${jx + whipX}px, ${jy}px) scale(${1 + amp / 900 + kick * 0.022})`, filter: whipB > 0.5 ? `blur(${whipB.toFixed(1)}px)` : undefined }}>{body}</AbsoluteFill>
+      {streakAt !== undefined ? <div style={{ position: "absolute", left: -200, right: -200, top: 940, height: 6, background: "linear-gradient(90deg, transparent, rgba(150,200,255,0.0) 10%, rgba(200,230,255,0.95) 50%, rgba(150,200,255,0) 90%, transparent)", boxShadow: "0 0 40px 12px rgba(120,180,255,0.55)", opacity: 1 - (T - streakAt) / 0.6, transform: `scaleX(${0.3 + (T - streakAt) * 2})` }} /> : null}
+      {box > 0.5 ? <><div style={{ position: "absolute", left: 0, right: 0, top: 0, height: box, background: "#000" }} /><div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: box, background: "#000" }} /></> : null}
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
       <div style={{ position: "absolute", top: 140, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 12, alignItems: "center", opacity: T > 6.85 && T < DROP ? 0 : 0.8 }}>
         <div style={{ fontFamily: LAT, fontSize: 22, letterSpacing: 6, color: "#fff" }}>BLACK GARAGE</div>
