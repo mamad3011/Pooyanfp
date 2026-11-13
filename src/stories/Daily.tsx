@@ -115,3 +115,14 @@ export const StoryD7: React.FC = () => {
     <Card T={T} at={6.3} y={1050} q={<>فقط <Red>یکی</Red>… کدوم؟</>} chips={["پورشه ۹۱۱ 🔵", "فراری F430 🔴"]} foot="جوابتو دایرکت بده 📩" />
   </AbsoluteFill>);
 };
+
+// d8 · night drift FPV clip (V26 drop) + light poll «تو بارون دریفت می‌کردی؟»
+export const D8_DUR = 10;
+export const StoryD8: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r26.mp4")} volume={(f) => (f / D_FPS < 7.5 ? 1 : Math.max(0, 1 - (f / D_FPS - 7.5) / 1.5))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.45 * p(T, 6.2, 0.4)})` }} />
+    <Card T={T} at={6.3} y={1050} q={<>تو <Red>بارون</Red> دریفت می‌کردی؟</>} chips={["آره 😈", "عمراً 😅"]} foot="ریلزِ پورشه تو پیجه 👆" />
+  </AbsoluteFill>);
+};
