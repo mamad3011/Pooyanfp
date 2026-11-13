@@ -1,0 +1,222 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "vshop01/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.505,
+   "fps": 29.97,
+   "in": 0.5,
+   "out": 6,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "8579",
+   "title": "Cute laughing baby rolls over on bed",
+   "page": "https://mixkit.co/free-stock-video/cute-laughing-baby-rolls-over-on-bed-8579/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Cute laughing baby rolls over on bed · Mixkit · Mixkit Free License",
+   "shot": "s01"
+  },
+  "s02a": {
+   "file": "vshop01/footage/s02a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5,
+   "fps": 24,
+   "in": 0,
+   "out": 5,
+   "audio": false,
+   "focus": [
+    0.479,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-future-parents-folding-baby-clothes-2783",
+   "title": "Future parents folding baby clothes",
+   "page": "https://coverr.co/videos/future-parents-folding-baby-clothes-3dsfwvtpxi",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Future parents folding baby clothes · Coverr · Coverr License",
+   "shot": "s02"
+  },
+  "s03a": {
+   "file": "vshop01/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6,
+   "fps": 24,
+   "in": 4.5,
+   "out": 10.5,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-folding-baby-clothes-9894",
+   "title": "Folding baby clothes",
+   "page": "https://coverr.co/videos/folding-baby-clothes-5mxpnit1bk",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Folding baby clothes · Coverr · Coverr License",
+   "shot": "s03"
+  },
+  "s04a": {
+   "file": "vshop01/footage/s04a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6,
+   "fps": 30,
+   "in": 5.5,
+   "out": 11.5,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4042",
+   "title": "Baby on the belly of his mother plays and smiles",
+   "page": "https://mixkit.co/free-stock-video/baby-on-the-belly-of-his-mother-plays-and-smiles-4042/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Baby on the belly of his mother plays and smiles · Mixkit · Mixkit Free License",
+   "shot": "s04"
+  },
+  "s05a": {
+   "file": "vshop01/footage/s05a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6.006,
+   "fps": 29.97,
+   "in": 6.5,
+   "out": 12.5,
+   "audio": false,
+   "focus": [
+    0.458,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "14932",
+   "title": "Opening a delivery of baby clothes",
+   "page": "https://mixkit.co/free-stock-video/opening-a-delivery-of-baby-clothes-14932/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Opening a delivery of baby clothes · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s06a": {
+   "file": "vshop01/footage/s06a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 24,
+   "in": 17,
+   "out": 24,
+   "audio": false,
+   "focus": [
+    0.604,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-putting-baby-clothes-away-8463",
+   "title": "Putting baby clothes away",
+   "page": "https://coverr.co/videos/putting-baby-clothes-away-ry1r4ujib6",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Putting baby clothes away · Coverr · Coverr License",
+   "shot": "s06"
+  }
+ },
+ "shots": {
+  "s01": {
+   "t0": null,
+   "t1": null,
+   "text": "مامان‌ها، این سه تا اشتباه رو موقع خرید لباس بچه نکنید."
+  },
+  "s02": {
+   "t0": null,
+   "t1": null,
+   "text": "یک: سایز دقیق نخرید. بچه زود بزرگ می‌شه، یه سایز بزرگ‌تر بگیرید."
+  },
+  "s03": {
+   "t0": null,
+   "t1": null,
+   "text": "دو: فقط رنگ رو نبینید. اول جنس، نخ‌پنبه، نرم و خنک."
+  },
+  "s04": {
+   "t0": null,
+   "t1": null,
+   "text": "سه: راحتی رو فراموش نکنید. دکمه‌ی جلوباز، پوشیدن و درآوردن راحت."
+  },
+  "s05": {
+   "t0": null,
+   "t1": null,
+   "text": "همه‌ی لباس‌های ما نخ‌پنبه‌ای و دست‌چین شده‌ان."
+  },
+  "s06": {
+   "t0": null,
+   "t1": null,
+   "text": "سفارش از دایرکت، ارسال به همه‌ی شهرها."
+  }
+ }
+}
