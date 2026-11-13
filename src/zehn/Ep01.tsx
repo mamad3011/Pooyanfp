@@ -11,13 +11,13 @@ export const ZE01_FRAMES = 330;
 export const ZE01_LOOK = [0, 30, 66, 84, 104, 126, 140, 156, 166, 178, 192, 204, 230, 262, 300, 329];
 
 const S = 1.2;
-const GL = 560; // gap left edge
-const GR = 760; // gap right edge
-const T_TAKE = 166;
-const T_LAND = 198;
+export const GL = 560; // gap left edge
+export const GR = 760; // gap right edge
+export const T_TAKE = 166;
+export const T_LAND = 198;
 
 // ---------- gold: «عمل» ----------
-function gold(f: number): Pose {
+export function gold(f: number): Pose {
   if (f < 60) {
     const x = kf(f, [[0, 210], [60, 440]], LIN);
     const p = walking(x, f / 30, 1, S, true);
@@ -109,8 +109,8 @@ function gold(f: number): Pose {
 }
 
 // ---------- white: «فکرِ زیاد» ----------
-const WX = 518; // where he measures
-function white(f: number): Pose {
+export const WX = 518; // where he measures
+export function white(f: number): Pose {
   const g = gold(Math.min(f, 59.9));
   if (f < 72) {
     const gj = joints(gold(f));
@@ -195,7 +195,7 @@ const Gap: React.FC = () => {
   );
 };
 
-const GLYPHS = ["۴۵°", "؟", "اگه…", "x²", "۲+۲", "٪", "؟", "شاید", "۳.۱۴", "فردا؟"];
+export const GLYPHS = ["۴۵°", "؟", "اگه…", "x²", "۲+۲", "٪", "؟", "شاید", "۳.۱۴", "فردا؟"];
 const Swirl: React.FC<{ c: V2; f: number; k: number }> = ({ c, f, k }) => (
   <g>
     {GLYPHS.map((g, i) => {
@@ -268,7 +268,7 @@ const Notes: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const PAPERS = [170, 200, 228, 252, 276, 300];
+export const PAPERS = [170, 200, 228, 252, 276, 300];
 const Papers: React.FC<{ f: number }> = ({ f }) => (
   <g>
     {PAPERS.map((t, i) => {
@@ -303,7 +303,7 @@ const Dust: React.FC<{ x: number; f: number; at: number }> = ({ x, f, at }) => {
   );
 };
 
-function camAt(f: number) {
+export function camAt(f: number) {
   if (f < 150) return { cx: kf(f, [[0, 330], [60, 450], [150, 470]]), cy: 1120, z: kf(f, [[0, 1.42], [150, 1.32]], LIN) };
   if (f < 210) return { cx: kf(f, [[150, 470], [T_LAND, 660], [210, 660]]), cy: kf(f, [[150, 1120], [210, 1110]]), z: kf(f, [[150, 1.32], [210, 1.12]]) };
   return { cx: kf(f, [[210, 660], [270, 720]]), cy: kf(f, [[210, 1110], [270, 1080]]), z: kf(f, [[210, 1.12], [270, 0.74], [330, 0.7]]) };
