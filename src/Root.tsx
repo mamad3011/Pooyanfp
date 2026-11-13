@@ -30,7 +30,7 @@ import { V10Look, V10Video, V10_FPS, V10_FRAMES, V10_LOOK } from "./v10/Video";
 import { V12Look, V12Video, V12_FPS, V12_FRAMES, V12_LOOK } from "./v12/Video";
 import { V13Edit, V13Look, V13_FPS, V13_FRAMES, V13_LOOK } from "./v13/Edit";
 import { V15Video, V15Look, V15_FPS, V15_FRAMES, V15_LOOK } from "./v15/Video";
-import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D_FPS } from "./stories/Daily";
+import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D_FPS } from "./stories/Daily";
 import { V15Cover, V15CoverB } from "./v15/Cover";
 import { V17Video, V17Look, V17_FPS, V17_FRAMES, V17_LOOK } from "./v17/Video";
 import { V17Cover } from "./v17/Cover";
@@ -143,6 +143,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Daily-Story3" component={StoryD3} durationInFrames={Math.round(D3_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story5" component={StoryD5} durationInFrames={Math.round(D5_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story6" component={StoryD6} durationInFrames={Math.round(D6_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
+      <Composition id="Daily-Story7" component={StoryD7} durationInFrames={Math.round(D7_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story4" component={StoryD4} durationInFrames={Math.round(D4_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="V15-Cover" component={V15Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V15-CoverB" component={V15CoverB} durationInFrames={1} fps={30} width={1080} height={1920} />
