@@ -17,3 +17,8 @@ Baseline = the Nov 11 audit. Each row: score now → what "10" means (measurable
 | 12 | Engagement | 2 | ≥ 1 real comment per 200 views, every comment answered within 1 h | C: question in every video + first comment, draft replies daily; O: reply/heart in the first hour, Community post twice a week (polls) |
 
 Also required for monetization: paid ElevenLabs plan before YPP (commercial rights), own Google Cloud project for the YouTube API (owner, Nov 11).
+
+## YPP baseline (Studio Earn, data as of Nov 7, 2026; screenshots in `uploads/channel/`)
+- 5 subscribers · 1 qualified watch hour (365 d) · 75 qualified Shorts views (90 d) · 3 uploads in 90 d ✓
+- Tier 1 (fan funding): 500 subs + 3,000 h **or** 3M Shorts views. Tier 2 (ads): 1,000 subs + 4,000 h **or** 10M Shorts views.
+- Bottleneck = reach, not quality. Weekly check: these three numbers + views per Short in the first 48 h.
