@@ -162,7 +162,8 @@ async function update(videoId) {
   const cur = j.items?.[0];
   if (!cur) die(`video ${videoId} not found on this channel`);
   const snippet = snippetFrom(m, { title: cur.snippet.title, description: cur.snippet.description, tags: cur.snippet.tags, categoryId: cur.snippet.categoryId, defaultLanguage: cur.snippet.defaultLanguage });
-  const status = statusFrom(m, { privacyStatus: cur.status.privacyStatus, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids });
+  // keep embeddable / publicStatsViewable / license: a status PUT without them resets them to false
+  const status = statusFrom(m, { privacyStatus: cur.status.privacyStatus, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids, embeddable: cur.status.embeddable ?? true, publicStatsViewable: cur.status.publicStatsViewable ?? true, license: cur.status.license || "youtube" });
   await call("PUT", `${API}/videos?part=snippet,status`, { id: videoId, snippet, status });
   console.log(`✓ updated ${videoId}`);
   await extras(videoId, m);
@@ -172,7 +173,7 @@ async function privacy(videoId, p) {
   const { j } = await call("GET", `${API}/videos?part=status&id=${videoId}`);
   const cur = j.items?.[0]; if (!cur) die(`video ${videoId} not found`);
   const at = flag("--at");
-  const status = { privacyStatus: at ? "private" : p, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids };
+  const status = { privacyStatus: at ? "private" : p, selfDeclaredMadeForKids: cur.status.selfDeclaredMadeForKids, embeddable: cur.status.embeddable ?? true, publicStatsViewable: cur.status.publicStatsViewable ?? true, license: cur.status.license || "youtube" };
   if (at) status.publishAt = at;
   await call("PUT", `${API}/videos?part=status`, { id: videoId, status });
   console.log(`✓ ${videoId} → ${at ? "scheduled " + at : p}`);
