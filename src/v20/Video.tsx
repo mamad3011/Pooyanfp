@@ -13,7 +13,7 @@ import land from "../lib/geo/land.json";
 export const V20_FPS = FPS;
 const LAST = 54;
 const END = (HAVE_ALL ? E(LAST) : vo.total - 1.5) + 1.0; // end screen starts
-export const V20_TOTAL_SEC = HAVE_ALL ? END + 15 : vo.total + 0.5;
+export const V20_TOTAL_SEC = HAVE_ALL ? E(LAST) + 3.5 : vo.total + 0.5; // gate: static screen ≤ 3–4 s after the last word
 export const V20_FRAMES = Math.ceil(V20_TOTAL_SEC * FPS);
 const w = W;
 const CRREL = "U.S. Army CRREL Technical Report 174 · Camp Century · Oct. 1965";
@@ -408,21 +408,21 @@ const NOCLIP = { ox: 0.5 };
 
 // 1–2 · COLD OPEN: hard cuts on the words (real Army film, NASA radar, the satellite map)
 const OPEN: MShot[] = [
-  { id: "cu_aerial", t: 0, from: 2, z: [1.0, 1.12] },
+  { id: "cu_trenchwide", t: 0, from: 0.5, z: [1.0, 1.12] },
   { id: "cu_arch", t: w(1, "Army") - 0.08, from: 1 },
   { id: "cu_tunnel", t: w(1, "hide") - 0.08, from: 1 },
-  { id: "nasa-campcentury_aerial_radar_lrg", img: true, t: w(1, "six") - 0.08, oy: 0.82, z: [1.3, 1.45] },
+  { id: "polaris", t: w(1, "six") - 0.08, from: 0.2, z: [1.0, 1.1] },
   { id: "cu_core", t: w(1, "nuclear") - 0.08, from: 2 },
   { id: "cu_radiation", t: w(1, "missiles.") - 0.06, from: 1 },
   { id: "greenland", geo: "greenland", t: w(1, "territory") - 0.08, z: [1.0, 1.08] },
-  { id: "cu_card", t: w(1, "NATO") - 0.08, from: 16, z: [1.05, 1.12] },
+  { id: "cu_flags", t: w(1, "NATO") - 0.08, from: 1, z: [1.05, 1.12] },
   { id: "cu_card", t: w(1, "never") - 0.1, from: 9, z: [1.15, 1.22] },
   { id: "cu_trench", t: w(2, "To") - 0.08, from: 2 },
-  { id: "cu_aerial", t: w(2, "city") - 0.06, from: 12, z: [1.1, 1.2] },
+  { id: "cu_tunnelcar", t: w(2, "city") - 0.06, from: 1, z: [1.05, 1.15] },
   { id: "cu_interior", t: w(2, "inside") - 0.06, from: 1 },
   { id: "cu_vesseltunnel", t: w(2, "reactor.") - 0.08, from: 5 },
   { id: "cu_core2", t: w(2, "reactor.") + 0.6, from: 2 },
-  { id: "cu_lab", t: w(2, "called") - 0.08, from: 1 },
+  { id: "cu_panel", t: w(2, "called") - 0.08, from: 2 },
   { id: "cu_well", t: w(2, "science.") - 0.06, from: 6 },
 ];
 const o2 = S(3) - 0.2;
@@ -446,9 +446,10 @@ add(o2, S(4) - 0.2, (T) => (
 // 4 · signature
 add(S(4) - 0.2, S(5) - 0.2, (T) => (
   <Navy T={T}>
-    <div style={{ position: "absolute", left: 0, top: 260, width: 1920, textAlign: "center", opacity: ramp(T, S(4), 0.5) }}><Star size={64} /></div>
-    <Lbl T={T} at={S(4) + 0.1} y={380} color={C.cream2}>Declassified · Episode 3</Lbl>
-    <Big T={T} at={w(4, "This")} size={130} y={430}>Project Iceworm</Big>
+    <div style={{ position: "absolute", left: 0, top: 260, width: 1920, textAlign: "center", opacity: ramp(T, S(4), 0.5) * (1 - ramp(T, S(4) + 2.1, 0.25)) }}><Star size={64} /></div>
+    <Lbl T={T} at={S(4) + 0.1} until={S(4) + 2.3} y={380} color={C.cream2}>Declassified · Episode 3</Lbl>
+    <Big T={T} at={S(4) + 0.2} until={S(4) + 2.3} size={130} y={430}>Project Iceworm</Big>
+    {T >= S(4) + 2.3 ? <Clip id="cu_trucktunnel" T={T} a={S(4) + 2.3} b={S(5)} from={2} z0={1.0} z1={1.1} dim={0.5} /> : null}
     <Lbl T={T} at={w(4, "Footnote")} y={640} color={C.red}>Footnote America · We read the file</Lbl>
   </Navy>
 ), 0.35);
@@ -540,7 +541,7 @@ add(S(12) - 0.2, S(13) - 0.2, (T) => (
 // 13–14 · how do you hide it? (act break)
 add(S(13) - 0.2, S(15) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["cu_lounge", S(13) - 0.2], ["cu_lab", w(13, "story") - 0.1], ["cu_whiteout", S(14) - 0.1]]} end={S(15)} dim={0.15} />
+    <Clips T={T} cuts={[["cu_lounge", S(13) - 0.2], ["cu_watch", w(13, "story") - 0.1], ["cu_whiteout", S(14) - 0.1]]} end={S(15)} dim={0.15} />
     <Big T={T} at={w(13, "hide") - 0.2} until={S(14) - 0.2} size={84} y={150}>How do you hide a missile base from your own ally?</Big>
     <Tag T={T} at={S(13)} until={S(15)} top={70}>{FILM}</Tag>
   </>
@@ -727,7 +728,7 @@ add(S(35) - 0.2, S(36) - 0.2, (T) => (
 // 36 · they left everything else
 add(S(36) - 0.2, S(37) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["cu_tunnelcar2", S(36) - 0.2], ["cu_whiteout", w(36, "assumption") - 0.1]]} end={S(37)} />
+    <Clips T={T} cuts={[["cu_tunnelcar2", S(36) - 0.2], ["cu_sledtrain", w(36, "assumption") - 0.1]]} end={S(37)} />
     <Big T={T} at={w(36, "snow") - 0.3} size={78} y={760} italic>“The snow would bury it forever.”</Big>
     <Tag T={T} at={S(36)} until={S(37)} top={70}>{FILM}</Tag>
   </>
@@ -778,7 +779,7 @@ add(S(40) - 0.2, S(41) - 0.2, (T) => (
 // 41–42 · the cover story; the scientists did real science
 add(S(41) - 0.2, S(43) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["cu_lab", S(41) - 0.2], ["cu_xray", S(42) - 0.1], ["cu_well", w(42, "scientists") - 0.1]]} end={S(43)} />
+    <Clips T={T} cuts={[["cu_control", S(41) - 0.2], ["cu_xray", S(42) - 0.1], ["cu_well", w(42, "scientists") - 0.1]]} end={S(43)} />
     <Big T={T} at={w(41, "cover") - 0.3} until={S(42) - 0.1} size={96} y={760} italic>The cover story.</Big>
     <Tag T={T} at={S(41)} until={S(43)} top={70}>{FILM}</Tag>
   </>
