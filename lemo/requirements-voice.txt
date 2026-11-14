@@ -1,4 +1,0 @@
-# NFP: narration comes from ElevenLabs (tools/eleven-*), so only the speech check (core/tts/asr_check.py, Whisper) is kept.
-# Install: bash scripts/lemo-setup.sh voice
-faster-whisper
-av<19   # av 19 dropped an option faster-whisper 1.2 passes when it opens a file (TypeError: metadata_errors)

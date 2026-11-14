@@ -1,7 +1,8 @@
 """ذهن‌آباد · «دونفره» sound: CC0 music bed (HoliznaCC0 "Love") under everything, dipped while they fly; wind over the chasm;
 foley on every visible event (steps, cloth, grip, countdown ticks, take-off whoosh, falling pebbles, landing, the hop).
 Each effect is aligned by its loudest moment (peak) to the frame of the event.
-  lemo/.venv/bin/python src/zehn/mix_duo.py out/duo-silent.mp4 out/duo.mp4 [out/duo-nomusic.mp4]
+  pip install numpy soundfile   (once)
+  python3 src/zehn/mix_duo.py out/duo-silent.mp4 out/duo.mp4 [out/duo-nomusic.mp4]
 """
 import subprocess, sys
 import numpy as np, soundfile as sf
