@@ -1,0 +1,33 @@
+<!doctype html><html lang="fa"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/core/fonts/fa.css">
+<style>html,body{margin:0;background:#f4efe4;overflow:hidden}canvas{position:absolute;inset:0}</style></head>
+<body><canvas id="gl" width="1920" height="1080"></canvas><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// NFP smoke test: Persian RTL text on a 2D canvas over a three.js (WebGL) layer, through Lemo's render(t) contract.
+import * as THREE from '/node_modules/three/build/three.module.js';
+import { ss, seg, eo } from '/core/lib.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true }); R.setClearColor(0xf4efe4);
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 16 / 9, 0.1, 100); cam.position.set(0, 2.2, 7);
+S.add(new THREE.HemisphereLight(0xfff4e0, 0x4a3b2a, 1.2)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 4); S.add(sun);
+const globe = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 2), new THREE.MeshStandardMaterial({ color: 0x2f6f8f, flatShading: true, roughness: .8 }));
+globe.position.set(2.6, .6, 0); S.add(globe);
+window.DUR = 4;
+window.render = t => {
+  globe.rotation.y = t * .6; cam.position.x = -0.4 * t; cam.lookAt(0, .5, 0); R.render(S, cam);
+  x.clearRect(0, 0, 1920, 1080);
+  x.direction = 'rtl'; x.textAlign = 'right'; x.fillStyle = '#1d1a16';
+  const a = eo(seg(t, .2, 1.0)); x.globalAlpha = a;
+  x.font = '400 120px Lalezar'; x.fillText('موتور Lemo روی ابر', 1780, 300 - 30 * (1 - a));
+  x.globalAlpha = ss(seg(t, .8, 1.6)); x.font = '600 52px Vazirmatn';
+  x.fillText('متن فارسی راست‌به‌چپ، با نیم‌فاصله و عدد ۱۴۰۵', 1780, 400);
+  x.globalAlpha = 1; x.direction = 'ltr';
+  // a stick figure that walks in
+  const px = 300 + 260 * eo(seg(t, 0, 3)), sw = Math.sin(t * 8) * .5; x.strokeStyle = '#c0392b'; x.lineWidth = 9; x.lineCap = 'round';
+  x.beginPath(); x.arc(px, 640, 34, 0, 7); x.stroke();
+  x.beginPath(); x.moveTo(px, 674); x.lineTo(px, 820); x.moveTo(px, 820); x.lineTo(px + 60 * sw, 940); x.moveTo(px, 820); x.lineTo(px - 60 * sw, 940);
+  x.moveTo(px, 720); x.lineTo(px + 70 * -sw, 800); x.moveTo(px, 720); x.lineTo(px - 70 * -sw, 800); x.stroke();
+};
+await Promise.all(['400 120px Lalezar', '600 52px Vazirmatn'].map(f => document.fonts.load(f, 'فا')));
+await document.fonts.ready; window.render(0); window.READY = true;
+</script></body></html>

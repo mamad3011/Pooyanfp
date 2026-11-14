@@ -41,3 +41,14 @@ public/v24/
 public/v26/
 public/v20/film.mp4
 public/v29/footage/
+# Lemo-Opuscar library (lemo/): installs, caches and renders stay local (bash scripts/lemo-setup.sh rebuilds them)
+lemo/node_modules/
+lemo/.venv/
+lemo/.bin/
+lemo/core/audio/instruments/
+lemo/core/assets/polyhaven/*.hdr
+lemo/films/*/out/
+lemo/films/*/raw/
+lemo/styles/*/demo/out/
+lemo/**/.*_chunks/
+lemo/**/__pycache__/

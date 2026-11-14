@@ -1,0 +1,10 @@
+/* NFP addition: Persian fonts for Lemo pages (all SIL OFL 1.1; copies of public/fonts/).
+   In a page: <link rel="stylesheet" href="/core/fonts/fa.css">, then ctx.font = '600 64px Vazirmatn';
+   For RTL canvas text set ctx.direction = 'rtl' (and textAlign 'right'/'start'); Chrome shapes Persian itself.
+   Wait for document.fonts.ready (and a document.fonts.load per family) before setting window.READY = true. */
+@font-face { font-family: 'Vazirmatn'; font-weight: 400; font-display: block; src: url(fa/Vazirmatn-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Vazirmatn'; font-weight: 600; font-display: block; src: url(fa/Vazirmatn-SemiBold.ttf) format('truetype'); }
+@font-face { font-family: 'Vazirmatn'; font-weight: 700; font-display: block; src: url(fa/Vazirmatn-Bold.ttf) format('truetype'); }
+@font-face { font-family: 'Vazirmatn'; font-weight: 900; font-display: block; src: url(fa/Vazirmatn-Black.ttf) format('truetype'); }
+@font-face { font-family: 'Lalezar'; font-weight: 400; font-display: block; src: url(fa/Lalezar-Regular.ttf) format('truetype'); }
+@font-face { font-family: 'Noto Nastaliq Urdu'; font-weight: 400; font-display: block; src: url(fa/NotoNastaliqUrdu.ttf) format('truetype'); }
