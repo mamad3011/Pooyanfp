@@ -12,7 +12,7 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["nasa-campcentury_pho_1966_lrg", "crrel-p04"]);
-const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_vessel: 10, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12 };
+const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_tunnelcar: 8, cu_floor: 10, cu_vessel: 10, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12 };
 const ARMY = "U.S. Army film \u201cCity Under the Ice\u201d \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
@@ -20,21 +20,21 @@ export const SHORTS: Record<string, Cfg> = {
   //     → ends on the open question "So how do you hide a missile base from your own ally?" (line 13, first sentence)
   a: {
     segs: [[0.4, 9.99], [11.39, 18.59], [102.63, 106.61], [107.15, 109.95]],
-    kicker: "Project Iceworm \u00b7 Greenland, 1960",
+    kicker: "600 NUKES \u00b7 UNDER THE ICE",
     accent: ["ice,", "600", "nuclear", "missiles.", "never", "asked.", "city", "reactor.", "science.", "Ice.\"", "hide", "ally?"],
     end: 0.35,
     shots: [
-      { t: 0.4, id: "cu_whiteout", from: 3, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
+      { t: 0.4, id: "cu_tunnelcar", from: 1, ox: 0.42, z: [1.0, 1.1], tag: ARMY },
       { t: 1.9, id: "cu_trench", from: 1, ox: 0.5, tag: ARMY },
       { t: 3.1, id: "cu_trenchwide", from: 0.5, ox: 0.45 },
-      { t: 4.05, id: "polaris", from: 4, ox: 0.5, z: [1.0, 1.08], tag: "Universal Newsreel, 1960 \u00b7 PD" },
+      { t: 4.05, id: "polaris", from: 0.2, ox: 0.5, z: [1.0, 1.08], tag: "Universal Newsreel, 1960 \u00b7 PD" },
       { t: 5.85, id: "film", from: 6.0, ox: 0.55, z: [1.05, 1.14], tag: "Satellite: NASA Blue Marble" },
       { t: 7.2, id: "cu_flags", from: 1, ox: 0.5, tag: ARMY },
       { t: 8.6, id: "cu_card", from: 6, ox: 0.5, oy: 0.5, z: [1.0, 1.06], tag: ARMY },
       { t: 11.39, id: "cu_blower", from: 2, ox: 0.55, tag: ARMY },
       { t: 12.55, id: "cu_archbuild", from: 3, ox: 0.5 },
       { t: 13.3, id: "cu_trucktunnel", from: 2, ox: 0.5, z: [1.0, 1.12] },
-      { t: 14.45, id: "cu_aerial", from: 4, ox: 0.5, z: [1.05, 1.15] },
+      { t: 14.45, id: "cu_floor", from: 2, ox: 0.5, z: [1.05, 1.15] },
       { t: 14.95, id: "cu_pm2a", from: 1, ox: 0.5, tag: ARMY },
       { t: 15.95, id: "cu_vessel", from: 3, ox: 0.5 },
       { t: 17.0, id: "cu_lab", from: 1, ox: 0.45, tag: ARMY },
@@ -175,7 +175,7 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
   if (cur.length) chunks.push(cur);
   const ci = chunks.findIndex((c, n) => T >= c[0].s - 0.08 && T < (chunks[n + 1]?.[0].s ?? 1e9) - 0.08 && T < c[c.length - 1].e + 0.9);
   const chunk = ci >= 0 ? chunks[ci] : null;
-  const kick = clamp01(T / 0.3);
+  const kick = 1; // headline visible from frame 0 (Shorts first-frame rule)
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <ShotView key={i} s={shots[i].s} T={T} a={shots[i].a} b={b} />
@@ -184,11 +184,13 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
       <div style={{ position: "absolute", top: 200, left: 0, right: 0, textAlign: "center", opacity: kick }}>
         <div style={{ display: "inline-block", padding: "16px 28px 14px", background: "rgba(5,7,12,0.62)", borderRadius: 8 }}>
         <div style={{ width: 64, height: 4, background: C.red, margin: "0 auto 18px" }} />
-        <div style={{ fontFamily: COND, fontWeight: 500, fontSize: 46, letterSpacing: "0.14em", color: C.cream, textTransform: "uppercase", textShadow: "0 3px 16px rgba(0,0,0,0.9)" }}>{cfg.kicker}</div>
+        <div style={{ fontFamily: COND, fontWeight: 700, fontSize: 64, letterSpacing: "0.06em", color: "#FFFFFF", textTransform: "uppercase", textShadow: "0 3px 16px rgba(0,0,0,0.9)" }}>
+          {cfg.kicker.split(" \u00b7 ").map((part, n) => <span key={n} style={{ color: n === 0 ? "#E62117" : "#FFFFFF" }}>{n ? " " : ""}{part}</span>)}
+        </div>
         </div>
       </div>
       {shots[i].s.tag ? (
-        <div style={{ position: "absolute", top: 318, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ position: "absolute", top: 346, left: 0, right: 0, textAlign: "center" }}>
           <span style={{ fontFamily: COND, fontSize: 30, letterSpacing: "0.08em", color: C.cream2, background: "rgba(5,7,12,0.6)", padding: "6px 14px", borderRadius: 6, textTransform: "uppercase" }}>{shots[i].s.tag}</span>
         </div>
       ) : null}
