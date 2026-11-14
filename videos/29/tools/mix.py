@@ -15,7 +15,10 @@ MUSIC = [  # file, start, offset, end, gain dB, fade in, fade out
  (M + "lofi/happy-but-a-little-off.mp3", st(9) - 0.1, 20.0, en(10) + 0.1, -15, 0.2, 0.4),   # (silence on line 8)
  (M + "calm/you-loved-me-once.mp3", st(11) - 0.2, 0.0, DUR, -14, 0.5, 1.2),
 ]
-SFX = [("transition/whoosh-hit-1.wav", st(1) - 0.05, -12), ("impact/punchy-short.wav", st(1) + 0.35, -9), ("impact/punchy-short.wav", st(1) + 0.5, -11),
+SFX = [("@prop_spin.wav", 0.0, -16), ("@prop_stop.wav", st(1) + 0.0, -12), ("ambience/wind.wav", st(4), -22), ("@prop_spin.wav", st(9) + 0.1, -18),
+       ("keyboard/key-004.wav", st(7) + 0.3, -16), ("keyboard/key-007.wav", st(7) + 0.45, -16), ("keyboard/key-004.wav", st(7) + 0.6, -16),
+       ("mechanical/gear-winding.wav", st(6) + 0.3, -16), ("whoosh/fast-bright.wav", en(6) - 1.1, -14), ("impact/punchy-short.wav", en(6) - 0.25, -11),
+       ("transition/whoosh-hit-1.wav", st(1) - 0.05, -12), ("impact/punchy-short.wav", st(1) + 0.35, -9), ("impact/punchy-short.wav", st(1) + 0.5, -11),
        ("whoosh/soft-medium.wav", st(2) - 0.2, -15), ("whoosh/deep.wav", st(3) - 0.25, -14), ("riser/tension-4s.wav", st(4) + 0.3, -18),
        ("impact/classic-stamp.wav", st(4) + 0.72 * (en(4) - st(4)), -8), ("paper/page-flip.wav", st(5) + 2.0, -10), ("impact/subdrop-short.wav", st(5) + 2.0, -12),
        ("pop/pop-3.wav", st(6) + 0.2, -12), ("pop/pop-3.wav", (st(6) + en(6)) / 2, -12), ("paper/slide.wav", st(7), -10), ("impact/classic-stamp.wav", st(7) + 1.0, -9),
@@ -27,7 +30,7 @@ for f, t, off, end, g, fi, fo in MUSIC:
     d = end - t; inp += ["-i", f]
     fl.append(f"[{n}:a]atrim={off}:{off + d},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,afade=t=in:d={fi},afade=t=out:st={max(0, d - fo)}:d={fo},adelay={int(t*1000)}|{int(t*1000)}[m{n}]"); mus.append(f"[m{n}]"); n += 1
 for f, t, g in SFX:
-    inp += ["-i", S + f]; fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,adelay={int(t*1000)}|{int(t*1000)}[x{n}]"); fx.append(f"[x{n}]"); n += 1
+    inp += ["-i", (R + "public/v29/sfx/" + f[1:]) if f.startswith("@") else S + f]; fl.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,adelay={int(t*1000)}|{int(t*1000)}[x{n}]"); fx.append(f"[x{n}]"); n += 1
 fl.append(f"{''.join(mus)}amix=inputs={len(mus)}:normalize=0:duration=longest,apad=whole_dur={DUR}[mb]")
 fl.append(f"{''.join(fx)}amix=inputs={len(fx)}:normalize=0:duration=longest,apad=whole_dur={DUR}[sx]")
 if HAS_VO:

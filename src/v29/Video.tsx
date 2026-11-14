@@ -29,24 +29,56 @@ const img = (n: string) => staticFile(`v29/img/${n}.jpg`);
 const clip = (n: string): FootageClip => ({ file: `v29/footage/${n}.mp4`, kind: "video", w: 1920, h: 1080 });
 
 // ── the roundel, drawn in code. swap: 0 = BMW order (blue top-left), 1 = Bavarian order (white top-left)
-const Roundel: React.FC<{ size: number; rot?: number; swap?: number; ring?: number; glow?: number; letters?: number }> = ({ size, rot = 0, swap = 0, ring = 1, glow = 0, letters = 1 }) => {
+const Roundel: React.FC<{ size: number; rot?: number; swap?: number; ring?: number; glow?: number; letters?: number; disc?: number; shine?: number }> = ({ size, rot = 0, swap = 0, ring = 1, glow = 0, letters = 1, disc = 1, shine = -1 }) => {
   const a = swap > 0.5 ? "#fff" : BLUE, b = swap > 0.5 ? BLUE : "#fff";
+  const id = React.useId().replace(/:/g, "");
   return (
     <svg width={size} height={size} viewBox="-100 -100 200 200" style={{ overflow: "visible", filter: glow ? `drop-shadow(0 0 ${30 * glow}px rgba(129,196,255,${0.8 * glow}))` : undefined }}>
-      <defs><path id="v29arc" d="M -74 0 A 74 74 0 0 1 74 0" /></defs>
+      <defs>
+        <path id={`arc${id}`} d="M -74 0 A 74 74 0 0 1 74 0" />
+        <linearGradient id={`chrome${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f7f9fc" /><stop offset="0.35" stopColor="#8d939b" /><stop offset="0.55" stopColor="#ffffff" /><stop offset="0.8" stopColor="#5d636b" /><stop offset="1" stopColor="#d9dde3" /></linearGradient>
+        <radialGradient id={`black${id}`} cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#2a2d33" /><stop offset="0.7" stopColor="#0b0c0e" /><stop offset="1" stopColor="#000" /></radialGradient>
+        <radialGradient id={`gloss${id}`} cx="0.35" cy="0.25" r="0.8"><stop offset="0" stopColor="rgba(255,255,255,0.45)" /><stop offset="0.5" stopColor="rgba(255,255,255,0.05)" /><stop offset="1" stopColor="rgba(0,0,0,0.25)" /></radialGradient>
+        <linearGradient id={`shine${id}`} x1="0" y1="0" x2="1" y2="0.3"><stop offset={Math.max(0, shine - 0.12)} stopColor="rgba(255,255,255,0)" /><stop offset={Math.max(0, Math.min(1, shine))} stopColor="rgba(255,255,255,0.75)" /><stop offset={Math.min(1, shine + 0.12)} stopColor="rgba(255,255,255,0)" /></linearGradient>
+        <clipPath id={`clip${id}`}><circle r={100} /></clipPath>
+      </defs>
       <g opacity={ring}>
-        <circle r={98} fill="#111" stroke="#c9ccd1" strokeWidth={3} />
-        <g opacity={letters}><text fill="#fff" fontFamily={LAT} fontSize={34} letterSpacing={6} textAnchor="middle"><textPath href="#v29arc" startOffset="50%">BMW</textPath></text></g>
+        <circle r={99} fill={`url(#chrome${id})`} />
+        <circle r={93} fill={`url(#black${id})`} />
+        <g opacity={letters}><text fill="#f4f6f9" fontFamily={LAT} fontSize={34} letterSpacing={6} textAnchor="middle"><textPath href={`#arc${id}`} startOffset="50%">BMW</textPath></text></g>
       </g>
-      <g transform={`rotate(${rot})`}>
+      <g transform={`rotate(${rot})`} opacity={disc}>
+        <circle r={63} fill={`url(#chrome${id})`} />
         <circle r={60} fill="#fff" />
         <path d="M0 0 L0 -60 A60 60 0 0 0 -60 0 Z" fill={a} />
         <path d="M0 0 L0 60 A60 60 0 0 0 60 0 Z" fill={a} />
         <path d="M0 0 L60 0 A60 60 0 0 0 0 -60 Z" fill={b} />
         <path d="M0 0 L-60 0 A60 60 0 0 0 0 60 Z" fill={b} />
-        <circle r={60} fill="none" stroke="#c9ccd1" strokeWidth={2.5} />
+        <circle r={60} fill={`url(#gloss${id})`} />
       </g>
+      {shine >= -0.2 && shine <= 1.2 ? <circle r={100} fill={`url(#shine${id})`} clipPath={`url(#clip${id})`} /> : null}
     </svg>
+  );
+};
+// film grain (seeded per frame) — sits over everything
+const Grain: React.FC<{ f: number; op?: number }> = ({ f, op = 0.07 }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: op, mixBlendMode: "overlay", pointerEvents: "none" }}>
+    <filter id="v29grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 97} /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width={1080} height={1920} filter="url(#v29grain)" />
+  </svg>
+);
+// word-synced captions (karaoke) — appear once the narration is aligned
+const Captions: React.FC<{ T: number }> = ({ T }) => {
+  const words = (vo as { words?: { w: string; s: number; e: number; line: number }[] }).words ?? [];
+  if (!words.length) return null;
+  const cur = words.filter((w) => w.s <= T + 0.05).pop(); if (!cur) return null;
+  const line = words.filter((w) => w.line === cur.line); const [a, b] = LINES[cur.line - 1];
+  if (T > b + 0.35 || T < a - 0.05) return null;
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1690, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 14px", direction: "rtl", opacity: 1 - p(T, b + 0.15, 0.2) }}>
+      {line.map((w, i) => { const on = T >= w.s; const now = T >= w.s && T < w.e + 0.05;
+        return <span key={i} style={{ fontFamily: FA, fontSize: 50, color: now ? "#0b0c0e" : on ? "#fff" : "rgba(255,255,255,0.45)", background: now ? SKY : "transparent", padding: "0 10px 6px", borderRadius: 12, textShadow: now ? "none" : "0 4px 16px rgba(0,0,0,0.9)", transform: `scale(${now ? 1.06 : 1})` }}>{w.w}</span>; })}
+    </div>
   );
 };
 // spinning propeller blur over a disc
@@ -102,7 +134,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <Foot T={T} n="cabin" t0={-0.5} len={4} dim={0.45} focus={[0.62, 0.55]} zoom={1.7} />
       <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center", opacity: k }}>
         <div style={{ position: "relative", width: 620, height: 620, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Roundel size={620} rot={T * 420 * k} glow={0.6} />
+          <Roundel size={620} rot={T * 420 * k} glow={0.6} shine={lerp(-0.3, 1.3, p(T, 1.2, 1.2))} />
           <Prop size={740} T={T} op={k} />
         </div>
       </AbsoluteFill>
@@ -127,8 +159,8 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // love montage: three real BMW shots, each ~1/3 of the line
     const L = E(2) - S(2) + 0.3, t1 = S(2) - 0.25, t2 = t1 + L / 3, t3 = t1 + (2 * L) / 3;
     body = (<>
-      {T < t2 ? <Foot T={T} n="m4rear" t0={t1} len={L / 3 + 0.2} dim={0.25} focus={[0.24, 0.42]} zoom={1.25} from={8} />
-        : T < t3 ? <Foot T={T} n="wheel" t0={t2} len={L / 3 + 0.2} dim={0.25} focus={[0.33, 0.6]} zoom={1.2} />
+      {T < t2 ? <Foot T={T} n="wheel" t0={t1} len={L / 3 + 0.2} dim={0.25} focus={[0.34, 0.6]} zoom={2.2} from={0} />
+        : T < t3 ? <Foot T={T} n="wheel" t0={t2} len={L / 3 + 0.2} dim={0.25} focus={[0.33, 0.6]} zoom={1.2} from={6} />
         : <Foot T={T} n="cabin" t0={t3} len={L / 3 + 0.2} dim={0.3} focus={[0.6, 0.55]} zoom={1.25} />}
       <Head T={T} at={S(2) + 0.1} y={250} size={84}>من <span style={{ color: SKY }}>عاشقِ</span> این دایره‌ام 💙</Head>
       <Tag T={T} at={t3 + 0.1} text="Freude am Fahren · لذتِ رانندگی" y={1560} size={44} />
@@ -174,15 +206,22 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
       </div>) : null}
     </>);
   } else if (scene === 6) {
-    // anatomy: black ring (the earlier works) + Bavarian colours
-    const half = (S(6) + E(6)) / 2; const k1 = outQ(p(T, S(6) + 0.2, 0.6)), k2 = outQ(p(T, half, 0.6));
+    // exploded 3D anatomy: black ring (earlier works) · letters · Bavarian disc → the flag slides in → layers snap together
+    const half = (S(6) + E(6)) / 2; const k2 = outQ(p(T, half, 0.6)); const asm = outQ(p(T, E(6) - 1.1, 0.9));
+    const tilt = lerp(58, 0, asm), sep = 1 - asm, spin = lerp(-25, 0, asm) + Math.sin(T * 0.8) * 4 * sep;
+    const layer = (z: number, node: React.ReactNode, at: number) => (
+      <div style={{ position: "absolute", inset: 0, transform: `translateZ(${z * sep}px)`, opacity: p(T, at, 0.3), display: "flex", alignItems: "center", justifyContent: "center" }}>{node}</div>);
     body = (<><Bg T={T} />
-      {T > half - 0.1 ? <Img src={img("bavaria")} style={{ position: "absolute", left: -200, right: -200, top: 1240, width: 1480, height: 520, objectFit: "cover", opacity: 0.85 * k2, transform: `translateX(${(1 - k2) * 300}px) rotate(-4deg)`, filter: "saturate(1.1)" }} /> : null}
-      <AbsoluteFill style={{ display: "flex", alignItems: "center", paddingTop: 300 }}>
-        <div style={{ transform: `scale(${lerp(0.9, 1, k1)})` }}><Roundel size={640} ring={k1} letters={k1} glow={0.3 * k2} /></div>
-      </AbsoluteFill>
-      <Tag T={T} at={S(6) + 0.3} text="حلقه‌ی مشکی ← کارخونه‌ی قبلی (Rapp)" y={1010} size={40} bg="rgba(0,0,0,0.6)" />
-      <Tag T={T} at={half} text="آبی و سفید ← رنگای باواریا 🏔️" y={1100} size={46} />
+      {T > half - 0.1 ? <Img src={img("bavaria")} style={{ position: "absolute", left: -200, top: 1250, width: 1480, height: 520, maxWidth: "none", objectFit: "cover", opacity: 0.85 * k2 * (1 - 0.5 * asm), transform: `translateX(${(1 - k2) * 300}px) rotate(-4deg)` }} /> : null}
+      <div style={{ position: "absolute", left: 220, top: 380, width: 640, height: 640, perspective: 1500 }}>
+        <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateX(${tilt}deg) rotateZ(${spin}deg)` }}>
+          {layer(0, <Roundel size={640} letters={0} disc={0} />, S(6) - 0.1)}
+          {layer(90, <Roundel size={640} ring={1} disc={0} />, S(6) + 0.25)}
+          {layer(200, <Roundel size={640} ring={0} disc={1} glow={0.4 * k2} shine={lerp(-0.3, 1.3, p(T, E(6) - 0.4, 0.8))} />, half)}
+        </div>
+      </div>
+      <Tag T={T} at={S(6) + 0.3} text="حلقه‌ی مشکی ← کارخونه‌ی قبلی (Rapp)" y={1090} size={40} bg="rgba(0,0,0,0.6)" />
+      <Tag T={T} at={half} text="آبی و سفید ← رنگای باواریا 🏔️" y={1170} size={46} />
       <Head T={T} at={S(6) + 0.05} y={190} size={70}>خونه‌ی <span style={{ color: SKY }}>BMW</span>: باواریا</Head>
     </>);
   } else if (scene === 7) {
@@ -210,8 +249,14 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // 1929 ad, our own vintage-poster illustration: biplane whose propeller is the roundel
     const k = outQ(p(T, S(9), 0.6));
     body = (<>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 70% at 50% 40%, #f1e6c8, #d9c79c 70%, #b9a676)" }} />
-      <AbsoluteFill style={{ opacity: 0.18, backgroundImage: "radial-gradient(#5a4a2a 1px, transparent 1.5px)", backgroundSize: "6px 6px" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 70% at 50% 40%, #f3e9cc, #dccb9f 65%, #a9946a)", transform: `scale(${1 + 0.05 * p(T, S(9), E(9) - S(9))})` }}>
+        <AbsoluteFill style={{ opacity: 0.35, background: "repeating-conic-gradient(from 0deg at 72% 47%, rgba(255,255,255,0.55) 0deg 6deg, transparent 6deg 14deg)" }} />
+        {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: ((i * 430 + T * (40 + i * 25)) % 1500) - 300, top: 560 + i * 380, width: 420, height: 90, borderRadius: 60, background: "rgba(255,250,235,0.7)", filter: "blur(6px)" }} />)}
+        <AbsoluteFill style={{ opacity: 0.22, backgroundImage: "radial-gradient(#5a4a2a 1px, transparent 1.6px)", backgroundSize: "5px 5px" }} />
+        <div style={{ position: "absolute", inset: 46, border: "6px solid #1d2a44", outline: "2px solid #1d2a44", outlineOffset: -18, borderRadius: 6 }} />
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(80,55,20,0.55) 100%)" }} />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", bottom: 120, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 28, color: "#6b5a38", direction: "rtl", opacity: 0.8 }}>بازسازیِ طرح · نه خودِ تبلیغِ اصلی</div>
       <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 150, color: "#1d2a44", letterSpacing: 6, opacity: k }}>1929</div>
       <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 44, color: "#5a4a2a", direction: "rtl", opacity: p(T, S(9) + 0.4, 0.3) }}>یه تبلیغ · دوازده سال بعد از ثبتِ لوگو</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", transform: `translateX(${(1 - k) * -600}px) rotate(-6deg)` }}>
@@ -243,7 +288,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // emotional close: real BMW, roundel lifts and flies
     const k = outQ(p(T, S(11) + 1.2, 2.0));
     body = (<>
-      <Foot T={T} n="m4rear" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.45} focus={[0.24, 0.42]} zoom={1.3} from={7} />
+      <Foot T={T} n="cabin" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.4} focus={[0.62, 0.55]} zoom={1.9} from={8} />
       <div style={{ position: "absolute", left: 540 - 150 + k * 260, top: 900 - k * 700, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", opacity: p(T, S(11) + 0.6, 0.4), transform: `scale(${lerp(1, 0.6, k)})` }}>
         <Roundel size={260} rot={T * 500 * k} glow={0.9} /><Prop size={330} T={T} op={k} />
       </div>
@@ -274,7 +319,9 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <div style={{ position: "absolute", left: 30, right: 30, bottom: 44, textAlign: "center", fontFamily: LAT, fontSize: 13, letterSpacing: 1.5, color: "rgba(244,241,234,0.4)" }}>
         FOOTAGE: COVERR · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0, BAVARIA FLAG PD) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
       </div>
+      <Captions T={T} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, transparent 58%, rgba(0,0,0,0.55) 100%)", pointerEvents: "none" }} />
+      <Grain f={f} />
     </AbsoluteFill>
   );
 };
