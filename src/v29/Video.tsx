@@ -31,7 +31,7 @@ const MAN = (man as { clips: Record<string, { w: number; h: number }> }).clips;
 const clip = (n: string): FootageClip => ({ file: `v29/footage/${n}.mp4`, kind: "video", w: MAN[n]?.w ?? 1920, h: MAN[n]?.h ?? 1080 });
 
 // ── the roundel, drawn in code. swap: 0 = BMW order (blue top-left), 1 = Bavarian order (white top-left)
-const Roundel: React.FC<{ size: number; rot?: number; swap?: number; ring?: number; glow?: number; letters?: number; disc?: number; shine?: number }> = ({ size, rot = 0, swap = 0, ring = 1, glow = 0, letters = 1, disc = 1, shine = -1 }) => {
+export const Roundel: React.FC<{ size: number; rot?: number; swap?: number; ring?: number; glow?: number; letters?: number; disc?: number; shine?: number }> = ({ size, rot = 0, swap = 0, ring = 1, glow = 0, letters = 1, disc = 1, shine = -1 }) => {
   const a = swap > 0.5 ? "#fff" : BLUE, b = swap > 0.5 ? BLUE : "#fff";
   const id = React.useId().replace(/:/g, "");
   return (
@@ -71,20 +71,25 @@ const Grain: React.FC<{ f: number; op?: number }> = ({ f, op = 0.07 }) => (
 );
 // word-synced captions (karaoke) — appear once the narration is aligned
 const Captions: React.FC<{ T: number }> = ({ T }) => {
-  const words = (vo as { words?: { w: string; s: number; e: number; line: number }[] }).words ?? [];
+  const words = (vo as { words?: { w: string; s: number; e: number; line: number; g?: number }[] }).words ?? [];
   if (!words.length) return null;
   const cur = words.filter((w) => w.s <= T + 0.05).pop(); if (!cur) return null;
-  const line = words.filter((w) => w.line === cur.line); const [a, b] = LINES[cur.line - 1];
+  const all = words.filter((w) => w.line === cur.line); const [a, b] = LINES[cur.line - 1];
+  // short karaoke chunks (≤4 words, cut at punctuation) so the caption stays one tidy row on a phone
+  const chunks: typeof all[] = []; let c: typeof all = [];
+  all.forEach((w, i) => { c.push(w); const nx = all[i + 1]; if (c.length >= 4 || /[.،؛؟…!,]$/.test(w.w) || (nx && (nx.g !== w.g || nx.s - w.e > 0.35))) { chunks.push(c); c = []; } });
+  if (c.length) chunks.push(c);
+  const line = chunks.find((ch) => ch.includes(cur)) ?? all;
   if (T > b + 0.35 || T < a - 0.05) return null;
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1690, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 14px", direction: "rtl", opacity: 1 - p(T, b + 0.15, 0.2) }}>
+    <div style={{ position: "absolute", left: 50, right: 50, top: 1690, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 14px", direction: "rtl", opacity: 1 - p(T, b + 0.15, 0.2) }}>
       {line.map((w, i) => { const on = T >= w.s; const now = T >= w.s && T < w.e + 0.05;
-        return <span key={i} style={{ fontFamily: FA, fontSize: 50, color: now ? "#0b0c0e" : on ? "#fff" : "rgba(255,255,255,0.45)", background: now ? SKY : "transparent", padding: "0 10px 6px", borderRadius: 12, textShadow: now ? "none" : "0 4px 16px rgba(0,0,0,0.9)", transform: `scale(${now ? 1.06 : 1})` }}>{w.w}</span>; })}
+        return <span key={i} style={{ fontFamily: FA, fontSize: 58, color: now ? "#0b0c0e" : on ? "#fff" : "rgba(255,255,255,0.45)", background: now ? SKY : "transparent", padding: "0 10px 6px", borderRadius: 12, textShadow: now ? "none" : "0 4px 16px rgba(0,0,0,0.9)", transform: `scale(${now ? 1.06 : 1})` }}>{w.w}</span>; })}
     </div>
   );
 };
 // spinning propeller blur over a disc
-const Prop: React.FC<{ size: number; T: number; speed?: number; op?: number }> = ({ size, T, speed = 1400, op = 1 }) => (
+export const Prop: React.FC<{ size: number; T: number; speed?: number; op?: number }> = ({ size, T, speed = 1400, op = 1 }) => (
   <div style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, opacity: op, transform: `rotate(${T * speed}deg)`,
     background: "conic-gradient(from 0deg, rgba(255,255,255,0.55) 0deg, rgba(255,255,255,0) 40deg, rgba(255,255,255,0) 180deg, rgba(255,255,255,0.55) 180deg, rgba(255,255,255,0) 220deg, rgba(255,255,255,0) 360deg)", filter: "blur(2px)" }} />
 );
@@ -123,7 +128,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const e = T - (scene ? S(scene) - 0.25 : 0);
   const tx = scene > 0 ? (1 - outQ(clamp(e / 0.22))) * (scene % 2 ? 640 : -640) : 0;
   const blur = scene > 0 ? (1 - outQ(clamp(e / 0.2))) * 22 : 0;
-  const hits = [S(1), S(4) + 1.2, W(5, 9, 2.6), S(7) + 2.2, S(9) + 0.3, S(11) + 0.5];
+  const hits = [S(1), W(4, 15, 5), W(5, 9, 2.6), W(7, 10, 2.2), S(9) + 0.3, W(11, 7, 2.5)];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 16 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -178,9 +183,9 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     </>);
   } else if (scene === 4) {
     // 1919 altitude record: a climbing biplane + altimeter to 9,760 m, then «never official» stamp
-    const L = E(4) - S(4); const q = outQ(p(T, S(4) + 0.3, L * 0.65)); const alt = Math.round(9760 * q);
+    const L = E(4) - S(4); const rec = W(4, 15, L * 0.72); const q = outQ(p(T, S(4) + 0.3, rec - S(4) - 0.5)); const alt = Math.round(9760 * q);
     body = (<>
-      <Foot T={T} n="pitts" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.53, 0.36]} zoom={1.6} from={6.8} />
+      <Foot T={T} n="pitts" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.43, 0.4]} zoom={1.0} from={6.8} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(2,4,10,${0.25 + 0.6 * q}) 0%, rgba(11,42,85,${0.15 + 0.4 * q}) 60%, rgba(0,0,0,0.5) 100%)` }} />
       {Array.from({ length: 30 }).map((_, i) => <div key={i} style={{ position: "absolute", left: random(`st${i}`) * 1080, top: random(`sy${i}`) * 900, width: 3, height: 3, borderRadius: 2, background: "#fff", opacity: q * random(`so${i}`) }} />)}
       <div style={{ position: "absolute", top: 1240, left: 0, right: 0, textAlign: "center", direction: "rtl" }}>
@@ -188,8 +193,8 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <span style={{ fontFamily: FAB, fontSize: 60, color: SKY, marginRight: 14 }}>متر</span>
       </div>
       <Head T={T} at={S(4) + 0.1} y={250} size={80}>۱۹۱۹ · با موتورِ <span style={{ color: SKY }}>BMW</span></Head>
-      {T > S(4) + L * 0.72 ? (
-        <div style={{ position: "absolute", left: 160, right: 160, top: 1420, transform: `rotate(-7deg) scale(${lerp(1.8, 1, outQ(p(T, S(4) + L * 0.72, 0.18)))})`, opacity: p(T, S(4) + L * 0.72, 0.08), border: `10px solid ${C.red}`, borderRadius: 24, padding: "10px 0 20px", textAlign: "center", fontFamily: FA, fontSize: 70, color: C.red, direction: "rtl", background: "rgba(0,0,0,0.3)" }}>رکوردی که رسمی نشد</div>) : null}
+      {T > rec ? (
+        <div style={{ position: "absolute", left: 160, right: 160, top: 1420, transform: `rotate(-7deg) scale(${lerp(1.8, 1, outQ(p(T, rec, 0.18)))})`, opacity: p(T, rec, 0.08), border: `10px solid ${C.red}`, borderRadius: 24, padding: "10px 0 20px", textAlign: "center", fontFamily: FA, fontSize: 70, color: C.red, direction: "rtl", background: "rgba(0,0,0,0.3)" }}>رکوردی که رسمی نشد</div>) : null}
     </>);
   } else if (scene === 5) {
     // «so it's a propeller?» … «no — registered two years earlier»: 1919 flips back to 1917
@@ -229,7 +234,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     </>);
   } else if (scene === 7) {
     // the law → colours swapped: Bavaria (white first) vs BMW (blue first)
-    const sw = S(7) + 2.2; const k = outQ(p(T, sw, 0.6));
+    const sw = W(7, 10, 2.2) - 0.1; const k = outQ(p(T, sw, 0.6));
     body = (<><AbsoluteFill style={{ filter: "blur(7px)", transform: "scale(1.06)" }}><Foot T={T} n="munich" t0={S(7) - 0.25} len={E(7) - S(7) + 0.5} dim={0.55} focus={[0.6, 0.5]} zoom={1.0} from={3} /></AbsoluteFill>
       <div style={{ position: "absolute", left: 120, right: 120, top: 300, height: 360, background: "#efe8d6", borderRadius: 18, transform: `rotate(-3deg) translateY(${(1 - outQ(p(T, S(7), 0.4))) * 200}px)`, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", padding: 40, direction: "rtl" }}>
         <div style={{ fontFamily: FA, fontSize: 52, color: "#1b1b1b" }}>قانونِ علائمِ تجاری</div>
@@ -259,7 +264,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <div style={{ position: "absolute", inset: 46, border: "6px solid #1d2a44", outline: "2px solid #1d2a44", outlineOffset: -18, borderRadius: 6 }} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 75% at 50% 50%, transparent 55%, rgba(80,55,20,0.55) 100%)" }} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", bottom: 120, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 28, color: "#6b5a38", direction: "rtl", opacity: 0.8 }}>بازسازیِ طرح · نه خودِ تبلیغِ اصلی</div>
+      <div style={{ position: "absolute", top: 480, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 28, color: "#6b5a38", direction: "rtl", opacity: 0.8 }}>بازسازیِ طرح · نه خودِ تبلیغِ اصلی</div>
       <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 150, color: "#1d2a44", letterSpacing: 6, opacity: k }}>1929</div>
       <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 44, color: "#5a4a2a", direction: "rtl", opacity: p(T, S(9) + 0.4, 0.3) }}>یه تبلیغ · دوازده سال بعد از ثبتِ لوگو</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", transform: `translateX(${(1 - k) * -600}px) rotate(-6deg)` }}>
@@ -285,18 +290,19 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <div style={{ position: "absolute", left: 90, right: 90, top: 940, display: "flex", justifyContent: "space-between", fontFamily: LAT, fontSize: 56, color: C.ink }}><span>1929</span><span style={{ opacity: q, fontFamily: FAB, fontSize: 44 }}>+۹۰ سال</span></div>
       <div style={{ position: "absolute", top: 620, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 150, color: "#fff" }}>{fa(Math.round(90 * q))} <span style={{ fontSize: 70, color: SKY }}>سال</span></div>
       <Head T={T} at={S(10) + 0.1} y={260} size={84}>۹۰ سال <span style={{ color: SKY }}>سکوتِ</span> BMW 🤫</Head>
-      <Head T={T} at={E(10) - 1.8} y={1150} size={64}>شاید چون افسانه <span style={{ color: SKY }}>قشنگ‌تر</span> بود</Head>
+      <Head T={T} at={W(10, 7, 3) - 0.05} y={1150} size={64}>شاید چون افسانه <span style={{ color: SKY }}>قشنگ‌تر</span> بود</Head>
     </>);
   } else if (scene === 11) {
     // emotional close: real BMW, roundel lifts and flies
-    const k = outQ(p(T, S(11) + 1.2, 2.0));
+    const k = outQ(p(T, W(11, 7, 2.5) - 0.3, 2.0));
     body = (<>
       <Foot T={T} n="aerial" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.3} focus={[0.42, 0.5]} zoom={1.0} from={2.5} />
       <div style={{ position: "absolute", left: 540 - 150 + k * 260, top: 900 - k * 700, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", opacity: p(T, S(11) + 0.6, 0.4), transform: `scale(${lerp(1, 0.6, k)})` }}>
         <Roundel size={260} rot={T * 500 * k} glow={0.9} /><Prop size={330} T={T} op={k} />
       </div>
-      <Head T={T} at={S(11) + 0.1} y={1350} size={76}>حتی افسانه‌هاش هم</Head>
-      <Head T={T} at={S(11) + 1.0} y={1460} size={110}><span style={{ color: SKY }}>پرواز</span> می‌کنن 💙</Head>
+      <Head T={T} at={S(11) + 0.1} out={W(11, 4, 1.5) - 0.15} y={1380} size={84}>واسه همینه که <span style={{ color: SKY }}>عاشقشیم</span> 💙</Head>
+      <Head T={T} at={W(11, 4, 1.5) - 0.05} y={1350} size={76}>حتی افسانه‌هاش هم</Head>
+      <Head T={T} at={W(11, 7, 2.5) - 0.05} y={1460} size={110}><span style={{ color: SKY }}>پرواز</span> می‌کنن 💙</Head>
     </>);
   } else {
     // CTA + series signature
@@ -322,7 +328,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <div style={{ position: "absolute", left: 30, right: 30, bottom: 44, textAlign: "center", fontFamily: LAT, fontSize: 17, letterSpacing: 1.2, color: "rgba(244,241,234,0.55)" }}>
         FOOTAGE: PIXABAY · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
       </div>
-      <Captions T={T} />
+      {scene !== 8 ? <Captions T={T} /> : null}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, transparent 58%, rgba(0,0,0,0.55) 100%)", pointerEvents: "none" }} />
       <Grain f={f} />
     </AbsoluteFill>

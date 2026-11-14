@@ -6,6 +6,9 @@ R = "/home/user/Pooyanfp/"; M = R + "public/audio/music/"; S = R + "public/audio
 vo = json.load(open(R + "src/v29/vo.json"))
 L = [(s["start"], s["end"]) for s in vo["segs"]] if vo.get("segs") else [(0, 2.9), (3.2, 5.6), (5.9, 11.0), (11.3, 14.6), (14.9, 20.6), (20.9, 25.4), (25.7, 30.4), (30.7, 34.6), (35.0, 36.7), (37.1, 41.6), (41.9, 45.6), (45.9, 49.4), (49.7, 51.9)]
 DUR = L[-1][1] + 1.2; st = lambda i: L[i][0]; en = lambda i: L[i][1]
+VW = vo.get("words", [])
+def W(i, k, d=0):  # start of word k of line i (0-based), like the video's W()
+    ws = [w for w in VW if w["line"] == i + 1]; return ws[k]["s"] if k < len(ws) else st(i) + d
 HAS_VO = os.path.exists(R + "public/v29/vo.wav") and "--novo" not in sys.argv
 MUSIC = [  # file, start, offset, end, gain dB, fade in, fade out
  (M + "horror/tension-in-the-air.mp3", 0.0, 0.0, st(2) - 0.1, -13, 0.02, 0.3),
@@ -20,9 +23,9 @@ SFX = [("@prop_spin.wav", 0.0, -16), ("@prop_stop.wav", st(1) + 0.0, -12), ("amb
        ("mechanical/gear-winding.wav", st(6) + 0.3, -16), ("whoosh/fast-bright.wav", en(6) - 1.1, -14), ("impact/punchy-short.wav", en(6) - 0.25, -11),
        ("transition/whoosh-hit-1.wav", st(1) - 0.05, -12), ("impact/punchy-short.wav", st(1) + 0.35, -9), ("impact/punchy-short.wav", st(1) + 0.5, -11),
        ("whoosh/soft-medium.wav", st(2) - 0.2, -15), ("whoosh/deep.wav", st(3) - 0.25, -14), ("riser/tension-4s.wav", st(4) + 0.3, -18),
-       ("impact/classic-stamp.wav", st(4) + 0.72 * (en(4) - st(4)), -8), ("paper/page-flip.wav", st(5) + 2.0, -10), ("impact/subdrop-short.wav", st(5) + 2.0, -12),
+       ("impact/classic-stamp.wav", W(4, 15, 5), -8), ("paper/page-flip.wav", W(5, 9, 2.6) - 0.05, -10), ("impact/subdrop-short.wav", W(5, 9, 2.6) - 0.05, -10),
        ("pop/pop-3.wav", st(6) + 0.2, -12), ("pop/pop-3.wav", (st(6) + en(6)) / 2, -12), ("paper/slide.wav", st(7), -10), ("impact/classic-stamp.wav", st(7) + 1.0, -9),
-       ("whoosh/fast-bright.wav", st(7) + 2.1, -13), ("impact/cinematic-heavy.wav", st(9) + 0.05, -11), ("whoosh/soft-long.wav", st(11) + 1.0, -15),
+       ("whoosh/fast-bright.wav", W(7, 10, 2.2) - 0.2, -13), ("impact/cinematic-heavy.wav", st(9) + 0.05, -11), ("whoosh/soft-long.wav", W(11, 7, 2.5) - 0.4, -15), ("riser/tension-4s.wav", en(7) - 3.6, -20),
        ("notification/notify-ding.wav", st(12) + 1.3, -15)]
 inp, fl, mus, fx, n = [], [], [], [], 0
 if HAS_VO: inp += ["-i", R + "public/v29/vo.wav"]; n = 1
