@@ -24,6 +24,7 @@
 - **انتشار مستقیم در یوتیوب (Composio):** `.claude/skills/nfp-alvana/YOUTUBE-COMPOSIO.md` و `bash scripts/composio-setup.sh`. بدون تأیید صریح کاربر چیزی آپلود، عمومی یا پاک نکن؛ آپلود اول همیشه Private.
 - **موزیک و افکت:** مهارت `alvana-audio` و `tools/get.mjs` (فقط فایل‌های لازم)، کنار `public/music/` و افکت‌های کیت؛ میکس با `tools/doc-mix.mjs`.
 - **محیط ابری:** `nfp` (شبکه‌ی منبع‌ها + Network secret الون‌لبز). سابقه و تصمیم‌ها: `docs/session-1-summary.md`، `docs/skills-integration.md`.
+- **دروازه‌ی ۱۰ از ۱۰ Footnote America (قفل صاحب کانال، 2026-11-14):** مهارت `.claude/skills/footnote-showrunner/SKILL.md` (تامبنیل ۵ قانونی، تایتل، معماری ماندگاری، چک‌لیست ویرایش فریم‌به‌فریم). تا تامبنیل، تایتل، ویدیو یا شورت با این قوانین ۱۰ از ۱۰ نگیرد، اجازه‌ی انتشار، زمان‌بندی یا گذاشتنش روی یوتیوب نیست؛ کارنامه در `videos/NN/gate.md`.
 - این بخش‌ها را حذف یا جایگزین نکن؛ بهبود فقط با افزودن، و با اجازه‌ی کاربر.
 
 ## شروع هر جلسه
