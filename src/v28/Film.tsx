@@ -9,6 +9,7 @@ import { CamRig, Env, Lights } from "../v27/Film3D";
 import type { Look } from "../v27/Rooftop3D";
 import { INK, KBASE, KPose, Kid, KidDefs, MBASE, MPose, Mom, kidHand, V2 } from "./Kids";
 import { Bathroom, Playroom, V3, useKidMats } from "./World";
+import ENV from "./vo-env.json";
 
 export const V28_FPS = 30;
 export const V28_FRAMES = 1860;
@@ -54,21 +55,20 @@ function kv(f: number, keys: [number, V3][], e: (t: number) => number = EIO): V3
 // ---------- lines (placeholder timing) ----------
 type Line = { id: string; at: number; end: number; who: "N" | "M" | "H"; text: string; key?: boolean };
 export const LINES: Line[] = [
-  { id: "N1", at: 20, end: 110, who: "N", text: "این هیرمانه! داره بازی می‌کنه." },
-  { id: "N2", at: 232, end: 320, who: "N", text: "اِ… هیرمان جیش داره!" },
-  { id: "H1", at: 392, end: 475, who: "H", text: "مامان! جیش!", key: true },
-  { id: "M1", at: 560, end: 690, who: "M", text: "جانم هیرمان؟ آفرین که گفتی! بریم دستشویی." },
-  { id: "N3", at: 770, end: 880, who: "N", text: "هیرمان رو لگن جیش می‌کنه." },
-  { id: "N4", at: 958, end: 1050, who: "N", text: "دستامونو می‌شوریم!" },
-  { id: "M2", at: 1120, end: 1230, who: "M", text: "آفرین هیرمان! آفرین!" },
-  { id: "N5", at: 1300, end: 1372, who: "N", text: "هیرمان دیگه بزرگ شده!" },
-  { id: "N6", at: 1392, end: 1482, who: "N", text: "هر وقت جیش داشتی، بگو: مامان، جیش!" },
-  { id: "H1b", at: 1492, end: 1552, who: "H", text: "مامان! جیش!", key: true },
-  { id: "N7", at: 1572, end: 1662, who: "N", text: "هر وقت پی‌پی داشتی، بگو: مامان، پی‌پی!" },
-  { id: "H2", at: 1672, end: 1734, who: "H", text: "مامان! پی‌پی!", key: true },
-  { id: "H3", at: 1772, end: 1840, who: "H", text: "بای بای!" },
+  { id: "N1", at: 20, end: 104, who: "N", text: "این هیرمانه! داره بازی می‌کنه." },
+  { id: "N2", at: 232, end: 308, who: "N", text: "اِ… هیرمان جیش داره!" },
+  { id: "H1", at: 392, end: 443, who: "H", text: "مامان! جیش!", key: true },
+  { id: "M1", at: 560, end: 687, who: "M", text: "جانم هیرمان؟ آفرین که گفتی! بریم دستشویی." },
+  { id: "N3", at: 770, end: 837, who: "N", text: "هیرمان رو لگن جیش می‌کنه." },
+  { id: "N4", at: 958, end: 1012, who: "N", text: "دستامونو می‌شوریم!" },
+  { id: "M2", at: 1120, end: 1201, who: "M", text: "آفرین هیرمان! آفرین!" },
+  { id: "N5", at: 1300, end: 1364, who: "N", text: "هیرمان دیگه بزرگ شده!" },
+  { id: "N6", at: 1386, end: 1491, who: "N", text: "هر وقت جیش داشتی، بگو: مامان، جیش!" },
+  { id: "H1b", at: 1500, end: 1551, who: "H", text: "مامان! جیش!", key: true },
+  { id: "N7", at: 1570, end: 1665, who: "N", text: "هر وقت پی‌پی داشتی، بگو: مامان، پی‌پی!" },
+  { id: "H2", at: 1676, end: 1723, who: "H", text: "مامان! پی‌پی!", key: true },
+  { id: "H3", at: 1772, end: 1792, who: "H", text: "بای بای!" },
 ];
-const talking = (f: number, who: Line["who"]) => LINES.some((l) => l.who === who && f >= l.at && f < l.end);
 
 // ---------- cameras ----------
 type Cam = { set: "play" | "bath"; pos: V3; look: V3; fov: number };
@@ -166,7 +166,13 @@ const World: React.FC<{ f: number }> = ({ f }) => {
 const walk = (f: number, amp = 18) => ({ legL: Math.sin(f * 0.42) * amp, legR: -Math.sin(f * 0.42) * amp, bob: -Math.abs(Math.sin(f * 0.42)) * 10 });
 const blink = (f: number, e: KPose["eyes"]): KPose["eyes"] => (e === "o" && f % 83 < 4 ? "b" : e);
 const blink2 = (f: number, e: KPose["eyes"]): KPose["eyes"] => (e === "o" && (f + 37) % 97 < 4 ? "b" : e);
-const jaw = (f: number, who: Line["who"]) => talking(f, who) && Math.floor(f / 4) % 2 === 0;
+const jaw = (f: number, who: Line["who"]) => {
+  const l = LINES.find((x) => x.who === who && f >= x.at && f < x.end);
+  if (!l) return false;
+  const e = (ENV as Record<string, number[]>)[l.id.replace("H1b", "H1")];
+  const v = e ? e[f - l.at] ?? 0 : 0;
+  return v > 0.32;
+};
 
 function kidAt(f: number): { p: KPose; at: V3 } {
   const talk = jaw(f, "H");
@@ -212,7 +218,7 @@ function kidAt(f: number): { p: KPose; at: V3 } {
   }
   if (f < 510) {
     // calls mom
-    const call = f >= 388 && f < 480;
+    const call = f >= 386 && f < 458;
     return {
       at: [0.4, 0, 0.2],
       p: {
@@ -282,7 +288,7 @@ function kidAt(f: number): { p: KPose; at: V3 } {
     };
   }
   if (f < 1740) {
-    const calling = (f >= 1488 && f < 1556) || (f >= 1668 && f < 1738);
+    const calling = (f >= 1494 && f < 1560) || (f >= 1670 && f < 1732);
     return {
       at: [0, 0, 0.6],
       p: {
@@ -454,7 +460,7 @@ const Overlay: React.FC<{ f: number }> = ({ f }) => {
   // chorus cards
   const chorus = f >= 1380 && f < 1740;
   const pooMode = f >= 1560;
-  const c0 = pooMode ? 1572 : 1392;
+  const c0 = pooMode ? 1570 : 1386;
   const card = (i: number) => kf(f, [[c0 + i * 12, 0], [c0 + i * 12 + 10, 1]], EBACK);
   return (
     <g>
@@ -479,7 +485,7 @@ const Overlay: React.FC<{ f: number }> = ({ f }) => {
         </Bubble>
       )}
       {/* calling waves */}
-      {((f >= 388 && f < 480) || (f >= 1488 && f < 1556) || (f >= 1668 && f < 1738)) && (
+      {((f >= 386 && f < 458) || (f >= 1494 && f < 1560) || (f >= 1670 && f < 1732)) && (
         <>
           <Waves x={kp.x - 150 * kp.s} y={headY + 60 * kp.s} f={f} dir={-1} />
           <Waves x={kp.x + 150 * kp.s} y={headY + 60 * kp.s} f={f} dir={1} />

@@ -12,8 +12,7 @@ const DUR = 1860 / 30;
 
 // keep in sync with LINES in Film.tsx
 const LINES = [
-  ["N1", 20, 110], ["N2", 232, 320], ["H1", 392, 475], ["M1", 560, 690], ["N3", 770, 880], ["N4", 958, 1050], ["M2", 1120, 1230],
-  ["N5", 1300, 1372], ["N6", 1392, 1482], ["H1b", 1492, 1552], ["N7", 1572, 1662], ["H2", 1672, 1734], ["H3", 1772, 1840],
+  ["N1", 20, 104], ["N2", 232, 308], ["H1", 392, 443], ["M1", 560, 687], ["N3", 770, 837], ["N4", 958, 1012], ["M2", 1120, 1201], ["N5", 1300, 1364], ["N6", 1386, 1491], ["H1b", 1500, 1551], ["N7", 1570, 1665], ["H2", 1676, 1723], ["H3", 1772, 1792],
 ];
 
 const peakCache = {};
@@ -61,7 +60,7 @@ for (let fr = 1140; fr < 1290; fr += 36) { add(A("misc/spring-03"), fr + 6, 0.2)
 // S8: hero
 add(A("whoosh/cinematic"), 1292, 0.4); add(A("jingle/8bit-09"), 1300, 0.35);
 // chorus cards
-for (const c0 of [1392, 1572]) for (let i = 0; i < 4; i++) add(A("pop/pop-3"), c0 + i * 12 + 4, 0.35);
+for (const c0 of [1386, 1570]) for (let i = 0; i < 4; i++) add(A("pop/pop-3"), c0 + i * 12 + 4, 0.35);
 add(A("whoosh/soft-medium"), 1560, 0.3);
 // bye
 add(A("magic/sparkle-rise"), 1744, 0.3); add(A("jingle/pizzicato-16"), 1846, 0.35);
@@ -90,7 +89,7 @@ SFX.forEach(([file, fr, g], i) => {
 VO.forEach((v, i) => {
   inputs.push("-i", v.file);
   const ms = Math.round(F(v.a) * 1000);
-  parts.push(`[${idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,volume=1.6,adelay=${ms}|${ms}[v${i}]`);
+  parts.push(`[${idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=70,volume=1.0,adelay=${ms}|${ms}[v${i}]`);
   labels.push(`[v${i}]`);
   idx++;
 });
