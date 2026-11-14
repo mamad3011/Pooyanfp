@@ -94,7 +94,7 @@ const YEL = "#FFD23F";
 const MUD = { hi: "#F2CB92", mid: "#DDA466", lo: "#B97A44", deep: "#8A5531" };
 
 // ---------- shared defs ----------
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
   <defs>
     <radialGradient id="skin" cx="38%" cy="30%" r="75%">
       <stop offset="0" stopColor="#FFE3C4" />
@@ -357,7 +357,7 @@ const Head: React.FC<{ p: Pose; f: number }> = ({ p, f }) => {
   );
 };
 
-const Man: React.FC<{ x: number; y: number; s: number; p: Pose; f: number; flip?: boolean }> = ({ x, y, s, p, f, flip }) => {
+export const Man: React.FC<{ x: number; y: number; s: number; p: Pose; f: number; flip?: boolean }> = ({ x, y, s, p, f, flip }) => {
   const breathe = Math.sin(f * 0.12) * 0.012;
   const sx = s * (1 + p.sq * 0.06);
   const sy = s * (1 - p.sq * 0.06 + breathe);
@@ -523,7 +523,7 @@ const Rooftops: React.FC<{ f: number; gold: number; px: number }> = ({ f, gold, 
   );
 };
 
-const Thermo: React.FC<{ x: number; y: number; h: number; level: number; hot: number; shake: number; f: number; s?: number }> = ({ x, y, h, level, hot, shake, f, s = 1 }) => {
+export const Thermo: React.FC<{ x: number; y: number; h: number; level: number; hot: number; shake: number; f: number; s?: number }> = ({ x, y, h, level, hot, shake, f, s = 1 }) => {
   const c = mix("#4FB7F5", RED, hot);
   const dx = Math.sin(f * 2.1) * shake * 7;
   return (
@@ -844,7 +844,7 @@ const Hall: React.FC<{ f: number }> = ({ f }) => (
 );
 
 // ---------- character timeline ----------
-function manS1(f: number): Pose {
+export function manS1(f: number): Pose {
   const look = f > 60;
   return {
     ...BASE,
@@ -882,7 +882,7 @@ function manS4(f: number): Pose {
     bob: Math.sin(f * 0.12) * 6,
   };
 }
-function manS6(f: number): Pose {
+export function manS6(f: number): Pose {
   return {
     ...BASE,
     la1: kf(f, [[520, 30], [540, 22]]),
@@ -941,7 +941,7 @@ const OUT = Array.from({ length: 16 })
     return `${(Math.cos(a) * 9).toFixed(1)}px ${(Math.sin(a) * 9).toFixed(1)}px 0 #15100C`;
   })
   .join(",");
-const Caption: React.FC<{ f: number }> = ({ f }) => {
+export const Caption: React.FC<{ f: number }> = ({ f }) => {
   let idx = -1;
   for (let i = 0; i < CAPS.length; i++) if (f >= CAPS[i][0]) idx = i;
   if (idx < 0 || f > 622) return null;
