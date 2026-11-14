@@ -10,3 +10,7 @@
 | 7 | BMW نزدیک ۹۰ سال اصلاحش نکرد | فرد یاکوبز (مدیر آرشیو BMW Group Classic): «مدت‌ها تلاشی برای اصلاح افسانه نکردیم» | ✓ |
 | 8 | «نزدیک صد ساله» داریم اشتباه می‌بینیم | ۱۹۲۹ تا ۲۰۲۶ = ۹۷ سال | ✓ |
 منابع: africacheck.org (BMW logo not propeller) · thedrive.com/news/29376 · carbuzz.com (The Real Story Behind BMW's Logo)
+| 9 | ۱۹۱۹ هواپیما با موتور BMW تا نزدیک ۱۰ کیلومتر، رکورد جهان که رسمی نشد | BMW Group Classic «The first high flight for BMW»؛ Wikipedia «Franz-Zeno Diemer»: ۱۷ ژوئن ۱۹۱۹، DFW F37/III، موتور BMW IV، ۹٬۷۶۰ متر؛ چون آلمان عضو FAI نبود ثبت رسمی نشد | ✓ |
+| 10 | لوگو دو سال قبل از ۱۹۱۹ ثبت شد (۱۹۱۷) | ۱۹۱۹−۱۹۱۷ | ✓ |
+| 11 | حلقه‌ی مشکی از لوگوی Rapp Motorenwerke | Truly Deeply / BMW Classic: لوگو حلقه‌ی Rapp + رنگ‌های باواریا | ✓ |
+| 12 | «لذت رانندگی» شعار BMW | Freude am Fahren — شعار رسمی BMW | ✓ |

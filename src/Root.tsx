@@ -40,6 +40,7 @@ import { V28Film, V28Look, V28_FRAMES, V28_FPS, V28_LOOK } from "./v28/Film";
 import { V27Film, V27FilmLook, V27F_FRAMES, V27F_LOOK } from "./v27/Film3D";
 import { V27Rooftop3D, V27Rooftop3DGold, V27_3D_FRAMES } from "./v27/Rooftop3D";
 import { V27Video, V27Look, V27_FPS, V27_FRAMES, V27_LOOK } from "./v27/Video";
+import { V29Video, V29Look, V29_FPS, V29_FRAMES, V29_LOOK } from "./v29/Video";
 import { V26Edit, V26Look, V26_FPS, V26_FRAMES, V26_LOOK } from "./v26/Edit";
 import { V24Edit, V24Look, V24_FPS, V24_FRAMES, V24_LOOK } from "./v24/Edit";
 import { ZehnTest } from "./zehn/Test";
@@ -171,6 +172,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V27-3DTestGold" component={V27Rooftop3DGold} durationInFrames={V27_3D_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V27-Silent" component={V27Video} durationInFrames={V27_FRAMES} fps={V27_FPS} width={1080} height={1920} />
       <Composition id="V27-Look" component={V27Look} durationInFrames={V27_LOOK.length} fps={V27_FPS} width={1080} height={1920} />
+      <Composition id="V29-Silent" component={V29Video} durationInFrames={V29_FRAMES} fps={V29_FPS} width={1080} height={1920} />
+      <Composition id="V29-Look" component={V29Look} durationInFrames={V29_LOOK.length} fps={V29_FPS} width={1080} height={1920} />
       <Composition id="V26-Silent" component={V26Edit} durationInFrames={V26_FRAMES} fps={V26_FPS} width={1080} height={1920} />
       <Composition id="V26-Look" component={V26Look} durationInFrames={V26_LOOK.length} fps={V26_FPS} width={1080} height={1920} />
       <Composition id="V24-Silent" component={V24Edit} durationInFrames={V24_FRAMES} fps={V24_FPS} width={1080} height={1920} />

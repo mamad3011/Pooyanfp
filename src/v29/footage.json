@@ -1,0 +1,128 @@
+{
+ "clips": {
+  "m4rear": {
+   "file": "v29/footage/m4rear.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.18,
+   "fps": 50,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-the-rear-of-a-bmw-m4-7342",
+   "title": "The rear of a BMW M4",
+   "page": "https://coverr.co/videos/the-rear-of-a-bmw-m4-qoe6ovnoa7",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "The rear of a BMW M4 · Coverr · Coverr License",
+   "shot": "bmw-video"
+  },
+  "wheel": {
+   "file": "v29/footage/wheel.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12.054,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.479,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "3527",
+   "title": "BMW in a parking lot",
+   "page": "https://mixkit.co/free-stock-video/bmw-in-a-parking-lot-3527/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "BMW in a parking lot · Mixkit · Mixkit Free License",
+   "shot": "bmw-video"
+  },
+  "cabin": {
+   "file": "v29/footage/cabin.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 16.225,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "3529",
+   "title": "Inside a BMW car",
+   "page": "https://mixkit.co/free-stock-video/inside-a-bmw-car-3529/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Inside a BMW car · Mixkit · Mixkit Free License",
+   "shot": "bmw-video"
+  },
+  "biplane": {
+   "file": "v29/footage/biplane.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 21.288,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.74,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "7473",
+   "title": "Biplane flying in the sky",
+   "page": "https://mixkit.co/free-stock-video/biplane-flying-in-the-sky-7473/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Biplane flying in the sky · Mixkit · Mixkit Free License",
+   "shot": "biplane-flying-video"
+  }
+ }
+}
