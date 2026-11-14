@@ -340,6 +340,58 @@
    },
    "credit": "driving, car, road, travel, landscape, france, bmw, leaving, sky view, calm, welcome, traveling, arriving, arrive, leave · WestNL · Pixabay · Pixabay Content License",
    "shot": "bmw-car-video"
+  },
+  "cover-hood": {
+   "file": "v29/footage/cover-hood.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 854,
+   "focus": [
+    0.541,
+    0.421
+   ],
+   "source": "pixabay",
+   "id": "1838744",
+   "title": "automotive, car wallpapers, bmw, car, close up, hood, vehicle, black car, luxury car, transportation, automobile, shiny car",
+   "page": "https://pixabay.com/photos/automotive-bmw-car-close-up-hood-1838744/",
+   "author": "Pexels",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "automotive, car wallpapers, bmw, car, close up, hood, vehicle, black car, luxury car, transportation, automobile, shiny car · Pexels · Pixabay · Pixabay Content License",
+   "shot": "bmw-emblem-image"
+  },
+  "cover-rain": {
+   "file": "v29/footage/cover-rain.jpg",
+   "kind": "image",
+   "w": 851,
+   "h": 1280,
+   "focus": [
+    0.497,
+    0.467
+   ],
+   "source": "pixabay",
+   "id": "2709778",
+   "title": "bnw, car wallpapers, old, nature, style, nice, car, old timer, veteran, old car, classic, antique car, vintage car, vehicle, retro, chrome, yellow, dew, water droplets, auto, oldtimer, transport, german, metal, rain, technique, emblem",
+   "page": "https://pixabay.com/photos/bnw-old-style-nice-car-old-timer-2709778/",
+   "author": "adonyig",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "bnw, car wallpapers, old, nature, style, nice, car, old timer, veteran, old car, classic, antique car, vintage car, vehicle, retro, chrome, yellow, dew, water droplets, auto, oldtimer, transport, german, metal, rain, technique, emblem · adonyig · Pixabay · Pixabay Content License",
+   "shot": "bmw-emblem-image"
   }
  }
 }
