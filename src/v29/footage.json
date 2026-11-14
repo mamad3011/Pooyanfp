@@ -185,6 +185,161 @@
    },
    "credit": "double decker, biplane, airshow, plane, propeller, airplane, aircraft, aviation, retro, old, vintage, flight, stunt flying, acrobatics, aerobatics, courageous, power, stunt, 130753125 · Vimeo-Free-Videos · Pixabay · Pixabay Content License",
    "shot": "biplane-video"
+  },
+  "bavflag": {
+   "file": "v29/footage/bavflag.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.01,
+   "fps": 29.97,
+   "in": 0,
+   "out": 10,
+   "audio": false,
+   "focus": [
+    0.188,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "313888",
+   "title": "german, pride, identity, waving, flag, white, wind, bavaria, blue, fabric, pattern, region, symbol, state, banner, oktoberfest, textile, closeup, european, democracy, diamond, government, independence, patriotism",
+   "page": "https://pixabay.com/videos/id-313888/",
+   "author": "Samgraphic222",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "german, pride, identity, waving, flag, white, wind, bavaria, blue, fabric, pattern, region, symbol, state, banner, oktoberfest, textile, closeup, european, democracy, diamond, government, independence, patriotism · Samgraphic222 · Pixabay · Pixabay Content License",
+   "shot": "bavaria-flag-video"
+  },
+  "alps": {
+   "file": "v29/footage/alps.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 50,
+   "in": 0,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "361541",
+   "title": "inzell, chiemgau, upper bavaria, bavaria, landscape, summer, to travel, tourism, alps, mountain vacation",
+   "page": "https://pixabay.com/videos/id-361541/",
+   "author": "Bergheimatfilm",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "inzell, chiemgau, upper bavaria, bavaria, landscape, summer, to travel, tourism, alps, mountain vacation · Bergheimatfilm · Pixabay · Pixabay Content License",
+   "shot": "bavaria-flag-video"
+  },
+  "munich": {
+   "file": "v29/footage/munich.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.582,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.646,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "119185",
+   "title": "munich, bavaria, olympic park, olympic stadium, clouds, olympia tower",
+   "page": "https://pixabay.com/videos/id-119185/",
+   "author": "RomanDiesel",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "munich, bavaria, olympic park, olympic stadium, clouds, olympia tower · RomanDiesel · Pixabay · Pixabay Content License",
+   "shot": "munich-video"
+  },
+  "clock": {
+   "file": "v29/footage/clock.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.75,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.656,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "61621",
+   "title": "clock, alarm, desk, time, lapse, moving, watch, vintage, timer, steampunk, retro, gear, metal, gears, antique, machine",
+   "page": "https://pixabay.com/videos/id-61621/",
+   "author": "wastedgeneration",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "clock, alarm, desk, time, lapse, moving, watch, vintage, timer, steampunk, retro, gear, metal, gears, antique, machine · wastedgeneration · Pixabay · Pixabay Content License",
+   "shot": "clock-time-lapse-video"
+  },
+  "aerial": {
+   "file": "v29/footage/aerial.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 14.281,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "47902",
+   "title": "driving, car, road, travel, landscape, france, bmw, leaving, sky view, calm, welcome, traveling, arriving, arrive, leave",
+   "page": "https://pixabay.com/videos/id-47902/",
+   "author": "WestNL",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "driving, car, road, travel, landscape, france, bmw, leaving, sky view, calm, welcome, traveling, arriving, arrive, leave · WestNL · Pixabay · Pixabay Content License",
+   "shot": "bmw-car-video"
   }
  }
 }

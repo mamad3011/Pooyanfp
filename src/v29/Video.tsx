@@ -11,7 +11,7 @@ import man from "./footage.json";
 export const V29_FPS = 30;
 const SEG = (vo as { segs?: { start: number; end: number }[] }).segs;
 const LINES: [number, number][] = SEG?.length ? SEG.map((s) => [s.start, s.end])
-  : [[0, 2.9], [3.2, 5.6], [5.9, 11.0], [11.3, 14.6], [14.9, 20.6], [20.9, 25.4], [25.7, 30.4], [30.7, 34.6], [35.0, 36.7], [37.1, 41.6], [41.9, 45.6], [45.9, 49.4], [49.7, 51.9]];
+  : [[0,2.9], [3.2,6.8], [7.1,12.2], [12.5,15.8], [16.1,22.1], [22.4,28.6], [28.9,33.6], [33.9,37.8], [38.2,39.9], [40.3,44.8], [45.1,49.1], [49.4,52.9], [53.2,55.8]];
 export const V29_DUR = LINES[LINES.length - 1][1] + 1.2;
 export const V29_FRAMES = Math.round(V29_DUR * V29_FPS);
 export const V29_LOOK = LINES.flatMap(([a, b]) => [a + 0.35, (a + b) / 2, b - 0.1]);
@@ -123,7 +123,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const e = T - (scene ? S(scene) - 0.25 : 0);
   const tx = scene > 0 ? (1 - outQ(clamp(e / 0.22))) * (scene % 2 ? 640 : -640) : 0;
   const blur = scene > 0 ? (1 - outQ(clamp(e / 0.2))) * 22 : 0;
-  const hits = [S(1), S(4) + 1.2, W(5, 4, 1.4), S(7) + 2.2, S(9) + 0.3, S(11) + 0.5];
+  const hits = [S(1), S(4) + 1.2, W(5, 9, 2.6), S(7) + 2.2, S(9) + 0.3, S(11) + 0.5];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 16 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -155,7 +155,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
         </div>
       </AbsoluteFill>
       <Head T={T} at={S(1) + 0.1} y={250} size={104}>ملخِ هواپیما <Red>نیست.</Red></Head>
-      <Tag T={T} at={E(1) - 1.0} text="تا آخر بمون 👀" y={1580} size={46} />
+      <Tag T={T} at={E(1) - 1.0} text="قصه‌ی واقعی: یه قانون + یه تبلیغ 👀" y={1580} size={44} />
     </>);
   } else if (scene === 2) {
     // love montage: three real BMW shots, each ~1/3 of the line
@@ -180,11 +180,11 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // 1919 altitude record: a climbing biplane + altimeter to 9,760 m, then «never official» stamp
     const L = E(4) - S(4); const q = outQ(p(T, S(4) + 0.3, L * 0.65)); const alt = Math.round(9760 * q);
     body = (<>
-      <Foot T={T} n="pitts" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.5, 0.45]} zoom={1.4} from={6.8} />
+      <Foot T={T} n="pitts" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.53, 0.36]} zoom={1.6} from={6.8} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(2,4,10,${0.25 + 0.6 * q}) 0%, rgba(11,42,85,${0.15 + 0.4 * q}) 60%, rgba(0,0,0,0.5) 100%)` }} />
       {Array.from({ length: 30 }).map((_, i) => <div key={i} style={{ position: "absolute", left: random(`st${i}`) * 1080, top: random(`sy${i}`) * 900, width: 3, height: 3, borderRadius: 2, background: "#fff", opacity: q * random(`so${i}`) }} />)}
-      <div style={{ position: "absolute", top: 1150, left: 0, right: 0, textAlign: "center", direction: "rtl" }}>
-        <span style={{ fontFamily: FA, fontSize: 170, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.8)" }}>{fa(alt.toLocaleString("en-US"))}</span>
+      <div style={{ position: "absolute", top: 1240, left: 0, right: 0, textAlign: "center", direction: "rtl" }}>
+        <span style={{ fontFamily: FA, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.8)" }}>{fa(alt.toLocaleString("en-US"))}</span>
         <span style={{ fontFamily: FAB, fontSize: 60, color: SKY, marginRight: 14 }}>متر</span>
       </div>
       <Head T={T} at={S(4) + 0.1} y={250} size={80}>۱۹۱۹ · با موتورِ <span style={{ color: SKY }}>BMW</span></Head>
@@ -193,14 +193,14 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     </>);
   } else if (scene === 5) {
     // «so it's a propeller?» … «no — registered two years earlier»: 1919 flips back to 1917
-    const flip = W(5, 4, 1.4) - 0.05; const k = outQ(p(T, flip, 0.4));
+    const flip = W(5, 9, 2.6) - 0.05; const k = outQ(p(T, flip, 0.4));
     body = (<><Bg T={T} />
       <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ position: "relative", width: 560, height: 560, display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(-180px)` }}>
           <Roundel size={520} rot={T < flip ? T * 300 : 0} />{T < flip ? <Prop size={620} T={T} /> : null}
         </div>
       </AbsoluteFill>
-      <Head T={T} at={S(5) + 0.05} out={flip - 0.1} y={1200} size={92}>پس ملخه… <span style={{ color: SKY }}>نه؟</span></Head>
+      <Head T={T} at={S(5) + 0.05} out={flip - 0.1} y={1200} size={92}>تو هم فکر می‌کردی <span style={{ color: SKY }}>ملخه؟</span></Head>
       {T >= flip ? (<div style={{ position: "absolute", top: 1120, left: 0, right: 0, textAlign: "center" }}>
         <div style={{ display: "inline-block", fontFamily: LAT, fontSize: 210, color: "#fff", perspective: 800 }}>
           <span style={{ display: "inline-block", transform: `rotateX(${lerp(90, 0, k)}deg)`, color: k > 0.5 ? SKY : "#fff" }}>{k > 0.5 ? "1917" : "1919"}</span></div>
@@ -213,8 +213,9 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     const tilt = lerp(58, 0, asm), sep = 1 - asm, spin = lerp(-25, 0, asm) + Math.sin(T * 0.8) * 4 * sep;
     const layer = (z: number, node: React.ReactNode, at: number) => (
       <div style={{ position: "absolute", inset: 0, transform: `translateZ(${z * sep}px)`, opacity: p(T, at, 0.3), display: "flex", alignItems: "center", justifyContent: "center" }}>{node}</div>);
-    body = (<><Bg T={T} />
-      {T > half - 0.1 ? <Img src={img("bavaria")} style={{ position: "absolute", left: -200, top: 1250, width: 1480, height: 520, maxWidth: "none", objectFit: "cover", opacity: 0.85 * k2 * (1 - 0.5 * asm), transform: `translateX(${(1 - k2) * 300}px) rotate(-4deg)` }} /> : null}
+    body = (<>
+      {T < half ? <Foot T={T} n="alps" t0={S(6) - 0.25} len={half - S(6) + 0.5} dim={0.5} focus={[0.5, 0.5]} zoom={1.05} from={2} />
+        : <Foot T={T} n="bavflag" t0={half} len={E(6) - half + 0.5} dim={0.45 + 0.2 * asm} focus={[0.5, 0.5]} zoom={1.1} from={1} />}
       <div style={{ position: "absolute", left: 220, top: 380, width: 640, height: 640, perspective: 1500 }}>
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateX(${tilt}deg) rotateZ(${spin}deg)` }}>
           {layer(0, <Roundel size={640} letters={0} disc={0} />, S(6) - 0.1)}
@@ -229,7 +230,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 7) {
     // the law → colours swapped: Bavaria (white first) vs BMW (blue first)
     const sw = S(7) + 2.2; const k = outQ(p(T, sw, 0.6));
-    body = (<><Bg T={T} />
+    body = (<><AbsoluteFill style={{ filter: "blur(7px)", transform: "scale(1.06)" }}><Foot T={T} n="munich" t0={S(7) - 0.25} len={E(7) - S(7) + 0.5} dim={0.55} focus={[0.6, 0.5]} zoom={1.0} from={3} /></AbsoluteFill>
       <div style={{ position: "absolute", left: 120, right: 120, top: 300, height: 360, background: "#efe8d6", borderRadius: 18, transform: `rotate(-3deg) translateY(${(1 - outQ(p(T, S(7), 0.4))) * 200}px)`, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", padding: 40, direction: "rtl" }}>
         <div style={{ fontFamily: FA, fontSize: 52, color: "#1b1b1b" }}>قانونِ علائمِ تجاری</div>
         <div style={{ fontFamily: FAB, fontSize: 38, color: "#555", marginTop: 16 }}>استفاده از نمادِ رسمیِ ایالت روی برندِ تجاری: ممنوع</div>
@@ -279,18 +280,18 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 10) {
     // 90 years of silence: timeline 1929 → 2019, finger on lips
     const q = outQ(p(T, S(10) + 0.2, E(10) - S(10) - 0.4));
-    body = (<><Bg T={T} />
+    body = (<><Foot T={T} n="clock" t0={S(10) - 0.25} len={E(10) - S(10) + 0.5} dim={0.55} focus={[0.55, 0.5]} zoom={1.15} from={1} />
       <div style={{ position: "absolute", left: 90, right: 90, top: 900, height: 10, background: "#2a3550", borderRadius: 5 }}><div style={{ width: `${q * 100}%`, height: "100%", background: SKY, borderRadius: 5, boxShadow: `0 0 20px ${SKY}` }} /></div>
-      <div style={{ position: "absolute", left: 90, right: 90, top: 940, display: "flex", justifyContent: "space-between", fontFamily: LAT, fontSize: 56, color: C.ink }}><span>1929</span><span style={{ opacity: q }}>2019</span></div>
+      <div style={{ position: "absolute", left: 90, right: 90, top: 940, display: "flex", justifyContent: "space-between", fontFamily: LAT, fontSize: 56, color: C.ink }}><span>1929</span><span style={{ opacity: q, fontFamily: FAB, fontSize: 44 }}>+۹۰ سال</span></div>
       <div style={{ position: "absolute", top: 620, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 150, color: "#fff" }}>{fa(Math.round(90 * q))} <span style={{ fontSize: 70, color: SKY }}>سال</span></div>
-      <Head T={T} at={S(10) + 0.1} y={260} size={84}>BMW هیچی نگفت 🤫</Head>
-      <Head T={T} at={E(10) - 1.8} y={1150} size={64}>افسانه از حقیقت <span style={{ color: SKY }}>قشنگ‌تر</span> بود</Head>
+      <Head T={T} at={S(10) + 0.1} y={260} size={84}>۹۰ سال <span style={{ color: SKY }}>سکوتِ</span> BMW 🤫</Head>
+      <Head T={T} at={E(10) - 1.8} y={1150} size={64}>شاید چون افسانه <span style={{ color: SKY }}>قشنگ‌تر</span> بود</Head>
     </>);
   } else if (scene === 11) {
     // emotional close: real BMW, roundel lifts and flies
     const k = outQ(p(T, S(11) + 1.2, 2.0));
     body = (<>
-      <Foot T={T} n="m4night" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.35} focus={[0.3, 0.55]} zoom={1.15} from={0} />
+      <Foot T={T} n="aerial" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.3} focus={[0.42, 0.5]} zoom={1.0} from={2.5} />
       <div style={{ position: "absolute", left: 540 - 150 + k * 260, top: 900 - k * 700, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", opacity: p(T, S(11) + 0.6, 0.4), transform: `scale(${lerp(1, 0.6, k)})` }}>
         <Roundel size={260} rot={T * 500 * k} glow={0.9} /><Prop size={330} T={T} op={k} />
       </div>
@@ -302,7 +303,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     body = (<><Bg T={T} />
       <AbsoluteFill style={{ display: "flex", alignItems: "center", paddingTop: 420 }}><Roundel size={420} glow={0.5} /></AbsoluteFill>
       <Head T={T} at={S(12) + 0.05} y={980} size={80}>بفرستش برای رفیقت</Head>
-      <Head T={T} at={S(12) + 0.5} y={1090} size={80}>که <span style={{ color: SKY }}>عاشقِ BMW</span>ئه 💙</Head>
+      <Head T={T} at={S(12) + 0.5} y={1090} size={80}>که هنوز فکر می‌کنه <span style={{ color: SKY }}>ملخه</span> 😏</Head>
       <div style={{ position: "absolute", top: 1430, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, opacity: p(T, S(12) + 1.0, 0.3) }}>
         <Img src={staticFile("v08/bg-logo.png")} style={{ width: 70, height: 70, borderRadius: 35 }} />
         <div style={{ fontFamily: LAT, fontSize: 28, letterSpacing: 8, color: C.ink }}>BLACK GARAGE</div>
@@ -318,8 +319,8 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <div style={{ width: 8, height: 8, borderRadius: 4, background: SKY }} />
         <div style={{ fontFamily: FAB, fontSize: 26, color: C.ink, direction: "rtl" }}>ناگفته‌ها #۱</div>
       </div>
-      <div style={{ position: "absolute", left: 30, right: 30, bottom: 44, textAlign: "center", fontFamily: LAT, fontSize: 13, letterSpacing: 1.5, color: "rgba(244,241,234,0.4)" }}>
-        FOOTAGE: PIXABAY · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0, BAVARIA FLAG PD) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
+      <div style={{ position: "absolute", left: 30, right: 30, bottom: 44, textAlign: "center", fontFamily: LAT, fontSize: 17, letterSpacing: 1.2, color: "rgba(244,241,234,0.55)" }}>
+        FOOTAGE: PIXABAY · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
       </div>
       <Captions T={T} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, transparent 58%, rgba(0,0,0,0.55) 100%)", pointerEvents: "none" }} />
