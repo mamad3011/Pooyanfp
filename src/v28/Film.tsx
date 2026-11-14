@@ -14,7 +14,7 @@ export const V28_FPS = 30;
 export const V28_FRAMES = 1860;
 export const V28_W = 1920;
 export const V28_H = 1080;
-export const V28_LOOK = [40, 150, 250, 300, 420, 470, 560, 640, 700, 800, 880, 1000, 1150, 1230, 1330, 1420, 1500, 1620, 1700, 1800];
+export const V28_LOOK = [20, 47, 120, 260, 420, 570, 630, 690, 716, 724, 820, 1000, 1076, 1150, 1170, 1330, 1500, 1700, 1800, 1850];
 
 const FK = "V28Black";
 if (typeof window !== "undefined") {
@@ -125,13 +125,14 @@ const ROOM: Look = { skyT: "#7FD0FF", skyM: "#BFE8FF", skyB: "#FFF1D0", sun: "#F
 const BATH: Look = { skyT: "#BFE8FF", skyM: "#DFF4FF", skyB: "#FFF6E6", sun: "#FFF6E6", sunI: 2.0, hemiS: "#E6F7FF", hemiG: "#F0C9A0", hemiI: 1.6, sunPos: [-4, 10, 8], fog: "#FFF6E6", exp: 1.05 };
 
 function ballAt(f: number): { p: V3; spin: number } {
-  if (f < 200) {
-    const t = f / 200;
-    const x = -0.6 + Math.sin(t * Math.PI * 1.5) * 1.3;
-    const bounce = Math.abs(Math.sin(f * 0.16)) * 0.5 * (1 - t);
-    return { p: [x, 0.36 + bounce, -0.1], spin: x / 0.36 };
-  }
-  return { p: [-0.6 + Math.sin(Math.PI * 1.5) * 1.3, 0.36, -0.1], spin: 0 };
+  const x0 = 0.1;
+  const z0 = 0.5;
+  if (f < 46) return { p: [x0 + Math.sin(f * 0.1) * 0.03, 0.36, z0], spin: Math.sin(f * 0.1) * 0.08 };
+  const u = EOUT(win(f, 46, 140));
+  const x = x0 + (-1.9 - x0) * u;
+  const z = z0 + (-0.3 - z0) * u;
+  const bounce = Math.abs(Math.sin(u * Math.PI * 3)) * 0.4 * (1 - u);
+  return { p: [x, 0.36 + bounce, z], spin: (x - x0) / 0.36 };
 }
 
 const World: React.FC<{ f: number }> = ({ f }) => {
@@ -164,16 +165,27 @@ const World: React.FC<{ f: number }> = ({ f }) => {
 // ---------- acting ----------
 const walk = (f: number, amp = 18) => ({ legL: Math.sin(f * 0.42) * amp, legR: -Math.sin(f * 0.42) * amp, bob: -Math.abs(Math.sin(f * 0.42)) * 10 });
 const blink = (f: number, e: KPose["eyes"]): KPose["eyes"] => (e === "o" && f % 83 < 4 ? "b" : e);
+const blink2 = (f: number, e: KPose["eyes"]): KPose["eyes"] => (e === "o" && (f + 37) % 97 < 4 ? "b" : e);
 const jaw = (f: number, who: Line["who"]) => talking(f, who) && Math.floor(f / 4) % 2 === 0;
 
 function kidAt(f: number): { p: KPose; at: V3 } {
   const talk = jaw(f, "H");
   if (f < 180) {
-    // playing with the ball, little hops
-    const hop = Math.abs(Math.sin(f * 0.16));
+    // plays: bounces, kicks the ball (46), then claps and laughs watching it roll
+    const ballX = ballAt(f).p[0];
+    const look = Math.max(-14, Math.min(4, (ballX - 0.6) * 9));
+    if (f < 40) {
+      const hop = Math.abs(Math.sin(f * 0.2));
+      return { at: [0.6, 0, 0.2], p: { ...KBASE, l: { a1: 60 + hop * 50, a2: 30 }, r: { a1: 60 + hop * 50, a2: 30 }, eyes: blink(f, "o"), mouth: "g", bob: -hop * 22, sq: hop < 0.12 ? 0.35 : 0, lx: -8, ly: 10, tilt: -4 } };
+    }
+    if (f < 60) {
+      const k = kf(f, [[40, 0], [46, 1], [52, 0.3], [60, 0]], EOUT);
+      return { at: [0.6, 0, 0.2], p: { ...KBASE, legL: kf(f, [[40, 10], [46, -38], [56, 0]], EOUT), kneeL: k, l: { a1: 70, a2: 20 }, r: { a1: 50, a2: 40 }, eyes: "o", mouth: f < 46 ? "k" : "o", lx: look, ly: 8, tilt: kf(f, [[40, 4], [48, -8], [60, -4]]), sq: f >= 46 && f < 50 ? 0.3 : 0 } };
+    }
+    const clap = Math.abs(Math.sin(f * 0.3));
     return {
       at: [0.6, 0, 0.2],
-      p: { ...KBASE, l: { a1: 40 + hop * 60, a2: 30 }, r: { a1: 30 + hop * 40, a2: 60 }, eyes: blink(f, f % 120 < 60 ? "o" : "h"), mouth: "g", bob: -hop * 26, sq: hop > 0.95 ? 0.4 : 0, legL: 6, legR: -6, lx: -10, ly: 8, tilt: Math.sin(f * 0.08) * 5 },
+      p: { ...KBASE, l: { a1: 0, a2: 0, to: [-18 - clap * 46, -268] }, r: { a1: 0, a2: 0, to: [18 + clap * 46, -268] }, eyes: blink(f, f % 100 < 50 ? "h" : "o"), mouth: "g", bob: -Math.abs(Math.sin(f * 0.15)) * 12, lx: look, ly: 6, tilt: Math.sin(f * 0.12) * 6, blush: 0.4 },
     };
   }
   if (f < 360) {
@@ -219,11 +231,23 @@ function kidAt(f: number): { p: KPose; at: V3 } {
   }
   if (f < 720) {
     const leave = f >= 650;
-    const w = leave ? walk(f, 22) : { legL: 0, legR: 0, bob: 0 };
+    const w = leave ? { ...walk(f, 22), kneeL: Math.max(0, Math.sin(f * 0.42)) * 0.5, kneeR: Math.max(0, -Math.sin(f * 0.42)) * 0.5 } : { legL: 0, legR: 0, bob: 0 };
     const x = kf(f, [[650, 0.6], [720, 3.6]], (t) => t);
+    const waving = f >= 556 && f < 600;
     return {
       at: [x, 0, 0.3],
-      p: { ...KBASE, ...w, l: { a1: 18, a2: 10 }, r: { a1: f > 600 ? 120 : 20, a2: 10 }, eyes: blink(f, f < 600 ? "o" : "h"), mouth: f < 600 ? "s" : "g", lx: 10, ly: -8, tilt: 6 },
+      p: {
+        ...KBASE,
+        ...w,
+        l: leave ? { a1: 18 + Math.sin(f * 0.42) * 22, a2: 12 } : { a1: 18, a2: 10 },
+        r: waving ? { a1: 150, a2: Math.sin(f * 0.5) * 30 } : { a1: f > 600 ? 118 : 20, a2: 10 },
+        eyes: blink(f, f < 600 ? "o" : "h"),
+        mouth: f < 540 ? "s" : "g",
+        lx: kf(f, [[510, 0], [530, 14]]),
+        ly: -10,
+        tilt: kf(f, [[510, 0], [530, 8]]),
+        blush: f > 600 ? 0.5 : 0,
+      },
     };
   }
   if (f < 930) {
@@ -243,10 +267,12 @@ function kidAt(f: number): { p: KPose; at: V3 } {
     };
   }
   if (f < 1290) {
-    const jump = f > 1150 ? Math.abs(Math.sin(f * 0.2)) : 0;
+    const u = f > 1140 ? ((f - 1140) % 36) / 36 : -1;
+    const air = u >= 0.18 && u < 0.86 ? Math.sin(((u - 0.18) / 0.68) * Math.PI) : 0;
+    const squash = u >= 0 && (u < 0.18 || u >= 0.86) ? 0.55 : 0;
     return {
       at: [-0.4, 0, 0.6],
-      p: { ...KBASE, l: { a1: 150 + jump * 20, a2: 10 }, r: { a1: 150 + jump * 20, a2: 10 }, eyes: "h", mouth: "g", bob: -jump * 60, sq: jump < 0.08 && f > 1150 ? 0.5 : 0, star: kf(f, [[1100, 0], [1112, 1]], EBACK), blush: 0.7 },
+      p: { ...KBASE, l: { a1: 110 + air * 60, a2: 10 }, r: { a1: 110 + air * 60, a2: 10 }, eyes: "h", mouth: "g", bob: -air * 90, sq: squash - air * 0.3, kneeL: air * 0.5, kneeR: air * 0.5, star: kf(f, [[1100, 0], [1112, 1]], EBACK), blush: 0.7 },
     };
   }
   if (f < 1380) {
@@ -272,7 +298,7 @@ function kidAt(f: number): { p: KPose; at: V3 } {
     };
   }
   const wave = Math.sin(f * 0.35) * 25;
-  return { at: [0.6, 0, 0.2], p: { ...KBASE, star: 1, r: { a1: 150, a2: wave }, l: { a1: 18, a2: 10 }, eyes: blink(f, "h"), mouth: talk ? "call" : "g", tilt: Math.sin(f * 0.1) * 5 } };
+  return { at: [0.6, 0, 0.2], p: { ...KBASE, star: 1, r: { a1: 118, a2: 22 + wave }, l: { a1: 18, a2: 10 }, eyes: blink(f, "h"), mouth: talk ? "call" : "g", tilt: Math.sin(f * 0.1) * 5 } };
 }
 
 function momAt(f: number, kidHandScreen: V2 | null): { p: MPose; at: V3; flip: boolean } | null {
@@ -284,10 +310,22 @@ function momAt(f: number, kidHandScreen: V2 | null): { p: MPose; at: V3; flip: b
     const moving = f < 590 || f >= 650;
     const w = moving ? walk(f, 16) : { legL: 0, legR: 0, bob: 0 };
     const hold = f >= 606 && kidHandScreen;
+    const swing = moving ? Math.sin(f * 0.42) * 16 : 0;
     return {
       at: [x, 0, -0.2],
-      flip: f >= 650,
-      p: { ...MBASE, ...w, l: hold ? { a1: 0, a2: 0, to: kidHandScreen! } : { a1: 18, a2: 10 }, r: { a1: 18, a2: 10 }, eyes: talk ? "o" : "h", mouth: talk ? "g" : "s", tilt: -5, lx: -8, ly: 8 },
+      flip: false,
+      p: {
+        ...MBASE,
+        ...w,
+        lean: kf(f, [[590, 0], [606, -10], [650, -8], [670, -3]]),
+        l: hold ? { a1: 0, a2: 0, to: kidHandScreen! } : { a1: 18 + swing, a2: 10 },
+        r: { a1: 18 - swing, a2: 10 },
+        eyes: blink2(f, talk ? "o" : "h"),
+        mouth: talk ? "g" : "s",
+        tilt: -6,
+        lx: -10,
+        ly: 10,
+      },
     };
   }
   if (f >= 720 && f < 930) {
@@ -388,9 +426,15 @@ const Captions: React.FC<{ f: number }> = ({ f }) => {
       </div>
     );
   }
+  const words = l.text.split(" ");
+  const cur = Math.floor(((f - l.at) / Math.max(1, l.end - l.at)) * words.length);
   return (
-    <div style={{ position: "absolute", left: 120, right: 120, top: 900, display: "flex", justifyContent: "center", direction: "rtl", fontFamily: FK, fontSize: 72, color: "#fff", textShadow: `${SUB_OUT}, 0 8px 0 rgba(0,0,0,0.3)`, transform: `scale(${0.6 + pop * 0.4})` }}>
-      {l.text}
+    <div style={{ position: "absolute", left: 100, right: 100, top: 892, display: "flex", justifyContent: "center", gap: 18, direction: "rtl", fontFamily: FK, fontSize: 72, color: "#fff", textShadow: `${SUB_OUT}, 0 8px 0 rgba(0,0,0,0.3)`, transform: `scale(${0.6 + pop * 0.4})` }}>
+      {words.map((w, i) => (
+        <span key={i} style={{ display: "inline-block", color: i === cur ? "#FFD23F" : "#fff", opacity: i <= cur || f >= l.end ? 1 : 0.55, transform: `scale(${i === cur ? 1.12 : 1}) translateY(${i === cur ? -6 : 0}px)` }}>
+          {w}
+        </span>
+      ))}
     </div>
   );
 };
@@ -496,8 +540,48 @@ const Overlay: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+const IRIS = [720, 1080];
+function irisR(f: number): number | null {
+  for (const c of IRIS) {
+    if (f >= c - 12 && f < c) return 1500 * (1 - Easing.in(Easing.cubic)(win(f, c - 12, c)));
+    if (f >= c && f < c + 14) return 1500 * Easing.out(Easing.cubic)(win(f, c, c + 14));
+  }
+  return null;
+}
+function starPath(cx: number, cy: number, r: number, rot: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = rot + (i / 10) * Math.PI * 2 - Math.PI / 2;
+    const rr = i % 2 ? r * 0.48 : r;
+    pts.push(`${(cx + Math.cos(a) * rr).toFixed(1)} ${(cy + Math.sin(a) * rr).toFixed(1)}`);
+  }
+  return "M" + pts.join(" L") + " Z";
+}
+const Iris: React.FC<{ f: number }> = ({ f }) => {
+  const r = irisR(f);
+  if (r === null || r > 1450) return null;
+  const sp = starPath(960, 540, Math.max(0.1, r), f * 0.05);
+  return (
+    <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id="irisG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FF6FA8" />
+          <stop offset="1" stopColor="#FFC93C" />
+        </linearGradient>
+      </defs>
+      <path d={`M-10 -10 H1930 V1090 H-10 Z ${sp}`} fill="url(#irisG)" fillRule="evenodd" />
+      <path d={sp} fill="none" stroke="#2A1A10" strokeWidth={14} strokeLinejoin="round" />
+      {Array.from({ length: 14 }).map((_, i) => {
+        const a = (i / 14) * Math.PI * 2 + f * 0.04;
+        const rr = r + 160 + (i % 3) * 60;
+        return <path key={i} d={starPath(960 + Math.cos(a) * rr, 540 + Math.sin(a) * rr * 0.6, 26 + (i % 3) * 8, f * 0.1)} fill="#FFF6C8" stroke="#2A1A10" strokeWidth={5} opacity={0.9} />;
+      })}
+    </svg>
+  );
+};
+
 function blurAt(f: number): number {
-  const cuts = [372, 720, 930, 1080, 1290, 1380, 1740];
+  const cuts = [372, 930, 1290, 1380, 1740];
   let b = 0;
   for (const c of cuts) {
     if (f >= c - 6 && f < c) b = Math.max(b, win(f, c - 6, c) * 12);
@@ -528,6 +612,7 @@ export const HirmanFrame: React.FC<{ f: number }> = ({ f }) => {
         <rect width={V28_W} height={V28_H} fill="url(#kvig)" />
       </svg>
       <Captions f={f} />
+      <Iris f={f} />
     </AbsoluteFill>
   );
 };
