@@ -52,3 +52,5 @@ lemo/films/*/raw/
 lemo/styles/*/demo/out/
 lemo/**/.*_chunks/
 lemo/**/__pycache__/
+lemo/films/*/mix.wav
+lemo/films/*/music/score.wav

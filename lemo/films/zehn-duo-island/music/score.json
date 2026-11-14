@@ -1,0 +1,179 @@
+{
+ "notes": [
+  {
+   "t": 0.625,
+   "type": "rise",
+   "midi": 74,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 1.25,
+   "type": "rise",
+   "midi": 76,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 1.875,
+   "type": "rise",
+   "midi": 78,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 5.625,
+   "type": "rise",
+   "midi": 57,
+   "instrument": "marimba",
+   "src": "event"
+  },
+  {
+   "t": 6.875,
+   "type": "rise",
+   "midi": 81,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 8.125,
+   "type": "rise",
+   "midi": 59,
+   "instrument": "marimba",
+   "src": "event"
+  },
+  {
+   "t": 9.375,
+   "type": "rise",
+   "midi": 83,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 10.0,
+   "type": "rise",
+   "midi": 62,
+   "instrument": "marimba",
+   "src": "event"
+  },
+  {
+   "t": 10.3125,
+   "type": "rise",
+   "midi": 86,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 13.75,
+   "type": "rise",
+   "midi": 50,
+   "instrument": "marimba",
+   "src": "event"
+  },
+  {
+   "t": 13.75,
+   "type": "rise",
+   "midi": 62,
+   "instrument": "marimba",
+   "src": "event"
+  },
+  {
+   "t": 13.75,
+   "type": "rise",
+   "midi": 74,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 13.75,
+   "type": "rise",
+   "midi": 86,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 15.625,
+   "type": "pop",
+   "midi": 74,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 15.9375,
+   "type": "pop",
+   "midi": 76,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 16.25,
+   "type": "pop",
+   "midi": 78,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 16.5625,
+   "type": "pop",
+   "midi": 81,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 16.875,
+   "type": "pop",
+   "midi": 83,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 17.1875,
+   "type": "pop",
+   "midi": 86,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 17.5,
+   "type": "pop",
+   "midi": 83,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 17.8125,
+   "type": "pop",
+   "midi": 81,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 18.125,
+   "type": "pop",
+   "midi": 78,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 18.4375,
+   "type": "pop",
+   "midi": 81,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 18.75,
+   "type": "pop",
+   "midi": 74,
+   "instrument": "kalimba",
+   "src": "event"
+  },
+  {
+   "t": 19.0625,
+   "type": "pop",
+   "midi": 86,
+   "instrument": "kalimba",
+   "src": "event"
+  }
+ ]
+}
