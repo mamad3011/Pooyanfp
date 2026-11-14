@@ -172,7 +172,7 @@ export const Defs: React.FC = () => (
 // ---------- character: «اوستا» ----------
 type Eyes = "o" | "c" | "w" | "h" | "b";
 type Mouth = "s" | "g" | "o" | "f" | "k";
-type Pose = {
+export type Pose = {
   la1: number;
   la2: number;
   ra1: number;
@@ -189,7 +189,7 @@ type Pose = {
   bob: number;
   sq: number;
 };
-const BASE: Pose = { la1: 12, la2: 8, ra1: 12, ra2: 8, tilt: 0, eyes: "o", brow: 0, mouth: "s", sweat: 0, fan: false, point: "", lx: 0, ly: 0, bob: 0, sq: 0 };
+export const BASE: Pose = { la1: 12, la2: 8, ra1: 12, ra2: 8, tilt: 0, eyes: "o", brow: 0, mouth: "s", sweat: 0, fan: false, point: "", lx: 0, ly: 0, bob: 0, sq: 0 };
 
 function armPts(side: number, a1: number, a2: number): [V2, V2, V2] {
   const S: V2 = [side * 88, -392];
@@ -387,7 +387,7 @@ export const Man: React.FC<{ x: number; y: number; s: number; p: Pose; f: number
   );
 };
 
-function blink(f: number, e: Eyes): Eyes {
+export function blink(f: number, e: Eyes): Eyes {
   if (e !== "o") return e;
   const k = f % 74;
   return k < 4 ? "b" : e;
@@ -865,7 +865,7 @@ export function manS1(f: number): Pose {
     bob: Math.sin(f * 0.25) * 4,
   };
 }
-function manS4(f: number): Pose {
+export function manS4(f: number): Pose {
   return {
     ...BASE,
     la1: kf(f, [[330, 20], [345, 40], [372, 40], [384, 30]]),

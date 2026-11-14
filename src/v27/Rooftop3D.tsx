@@ -6,9 +6,9 @@ import { useThree } from "@react-three/fiber";
 import { AbsoluteFill, random, useCurrentFrame } from "remotion";
 import { Caption, Defs, Man, Thermo, manS1, manS6 } from "./Video";
 
-const R = (s: number) => random(`v27-3d-${s}`);
+export const R = (s: number) => random(`v27-3d-${s}`);
 
-function mudTex(base: string, seed: number, bricks: boolean): THREE.CanvasTexture {
+export function mudTex(base: string, seed: number, bricks: boolean): THREE.CanvasTexture {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const g = c.getContext("2d")!;
@@ -43,7 +43,7 @@ function mudTex(base: string, seed: number, bricks: boolean): THREE.CanvasTextur
   return t;
 }
 
-function skyTex(top: string, mid: string, bot: string): THREE.CanvasTexture {
+export function skyTex(top: string, mid: string, bot: string): THREE.CanvasTexture {
   const c = document.createElement("canvas");
   c.width = 4;
   c.height = 512;
@@ -59,9 +59,9 @@ function skyTex(top: string, mid: string, bot: string): THREE.CanvasTexture {
   return t;
 }
 
-type Look = { skyT: string; skyM: string; skyB: string; sun: string; sunI: number; hemiS: string; hemiG: string; hemiI: number; sunPos: [number, number, number]; fog: string; exp: number };
-const NOON: Look = { skyT: "#0E5FC8", skyM: "#4FA8F0", skyB: "#FFE2A6", sun: "#FFF0CF", sunI: 3.4, hemiS: "#7DB8FF", hemiG: "#D07A3A", hemiI: 1.1, sunPos: [9, 15, 11], fog: "#FFD9A0", exp: 1.12 };
-const GOLD: Look = { skyT: "#2A2C7A", skyM: "#E2557A", skyB: "#FFB15C", sun: "#FF9A4A", sunI: 3.6, hemiS: "#8E7AE0", hemiG: "#E07A4A", hemiI: 1.7, sunPos: [10, 5, -30], fog: "#FF9E62", exp: 1.0 };
+export type Look = { skyT: string; skyM: string; skyB: string; sun: string; sunI: number; hemiS: string; hemiG: string; hemiI: number; sunPos: [number, number, number]; fog: string; exp: number };
+export const NOON: Look = { skyT: "#0E5FC8", skyM: "#4FA8F0", skyB: "#FFE2A6", sun: "#FFF0CF", sunI: 3.4, hemiS: "#7DB8FF", hemiG: "#D07A3A", hemiI: 1.1, sunPos: [9, 15, 11], fog: "#FFD9A0", exp: 1.12 };
+export const GOLD: Look = { skyT: "#2A2C7A", skyM: "#E2557A", skyB: "#FFB15C", sun: "#FF9A4A", sunI: 3.6, hemiS: "#8E7AE0", hemiG: "#E07A4A", hemiI: 1.7, sunPos: [10, 5, -30], fog: "#FF9E62", exp: 1.0 };
 
 const Env: React.FC<{ look: Look }> = ({ look }) => {
   const { scene, gl } = useThree();
@@ -88,15 +88,15 @@ const Cam: React.FC<{ f: number; gold: boolean }> = ({ f, gold }) => {
   return null;
 };
 
-type M = { wall: THREE.Material; wall2: THREE.Material; roof: THREE.Material; dark: THREE.Material; wood: THREE.Material; dome: THREE.Material; cap: THREE.Material };
+export type M = { wall: THREE.Material; wall2: THREE.Material; roof: THREE.Material; dark: THREE.Material; wood: THREE.Material; dome: THREE.Material; cap: THREE.Material };
 
-const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; m: THREE.Material }> = ({ p, s, m }) => (
+export const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; m: THREE.Material }> = ({ p, s, m }) => (
   <mesh position={p} material={m} castShadow receiveShadow>
     <boxGeometry args={s} />
   </mesh>
 );
 
-const Tower: React.FC<{ x: number; y: number; z: number; w: number; h: number; m: M; rot?: number }> = ({ x, y, z, w, h, m, rot = 0 }) => {
+export const Tower: React.FC<{ x: number; y: number; z: number; w: number; h: number; m: M; rot?: number }> = ({ x, y, z, w, h, m, rot = 0 }) => {
   const slitsN = 3;
   const sw = (w * 0.7) / slitsN;
   return (
@@ -124,7 +124,7 @@ const Tower: React.FC<{ x: number; y: number; z: number; w: number; h: number; m
   );
 };
 
-const Dome: React.FC<{ x: number; y: number; z: number; r: number; m: M }> = ({ x, y, z, r, m }) => (
+export const Dome: React.FC<{ x: number; y: number; z: number; r: number; m: M }> = ({ x, y, z, r, m }) => (
   <group position={[x, y, z]}>
     <mesh position={[0, r * 0.18, 0]} material={m.wall2} castShadow receiveShadow>
       <cylinderGeometry args={[r * 1.02, r * 1.05, r * 0.36, 32]} />
@@ -135,7 +135,7 @@ const Dome: React.FC<{ x: number; y: number; z: number; r: number; m: M }> = ({ 
   </group>
 );
 
-const City: React.FC<{ m: M }> = ({ m }) => {
+export const City: React.FC<{ m: M }> = ({ m }) => {
   const items = useMemo(() => {
     const blocks: { p: [number, number, number]; s: [number, number, number]; a: boolean }[] = [];
     const towers: { x: number; z: number; w: number; h: number; base: number; rot: number }[] = [];
