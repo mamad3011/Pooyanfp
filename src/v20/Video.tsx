@@ -408,7 +408,7 @@ const NOCLIP = { ox: 0.5 };
 
 // 1–2 · COLD OPEN: hard cuts on the words (real Army film, NASA radar, the satellite map)
 const OPEN: MShot[] = [
-  { id: "cu_trenchwide", t: 0, from: 0.5, z: [1.0, 1.12] },
+  { id: "cu_floor", t: 0, from: 1, z: [1.0, 1.12] },
   { id: "cu_arch", t: w(1, "Army") - 0.08, from: 1 },
   { id: "cu_tunnel", t: w(1, "hide") - 0.08, from: 1 },
   { id: "polaris", t: w(1, "six") - 0.08, from: 0.2, z: [1.0, 1.1] },
