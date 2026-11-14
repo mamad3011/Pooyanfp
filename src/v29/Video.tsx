@@ -6,6 +6,7 @@ import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion
 import { C, FA, FAB, LAT, Red } from "../v15/Video";
 import { FootageTime, Media, type FootageClip } from "../footage/footage";
 import vo from "./vo.json";
+import man from "./footage.json";
 
 export const V29_FPS = 30;
 const SEG = (vo as { segs?: { start: number; end: number }[] }).segs;
@@ -26,7 +27,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 const BLUE = "#1C69D4", NAVY = "#0B1220", SKY = "#81C4FF";
 const img = (n: string) => staticFile(`v29/img/${n}.jpg`);
-const clip = (n: string): FootageClip => ({ file: `v29/footage/${n}.mp4`, kind: "video", w: 1920, h: 1080 });
+const MAN = (man as { clips: Record<string, { w: number; h: number }> }).clips;
+const clip = (n: string): FootageClip => ({ file: `v29/footage/${n}.mp4`, kind: "video", w: MAN[n]?.w ?? 1920, h: MAN[n]?.h ?? 1080 });
 
 // ── the roundel, drawn in code. swap: 0 = BMW order (blue top-left), 1 = Bavarian order (white top-left)
 const Roundel: React.FC<{ size: number; rot?: number; swap?: number; ring?: number; glow?: number; letters?: number; disc?: number; shine?: number }> = ({ size, rot = 0, swap = 0, ring = 1, glow = 0, letters = 1, disc = 1, shine = -1 }) => {
@@ -159,9 +161,9 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // love montage: three real BMW shots, each ~1/3 of the line
     const L = E(2) - S(2) + 0.3, t1 = S(2) - 0.25, t2 = t1 + L / 3, t3 = t1 + (2 * L) / 3;
     body = (<>
-      {T < t2 ? <Foot T={T} n="wheel" t0={t1} len={L / 3 + 0.2} dim={0.25} focus={[0.34, 0.6]} zoom={2.2} from={0} />
-        : T < t3 ? <Foot T={T} n="wheel" t0={t2} len={L / 3 + 0.2} dim={0.25} focus={[0.33, 0.6]} zoom={1.2} from={6} />
-        : <Foot T={T} n="cabin" t0={t3} len={L / 3 + 0.2} dim={0.3} focus={[0.6, 0.55]} zoom={1.25} />}
+      {T < t2 ? <Foot T={T} n="night-cabin" t0={t1} len={L / 3 + 0.2} dim={0.2} focus={[0.37, 0.62]} zoom={1.35} from={0} />
+        : T < t3 ? <Foot T={T} n="m3red" t0={t2} len={L / 3 + 0.2} dim={0.2} focus={[0.62, 0.55]} zoom={1.05} from={1} />
+        : <Foot T={T} n="m8alley" t0={t3} len={L / 3 + 0.2} dim={0.25} focus={[0.5, 0.6]} zoom={1.0} from={5} />}
       <Head T={T} at={S(2) + 0.1} y={250} size={84}>من <span style={{ color: SKY }}>عاشقِ</span> این دایره‌ام 💙</Head>
       <Tag T={T} at={t3 + 0.1} text="Freude am Fahren · لذتِ رانندگی" y={1560} size={44} />
     </>);
@@ -169,7 +171,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // the story starts in the sky: biplane footage → BMW IIIa engine photo
     const half = (S(3) + E(3)) / 2;
     body = (<>
-      {T < half ? <Foot T={T} n="biplane" t0={S(3) - 0.25} len={half - S(3) + 0.5} dim={0.15} focus={[0.74, 0.43]} zoom={1.0} from={14} />
+      {T < half ? <Foot T={T} n="pitts" t0={S(3) - 0.25} len={half - S(3) + 0.5} dim={0.15} focus={[0.5, 0.5]} zoom={1.0} from={0.2} />
         : <Photo T={T} t0={half} n="engine_a" fx={0.55} z={[1.0, 1.15]} dur={2.5} />}
       <Head T={T} at={S(3) + 0.1} y={260} size={84}>قصه از <span style={{ color: SKY }}>آسمون</span> شروع شد</Head>
       <Tag T={T} at={half + 0.05} text="BMW IIIa · موتورِ هواپیما · ۱۹۱۷" y={1560} size={42} bg="rgba(0,0,0,0.55)" />
@@ -178,7 +180,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // 1919 altitude record: a climbing biplane + altimeter to 9,760 m, then «never official» stamp
     const L = E(4) - S(4); const q = outQ(p(T, S(4) + 0.3, L * 0.65)); const alt = Math.round(9760 * q);
     body = (<>
-      <Foot T={T} n="biplane" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.78, 0.43]} zoom={1.15} from={15} />
+      <Foot T={T} n="pitts" t0={S(4) - 0.25} len={L + 0.5} dim={0.1} focus={[0.5, 0.45]} zoom={1.4} from={6.8} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(2,4,10,${0.25 + 0.6 * q}) 0%, rgba(11,42,85,${0.15 + 0.4 * q}) 60%, rgba(0,0,0,0.5) 100%)` }} />
       {Array.from({ length: 30 }).map((_, i) => <div key={i} style={{ position: "absolute", left: random(`st${i}`) * 1080, top: random(`sy${i}`) * 900, width: 3, height: 3, borderRadius: 2, background: "#fff", opacity: q * random(`so${i}`) }} />)}
       <div style={{ position: "absolute", top: 1150, left: 0, right: 0, textAlign: "center", direction: "rtl" }}>
@@ -288,7 +290,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // emotional close: real BMW, roundel lifts and flies
     const k = outQ(p(T, S(11) + 1.2, 2.0));
     body = (<>
-      <Foot T={T} n="cabin" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.4} focus={[0.62, 0.55]} zoom={1.9} from={8} />
+      <Foot T={T} n="m4night" t0={S(11) - 0.25} len={E(11) - S(11) + 1} dim={0.35} focus={[0.3, 0.55]} zoom={1.15} from={0} />
       <div style={{ position: "absolute", left: 540 - 150 + k * 260, top: 900 - k * 700, width: 300, height: 300, display: "flex", alignItems: "center", justifyContent: "center", opacity: p(T, S(11) + 0.6, 0.4), transform: `scale(${lerp(1, 0.6, k)})` }}>
         <Roundel size={260} rot={T * 500 * k} glow={0.9} /><Prop size={330} T={T} op={k} />
       </div>
@@ -317,7 +319,7 @@ export const V29Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <div style={{ fontFamily: FAB, fontSize: 26, color: C.ink, direction: "rtl" }}>ناگفته‌ها #۱</div>
       </div>
       <div style={{ position: "absolute", left: 30, right: 30, bottom: 44, textAlign: "center", fontFamily: LAT, fontSize: 13, letterSpacing: 1.5, color: "rgba(244,241,234,0.4)" }}>
-        FOOTAGE: COVERR · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0, BAVARIA FLAG PD) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
+        FOOTAGE: PIXABAY · MIXKIT · PHOTOS: WIKIMEDIA COMMONS (PLINE CC BY-SA 3.0, BAVARIA FLAG PD) · ROUNDEL & AD ARE ILLUSTRATIONS · SOURCES: BMW GROUP CLASSIC
       </div>
       <Captions T={T} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, transparent 58%, rgba(0,0,0,0.55) 100%)", pointerEvents: "none" }} />

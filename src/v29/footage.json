@@ -1,67 +1,5 @@
 {
  "clips": {
-  "m4rear": {
-   "file": "v29/footage/m4rear.mp4",
-   "kind": "video",
-   "w": 1920,
-   "h": 1080,
-   "dur": 10.18,
-   "fps": 50,
-   "in": 0,
-   "out": null,
-   "audio": false,
-   "focus": [
-    0.156,
-    0.5
-   ],
-   "source": "coverr",
-   "id": "coverr-the-rear-of-a-bmw-m4-7342",
-   "title": "The rear of a BMW M4",
-   "page": "https://coverr.co/videos/the-rear-of-a-bmw-m4-qoe6ovnoa7",
-   "author": "",
-   "year": 2022,
-   "licence": {
-    "code": "coverr",
-    "name": "Coverr License",
-    "url": "https://coverr.co/license",
-    "verdict": "free",
-    "attr": false,
-    "sa": false
-   },
-   "credit": "The rear of a BMW M4 · Coverr · Coverr License",
-   "shot": "bmw-video"
-  },
-  "wheel": {
-   "file": "v29/footage/wheel.mp4",
-   "kind": "video",
-   "w": 1920,
-   "h": 1080,
-   "dur": 12.054,
-   "fps": 23.976,
-   "in": 0,
-   "out": null,
-   "audio": false,
-   "focus": [
-    0.479,
-    0.5
-   ],
-   "source": "mixkit",
-   "id": "3527",
-   "title": "BMW in a parking lot",
-   "page": "https://mixkit.co/free-stock-video/bmw-in-a-parking-lot-3527/",
-   "author": "",
-   "year": null,
-   "licence": {
-    "code": "mixkit",
-    "name": "Mixkit Free License",
-    "url": "https://mixkit.co/license/#videoFree",
-    "verdict": "free",
-    "attr": false,
-    "sa": false
-   },
-   "credit": "BMW in a parking lot · Mixkit · Mixkit Free License",
-   "shot": "bmw-video"
-  },
   "cabin": {
    "file": "v29/footage/cabin.mp4",
    "kind": "video",
@@ -93,36 +31,160 @@
    "credit": "Inside a BMW car · Mixkit · Mixkit Free License",
    "shot": "bmw-video"
   },
-  "biplane": {
-   "file": "v29/footage/biplane.mp4",
+  "night-cabin": {
+   "file": "v29/footage/night-cabin.mp4",
    "kind": "video",
    "w": 1920,
    "h": 1080,
-   "dur": 21.288,
-   "fps": 29.97,
+   "dur": 5.172,
+   "fps": 23.976,
    "in": 0,
    "out": null,
    "audio": false,
    "focus": [
-    0.74,
+    0.594,
     0.5
    ],
-   "source": "mixkit",
-   "id": "7473",
-   "title": "Biplane flying in the sky",
-   "page": "https://mixkit.co/free-stock-video/biplane-flying-in-the-sky-7473/",
-   "author": "",
+   "source": "pixabay",
+   "id": "24125",
+   "title": "bmw, amsterdam, interior, light stripes, car interior, night, car, road",
+   "page": "https://pixabay.com/videos/id-24125/",
+   "author": "WestNL",
    "year": null,
    "licence": {
-    "code": "mixkit",
-    "name": "Mixkit Free License",
-    "url": "https://mixkit.co/license/#videoFree",
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
     "verdict": "free",
     "attr": false,
     "sa": false
    },
-   "credit": "Biplane flying in the sky · Mixkit · Mixkit Free License",
-   "shot": "biplane-flying-video"
+   "credit": "bmw, amsterdam, interior, light stripes, car interior, night, car, road · WestNL · Pixabay · Pixabay Content License",
+   "shot": "bmw-car-video"
+  },
+  "m3red": {
+   "file": "v29/footage/m3red.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 24,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.365,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "72541",
+   "title": "car, vehicle, bmw, drift, drive, speed, engine, race, driver, automotive, luxury, modern, competition, hd",
+   "page": "https://pixabay.com/videos/id-72541/",
+   "author": "Emrevonal",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, vehicle, bmw, drift, drive, speed, engine, race, driver, automotive, luxury, modern, competition, hd · Emrevonal · Pixabay · Pixabay Content License",
+   "shot": "bmw-drift-video"
+  },
+  "m8alley": {
+   "file": "v29/footage/m8alley.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 9.9,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.842
+   ],
+   "source": "pixabay",
+   "id": "177338",
+   "title": "car, bmw, alley, corner",
+   "page": "https://pixabay.com/videos/id-177338/",
+   "author": "u_kuilur1f9r",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, bmw, alley, corner · u_kuilur1f9r · Pixabay · Pixabay Content License",
+   "shot": "bmw-car-video"
+  },
+  "m4night": {
+   "file": "v29/footage/m4night.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.5,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.313,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "88481",
+   "title": "car, automobile, vehicle, road, bmw, 100",
+   "page": "https://pixabay.com/videos/id-88481/",
+   "author": "duleemahum",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, automobile, vehicle, road, bmw, 100 · duleemahum · Pixabay · Pixabay Content License",
+   "shot": "bmw-car-video"
+  },
+  "pitts": {
+   "file": "v29/footage/pitts.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 17.16,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "953",
+   "title": "double decker, biplane, airshow, plane, propeller, airplane, aircraft, aviation, retro, old, vintage, flight, stunt flying, acrobatics, aerobatics, courageous, power, stunt, 130753125",
+   "page": "https://pixabay.com/videos/id-953/",
+   "author": "Vimeo-Free-Videos",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "double decker, biplane, airshow, plane, propeller, airplane, aircraft, aviation, retro, old, vintage, flight, stunt flying, acrobatics, aerobatics, courageous, power, stunt, 130753125 · Vimeo-Free-Videos · Pixabay · Pixabay Content License",
+   "shot": "biplane-video"
   }
  }
 }
