@@ -36,7 +36,7 @@ const hexMix = (a: string, b: string, t: number) => "#" + new THREE.Color(a).ler
 const COOLHALL: Look = { skyT: "#0E5FC8", skyM: "#5AB2F2", skyB: "#FFE2A6", sun: "#FFF0CF", sunI: 1.3, hemiS: "#A6D8FF", hemiG: "#C98F58", hemiI: 1.05, sunPos: [-6, 18, 10], fog: "#9CCBE6", exp: 1.0 };
 const SECTION: Look = { skyT: "#1166CC", skyM: "#62B6F0", skyB: "#FFE4AE", sun: "#FFF2D6", sunI: 3.0, hemiS: "#8EC6FF", hemiG: "#C9874A", hemiI: 1.2, sunPos: [-9, 16, 14], fog: "#FFE0AE", exp: 1.1 };
 
-const Env: React.FC<{ look: Look; near: number; far: number }> = ({ look, near, far }) => {
+export const Env: React.FC<{ look: Look; near: number; far: number }> = ({ look, near, far }) => {
   const { scene, gl } = useThree();
   useLayoutEffect(() => {
     const bg = skyTex(look.skyT, look.skyM, look.skyB);
@@ -51,7 +51,7 @@ const Env: React.FC<{ look: Look; near: number; far: number }> = ({ look, near, 
   return null;
 };
 
-const CamRig: React.FC<{ pos: V3; look: V3; fov: number; roll?: number }> = ({ pos, look, fov, roll = 0 }) => {
+export const CamRig: React.FC<{ pos: V3; look: V3; fov: number; roll?: number }> = ({ pos, look, fov, roll = 0 }) => {
   const { camera } = useThree();
   camera.position.set(...pos);
   camera.up.set(Math.sin(roll), Math.cos(roll), 0);
@@ -64,7 +64,7 @@ const CamRig: React.FC<{ pos: V3; look: V3; fov: number; roll?: number }> = ({ p
   return null;
 };
 
-const Lights: React.FC<{ look: Look; target?: V3; span?: number }> = ({ look, target = [0, 0, -6], span = 30 }) => {
+export const Lights: React.FC<{ look: Look; target?: V3; span?: number }> = ({ look, target = [0, 0, -6], span = 30 }) => {
   const light = useMemo(() => new THREE.DirectionalLight(), []);
   useLayoutEffect(() => {
     light.target.position.set(...target);
@@ -143,7 +143,7 @@ type MM = M & {
   ink: THREE.Material;
   floor: THREE.Material;
 };
-function tex(draw: (g: CanvasRenderingContext2D) => void, rep: [number, number] = [1, 1], size = 256): THREE.CanvasTexture {
+export function tex(draw: (g: CanvasRenderingContext2D) => void, rep: [number, number] = [1, 1], size = 256): THREE.CanvasTexture {
   const c = document.createElement("canvas");
   c.width = c.height = size;
   draw(c.getContext("2d")!);
@@ -154,7 +154,7 @@ function tex(draw: (g: CanvasRenderingContext2D) => void, rep: [number, number] 
   t.anisotropy = 4;
   return t;
 }
-function speckle(g: CanvasRenderingContext2D, seed: number, n = 900, a = 0.08) {
+export function speckle(g: CanvasRenderingContext2D, seed: number, n = 900, a = 0.08) {
   for (let i = 0; i < n; i++) {
     g.fillStyle = R(seed + i) > 0.5 ? `rgba(255,245,225,${a})` : `rgba(80,40,15,${a})`;
     const s = 1 + R(seed + 7000 + i) * 4;
@@ -272,7 +272,7 @@ function useMats(): MM {
 }
 
 // ---------- props ----------
-const Jar: React.FC<{ p: V3; s: number; m: THREE.Material }> = ({ p, s, m }) => {
+export const Jar: React.FC<{ p: V3; s: number; m: THREE.Material }> = ({ p, s, m }) => {
   const geo = useMemo(() => {
     const pts = [
       [0, 0],
