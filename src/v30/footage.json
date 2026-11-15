@@ -61,6 +61,541 @@
    },
    "credit": "ferrari tribute, guard, lombardy, ferrari, car, vehicle, automobile, auto, speed, transport, automotive, luxury, design, modern, technology, style, sportscar, italy · karell77 · Pixabay · Pixabay Content License",
    "shot": "ferrari-video"
+  },
+  "studio": {
+   "file": "v30/footage/studio.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.04,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.542,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "35576",
+   "title": "Red luxury sports car with a spotlight",
+   "page": "https://mixkit.co/free-stock-video/red-luxury-sports-car-with-a-spotlight-35576/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Red luxury sports car with a spotlight · Mixkit · Mixkit Free License",
+   "shot": "red-sports-car-video"
+  },
+  "badge": {
+   "file": "v30/footage/badge.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 736,
+   "focus": [
+    0.497,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "2614920",
+   "title": "ferrari, speed, car, auto, automobile, design, vehicle, motor, transportation, car wallpapers, style, fast, modern, luxury, transport, drive, sportscar, show, technology, model, expensive, supercar, street, sports, black",
+   "page": "https://pixabay.com/photos/ferrari-speed-car-auto-automobile-2614920/",
+   "author": "kgwhite",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "ferrari, speed, car, auto, automobile, design, vehicle, motor, transportation, car wallpapers, style, fast, modern, luxury, transport, drive, sportscar, show, technology, model, expensive, supercar, street, sports, black · kgwhite · Pixabay · Pixabay Content License",
+   "shot": "ferrari-image"
+  },
+  "taillight": {
+   "file": "v30/footage/taillight.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 960,
+   "focus": [
+    0.461,
+    0.425
+   ],
+   "source": "pixabay",
+   "id": "2805847",
+   "title": "ferrari, antique car, italy, vehicle, sports car, speed, quickly, automobile",
+   "page": "https://pixabay.com/photos/ferrari-antique-car-italy-vehicle-2805847/",
+   "author": "Ratfink1973",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "ferrari, antique car, italy, vehicle, sports car, speed, quickly, automobile · Ratfink1973 · Pixabay · Pixabay Content License",
+   "shot": "ferrari-red-image"
+  },
+  "f1": {
+   "file": "v30/footage/f1.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 782,
+   "focus": [
+    0.446,
+    0.481
+   ],
+   "source": "pixabay",
+   "id": "956569",
+   "title": "wheel, ferrari, fast, black and white, made in italy, cautious, f1, boulid",
+   "page": "https://pixabay.com/photos/wheel-ferrari-fast-black-and-white-956569/",
+   "author": "gianfrancodebei",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "wheel, ferrari, fast, black and white, made in italy, cautious, f1, boulid · gianfrancodebei · Pixabay · Pixabay Content License",
+   "shot": "ferrari-image"
+  },
+  "herd": {
+   "file": "v30/footage/herd.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.8,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "79087",
+   "title": "horses, galloping, countryside, animal, mountain, wild horse, dust, freedom, mammal, meadow, run, stallion, usa, west, western, amish, montana, mustang, aerial",
+   "page": "https://pixabay.com/videos/id-79087/",
+   "author": "md579",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "horses, galloping, countryside, animal, mountain, wild horse, dust, freedom, mammal, meadow, run, stallion, usa, west, western, amish, montana, mustang, aerial · md579 · Pixabay · Pixabay Content License",
+   "shot": "horse-galloping-video"
+  },
+  "horsesil": {
+   "file": "v30/footage/horsesil.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.048,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.177,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "41155",
+   "title": "horses, nature, landscape, animals, field, stallion, horse riding, rural, equestrian",
+   "page": "https://pixabay.com/videos/id-41155/",
+   "author": "EvaRetana",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "horses, nature, landscape, animals, field, stallion, horse riding, rural, equestrian · EvaRetana · Pixabay · Pixabay Content License",
+   "shot": "stallion-video"
+  },
+  "w_aerial": {
+   "file": "v30/footage/w_aerial.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 5.96,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_burn": {
+   "file": "v30/footage/w_burn.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 9.97,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_cemetery": {
+   "file": "v30/footage/w_cemetery.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 9.47,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_crash": {
+   "file": "v30/footage/w_crash.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 4.0,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_cross": {
+   "file": "v30/footage/w_cross.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 2.63,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_fall": {
+   "file": "v30/footage/w_fall.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 4.5,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_field": {
+   "file": "v30/footage/w_field.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 3.46,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_front": {
+   "file": "v30/footage/w_front.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 2.96,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_hero": {
+   "file": "v30/footage/w_hero.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 3.0,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_pilot": {
+   "file": "v30/footage/w_pilot.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 6.51,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_pilot2": {
+   "file": "v30/footage/w_pilot2.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 5.0,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_sky": {
+   "file": "v30/footage/w_sky.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 4.96,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
+  },
+  "w_takeoff": {
+   "file": "v30/footage/w_takeoff.mp4",
+   "kind": "video",
+   "w": 960,
+   "h": 720,
+   "dur": 5.0,
+   "fps": 24,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "archive",
+   "id": "wings-silent-trimmed",
+   "title": "Wings (1927), dir. William A. Wellman — public domain (US, 1927)",
+   "page": "https://archive.org/details/wings-silent-trimmed",
+   "author": "Paramount Famous Lasky Corp.",
+   "year": 1927,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Wings (1927, William A. Wellman) · public domain · Internet Archive"
   }
  }
 }
