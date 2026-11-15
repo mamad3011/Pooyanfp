@@ -36,7 +36,7 @@ def ev(expr):
 
 cues = []
 # 1 · highlight ink
-for m in re.finditer(r"\{\s*r:\s*\[[^\]]*\],\s*at:\s*(.+?)\s*(?:,\s*(?:dur|pop)\s*:[^}]*)?\}", code):
+for m in re.finditer(r"\{\s*r:\s*(?:\[[^\]]*\]|TL\.\w+),\s*at:\s*(.+?)\s*(?:,\s*(?:dur|pop|nopop)\s*:[^}]*)?\}", code):  # V22: named line rects (TL.x)
     t = ev(m[1]);  cues.append(("marker", t)) if t is not None else None
 # 2 · cards with a year / number
 for m in re.finditer(r"<(Big|Lbl)\b[^>]*?\bat=\{([^}]+)\}[^>]*>(.*?)</\1>", code, re.S):
