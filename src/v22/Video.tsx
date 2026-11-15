@@ -126,7 +126,7 @@ const PopLine: React.FC<{ id: string; r: Rect; k: number; T: number; at: number 
   const PW = pwOf(id);
   const [x0, y0, x1, y1] = r;
   const padX = 0.02, padY = 0.03; // a little of the page around the line, so it reads as torn from the document
-  const X0 = Math.max(0, x0 - padX), X1 = Math.min(0.9, x1 + padX), Y0 = Math.max(0, y0 - padY), Y1 = Math.min(1, y1 + padY);
+  const X0 = Math.max(0, x0 - padX), X1 = Math.min(0.99, x1 + padX), Y0 = Math.max(0, y0 - padY), Y1 = Math.min(1, y1 + padY);
   const CW = 1700, kk = CW / ((X1 - X0) * PW), CH = (Y1 - Y0) * PH * kk;
   const ink = ramp(T, at + 0.1, 0.8, easeIO);
   return (
@@ -579,7 +579,9 @@ add(S(13) - 0.2, S(16) - 0.2, (T) => (
       hl={[{ r: TL.head, at: w(13, "Dallas,") - 0.1, dur: 0.9, nopop: true }, { r: TL.curtan, at: w(13, "Curtan,") - 0.1, dur: 0.8 }, { r: TL.flying, at: w(13, "disc.") - 0.4, dur: 0.6 },
         { r: TL.hex, at: w(14, "hexagonal") - 0.3, dur: 1.2 }, { r: TL.cable, at: w(14, "balloon") - 0.2, dur: 1.4 },
         { r: TL.resembles, at: w(15, "resembles") - 0.2, dur: 1.6 }, { r: TL.reflector, at: w(15, "reflector.") - 0.4, dur: 0.6, nopop: true }]} />
-    <Lbl T={T} at={w(14, "twenty") - 0.1} until={S(15) - 0.1} y={880} color={C.cream}>≈ 20 ft balloon</Lbl>
+    <CutAway T={T} id="rw_launch2" a={w(14, "about") - 0.1} b={S(15) - 0.1} tag={FILM} />
+    <CutAway T={T} id="rw_target2" a={w(15, "reflector.") - 0.3} b={w(15, "then") - 0.1} tag={FILM} />
+    <Lbl T={T} at={w(14, "twenty") - 0.1} until={S(15) - 0.1} y={880} color={C.cream} size={44}>≈ 20 ft balloon</Lbl>
   </>
 ), 0.3);
 // 16 · THE LINE: the room goes dark, one spotlight
@@ -607,9 +609,9 @@ add(S(18) - 0.2, S(19) - 0.2, (T) => (
   <>
     {T < w(18, "reaction?") - 0.1 ? (
       <Navy T={T}>
-        <Lbl T={T} at={w(18, "weather") - 0.2} y={330} color={C.cream} size={46}>1 · “A weather balloon.”</Lbl>
-        <Lbl T={T} at={w(18, "experts") - 0.2} y={430} color={C.cream} size={46}>2 · Its own experts aren't so sure.</Lbl>
-        <Lbl T={T} at={w(18, "special") - 0.1} y={530} color={C.red} size={46}>3 · Shipped out on a special flight.</Lbl>
+        <Lbl T={T} at={w(18, "weather") - 0.2} y={300} color={C.cream} size={64}>1 · “A weather balloon.”</Lbl>
+        <Lbl T={T} at={w(18, "experts") - 0.2} y={440} color={C.cream} size={64}>2 · Its own experts aren't so sure.</Lbl>
+        <Lbl T={T} at={w(18, "special") - 0.1} y={580} color={C.red} size={64}>3 · Shipped out on a special flight.</Lbl>
       </Navy>
     ) : (
       <Doc id={TT} T={T} a={w(18, "reaction?") - 0.1} b={S(19)} src={FBI} from={[0.05, 0.62, 0.95, 0.76]} hl={[{ r: TL.nofurther, at: w(18, "No") - 0.1, dur: 1.0, nopop: true }, { r: TL.conducted, at: w(18, "conducted.") - 0.2, dur: 0.4, nopop: true }]}
@@ -624,7 +626,7 @@ add(S(19) - 0.2, S(20) - 0.2, (T) => (
     <DateCard T={T} at={S(19)} until={w(19, "Then,") - 0.1} text="1947 → 1978" sub="almost nobody talks about Roswell" x={560} y={300} />
     <Lbl T={T} at={w(19, "Books.") - 0.1} y={360} color={C.cream} size={64}>Books.</Lbl>
     <Lbl T={T} at={w(19, "Witnesses.") - 0.1} y={460} color={C.cream} size={64}>Witnesses.</Lbl>
-    <TypeQuote T={T} at={w(19, "bodies.") - 0.15} text="BODIES." src="The Roswell legend, late 1970s onward" size={140} rate={12} />
+    {T >= w(19, "bodies.") - 0.15 ? <TypeQuote T={T} at={w(19, "bodies.") - 0.15} text="BODIES." src="The Roswell legend, late 1970s onward" size={140} rate={12} /> : null}
   </Navy>
 ), 0.3);
 
@@ -671,10 +673,10 @@ add(S(23) - 0.2, S(24) - 0.2, (T) => (
   <Navy T={T}>
     <Lbl T={T} at={w(23, "administrative") - 0.2} y={200} color={C.cream} size={44}>Roswell base · administrative records · 1945–1949</Lbl>
     <Lbl T={T} at={w(23, "outgoing") - 0.2} y={270} color={C.cream} size={44}>Outgoing messages · Oct. 1946 – Dec. 1949</Lbl>
-    <Stamp T={T} at={w(23, "destroyed.") - 0.05} text="DESTROYED" x={960} y={420} size={110} />
-    <Lbl T={T} at={w(23, "who") - 0.1} y={640} x={260} w={400} align="left" color={C.red} size={56}>WHO? ____</Lbl>
-    <Lbl T={T} at={w(23, "when.") - 0.1} y={640} x={760} w={400} align="left" color={C.red} size={56}>WHEN? ____</Lbl>
-    <Lbl T={T} at={w(23, "authority.") - 0.3} y={640} x={1260} w={500} align="left" color={C.red} size={56}>AUTHORITY? ____</Lbl>
+    <Stamp T={T} at={w(23, "destroyed.") - 0.05} text="DESTROYED" x={960} y={470} size={110} />
+    <Lbl T={T} at={w(23, "who") - 0.1} y={690} x={260} w={400} align="left" color={C.red} size={56}>WHO? ____</Lbl>
+    <Lbl T={T} at={w(23, "when.") - 0.1} y={690} x={760} w={400} align="left" color={C.red} size={56}>WHEN? ____</Lbl>
+    <Lbl T={T} at={w(23, "authority.") - 0.3} y={690} x={1260} w={500} align="left" color={C.red} size={56}>AUTHORITY? ____</Lbl>
     <Tag T={T} at={S(23)} until={S(24)} top={70}>{GAO}</Tag>
   </Navy>
 ), 0.3);
