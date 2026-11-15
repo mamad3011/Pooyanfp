@@ -1,0 +1,66 @@
+{
+ "clips": {
+  "redmtn": {
+   "file": "v30/footage/redmtn.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 12.04,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.415
+   ],
+   "source": "pixabay",
+   "id": "327856",
+   "title": "car, vehicle, sport, racing, speed, fast, red, nature, mountains, landscape, summit, modern, ai generated",
+   "page": "https://pixabay.com/videos/id-327856/",
+   "author": "TonyDias7",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, vehicle, sport, racing, speed, fast, red, nature, mountains, landscape, summit, modern, ai generated · TonyDias7 · Pixabay · Pixabay Content License",
+   "shot": "red-sports-car-video"
+  },
+  "tribute": {
+   "file": "v30/footage/tribute.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.88,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.26,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "192020",
+   "title": "ferrari tribute, guard, lombardy, ferrari, car, vehicle, automobile, auto, speed, transport, automotive, luxury, design, modern, technology, style, sportscar, italy",
+   "page": "https://pixabay.com/videos/id-192020/",
+   "author": "karell77",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "ferrari tribute, guard, lombardy, ferrari, car, vehicle, automobile, auto, speed, transport, automotive, luxury, design, modern, technology, style, sportscar, italy · karell77 · Pixabay · Pixabay Content License",
+   "shot": "ferrari-video"
+  }
+ }
+}

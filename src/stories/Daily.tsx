@@ -126,3 +126,26 @@ export const StoryD8: React.FC = () => {
     <Card T={T} at={6.3} y={1050} q={<>تو <Red>بارون</Red> دریفت می‌کردی؟</>} chips={["آره 😈", "عمراً 😅"]} foot="ریلزِ پورشه تو پیجه 👆" />
   </AbsoluteFill>);
 };
+
+// d9 · teaser for «ناگفته‌ها #۱»: the spinning roundel hook (no answer shown) + poll «لوگوی BMW ملخِ هواپیماست؟»
+export const D9_DUR = 10;
+export const StoryD9: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r29.mp4")} muted />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.45 * p(T, 2.8, 0.4)})` }} />
+    <Card T={T} at={2.9} y={1050} q={<>لوگوی BMW <Red>ملخِ هواپیما</Red>ست؟</>} chips={["آره ✈️", "نه 🤔"]} foot="جوابش تو ریلزِ بعدی 👀" />
+  </AbsoluteFill>);
+};
+
+// d10 · question teaser for «ناگفته‌ها #۲»: real aerial of a square full of Ferraris + «اسبِ فراری مالِ کی بود؟»
+export const D10_DUR = 11;
+export const StoryD10: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r30.mp4")} muted />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.5 * p(T, 4.9, 0.4)})` }} />
+    <Brand />
+    <Card T={T} at={5.1} y={1000} q={<>اسبِ فراری <Red>مالِ کی</Red> بود؟ 🐎</>} chips={["انزو فراری", "یه خلبانِ جنگ", "یه اسبِ مسابقه"]} foot="جوابش تو ناگفته‌ی بعدی 👀" />
+  </AbsoluteFill>);
+};
