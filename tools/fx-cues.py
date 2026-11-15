@@ -53,6 +53,12 @@ for m in re.finditer(r"<(DateCard|TypeQuote|Stamp)\b[^>]*?\bat=\{([^}]+)\}", cod
     if t is not None:
         cues.append(({"DateCard": "type", "TypeQuote": "typing", "Stamp": "stamp"}[m[1]], t))
 
+# 5 · video-first: a document line pops out over the film (<Pop a={…}>) → paper lift + marker ink
+for m in re.finditer(r"<Pop\b[^>]*?\ba=\{([^}]+)\}", code):
+    t = ev(m[1])
+    if t is not None:
+        cues.append(("paper", t)); cues.append(("marker", t + 0.35))
+
 FILES = {
     "marker": ("public/audio/sfx/foley-v09/marker.wav", 0.55, 0.12),
     "type": ("public/audio/sfx/foley-v09/type-burst.wav", 0.5, 0.01),
