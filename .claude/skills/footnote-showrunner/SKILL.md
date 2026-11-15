@@ -63,3 +63,4 @@ When auditing a video draft, evaluate it second-by-second across three strict ti
 - **تضاد با End screen یوتیوب:** End screen حداقل ۵ ثانیه ویدیو می‌خواهد؛ قانون «۳ تا ۴ ثانیه بعد از آخرین کلمه» را با این اجرا کن: آخرین جمله‌ی گوینده = پل به قسمت بعدی، و End screen از ۵ ثانیه‌ی آخر روی تصویر متحرک (نه صفحه‌ی ثابت) شروع شود.
 - **تکرار کلیپ:** قبل از رندر کامل، شمارش استفاده‌ی هر کلیپ (`grep -o 'id="cu_[a-z0-9]*"'` و `cuts`) و فاصله‌ی دو استفاده‌ی هر کلیپ را چک کن: بیشتر از ۲ بار یا کمتر از ۶۰ ثانیه فاصله = ✗.
 - **سکوت مطلق:** `ffmpeg -af silencedetect=n=-50dB:d=0.3` روی میکس نهایی؛ هر سکوت = ✗ تا زیرش بستر محیطی (-30 تا -35dB) بیاید.
+- **Video first (owner lock, 2026-11-15):** every narration line is covered by real moving footage first; documents and stills only as ≤2 s pop-ins or when no film exists for that moment. Gate item: ≥70% of runtime is moving film, counted and written in `gate.md`. Below 70% = fail.
