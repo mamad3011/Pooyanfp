@@ -1,0 +1,35 @@
+{
+ "clips": {
+  "nm-desert": {
+   "file": "v22/footage/nm-desert.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 14,
+   "fps": 30,
+   "in": 2,
+   "out": 16,
+   "audio": false,
+   "focus": [
+    0.354,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "71494",
+   "title": "mountains, desert, sand, wilderness, new mexico, sky, southwest, usa, landscape",
+   "page": "https://pixabay.com/videos/id-71494/",
+   "author": "geraldmullins",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "mountains, desert, sand, wilderness, new mexico, sky, southwest, usa, landscape · geraldmullins · Pixabay · Pixabay Content License",
+   "shot": "s06"
+  }
+ }
+}
