@@ -45,3 +45,5 @@ public/v22/clips/
 public/v22/footage/
 public/v22/vo.wav
 public/v30/footage/
+# Patrol slow-mo source is rebuilt from uploads/patrol-walkaround.mp4 (see videos/patrol-showroom/build.md)
+public/vpatrol/src60.mp4

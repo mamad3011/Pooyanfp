@@ -59,6 +59,7 @@ import { V19Video, V19Look, V19_FPS, V19_FRAMES, V19_LOOK } from "./v19/Video";
 import { Facto01, Facto01Silent, FactoAvatar, F21_FPS, F21_FRAMES } from "./v21/Facto01";
 import { V16Comps } from "./v16/Video";
 import { ShopComps } from "./vshop01/ShopReel";
+import { PatrolComps } from "./vpatrol/Patrol";
 import { V15Footage, V15FootageLook, V15F_FPS, V15F_FRAMES, V15F_LOOK } from "./v15/Footage";
 import { StoryS1, StoryS2, StoryS3, StoryS4, StoryS5, S1_DUR, S2_DUR, S3_DUR, S4_DUR, S5_DUR, ST_FPS } from "./v15/Stories";
 import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
@@ -114,6 +115,7 @@ export const RemotionRoot: React.FC = () => {
       <ArtMotionCompositions />
       <V16Comps />
       <ShopComps />
+      <PatrolComps />
       <FootageReelComps />
       {/* publishing stills (PUBLISH.md): YouTube thumbnail, reel/Short cover, Instagram carousel (frame i = slide i). Pass your text with --props */}
       <Composition id="Publish-Thumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={THUMB_SAMPLE} />
