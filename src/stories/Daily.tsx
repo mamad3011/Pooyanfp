@@ -1,6 +1,6 @@
 // Daily «keep the page alive» stories for earlier posts: reel clip / covers + a question with answer chips (reply in DMs).
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { C, FA, FAB, LAT, Red } from "../v15/Video";
 
 export const D_FPS = 30;
@@ -147,5 +147,22 @@ export const StoryD10: React.FC = () => {
     <AbsoluteFill style={{ background: `rgba(0,0,0,${0.5 * p(T, 4.9, 0.4)})` }} />
     <Brand />
     <Card T={T} at={5.1} y={1000} q={<>اسبِ فراری <Red>مالِ کی</Red> بود؟ 🐎</>} chips={["انزو فراری", "یه خلبانِ جنگ", "یه اسبِ مسابقه"]} foot="جوابش تو ناگفته‌ی بعدی 👀" />
+  </AbsoluteFill>);
+};
+
+// d11 · V30 teaser (17:00): the reel's own hook (horse → «مالِ فراری نبود!» + narration), then a silent b&w beat
+// (field of crosses, horses in silhouette) — no answer given — «پس مالِ کی بود؟ امشب ساعت ۶».
+export const D11_DUR = 10.5;
+export const StoryD11: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 3.55 ? <OffthreadVideo src={staticFile("stories/r30v.mp4")} />
+      : T < 6.6 ? <Sequence from={Math.round(3.55 * D_FPS)} layout="none"><AbsoluteFill style={{ overflow: "hidden" }}><OffthreadVideo src={staticFile("v30/footage/w_cemetery.mp4")} trimBefore={Math.round(1.6 * D_FPS)} muted style={{ position: "absolute", height: 1920, width: 2560, maxWidth: "none", left: 0, filter: "grayscale(1) contrast(1.1) brightness(0.8)", transformOrigin: "20% 60%", transform: `scale(${1.05 + (T - 3.55) * 0.02})` }} /></AbsoluteFill></Sequence>
+      : <Sequence from={Math.round(6.6 * D_FPS)} layout="none"><AbsoluteFill style={{ overflow: "hidden" }}><OffthreadVideo src={staticFile("v30/footage/horsesil.mp4")} trimBefore={Math.round(2 * D_FPS)} muted style={{ position: "absolute", height: 1920, width: 3413, maxWidth: "none", left: -900, filter: "contrast(1.1) brightness(0.75)" }} /></AbsoluteFill></Sequence>}
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.45 * p(T, 3.6, 0.6)})` }} />
+    {T >= 3.55 ? <Brand /> : null}
+    {T >= 3.7 ? <div style={{ position: "absolute", top: 520, left: 60, right: 60, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 84, lineHeight: 1.3, color: C.ink, opacity: p(T, 3.7, 0.4), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      پشتِ این اسب<br />یه قصه‌ی <Red>غمگین</Red>ه…</div> : null}
+    <Card T={T} at={6.8} y={1050} q={<>پس <Red>مالِ کی</Red> بود؟ 👀</>} chips={["امشب ساعت ۶"]} foot="ناگفته‌ها #۲ · صداتو روشن کن 🔊" />
   </AbsoluteFill>);
 };
