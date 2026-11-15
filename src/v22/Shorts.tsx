@@ -160,7 +160,7 @@ const ShotView: React.FC<{ s: Shot; T: number; a: number; b: number }> = ({ s, T
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       {s.img ? (
-        <Img src={staticFile(s.id.startsWith("sh_") ? `v22/img/${s.id}.jpg` : `v22/img/${s.id}.jpg`)} style={{ ...style, filter: "contrast(1.08) brightness(1.03)" }} />
+        <Img src={staticFile(s.id.startsWith("sh_") ? `v22/img/${s.id}.jpg` : `v22/img/${s.id}.jpg`)} style={{ ...style, filter: s.id.startsWith("fbi-") ? "grayscale(0.9) contrast(1.18) brightness(1.02)" : "contrast(1.08) brightness(1.03)" }} />
       ) : (
         <Sequence from={f - local} layout="none">
           <OffthreadVideo src={staticFile(s.id === "film" ? "v22/film.mp4" : `v22/clips/${s.id}.mp4`)} muted style={s.id === "film" ? style : { ...style, filter: s.id.startsWith("rw_") ? "contrast(1.15) brightness(1.1)" : "contrast(1.1) brightness(1.05)" }} />
