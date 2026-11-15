@@ -623,7 +623,7 @@ add(S(18) - 0.2, S(19) - 0.2, (T) => (
 // 19 · thirty years of silence; the legend returns
 add(S(19) - 0.2, S(20) - 0.2, (T) => (
   <Navy T={T}>
-    <DateCard T={T} at={S(19)} until={w(19, "Then,") - 0.1} text="1947 → 1978" sub="almost nobody talks about Roswell" x={560} y={300} />
+    <DateCard T={T} at={S(19)} until={w(19, "Books.") - 0.1} text="1947 → 1978" sub="almost nobody talks about Roswell" x={560} y={300} />
     <Lbl T={T} at={w(19, "Books.") - 0.1} y={360} color={C.cream} size={64}>Books.</Lbl>
     <Lbl T={T} at={w(19, "Witnesses.") - 0.1} y={460} color={C.cream} size={64}>Witnesses.</Lbl>
     {T >= w(19, "bodies.") - 0.15 ? <TypeQuote T={T} at={w(19, "bodies.") - 0.15} text="BODIES." src="The Roswell legend, late 1970s onward" size={140} rate={12} /> : null}
@@ -671,8 +671,8 @@ add(S(22) - 0.2, S(23) - 0.2, (T) => (
 // 23 · destroyed: who, when, on whose authority
 add(S(23) - 0.2, S(24) - 0.2, (T) => (
   <Navy T={T}>
-    <Lbl T={T} at={w(23, "administrative") - 0.2} y={200} color={C.cream} size={44}>Roswell base · administrative records · 1945–1949</Lbl>
-    <Lbl T={T} at={w(23, "outgoing") - 0.2} y={270} color={C.cream} size={44}>Outgoing messages · Oct. 1946 – Dec. 1949</Lbl>
+    <Lbl T={T} at={w(23, "administrative") - 0.2} y={200} color={C.cream} size={40}>Administrative records · 1945–49</Lbl>
+    <Lbl T={T} at={w(23, "outgoing") - 0.2} y={270} color={C.cream} size={40}>Outgoing messages · 1946–49</Lbl>
     <Stamp T={T} at={w(23, "destroyed.") - 0.05} text="DESTROYED" x={960} y={470} size={110} />
     <Lbl T={T} at={w(23, "who") - 0.1} y={690} x={260} w={400} align="left" color={C.red} size={56}>WHO? ____</Lbl>
     <Lbl T={T} at={w(23, "when.") - 0.1} y={690} x={760} w={400} align="left" color={C.red} size={56}>WHEN? ____</Lbl>
