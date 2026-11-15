@@ -166,3 +166,14 @@ export const StoryD11: React.FC = () => {
     <Card T={T} at={6.8} y={1050} q={<>پس <Red>مالِ کی</Red> بود؟ 👀</>} chips={["امشب ساعت ۶"]} foot="ناگفته‌ها #۲ · صداتو روشن کن 🔊" />
   </AbsoluteFill>);
 };
+
+// d12 · V30 answer (22:00): the reel's pilot/war/Baracca stretch with the narration, then «جواب: یه خلبانِ جنگ»
+export const D12_DUR = 10.5;
+export const StoryD12: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r30w.mp4")} volume={(f) => (f / D_FPS < 8 ? 1 : Math.max(0.35, 1 - (f / D_FPS - 8) / 1.5))} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.8 * p(T, 6.0, 0.5)})` }} />
+    <Card T={T} at={6.2} y={760} q={<>جواب: یه <Red>خلبانِ جنگ</Red> ✈️</>} chips={["فرانچسکو باراکا 🇮🇹"]} foot="کلِ قصه تو ریلزِ آخرِ پیجه 👆" />
+  </AbsoluteFill>);
+};
