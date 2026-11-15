@@ -38,3 +38,7 @@ Rule: WRITING.md §3. Primary sources read this session; two sources for every k
 | 25 | No release so far proves alien craft | P7 (EarthSky), P | ✓ | keep "none of it proves…" |
 
 **Not used (uncertain):** Walter Haut affidavit in batch 7 (one search summary, not confirmed by articles read) · Kenneth Arnold date (not checked this session) · "outgoing messages destroyed without proper authority" wording (Schiff's press release, not GAO text).
+
+## Part 3 additions (2026-11-15, runtime > 8 min)
+- Flight 4 is disputed: critics (e.g. Kevin Randle) cite the June 1947 winds and Albert Crary's field diary for June 4 ("no flight" because of clouds, a cluster flown early). Charles Moore (NYU/Mogul engineer) analysed the winds and concluded Flight 4 could have come down near the Foster/Brazel ranch; tracked to Arabela, ~17 mi from the debris field. Sources: Saler, Ziegler & Moore, *UFO Crash at Roswell: The Genesis of a Modern Myth* (1997); USAF *The Roswell Report* (1995).
+- Mogul ran 1947 to early 1949; superseded by cheaper seismic detection and air sampling (Wikipedia "Project Mogul", citing USAF 1995 report). Joe-1, Aug 29, 1949 (Semipalatinsk), detected via a WB-29 weather reconnaissance flight Misawa → Eielson, Sept 3, 1949, collecting fission debris (National Security Archive EBB 286).
