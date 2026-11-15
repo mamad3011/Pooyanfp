@@ -315,12 +315,12 @@ const Geo: React.FC<{ T: number; g: GeoKey; cam: [number, number, number][]; mv?
 const GPX = (g: GeoKey, ll: LL | string) => { const [x, y] = proj(g, at(ll)); return [x, y] as [number, number]; };
 
 /** a typed quotation (the words, not a forged document): typewriter reveal + source line */
-const TypeQuote: React.FC<{ T: number; at: number; text: string; src: string; head?: string; size?: number; rate?: number }> = ({ T, at: a, text, src, head, size = 50, rate = 26 }) => {
+const TypeQuote: React.FC<{ T: number; at: number; text: string; src: string; head?: string; size?: number; rate?: number; overFilm?: boolean }> = ({ T, at: a, text, src, head, size = 50, rate = 26, overFilm = false }) => {
   const n = Math.max(0, Math.floor((T - a) * rate));
   const shown = text.slice(0, n);
   const caret = n < text.length && Math.floor(T * 3) % 2 === 0;
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 50% 45%, #1b1813 0%, #0b0a08 75%)" }}>
+    <AbsoluteFill style={{ background: overFilm ? "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 80%)" : "radial-gradient(ellipse 80% 70% at 50% 45%, #1b1813 0%, #0b0a08 75%)" }}>
       <div style={{ position: "absolute", left: 260, top: 250, width: 1400, padding: "60px 70px", background: "#ece4d0", boxShadow: "0 40px 120px rgba(0,0,0,0.8)", transform: `rotate(-0.6deg) translateY(${(1 - ramp(T, a - 0.6, 0.6)) * 20}px)` }}>
         {head ? <div style={{ fontFamily: "Courier New, monospace", fontSize: 24, color: "#5b5245", letterSpacing: "0.08em", marginBottom: 30 }}>{head}</div> : null}
         <div style={{ fontFamily: "Courier New, monospace", fontWeight: 700, fontSize: size, lineHeight: 1.35, color: "#1d1a16" }}>
@@ -376,7 +376,7 @@ const Missiles: React.FC<{ T: number; at: number; iceAt: number }> = ({ T, at: a
 };
 
 // ---------- the cold open: hard cuts on the words ----------
-type MShot = { id: string; t: number; img?: boolean; geo?: GeoKey; from?: number; ox?: number; oy?: number; z?: [number, number] };
+type MShot = { id: string; t: number; img?: boolean; geo?: GeoKey; from?: number; ox?: number; oy?: number; z?: [number, number]; tag?: string };
 const MonShot: React.FC<{ s: MShot; T: number; b: number }> = ({ s, T, b }) => {
   const f = useCurrentFrame();
   const p = easeIO(clamp01((T - s.t) / Math.max(0.4, b - s.t)));
@@ -397,6 +397,18 @@ const MonShot: React.FC<{ s: MShot; T: number; b: number }> = ({ s, T, b }) => {
       )}
       <FilmLook frame={f} strength={0.8} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+      {s.tag ? <Tag T={T} at={s.t + 0.15} until={b} top={70}>{s.tag}</Tag> : null}
+    </AbsoluteFill>
+  );
+};
+/** video first: a document line pops out over the film for a moment (≤ 2.5 s), then the film is back */
+const Pop: React.FC<{ id: string; r: Rect; T: number; a: number; b: number; src?: string }> = ({ id, r, T, a, b, src = FBI }) => {
+  if (T < a - 0.01 || T > b + 0.3) return null;
+  const k = inOut(T, a, b, 0.3, 0.3);
+  return (
+    <AbsoluteFill>
+      <PopLine id={id} r={r} k={k} T={T} at={a} />
+      <AbsoluteFill style={{ opacity: k }}><Tag T={T} at={a} until={b} left>{src}</Tag></AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -430,44 +442,64 @@ const TL = {
 };
 const PAGE: Rect = [0.04, 0.03, 0.96, 0.8];
 
-// 1 · cold open: the teletype, 7-8-47, 6:17 PM, "a flying disc was recovered near Roswell"
+// video-first (owner lock 2026-11-15): every line is carried by real film; documents only pop in for a moment.
+const TEL = "“Telephone and Telegraph” (1946) · Prelinger Archives, public domain";
+const TGM = "“Telegram for America” (1956) · Prelinger Archives, public domain";
+const NEWS = "“Newspaper Story” (1950) · Prelinger Archives, public domain";
+const COW = "“American Cowboy” (1950) · Prelinger Archives, public domain";
+const TOWN = "“The Town” (1945) · Prelinger Archives, public domain";
+const THUN = "USAF film, Project Thunderstorm, 1947 · NARA 341-ROSWELL-8";
+const SAM = "Maj. Gen. John Samford on “flying saucers,” Pentagon, 1952 · NARA 111-LC-30875";
+const B29 = "Army Air Forces film, B-29 Superfortress · NARA 111-ADC-1808";
+const MOS = "May Day parade, Moscow · newsreel, NARA 111-LC-41530";
+const WIT = "USAF interview for the Roswell inquiry, 1990s · NARA 341-ROSWELL-19";
+
+// 1 · cold open: 6:17 p.m., a teletype room; the line itself pops out of the real page
 add(0, S(2) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={0} b={S(2)} src={FBI} from={[0.05, 0.18, 0.75, 0.3]} to={[0.08, 0.3, 0.9, 0.37]}
-      hl={[{ r: TL.head, at: w(1, "Six") - 0.1, dur: 1.0, nopop: true }, { r: TL.urgent, at: w(1, "urgent") - 0.1, dur: 0.5 }, { r: TL.object, at: w(1, "purporting") - 0.1, dur: 2.2 }]} />
+    <Montage T={T} end={S(2)} shots={[
+      { id: "tt_machines", t: 0, from: 1.2, z: [1.04, 1.12], tag: TEL },
+      { id: "tg_key", t: w(1, "Six") - 0.1, from: 1, z: [1.08, 1.0], tag: TGM },
+      { id: "tt_room", t: w(1, "FBI") - 0.1, from: 1.5, tag: TEL },
+      { id: "tg_ticker", t: w(1, "urgent") - 0.1, from: 1, z: [1.1, 1.2], tag: TGM },
+    ]} />
+    <Pop id={TT} r={TL.object} T={T} a={w(1, "purporting") - 0.15} b={S(2) - 0.3} />
     <DateCard T={T} at={0.3} until={w(1, "urgent") - 0.1} text="JULY 8, 1947" sub="6:17 p.m. · FBI Dallas" x={120} y={760} />
   </>
 ), 0, 0.2);
 
-// 2 · the Pentagon's 2026 release
+// 2 · public for years; the Pentagon puts it in its 2026 UFO files
 add(S(2) - 0.2, S(3) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={S(2) - 0.2} b={S(3)} src="Released again in the Pentagon's UFO files, May 8, 2026 (batch 1)" from={[0.0, 0.0, 1.0, 0.85]} to={[0.0, 0.05, 1.0, 0.95]} o={0.9} />
-    <Stamp T={T} at={w(2, "Pentagon") - 0.1} text="PENTAGON · UFO FILES · MAY 2026" x={960} y={520} size={64} />
+    <Montage T={T} end={S(3)} shots={[
+      { id: "th_archive", t: S(2) - 0.2, from: 1, tag: THUN },
+      { id: TT, img: true, t: w(2, "years.") - 0.1, z: [1.0, 1.08], oy: 0.2 },
+      { id: "sam_officer", t: w(2, "Pentagon") - 0.15, from: 1, z: [1.02, 1.1], tag: SAM },
+    ]} />
+    <Stamp T={T} at={w(2, "UFO") - 0.1} text="PENTAGON · UFO FILES · MAY 2026" x={960} y={840} size={64} />
   </>
 ), 0.3);
 
-// 3 · "proof the government hid a crashed saucer" → we read all of it (the FBI file's own photos of a "disc")
+// 3 · "proof" for decades → we read all of it
 add(S(3) - 0.2, S(4) - 0.2, (T) => (
   <>
     <Montage T={T} end={S(4)} shots={[
-      { id: "fbi-p088", img: true, t: S(3) - 0.2, z: [1.05, 1.15] },
-      { id: "fbi-p090", img: true, t: w(3, "crashed") - 0.08, z: [1.15, 1.25], oy: 0.45 },
-      { id: "fbi-p002", img: true, t: w(3, "read") - 0.08, z: [1.3, 1.45], oy: 0.3 },
-      { id: "fbi-p024", img: true, t: w(3, "files") - 0.08, z: [1.25, 1.4], oy: 0.25 },
+      { id: "sam_desk", t: S(3) - 0.2, from: 0.5, z: [1.0, 1.08], tag: SAM },
+      { id: "fbi-p088", img: true, t: w(3, "crashed") - 0.08, z: [1.15, 1.25], oy: 0.45, tag: "Photo of a “disc” sent to the FBI, 1947 · FBI file 62-HQ-83894" },
+      { id: "tg_rows", t: w(3, "read") - 0.08, from: 1, z: [1.0, 1.1], tag: TGM },
+      { id: "tt_room2", t: w(3, "files") - 0.08, from: 2, tag: TEL },
     ]} />
-    <Tag T={T} at={S(3)} until={w(3, "read") - 0.1} top={70}>Photo of a “disc” sent to the FBI, 1947 · FBI file 62-HQ-83894</Tag>
     <Big T={T} at={w(3, "proof") - 0.1} until={w(3, "So") - 0.1} size={96} y={420} italic>“Proof.”</Big>
   </>
 ), 0.3);
 
-// 4 · signature, title card ≤ 2.5 s then the file under the tagline
+// 4 · signature, title card ≤ 2.3 s, then the presses roll under the tagline
 add(S(4) - 0.2, S(5) - 0.2, (T) => (
   <Navy T={T}>
+    {T >= S(4) + 2.3 ? <Montage T={T} end={S(5)} shots={[{ id: "np_press", t: S(4) + 2.3, from: 1, tag: NEWS }]} /> : null}
     <div style={{ position: "absolute", left: 0, top: 260, width: 1920, textAlign: "center", opacity: ramp(T, S(4), 0.5) * (1 - ramp(T, S(4) + 2.1, 0.25)) }}><Star size={64} /></div>
     <Lbl T={T} at={S(4) + 0.1} until={S(4) + 2.3} y={380} color={C.cream2}>Declassified · Episode 4</Lbl>
     <Big T={T} at={S(4) + 0.2} until={S(4) + 2.3} size={130} y={430}>The Roswell File</Big>
-    {T >= S(4) + 2.3 ? <Photo id="fbi-p052" T={T} a={S(4) + 2.3} b={S(5)} from={[0.0, 0.0, 1.0, 0.45]} to={[0.05, 0.02, 0.95, 0.38]} dim={0.45} /> : null}
     <Lbl T={T} at={w(4, "Footnote")} y={640} color={C.red}>Footnote America · We read the file</Lbl>
   </Navy>
 ), 0.35);
@@ -476,28 +508,37 @@ add(S(4) - 0.2, S(5) - 0.2, (T) => (
 add(S(5) - 0.2, S(6) - 0.2, (T) => (
   <>
     <Montage T={T} end={S(6)} shots={[
-      { id: "fbi-p052", img: true, t: S(5) - 0.2, z: [1.0, 1.1], oy: 0.15 },
-      { id: "fbi-p002", img: true, t: w(5, "everywhere.") - 0.08, z: [1.6, 1.75], oy: 0.25 },
-      { id: "fbi-p046", img: true, t: w(5, "Farmers.") - 0.08, z: [1.5, 1.65], oy: 0.2 },
-      { id: "fbi-p056", img: true, t: w(5, "Families") - 0.08, z: [1.4, 1.55], oy: 0.15 },
-      { id: "fbi-p024", img: true, t: w(5, "FBI") - 0.08, z: [1.2, 1.3], oy: 0.1 },
-      { id: "fbi-p005", img: true, t: w(5, "Letters") - 0.08, z: [1.0, 1.1] },
-      { id: "fbi-p008", img: true, t: w(5, "clippings.") - 0.08, z: [1.2, 1.3], oy: 0.3 },
-      { id: "fbi-p092", img: true, t: w(5, "Drawings.") - 0.08, z: [1.05, 1.15] },
+      { id: "tw_street", t: S(5) - 0.2, from: 1, tag: TOWN },
+      { id: "tw_hill", t: w(5, "everywhere.") - 0.08, from: 2, z: [1.0, 1.08], tag: TOWN },
+      { id: "th_pilots", t: w(5, "Pilots.") - 0.08, from: 1, tag: THUN },
+      { id: "cw_cattle", t: w(5, "Farmers.") - 0.08, from: 1, tag: COW },
+      { id: "tw_porch", t: w(5, "Families") - 0.08, from: 1, tag: TOWN },
+      { id: "tt_women", t: w(5, "FBI") - 0.08, from: 1, tag: TEL },
+      { id: "tg_envelope", t: w(5, "Letters") - 0.08, from: 1.5, tag: TGM },
+      { id: "np_read", t: w(5, "clippings.") - 0.08, from: 1, tag: NEWS },
+      { id: "fbi-p092", img: true, t: w(5, "Drawings.") - 0.08, z: [1.05, 1.15], tag: "FBI file 62-HQ-83894 · “Flying discs” · 1947" },
     ]} />
     <DateCard T={T} at={S(5)} until={w(5, "Pilots.") - 0.1} text="SUMMER 1947" x={140} y={120} />
-    <Tag T={T} at={w(5, "FBI") - 0.1} until={S(6)} top={70}>FBI file 62-HQ-83894 · “Flying discs” · 1947</Tag>
   </>
 ), 0.3);
 
-// 6 · July 8: the Army makes it official; the local paper's headline
+// 6 · July 8: the Army (the B-29 base at Roswell) makes it official; the local paper's headline over the presses
 add(S(6) - 0.2, S(7) - 0.2, (T) => (
   <>
-    {T < w(6, "afternoon") - 0.1 ? (
-      <Geo T={T} g="usa" cam={[[0.85, 1200, 675], [2.6, ...GPX("usa", "Roswell")] as [number, number, number]]} mv={[S(6), w(6, "announced")]}
+    {T < w(6, "base") - 0.1 ? (
+      <Montage T={T} end={w(6, "base")} shots={[{ id: "b29_ground", t: S(6) - 0.2, from: 1, tag: B29 }]} />
+    ) : T < w(6, "afternoon") - 0.1 ? (
+      <Geo T={T} g="usa" cam={[[0.85, 1200, 675], [2.6, ...GPX("usa", "Roswell")] as [number, number, number]]} mv={[w(6, "base"), w(6, "announced")]}
         pins={[{ name: "Roswell Army Air Field", at: w(6, "Roswell,"), color: C.red }]} />
     ) : (
-      <TypeQuote T={T} at={w(6, "afternoon")} head="ROSWELL DAILY RECORD · TUESDAY, JULY 8, 1947 · FRONT PAGE" text="RAAF Captures Flying Saucer On Ranch In Roswell Region" src="Headline text as printed (typeset here; the original page is not public domain)" size={88} rate={24} />
+      <>
+        <Montage T={T} end={S(7)} shots={[
+          { id: "np_press2", t: w(6, "afternoon") - 0.1, from: 1, tag: NEWS },
+          { id: "np_plate", t: w(6, "front") - 0.1, from: 1, z: [1.05, 1.15], tag: NEWS },
+        ]} />
+        <AbsoluteFill style={{ background: "rgba(6,9,16,0.35)" }} />
+        {T >= w(6, "RAAF") - 0.2 ? <TypeQuote T={T} at={w(6, "RAAF") - 0.2} head="ROSWELL DAILY RECORD · TUESDAY, JULY 8, 1947 · FRONT PAGE" text="RAAF Captures Flying Saucer On Ranch In Roswell Region" src="Headline text as printed (typeset here; the original page is not public domain)" size={88} rate={24} overFilm /> : null}
+      </>
     )}
     <DateCard T={T} at={S(6)} until={w(6, "Roswell,") - 0.1} text="JULY 8" x={140} y={140} />
   </>
@@ -506,27 +547,29 @@ add(S(6) - 0.2, S(7) - 0.2, (T) => (
 // 7 · Fort Worth: "a weather balloon"
 add(S(7) - 0.2, S(8) - 0.2, (T) => (
   <>
-    {T < w(7, "general") - 0.1 ? (
-      <Geo T={T} g="usa" cam={[[2.6, ...GPX("usa", "Roswell")] as [number, number, number], [2.6, ...GPX("usa", "Fort Worth")] as [number, number, number]]} mv={[S(7), w(7, "Fort")]}
-        pins={[{ name: "Roswell", at: S(7) - 0.2, color: C.cream2 }, { name: "Fort Worth · Eighth Air Force HQ", at: w(7, "Fort"), color: C.red }]} />
-    ) : (
-      <Clips T={T} cuts={[["rw_launch", w(7, "general") - 0.1], ["rw_balloon_rise", w(7, "weather") - 0.1]]} end={S(8)} />
-    )}
+    <Montage T={T} end={S(8)} shots={[
+      { id: "np_paper", t: S(7) - 0.2, from: 0.5, tag: NEWS },
+      { id: "b29_taxi", t: w(7, "Fort") - 0.1, from: 1, tag: B29 },
+      { id: "rw_launch", t: w(7, "general") - 0.1, tag: FILM },
+      { id: "rw_balloon_rise", t: w(7, "weather") - 0.1, tag: FILM },
+    ]} />
+    <Lbl T={T} at={w(7, "Fort") - 0.1} until={w(7, "general") - 0.1} y={880} color={C.cream} size={44}>Fort Worth · Eighth Air Force HQ</Lbl>
     <Big T={T} at={w(7, "weather") - 0.2} size={110} y={760}>“A weather balloon.”</Big>
-    <Tag T={T} at={w(7, "general")} until={S(8)} top={70}>{FILM}</Tag>
   </>
 ), 0.3);
 
 // 8 · the phone call; one line has kept Roswell alive
 add(S(8) - 0.2, S(9) - 0.2, (T) => (
   <>
-    {T < w(8, "What") - 0.1 ? (
-      <Geo T={T} g="usa" cam={[[2.6, ...GPX("usa", "Fort Worth")] as [number, number, number], [3.4, ...GPX("usa", "Dallas")] as [number, number, number]]} mv={[S(8), w(8, "called")]}
-        lines={[{ ps: gc(PLACE["Fort Worth"], PLACE.Dallas, 16), at: w(8, "phone"), dur: 0.8, color: C.red, dash: true }]}
-        pins={[{ name: "Fort Worth", at: S(8) - 0.2, color: C.cream2 }, { name: "FBI Dallas", at: w(8, "FBI."), color: C.red }]} />
-    ) : (
-      <Doc id={TT} T={T} a={w(8, "What") - 0.1} b={S(9)} src={FBI} from={PAGE} to={[0.05, 0.42, 0.95, 0.6]} o={0.45} />
-    )}
+    <Montage T={T} end={S(9)} shots={[
+      { id: "b29_walk", t: S(8) - 0.2, from: 1, tag: B29 },
+      { id: "th_phone", t: w(8, "phone") - 0.1, from: 1, z: [1.05, 1.12], tag: THUN },
+      { id: "tt_switch", t: w(8, "called") - 0.1, from: 1, tag: TEL },
+      { id: "tg_usmap", t: w(8, "FBI.") - 0.1, from: 1, z: [1.0, 1.08], tag: TGM },
+      { id: TT, img: true, t: w(8, "What") - 0.1, z: [1.0, 1.1], oy: 0.3, tag: FBI },
+      { id: "tg_banks", t: w(8, "line") - 0.25, from: 1, z: [1.06, 1.0], tag: TGM },
+    ]} />
+    {T >= w(8, "line") - 0.25 ? <AbsoluteFill style={{ background: "rgba(6,9,16,0.4)" }} /> : null}
     <Big T={T} at={w(8, "line") - 0.2} size={120} y={420} color={C.red}>One line.</Big>
   </>
 ), 0.3);
@@ -534,21 +577,29 @@ add(S(8) - 0.2, S(9) - 0.2, (T) => (
 // 9 · the rancher and the debris list
 add(S(9) - 0.2, S(10) - 0.2, (T) => (
   <>
-    <Foot id="nm_desert" T={T} a={S(9) - 0.2} b={S(10)} from={1} tag="New Mexico high desert today · Pixabay (free licence)" />
-    <Shade o={0.55} side="left" />
+    <Montage T={T} end={S(10)} shots={[
+      { id: "nm_desert", t: S(9) - 0.2, from: 1, tag: "New Mexico high desert today · Pixabay (free licence)" },
+      { id: "cw_riders", t: w(9, "rancher") - 0.1, from: 1, tag: COW },
+      { id: "cw_herd", t: w(9, "scattered") - 0.1, from: 1, tag: COW },
+      { id: "np_phone", t: w(9, "told") - 0.1, from: 1, tag: NEWS },
+      { id: "cw_valley", t: w(9, "Rubber") - 0.15, from: 1, z: [1.0, 1.06], tag: COW },
+    ]} />
+    {T >= w(9, "Rubber") - 0.15 ? <Shade o={0.6} side="left" /> : null}
     <DateCard T={T} at={w(9, "June") - 0.1} until={w(9, "told") - 0.1} text="JUNE 14, 1947" sub="Foster ranch, near Corona, New Mexico" x={140} y={160} />
     <Lbl T={T} at={w(9, "Rubber") - 0.1} y={300} x={140} align="left" color={C.cream} size={60}>Rubber strips</Lbl>
     <Lbl T={T} at={w(9, "Tinfoil.") - 0.1} y={390} x={140} align="left" color={C.cream} size={60}>Tinfoil</Lbl>
     <Lbl T={T} at={w(9, "tough") - 0.2} y={480} x={140} align="left" color={C.cream} size={60}>A rather tough paper</Lbl>
     <Lbl T={T} at={w(9, "sticks.") - 0.1} y={570} x={140} align="left" color={C.cream} size={60}>Sticks</Lbl>
-    <Tag T={T} at={w(9, "paper") - 0.1} until={S(10)} top={70} left>Brazel's account · Roswell Daily Record, July 9, 1947</Tag>
   </>
 ), 0.3);
 
-// 10 · five pounds; the flowered tape
+// 10 · five pounds (the real debris photo, briefly); the flowered tape → the radar target being built
 add(S(10) - 0.2, S(11) - 0.2, (T) => (
   <>
-    <Photo id="usaf1995-p-857" T={T} a={S(10) - 0.2} b={S(11)} from={[0.15, 0.04, 0.85, 0.45]} to={[0.25, 0.15, 0.75, 0.42]} tag={`${USAF95} · Mogul radar-target debris`} dim={0.25} />
+    <Montage T={T} end={S(11)} shots={[
+      { id: "usaf1995-p-857", img: true, t: S(10) - 0.2, z: [1.15, 1.3], oy: 0.2, tag: `${USAF95} · Mogul radar-target debris` },
+      { id: "rw_target", t: w(10, "detail.") - 0.1, from: 1, tag: FILM },
+    ]} />
     <DateCard T={T} at={w(10, "five") - 0.1} until={w(10, "detail.") - 0.1} text="≈ 5 LB" x={140} y={160} />
     <Big T={T} at={w(10, "flowers") - 0.3} size={72} y={760} italic>“tape with flowers printed upon it”</Big>
   </>
@@ -572,68 +623,95 @@ add(S(12) - 0.2, S(13) - 0.2, (T) => (
   </>
 ), 0.3);
 
-// 13–18 · reading the teletype
+// 13–15 · reading the teletype: film under every sentence, each quoted line pops out of the real page for ≈ 2 s
 add(S(13) - 0.2, S(16) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={S(13) - 0.2} b={S(16)} src={FBI} from={[0.05, 0.18, 0.95, 0.31]} to={[0.05, 0.33, 0.95, 0.52]}
-      hl={[{ r: TL.head, at: w(13, "Dallas,") - 0.1, dur: 0.9, nopop: true }, { r: TL.curtan, at: w(13, "Curtan,") - 0.1, dur: 0.8 }, { r: TL.flying, at: w(13, "disc.") - 0.4, dur: 0.6 },
-        { r: TL.hex, at: w(14, "hexagonal") - 0.3, dur: 1.2 }, { r: TL.cable, at: w(14, "balloon") - 0.2, dur: 1.4 },
-        { r: TL.resembles, at: w(15, "resembles") - 0.2, dur: 1.6 }, { r: TL.reflector, at: w(15, "reflector.") - 0.4, dur: 0.6, nopop: true }]} />
-    <CutAway T={T} id="rw_launch2" a={w(14, "about") - 0.1} b={S(15) - 0.1} tag={FILM} />
-    <CutAway T={T} id="rw_target2" a={w(15, "reflector.") - 0.3} b={w(15, "then") - 0.1} tag={FILM} />
+    <Montage T={T} end={S(16)} shots={[
+      { id: "tt_machines", t: S(13) - 0.2, from: 3.5, z: [1.1, 1.18], tag: TEL },
+      { id: "b29_land", t: w(13, "Major") - 0.15, from: 1, tag: B29 },
+      { id: "tg_wallphone", t: w(13, "called") - 0.1, from: 1, tag: TGM },
+      { id: "tg_operator", t: w(13, "stop") - 0.1, from: 3, tag: TGM },
+      { id: "rw_launch2", t: w(14, "suspended") - 0.1, tag: FILM },
+      { id: "th_balloon", t: w(14, "twenty") - 0.15, from: 1, tag: THUN },
+      { id: "th_radar", t: S(15) - 0.2, from: 1, z: [1.0, 1.1], tag: THUN },
+      { id: "rw_target2", t: w(15, "reflector.") - 0.3, tag: FILM },
+      { id: "tg_ticker", t: w(15, "then") - 0.1, from: 3, z: [1.15, 1.25], tag: TGM },
+    ]} />
+    <Pop id={TT} r={TL.head} T={T} a={w(13, "Dallas,") - 0.1} b={w(13, "Major") - 0.25} />
+    <Pop id={TT} r={TL.object} T={T} a={w(13, "flying") - 0.6} b={S(14) - 0.05} />
+    <Pop id={TT} r={TL.hex} T={T} a={S(14) - 0.05} b={w(14, "suspended") - 0.15} />
+    <Pop id={TT} r={TL.resembles} T={T} a={w(15, "resembles") - 0.2} b={w(15, "reflector.") - 0.35} />
     <Lbl T={T} at={w(14, "twenty") - 0.1} until={S(15) - 0.1} y={880} color={C.cream} size={44}>≈ 20 ft balloon</Lbl>
   </>
 ), 0.3);
-// 16 · THE LINE: the room goes dark, one spotlight
+// 16 · THE LINE: the room goes dark, one spotlight (the payoff page, held on purpose)
 add(S(16) - 0.2, S(17) - 0.2, (T) => (
   <>
     <Doc id={TT} T={T} a={S(16) - 0.2} b={S(17)} src={FBI} from={[0.05, 0.46, 0.95, 0.56]} to={[0.08, 0.49, 0.85, 0.545]} hl={[{ r: TL.borne, at: w(16, "Wright") - 0.2, dur: 2.0 }]} />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 22% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,${0.75 * ramp(T, w(16, "borne") - 0.5, 0.8)}) 100%)` }} />
   </>
 ), 0.4);
-// 17 · Wright Field, Ohio; special plane
+// 17 · Wright Field (Dayton, Ohio); special plane
 add(S(17) - 0.2, S(18) - 0.2, (T) => (
   <>
-    {T < w(17, "teletype") - 0.1 ? (
-      <Geo T={T} g="usa" cam={[[1.6, ...GPX("usa", "Fort Worth")] as [number, number, number], [1.5, ...GPX("usa", "Wright Field")] as [number, number, number]]} mv={[S(17), w(17, "examine.")]}
-        lines={[{ ps: gc(PLACE["Fort Worth"], PLACE["Wright Field"]), at: w(17, "Ohio,"), dur: 1.4, color: C.red }]}
-        pins={[{ name: "Fort Worth", at: S(17), color: C.cream2 }, { name: "Wright Field, Dayton, Ohio", at: w(17, "Ohio,"), color: C.red }]} />
-    ) : (
-      <Doc id={TT} T={T} a={w(17, "teletype") - 0.1} b={S(18)} src={FBI} from={[0.05, 0.5, 0.98, 0.58]} hl={[{ r: TL.plane, at: w(17, "special") - 0.4, dur: 1.2 }]} />
-    )}
+    <Montage T={T} end={S(18)} shots={[
+      { id: "th_dayton", t: S(17) - 0.2, from: 1, z: [1.0, 1.1], tag: THUN },
+      { id: "th_planes2", t: w(17, "sent") - 0.1, from: 1, tag: THUN },
+      { id: "th_lab", t: w(17, "examine.") - 0.3, from: 2, tag: THUN },
+      { id: "rw_c47", t: w(17, "special") - 0.3, tag: FILM },
+    ]} />
+    <Lbl T={T} at={S(17)} until={w(17, "sent") - 0.1} y={880} color={C.cream} size={44}>Wright Field · Dayton, Ohio</Lbl>
+    <Pop id={TT} r={TL.plane} T={T} a={w(17, "teletype") - 0.1} b={w(17, "special") - 0.35} />
     <Big T={T} at={w(17, "special") - 0.1} size={96} y={790} color={C.red}>By special plane.</Big>
   </>
 ), 0.3);
-// 18 · the recap + "No further investigation being conducted."
+// 18 · the recap over the bombers + "No further investigation being conducted."
 add(S(18) - 0.2, S(19) - 0.2, (T) => (
   <>
     {T < w(18, "reaction?") - 0.1 ? (
-      <Navy T={T}>
+      <>
+        <Montage T={T} end={w(18, "reaction?")} shots={[
+          { id: "b29_fly", t: S(18) - 0.2, from: 0.5, tag: B29 },
+          { id: "rw_c47", t: w(18, "ships") - 0.1, from: 2, tag: FILM },
+        ]} />
+        <AbsoluteFill style={{ background: "rgba(6,9,16,0.5)" }} />
         <Lbl T={T} at={w(18, "weather") - 0.2} y={300} color={C.cream} size={64}>1 · “A weather balloon.”</Lbl>
         <Lbl T={T} at={w(18, "experts") - 0.2} y={440} color={C.cream} size={64}>2 · Its own experts aren't so sure.</Lbl>
         <Lbl T={T} at={w(18, "special") - 0.1} y={580} color={C.red} size={64}>3 · Shipped out on a special flight.</Lbl>
-      </Navy>
+      </>
     ) : (
-      <Doc id={TT} T={T} a={w(18, "reaction?") - 0.1} b={S(19)} src={FBI} from={[0.05, 0.62, 0.95, 0.76]} hl={[{ r: TL.nofurther, at: w(18, "No") - 0.1, dur: 1.0, nopop: true }, { r: TL.conducted, at: w(18, "conducted.") - 0.2, dur: 0.4, nopop: true }]}
-        stamp={{ at: w(18, "conducted.") + 0.2, text: "CASE CLOSED", x: 0.6, y: 0.66 }} />
+      <>
+        <Montage T={T} end={S(19)} shots={[{ id: "tt_room2", t: w(18, "reaction?") - 0.1, from: 3.5, tag: TEL }]} />
+        <Pop id={TT} r={TL.nofurther} T={T} a={w(18, "No") - 0.2} b={S(19) - 0.1} />
+        <Stamp T={T} at={w(18, "conducted.") + 0.2} text="CASE CLOSED" x={1380} y={760} size={70} />
+      </>
     )}
   </>
 ), 0.3);
 
 // 19 · thirty years of silence; the legend returns
 add(S(19) - 0.2, S(20) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    {T < w(19, "bodies.") - 0.15 ? (
+      <Montage T={T} end={w(19, "bodies.")} shots={[
+        { id: "tw_kids", t: S(19) - 0.2, from: 1, tag: TOWN },
+        { id: "tw_reader", t: w(19, "Books.") - 0.1, from: 0.5, tag: TOWN },
+        { id: "wit_1", t: w(19, "Witnesses.") - 0.1, from: 1, tag: WIT },
+      ]} />
+    ) : null}
+    {T < w(19, "Books.") - 0.1 ? <AbsoluteFill style={{ background: "rgba(6,9,16,0.45)" }} /> : null}
     <DateCard T={T} at={S(19)} until={w(19, "Books.") - 0.1} text="1947 → 1978" sub="almost nobody talks about Roswell" x={560} y={300} />
-    <Lbl T={T} at={w(19, "Books.") - 0.1} y={360} color={C.cream} size={64}>Books.</Lbl>
-    <Lbl T={T} at={w(19, "Witnesses.") - 0.1} y={460} color={C.cream} size={64}>Witnesses.</Lbl>
+    <Lbl T={T} at={w(19, "Books.") - 0.1} until={w(19, "Witnesses.") - 0.1} y={880} color={C.cream} size={64}>Books.</Lbl>
+    <Lbl T={T} at={w(19, "Witnesses.") - 0.1} until={w(19, "bodies.") - 0.15} y={880} color={C.cream} size={64}>Witnesses.</Lbl>
     {T >= w(19, "bodies.") - 0.15 ? <TypeQuote T={T} at={w(19, "bodies.") - 0.15} text="BODIES." src="The Roswell legend, late 1970s onward" size={140} rate={12} /> : null}
-  </Navy>
+  </>
 ), 0.3);
 
 // 20 · soft invite
 add(S(20) - 0.2, S(21) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={S(20) - 0.2} b={S(21)} src={FBI} from={PAGE} to={[0.0, 0.0, 1.0, 0.95]} o={0.55} />
+    <Montage T={T} end={S(21)} shots={[{ id: "tg_operator", t: S(20) - 0.2, from: 0.5, z: [1.0, 1.1], tag: TGM }]} />
+    <AbsoluteFill style={{ background: "rgba(6,9,16,0.5)" }} />
     <DateCard T={T} at={w(20, "ninety-four,") - 0.3} until={w(20, "what") - 0.1} text="1994" x={140} y={160} />
     <Big T={T} at={w(20, "what") - 0.1} size={92} y={420}>What would you have believed?</Big>
     <Lbl T={T} at={w(20, "comments.") - 0.2} y={600} color={C.red}>Tell me in the comments</Lbl>
@@ -643,8 +721,10 @@ add(S(20) - 0.2, S(21) - 0.2, (T) => (
 // 21 · 1994: Schiff asks Congress's auditors (GAO)
 add(S(21) - 0.2, S(22) - 0.2, (T) => (
   <>
-    {T < w(21, "searched") - 0.1 ? (
-      <Geo T={T} g="usa" cam={[[2.4, ...GPX("usa", "Roswell")] as [number, number, number], [1.0, 1200, 675], [2.0, ...GPX("usa", "Washington")] as [number, number, number]]} mv={[S(21), w(21, "auditors")]}
+    {T < w(21, "Schiff,") - 0.1 ? (
+      <Montage T={T} end={w(21, "Schiff,")} shots={[{ id: "rw_capitol", t: S(21) - 0.2, tag: FILM }]} />
+    ) : T < w(21, "searched") - 0.1 ? (
+      <Geo T={T} g="usa" cam={[[1.0, 1200, 675], [2.0, ...GPX("usa", "Washington")] as [number, number, number]]} mv={[w(21, "Schiff,"), w(21, "auditors")]}
         lines={[{ ps: gc(PLACE.Roswell, PLACE.Washington), at: w(21, "Congress's") - 0.2, dur: 1.2, color: C.red, dash: true }]}
         pins={[{ name: "New Mexico · Rep. Steven Schiff", at: w(21, "Schiff,"), color: C.cream }, { name: "Washington · GAO", at: w(21, "auditors"), color: C.red }]} />
     ) : (
@@ -655,49 +735,67 @@ add(S(21) - 0.2, S(22) - 0.2, (T) => (
   </>
 ), 0.3);
 
-// 22 · exactly two documents
+// 22 · exactly two documents (each shown for a moment)
 add(S(22) - 0.2, S(23) - 0.2, (T) => (
   <>
-    {T < w(22, "teletype.") - 0.1 ? (
-      <Photo id="usaf1995-p-853" T={T} a={S(22) - 0.2} b={w(22, "teletype.")} from={[0.0, 0.0, 1.0, 0.62]} to={[0.02, 0.0, 0.98, 0.42]} tag="Combined History, 509th Bomb Group & Roswell Army Air Field, 1947 · reproduced in USAF 1995 report" />
-    ) : (
-      <Doc id={TT} T={T} a={w(22, "teletype.") - 0.1} b={S(23)} src={FBI} from={PAGE} />
-    )}
+    <Montage T={T} end={S(23)} shots={[
+      { id: "th_archive", t: S(22) - 0.2, from: 3, z: [1.08, 1.16], tag: GAO },
+      { id: "usaf1995-p-853", img: true, t: w(22, "short") - 0.1, z: [1.0, 1.08], oy: 0.15, tag: "Combined History, 509th Bomb Group & Roswell AAF, 1947 · USAF 1995 report" },
+      { id: TT, img: true, t: w(22, "teletype.") - 0.1, z: [1.0, 1.08], oy: 0.25, tag: FBI },
+    ]} />
     <Big T={T} at={w(22, "two") - 0.15} until={w(22, "short") - 0.1} size={220} y={330} color={C.red}>2</Big>
-    <Tag T={T} at={S(22)} until={S(23)} top={70}>{GAO}</Tag>
   </>
 ), 0.3);
 
 // 23 · destroyed: who, when, on whose authority
 add(S(23) - 0.2, S(24) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    <Montage T={T} end={S(24)} shots={[
+      { id: "tg_rows", t: S(23) - 0.2, from: 3, tag: TGM },
+      { id: "th_archive", t: w(23, "administrative") - 0.2, from: 0.3, z: [1.0, 1.06], tag: THUN },
+      { id: "tg_banks", t: w(23, "outgoing") - 0.2, from: 3, tag: TGM },
+      { id: "rw_shelves", t: w(23, "Nobody") - 0.1, from: 2.5, z: [1.1, 1.2], tag: FILM },
+    ]} />
+    <AbsoluteFill style={{ background: "rgba(6,9,16,0.55)" }} />
     <Lbl T={T} at={w(23, "administrative") - 0.2} y={200} color={C.cream} size={40}>Administrative records · 1945–49</Lbl>
     <Lbl T={T} at={w(23, "outgoing") - 0.2} y={270} color={C.cream} size={40}>Outgoing messages · 1946–49</Lbl>
     <Stamp T={T} at={w(23, "destroyed.") - 0.05} text="DESTROYED" x={960} y={470} size={110} />
     <Lbl T={T} at={w(23, "who") - 0.1} y={690} x={260} w={400} align="left" color={C.red} size={56}>WHO? ____</Lbl>
     <Lbl T={T} at={w(23, "when.") - 0.1} y={690} x={760} w={400} align="left" color={C.red} size={56}>WHEN? ____</Lbl>
     <Lbl T={T} at={w(23, "authority.") - 0.3} y={690} x={1260} w={500} align="left" color={C.red} size={56}>AUTHORITY? ____</Lbl>
-    <Tag T={T} at={S(23)} until={S(24)} top={70}>{GAO}</Tag>
-  </Navy>
+    <Tag T={T} at={S(23)} until={S(24)} left>{GAO}</Tag>
+  </>
 ), 0.3);
 
 // 24 · "yes. Just not what you think." (1.5 s of silence is in the VO before the last sentence)
 add(S(24) - 0.2, S(25) - 0.2, (T) => (
-  <Navy T={T}>
+  <>
+    {T < w(24, "Just") - 0.1 ? (
+      <Montage T={T} end={w(24, "Just")} shots={[
+        { id: "sam_close", t: S(24) - 0.2, from: 1, z: [1.0, 1.06], tag: SAM },
+        { id: "sam_map", t: w(24, "Air") - 0.1, from: 1, tag: SAM },
+      ]} />
+    ) : <Navy T={T} />}
+    {T < w(24, "Just") - 0.1 ? <AbsoluteFill style={{ background: "rgba(6,9,16,0.45)" }} /> : null}
     <Big T={T} at={S(24)} until={w(24, "Air") - 0.1} size={84} y={420} italic>Was the government hiding something?</Big>
     <Big T={T} at={w(24, "yes.") - 0.1} until={w(24, "Just") - 0.1} size={180} y={380} color={C.red}>Yes.</Big>
     <Big T={T} at={w(24, "Just") - 0.1} size={110} y={420}>Just not what you think.</Big>
-  </Navy>
+  </>
 ), 0.3);
 
-// 25 · 1947: the fear is a Soviet bomb; you can't watch, maybe you can hear
+// 25 · 1947: the fear is a Soviet bomb; the Soviet Union is sealed off; maybe you can hear them
 add(S(25) - 0.2, S(26) - 0.2, (T) => (
   <>
-    {T < w(25, "Union") - 0.1 ? (
-      <Clips T={T} cuts={[["rw_nuke", S(25) - 0.2]]} end={w(25, "Union")} />
+    {T < w(25, "maybe,") - 0.1 ? (
+      <Montage T={T} end={w(25, "maybe,")} shots={[
+        { id: "rw_nuke", t: S(25) - 0.2, tag: FILM },
+        { id: "mo_square", t: w(25, "Soviet") - 0.1, from: 1, tag: MOS },
+        { id: "mo_kremlin", t: w(25, "sealed") - 0.1, from: 1, z: [1.0, 1.08], tag: MOS },
+        { id: "mo_rockets", t: w(25, "test") - 0.1, from: 1, tag: MOS },
+      ]} />
     ) : (
-      <Geo T={T} g="globe" cam={[[1.0, 1200, 675], [1.4, ...GPX("globe", "USSR")] as [number, number, number]]} mv={[w(25, "Union"), w(25, "sites.")]}
-        pins={[{ name: "New Mexico", ll: PLACE.Alamogordo, at: w(25, "Union"), color: C.cream }, { name: "Soviet Union", ll: PLACE.USSR, at: w(25, "sealed") - 0.1, color: C.red }]} />
+      <Geo T={T} g="globe" cam={[[1.0, 1200, 675], [1.4, ...GPX("globe", "USSR")] as [number, number, number]]} mv={[w(25, "maybe,"), E(25)]}
+        pins={[{ name: "New Mexico", ll: PLACE.Alamogordo, at: w(25, "maybe,"), color: C.cream }, { name: "Soviet Union", ll: PLACE.USSR, at: w(25, "maybe,") + 0.3, color: C.red }]} />
     )}
     <DateCard T={T} at={S(25)} until={w(25, "Soviet") - 0.1} text="1947" x={140} y={140} />
     <Big T={T} at={w(25, "hear") - 0.3} size={110} y={800} italic>Maybe you could hear them.</Big>
@@ -862,8 +960,8 @@ export const V22Video: React.FC<{ silent?: boolean }> = ({ silent }) => {
 };
 export const V22Silent: React.FC = () => <V22Video silent />;
 export const V22_LOOK: number[] = (() => {
-  const t = L.map((l) => l.a + Math.min(1.6, (l.b - l.a) * 0.4));
-  return t.filter((x) => x < vo.total).sort((a, b) => a - b);
+  // QC sheet: one frame every 2 s of the cut (video-first audit)
+  return Array.from({ length: Math.floor(vo.total / 2) }, (_, i) => i * 2 + 1);
 })();
 export const V22Look: React.FC = () => {
   const frame = useCurrentFrame();
