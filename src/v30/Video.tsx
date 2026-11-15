@@ -120,7 +120,7 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const tx = scene > 0 && scene !== 3 ? (1 - outQ(clamp(e / 0.22))) * (scene % 2 ? 600 : -600) : 0;
   const blur = scene > 0 && scene !== 3 ? (1 - outQ(clamp(e / 0.2))) * 20 : 0;
   const NOT = W(0, 3) - 0.05;           // «مالِ فراری نبود»
-  const hits = [NOT, S(1), S(3) + 0.5, S(7), W(8, 6)];
+  const hits = [NOT, S(1), S(3) + 0.5, S(7), W(8, 7)];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 14 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -147,7 +147,7 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 2) {
     // the war in the sky: take-off → biplanes in the clouds → the hero plane (+ the horse painted on it)
     old = true;
-    const t1 = S(2) - 0.2, t2 = W(2, 4) - 0.15, t3 = W(2, 9) - 0.15, t4 = W(2, 13) - 0.15;
+    const t1 = S(2) - 0.2, t2 = W(2, 3) - 0.15, t3 = W(2, 9) - 0.15, t4 = W(2, 15) - 0.15;
     const horse = W(2, 9);
     body = (<>
       {T < t2 ? <Foot T={T} n="w_takeoff" t0={t1} len={t2 - t1 + 0.3} from={0.3} fit="contain" push={0.06} dim={0.15} />
@@ -166,7 +166,7 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 3) {
     // 1918 — silence before, the burning fall, the field of crosses
     old = true;
-    const mid = (S(3) + E(3)) / 2 + 0.2;
+    const mid = W(3, 6) - 0.15;
     const k = p(T, S(3) - 0.2, 0.5);
     body = (<>
       {T < mid ? <Foot T={T} n="w_burn" t0={S(3) - 0.2} len={mid - S(3) + 0.5} from={2.4} focus={[0.5, 0.45]} zoom={1.0} push={0.06} dim={0.25} grade="mono" />
@@ -179,30 +179,30 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 4) {
     // five years later: the year flips 1918 → 1923, a young driver wins at Ravenna
     const q = outQ(p(T, S(4) + 0.1, 1.2)); const yr = Math.round(lerp(1918, 1923, q));
-    const win = W(4, 9);
+    const win = W(4, 11);
     body = (<>
       <Foot T={T} n="herd" t0={S(4) - 0.2} len={E(4) - S(4) + 0.6} from={0} focus={[0.4, 0.5]} zoom={1.05} push={0.1} dim={0.55} grade="warm" />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(255,210,31,0.12), transparent 60%)" }} />
       <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center", fontFamily: FA, fontSize: 210, color: "#fff", textShadow: "0 12px 50px rgba(0,0,0,0.9)" }}>{String(yr).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}</div>
       <Tag T={T} at={S(4) + 0.3} text="۵ سال بعد" y={430} size={48} bg="rgba(255,210,31,0.9)" color="#0b0c0e" />
-      <Head T={T} at={W(4, 5)} y={820} size={96}>انزو <Red>فراری</Red></Head>
-      <Tag T={T} at={W(4, 5) + 0.3} text="۲۵ ساله · راننده‌ی مسابقه" y={950} size={42} />
+      <Head T={T} at={W(4, 8)} y={820} size={96}>انزو <Red>فراری</Red></Head>
+      <Tag T={T} at={W(4, 8) + 0.3} text="۲۵ ساله · راننده‌ی مسابقه" y={950} size={42} />
       {T >= win ? <Tag T={T} at={win} text="🏆 برنده · راونا، ۱۹۲۳" y={1110} size={54} bg="rgba(227,38,44,0.88)" /> : null}
     </>);
   } else if (scene === 5) {
     // the mother: a quiet, warm moment — her line as a quote
-    const q1 = W(5, 3);
+    const q1 = W(5, 4);
     body = (<>
       <Foot T={T} n="horsesil" t0={S(5) - 0.2} len={E(5) - S(5) + 0.6} from={2} focus={[0.3, 0.5]} zoom={1.0} push={0.06} dim={0.25} grade="warm" />
       <Tag T={T} at={S(5) + 0.05} text="مادرِ باراکا · کنتس پائولینا" y={300} size={46} />
       {T >= q1 ? (
         <div style={{ position: "absolute", top: 520, left: 70, right: 70, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 74, lineHeight: 1.35, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.95)", opacity: p(T, q1, 0.4), transform: `translateY(${(1 - outQ(p(T, q1, 0.6))) * 30}px)` }}>
-          <span style={{ color: YEL, fontSize: 110 }}>«</span>اسبِ پسرم رو بذار رو ماشینت…<br /><span style={{ opacity: p(T, W(5, 9), 0.3) }}>برات <Y>شانس</Y> میاره<span style={{ color: YEL, fontSize: 110 }}>»</span></span>
+          <span style={{ color: YEL, fontSize: 110 }}>«</span>اسبِ پسرم رو بذار رو ماشینت…<br /><span style={{ opacity: p(T, W(5, 10), 0.3) }}>برات <Y>شانس</Y> میاره<span style={{ color: YEL, fontSize: 110 }}>»</span></span>
         </div>) : null}
     </>);
   } else if (scene === 6) {
     // the yellow: Modena's colour floods in behind the horse
-    const y0 = W(6, 5); const k = outQ(p(T, y0, 0.6));
+    const y0 = W(6, 8); const k = outQ(p(T, y0, 0.6));
     body = (<>
       <Photo T={T} t0={S(6) - 0.2} n="taillight" fx={0.88} fy={0.4} z={[1.15, 1.35]} dur={E(6) - S(6) + 0.4} filter={`grayscale(${1 - k * 0.3}) contrast(1.15) brightness(0.9)`} />
       <AbsoluteFill style={{ background: YEL, mixBlendMode: "multiply", opacity: k * 0.85 }} />
@@ -211,7 +211,7 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
         <div style={{ width: 120, height: 120, borderRadius: 24, background: YEL, border: "6px solid #fff", boxShadow: "0 10px 40px rgba(0,0,0,0.6)", transform: `scale(${outB(p(T, y0, 0.35))})` }} />
         <div style={{ fontFamily: FA, fontSize: 76, color: "#fff", textShadow: "0 8px 30px rgba(0,0,0,0.9)", alignSelf: "center" }}>زرد = <Y>مودنا</Y></div>
       </div> : null}
-      {T >= W(6, 11) ? <Tag T={T} at={W(6, 11)} text="📍 شهرِ خودِ انزو" y={1210} size={46} /> : null}
+      {T >= W(6, 13) ? <Tag T={T} at={W(6, 13)} text="📍 شهرِ خودِ انزو" y={1210} size={46} /> : null}
     </>);
   } else if (scene === 7) {
     body = (<>
@@ -221,14 +221,14 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
     </>);
   } else if (scene === 8) {
     // double exposure: a Ferrari in the dark, a 1918 biplane ghosting over it
-    const g = p(T, W(8, 6) - 0.3, 0.8);
+    const g = p(T, W(8, 7) - 0.3, 0.8);
     body = (<>
       <Foot T={T} n="studio" t0={S(8) - 0.2} len={E(8) - S(8) + 0.6} from={8} focus={[0.55, 0.62]} zoom={1.15} push={0.1} dim={0.2} grade="vivid" />
       <AbsoluteFill style={{ opacity: 0.55 * g, mixBlendMode: "screen" }}>
         <Foot T={T} n="w_hero" t0={S(8)} len={E(8) - S(8) + 0.6} from={0.5} focus={[0.5, 0.4]} zoom={1.0} push={0.15} dim={0} grade="mono" />
       </AbsoluteFill>
       <Head T={T} at={S(8) + 0.05} y={290} size={78}>هر فراری که از کنارت رد می‌شه…</Head>
-      <Head T={T} at={W(8, 6)} y={1180} size={86}>یه <Y>خلبان</Y> باهاش پرواز می‌کنه</Head>
+      <Head T={T} at={W(8, 7)} y={1180} size={86}>یه <Y>خلبان</Y> باهاش پرواز می‌کنه</Head>
     </>);
   } else {
     // CTA
@@ -246,7 +246,7 @@ export const V30Video: React.FC<{ times?: number[] }> = ({ times }) => {
       {old ? <OldFilm T={T} /> : null}
       <Reenact T={T} on={old && scene !== 3} />
       <Series T={T} />
-      <Captions T={T} hide={!HAS_VO && [0, 1, 5, 7, 8, 9].includes(scene)} />
+      <Captions T={T} hide={[0, 1, 5, 7, 8, 9].includes(scene)} />
       <Grain f={f} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash, pointerEvents: "none" }} />
     </AbsoluteFill>
