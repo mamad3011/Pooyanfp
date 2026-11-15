@@ -133,7 +133,7 @@ const PopLine: React.FC<{ id: string; r: Rect; k: number; T: number; at: number 
     <>
       <AbsoluteFill style={{ background: `rgba(6,5,4,${0.55 * k})` }} />
       <div style={{ position: "absolute", left: 960 - CW / 2, top: 540 - CH / 2, width: CW, height: CH, overflow: "hidden", opacity: k, transform: `perspective(1800px) translateZ(${lerp(-160, 0, k)}px) rotateX(${lerp(14, 2, k)}deg) rotateZ(-0.6deg)`, boxShadow: "0 50px 110px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.08)", background: "#ece7dc" }}>
-        <Img src={staticFile(`v22/img/${id}.jpg`)} style={{ position: "absolute", left: -X0 * PW * kk, top: -Y0 * PH * kk, width: PW * kk, height: PH * kk, filter: "sepia(0.2) contrast(1.12) brightness(1.0)" }} />
+        <Img src={staticFile(`v22/img/${id}.jpg`)} style={{ position: "absolute", maxWidth: "none", left: -X0 * PW * kk, top: -Y0 * PH * kk, width: PW * kk, height: PH * kk, filter: "sepia(0.2) contrast(1.12) brightness(1.0)" }} />
         <div style={{ position: "absolute", left: (x0 - X0) * PW * kk, top: (y0 - Y0) * PH * kk, width: (x1 - x0) * PW * kk * ink, height: (y1 - y0) * PH * kk, background: "rgba(200,42,32,0.22)", mixBlendMode: "multiply", borderBottom: `4px solid ${C.redInk}` }} />
       </div>
     </>
@@ -497,7 +497,7 @@ add(S(6) - 0.2, S(7) - 0.2, (T) => (
       <Geo T={T} g="usa" cam={[[0.85, 1200, 675], [2.6, ...GPX("usa", "Roswell")] as [number, number, number]]} mv={[S(6), w(6, "announced")]}
         pins={[{ name: "Roswell Army Air Field", at: w(6, "Roswell,"), color: C.red }]} />
     ) : (
-      <TypeQuote T={T} at={w(6, "afternoon")} head="ROSWELL DAILY RECORD · TUESDAY, JULY 8, 1947 · FRONT PAGE" text="RAAF Captures Flying Saucer On Ranch In Roswell Region" src="Headline text as printed (typeset here; the original page is not public domain)" size={64} rate={24} />
+      <TypeQuote T={T} at={w(6, "afternoon")} head="ROSWELL DAILY RECORD · TUESDAY, JULY 8, 1947 · FRONT PAGE" text="RAAF Captures Flying Saucer On Ranch In Roswell Region" src="Headline text as printed (typeset here; the original page is not public domain)" size={88} rate={24} />
     )}
     <DateCard T={T} at={S(6)} until={w(6, "Roswell,") - 0.1} text="JULY 8" x={140} y={140} />
   </>
@@ -525,7 +525,7 @@ add(S(8) - 0.2, S(9) - 0.2, (T) => (
         lines={[{ ps: gc(PLACE["Fort Worth"], PLACE.Dallas, 16), at: w(8, "phone"), dur: 0.8, color: C.red, dash: true }]}
         pins={[{ name: "Fort Worth", at: S(8) - 0.2, color: C.cream2 }, { name: "FBI Dallas", at: w(8, "FBI."), color: C.red }]} />
     ) : (
-      <Doc id={TT} T={T} a={w(8, "What") - 0.1} b={S(9)} src={FBI} from={PAGE} to={[0.05, 0.42, 0.95, 0.6]} />
+      <Doc id={TT} T={T} a={w(8, "What") - 0.1} b={S(9)} src={FBI} from={PAGE} to={[0.05, 0.42, 0.95, 0.6]} o={0.45} />
     )}
     <Big T={T} at={w(8, "line") - 0.2} size={120} y={420} color={C.red}>One line.</Big>
   </>
