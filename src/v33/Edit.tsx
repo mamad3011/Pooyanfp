@@ -535,6 +535,49 @@ const Sultan: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame,
   );
 };
 
+// ---------- logo: shine sweep + corner badge ----------
+const Shine: React.FC<{ t: number; start: number }> = ({ t, start }) => {
+  const p = interpolate(t, [start, start + 0.7], [-60, 160], clamp);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        background: `linear-gradient(115deg, rgba(255,255,255,0) ${p - 20}%, rgba(255,255,255,0.55) ${p}%, rgba(255,255,255,0) ${p + 20}%)`,
+        mixBlendMode: "screen",
+      }}
+    />
+  );
+};
+
+const LogoBadge: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fps }) => {
+  if (t > 55.6) return null;
+  const k = pop(frame, 0.05, fps, 12);
+  const o = outFade(t, 55.6, 0.3);
+  const size = 168;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 36,
+        top: 150,
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        overflow: "hidden",
+        opacity: 0.93 * o * k,
+        transform: `scale(${0.6 + 0.4 * k})`,
+        boxShadow: "0 8px 28px rgba(0,0,0,0.65), 0 0 0 2px rgba(255,255,255,0.25)",
+      }}
+    >
+      <Img src={staticFile("v33/logo2.png")} style={{ width: "100%", height: "100%" }} />
+      <Shine t={t} start={0.35} />
+      <Shine t={t} start={18.1} />
+      <Shine t={t} start={36.8} />
+    </div>
+  );
+};
+
 // ---------- montage title & end card ----------
 const EndCard: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fps }) => {
   if (t < 55.4) return null;
@@ -544,18 +587,23 @@ const EndCard: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "#050506", opacity: dark }} />
-      <Img
-        src={staticFile("v33/logo.png")}
+      <div
         style={{
           position: "absolute",
-          left: 540 - 260,
-          top: 330,
-          width: 520,
-          height: 520,
+          left: 540 - 290,
+          top: 300,
+          width: 580,
+          height: 580,
+          borderRadius: "50%",
+          overflow: "hidden",
           transform: `scale(${0.7 + 0.3 * k})`,
           opacity: k,
+          boxShadow: "0 0 60px rgba(255,40,40,0.35)",
         }}
-      />
+      >
+        <Img src={staticFile("v33/logo2.png")} style={{ width: "100%", height: "100%" }} />
+        <Shine t={t} start={55.9} />
+      </div>
       <div
         style={{
           position: "absolute",
@@ -629,6 +677,7 @@ export const V33Edit: React.FC = () => {
       <List t={t} frame={frame} fps={fps} />
       <Sultan t={t} frame={frame} fps={fps} />
       {t < 55.4 && <Captions t={t} frame={frame} fps={fps} />}
+      <LogoBadge t={t} frame={frame} fps={fps} />
       <EndCard t={t} frame={frame} fps={fps} />
       <div style={{ position: "absolute", top: 0, left: 0, height: 7, width: `${progress * 100}%`, background: RED, boxShadow: `0 0 12px ${RED}` }} />
       <AbsoluteFill style={{ background: "#fff", opacity: whip * 0.18 }} />
