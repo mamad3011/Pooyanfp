@@ -7,6 +7,7 @@
 // Commands
 //   whoami                                   channel name, id, subscribers, videos (connection test)
 //   videos [n]                               the last n uploads (id, privacy, title)
+//   stats [n]                                views, likes, comments of the last n uploads + channel totals
 //   upload <video.mp4> --meta <meta.json>    resumable upload + thumbnail + captions + playlist from the meta file
 //   update <videoId> --meta <meta.json>      change title / description / tags / category / privacy / publishAt only
 //   thumb <videoId> <image.png|jpg>          custom thumbnail (channel must be phone-verified)
@@ -133,6 +134,16 @@ async function videos(n = 10) {
   const rows = j.items.map((x) => ({ id: x.snippet.resourceId.videoId, privacy: x.status.privacyStatus, title: x.snippet.title }));
   out(rows); summary(rows.map((r) => `- ${r.id} · ${r.privacy} · ${r.title}`).join("\n"));
 }
+async function stats(n = 12) {
+  const { j: ch } = await call("GET", `${API}/channels?part=contentDetails,statistics&mine=true`);
+  const up = ch.items[0].contentDetails.relatedPlaylists.uploads;
+  const { j: pl } = await call("GET", `${API}/playlistItems?part=snippet&maxResults=${n}&playlistId=${up}`);
+  const ids = pl.items.map((x) => x.snippet.resourceId.videoId).join(",");
+  const { j } = await call("GET", `${API}/videos?part=snippet,statistics,contentDetails,status&id=${ids}`);
+  const rows = j.items.map((v) => ({ id: v.id, published: (v.status.publishAt || v.snippet.publishedAt || "").slice(0, 16), privacy: v.status.privacyStatus, duration: v.contentDetails.duration, views: +v.statistics.viewCount || 0, likes: +v.statistics.likeCount || 0, comments: +v.statistics.commentCount || 0, title: v.snippet.title }));
+  out({ channel: ch.items[0].statistics, videos: rows });
+  summary(rows.map((r) => `- ${r.id} · ${r.published} · ${r.views} views · ${r.likes} likes · ${r.title}`).join("\n"));
+}
 async function upload(file) {
   const m = readMeta();
   if (!m.title) die("meta needs a title");
@@ -209,9 +220,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), upload: () => upload(rest[0]), update: () => update(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), upload: () => upload(rest[0]), update: () => update(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos upload update thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats upload update thumb caption playlist privacy"}`);
 await run();
