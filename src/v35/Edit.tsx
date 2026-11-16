@@ -80,7 +80,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
   const M = car.m - car.start;
   const G = car.g - car.start;
   const DD = car.d - car.start;
-  const out = interpolate(u, [LEN - 0.25, LEN], [0, 1], clamp);
+  const out = interpolate(u, [LEN - 0.15, LEN], [0, 1], clamp);
   const scale = Math.min(900 / car.w, 430 / car.h);
   const cw = car.w * scale;
   const ch = car.h * scale;
@@ -88,9 +88,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
   const gozarK = ease(interpolate(u, [G - 0.3, G + 0.4], [0, 1], clamp));
   const ratio = car.melli ? car.gozar / car.melli : 1;
   const diff = car.melli ? car.melli - car.gozar : 0;
-  const pct = car.melli ? Math.round((diff / car.melli) * 100) : 0;
   const kDiff = pop(frame, start + DD, fps, 8);
-  const kPct = pop(frame, start + DD + 0.45, fps, 11);
   const drift = interpolate(u, [0, LEN], [0, -18]);
   const zoom = 1 + 0.04 * (u / LEN);
   const escalade = car.melli === null;
@@ -279,25 +277,6 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
               <span style={{ fontFamily: "V35Black", fontSize: 40, color: "#1a1206" }}>میلیارد</span>
             </>
           )}
-        </div>
-      )}
-      {!escalade && u >= DD + 0.45 && (
-        <div
-          style={{
-            position: "absolute",
-            top: 1490,
-            width: "100%",
-            textAlign: "center",
-            direction: "rtl",
-            fontFamily: "V35Black",
-            fontSize: 44,
-            color: "#fff",
-            textShadow: outline(3),
-            opacity: kPct,
-            transform: `translateY(${(1 - kPct) * 20}px)`,
-          }}
-        >
-          <span style={{ color: "#3ddc84" }}>{fa(pct)}٪</span> ارزون‌تر با گذر موقت
         </div>
       )}
     </AbsoluteFill>
