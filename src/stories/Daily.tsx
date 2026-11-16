@@ -196,3 +196,15 @@ export const StoryD13: React.FC = () => {
     <Card T={T} at={5.0} y={1020} q={<>لامبورگینی <Red>اول</Red> چی می‌ساخت؟</>} chips={["تراکتور", "هواپیما", "موتور"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۳ 👀" />
   </AbsoluteFill>);
 };
+
+// d14 · V30 push (17:00, the reel barely got distributed): its 1918 beat with the narration (burning fall → field of crosses),
+// then «قصه‌ی کاملش تو ریلزِ دیروز — دیدیش؟».
+export const D14_DUR = 10.5;
+export const StoryD14: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r30x.mp4")} volume={(f) => (f / D_FPS < 5.4 ? 1 : Math.max(0.3, 1 - (f / D_FPS - 5.4) / 1.2))} style={{ filter: `blur(${18 * p(T, 5.4, 0.5)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.7 * p(T, 5.4, 0.5)})` }} />
+    <Card T={T} at={5.6} y={760} q={<>قصه‌ی <Red>اسبِ فراری</Red> 🐎<br />تو ریلزِ دیروزه</>} chips={["دیدم 🔥", "هنوز نه 👀"]} foot="بفرستش برای یه فراری‌باز 👆" />
+  </AbsoluteFill>);
+};
