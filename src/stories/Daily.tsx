@@ -177,3 +177,22 @@ export const StoryD12: React.FC = () => {
     <Card T={T} at={6.2} y={760} q={<>جواب: یه <Red>خلبانِ جنگ</Red> ✈️</>} chips={["فرانچسکو باراکا 🇮🇹"]} foot="کلِ قصه تو ریلزِ آخرِ پیجه 👆" />
   </AbsoluteFill>);
 };
+
+// d13 · ناگفته‌ها #۳ question (09:00): a real bison lowering its head, a horn close-up — «لامبورگینی اول چی می‌ساخت؟»
+// (tractors are the answer, so no tractor on screen).
+export const D13_DUR = 11;
+export const StoryD13: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.2 ? <OffthreadVideo src={staticFile("stories/r31a.mp4")} muted style={{ ...crop(0.5, 1 + T * 0.03), filter: "contrast(1.12) saturate(0.85) brightness(0.9)" }} />
+      : <Sequence from={Math.round(4.2 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r31b.mp4")} muted style={{ ...crop(0.3, 1.05 + (T - 4.2) * 0.02), filter: "contrast(1.1) saturate(0.8) brightness(0.8)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.15 + 0.5 * p(T, 4.8, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 92, lineHeight: 1.25, color: C.ink, opacity: p(T, 0.3, 0.3), transform: `translateY(${(1 - outB(p(T, 0.3, 0.4))) * 40}px)`, textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      گاوِ <span style={{ color: "#FFD21F" }}>لامبورگینی</span> 🐂</div>
+    <div style={{ position: "absolute", top: 430, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 64, color: C.ink, opacity: p(T, 1.4, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      پشتش یه <Red>توهین</Red> بود…</div>
+    <Card T={T} at={5.0} y={1020} q={<>لامبورگینی <Red>اول</Red> چی می‌ساخت؟</>} chips={["تراکتور", "هواپیما", "موتور"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۳ 👀" />
+  </AbsoluteFill>);
+};

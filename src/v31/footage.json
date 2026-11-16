@@ -1,0 +1,128 @@
+{
+ "clips": {
+  "tractor-blue": {
+   "file": "v31/footage/tractor-blue.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.88,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.594,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "12799",
+   "title": "tractor, field, cleaning, storks",
+   "page": "https://pixabay.com/videos/id-12799/",
+   "author": "Mixmaster_Andy",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "tractor, field, cleaning, storks · Mixmaster_Andy · Pixabay · Pixabay Content License",
+   "shot": "tractor-video"
+  },
+  "tractor-red": {
+   "file": "v31/footage/tractor-red.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.52,
+   "fps": 50,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "168401",
+   "title": "tractor, grass, farm, agriculture, austria, styria",
+   "page": "https://pixabay.com/videos/id-168401/",
+   "author": "Martin_Grabo",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "tractor, grass, farm, agriculture, austria, styria · Martin_Grabo · Pixabay · Pixabay Content License",
+   "shot": "tractor-video"
+  },
+  "bull-close": {
+   "file": "v31/footage/bull-close.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.66,
+   "fps": 50,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.365,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "221899",
+   "title": "bull, tongue, grass, meadow, chew, close up, fur, loop, animal",
+   "page": "https://pixabay.com/videos/id-221899/",
+   "author": "Kaffeesüchtig",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "bull, tongue, grass, meadow, chew, close up, fur, loop, animal · Kaffeesüchtig · Pixabay · Pixabay Content License",
+   "shot": "bull-video"
+  },
+  "bison": {
+   "file": "v31/footage/bison.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 62.6,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "3355",
+   "title": "buffalo, bison, buffalo bull, bull, nature, wildlife, canada, yukon, wild animals",
+   "page": "https://pixabay.com/videos/id-3355/",
+   "author": "brigachtal",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "buffalo, bison, buffalo bull, bull, nature, wildlife, canada, yukon, wild animals · brigachtal · Pixabay · Pixabay Content License",
+   "shot": "bull-video"
+  }
+ }
+}
