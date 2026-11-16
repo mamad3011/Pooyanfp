@@ -208,3 +208,23 @@ export const StoryD14: React.FC = () => {
     <Card T={T} at={5.6} y={760} q={<>قصه‌ی <Red>اسبِ فراری</Red> 🐎<br />تو ریلزِ دیروزه</>} chips={["دیدم 🔥", "هنوز نه 👀"]} foot="بفرستش برای یه فراری‌باز 👆" />
   </AbsoluteFill>);
 };
+
+// d15 · answer to d13 (22:00): real tractors — «جواب: تراکتور 🚜», the insult story teased for ناگفته‌ها #۳.
+export const D15_DUR = 10.5;
+export const StoryD15: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.4 ? <OffthreadVideo src={staticFile("stories/r31c.mp4")} muted style={{ ...crop(0.36, 1.05 + T * 0.02), filter: "contrast(1.08) saturate(1.05)" }} />
+      : <Sequence from={Math.round(4.4 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r31d.mp4")} muted style={{ ...crop(0.5, 1.0 + (T - 4.4) * 0.02), filter: "contrast(1.08) saturate(1.05)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.2 + 0.45 * p(T, 2.8, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 80, lineHeight: 1.25, color: C.ink, opacity: p(T, 0.3, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      لامبورگینی اول…</div>
+    <div style={{ position: "absolute", top: 420, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 1.2, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 130, color: "#fff", background: C.red, padding: "0 40px 24px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 1.2, 0.35)))})`, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>تراکتور! 🚜</div>
+    </div>
+    <Card T={T} at={3.2} y={1100} q={<>بعد چرا <span style={{ color: "#FFD21F" }}>ماشین‌ساز</span> شد؟</>} chips={["یه توهین از انزو فراری 😤"]} foot="قصه‌ش تو ناگفته‌ها #۳ · به‌زودی 👀" />
+  </AbsoluteFill>);
+};
+const lerpS = (a: number, b: number, t: number) => a + (b - a) * t;
