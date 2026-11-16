@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { CARS, Car, END, INTRO, OUTRO_START, SLOT, TOTAL_FRAMES } from "./data";
+import { CARS, Car, END, INTRO, OUTRO_START, TOTAL_FRAMES } from "./data";
 
 export const V35_FPS = 30;
 export const V35_FRAMES = TOTAL_FRAMES;
@@ -76,19 +76,23 @@ const Bg: React.FC<{ t: number }> = ({ t }) => {
 // ---------- car slot ----------
 const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: number; start: number }> = ({ car, i, u, frame, fps, start }) => {
   const kIn = pop(frame, start, fps, 13);
-  const out = interpolate(u, [SLOT - 0.25, SLOT], [0, 1], clamp);
+  const LEN = car.end - car.start;
+  const M = car.m - car.start;
+  const G = car.g - car.start;
+  const DD = car.d - car.start;
+  const out = interpolate(u, [LEN - 0.25, LEN], [0, 1], clamp);
   const scale = Math.min(900 / car.w, 430 / car.h);
   const cw = car.w * scale;
   const ch = car.h * scale;
-  const melliK = ease(interpolate(u, [0.6, 1.4], [0, 1], clamp));
-  const gozarK = ease(interpolate(u, [1.5, 2.2], [0, 1], clamp));
+  const melliK = ease(interpolate(u, [M - 0.3, M + 0.5], [0, 1], clamp));
+  const gozarK = ease(interpolate(u, [G - 0.3, G + 0.4], [0, 1], clamp));
   const ratio = car.melli ? car.gozar / car.melli : 1;
   const diff = car.melli ? car.melli - car.gozar : 0;
   const pct = car.melli ? Math.round((diff / car.melli) * 100) : 0;
-  const kDiff = pop(frame, start + 2.4, fps, 8);
-  const kPct = pop(frame, start + 2.85, fps, 11);
-  const drift = interpolate(u, [0, SLOT], [0, -18]);
-  const zoom = 1 + 0.04 * (u / SLOT);
+  const kDiff = pop(frame, start + DD, fps, 8);
+  const kPct = pop(frame, start + DD + 0.45, fps, 11);
+  const drift = interpolate(u, [0, LEN], [0, -18]);
+  const zoom = 1 + 0.04 * (u / LEN);
   const escalade = car.melli === null;
   return (
     <AbsoluteFill style={{ opacity: 1 - out, transform: `translateX(${-out * 160}px)` }}>
@@ -213,7 +217,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
             پلاک ملی
           </span>
           {escalade ? (
-            <span style={{ fontFamily: "V35Black", fontSize: 40, color: RED, direction: "rtl", opacity: interpolate(u, [0.8, 1.1], [0, 1], clamp) }}>امکان‌پذیر نیست</span>
+            <span style={{ fontFamily: "V35Black", fontSize: 40, color: RED, direction: "rtl", opacity: interpolate(u, [M - 0.2, M + 0.1], [0, 1], clamp) }}>امکان‌پذیر نیست</span>
           ) : (
             <span style={{ direction: "rtl", display: "flex", gap: 10, alignItems: "baseline" }}>
               <span style={{ fontFamily: "V35Head", fontSize: 66, color: "#fff" }}>{fa(Math.round((car.melli ?? 0) * melliK))}</span>
@@ -227,7 +231,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
         {/* temporary pass */}
         <div style={{ position: "absolute", top: 186, left: 44, right: 44, display: "flex", flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "baseline" }}>
           <span style={{ fontFamily: "V35Black", fontSize: 44, color: "#fff", direction: "rtl" }}>گذر موقت</span>
-          <span style={{ direction: "rtl", display: "flex", gap: 10, alignItems: "baseline", opacity: interpolate(u, [1.45, 1.6], [0, 1], clamp) }}>
+          <span style={{ direction: "rtl", display: "flex", gap: 10, alignItems: "baseline", opacity: interpolate(u, [G - 0.35, G - 0.2], [0, 1], clamp) }}>
             <span style={{ fontFamily: "V35Head", fontSize: 66, color: RED }}>{fa(Math.round(car.gozar * gozarK))}</span>
             <span style={{ fontFamily: "V35Bold", fontSize: 30, color: "rgba(255,255,255,0.7)" }}>میلیارد</span>
           </span>
@@ -247,7 +251,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
         </div>
       </div>
       {/* difference */}
-      {u >= 2.4 && (
+      {u >= DD && (
         <div
           style={{
             position: "absolute",
@@ -277,7 +281,7 @@ const Slot: React.FC<{ car: Car; i: number; u: number; frame: number; fps: numbe
           )}
         </div>
       )}
-      {!escalade && u >= 2.85 && (
+      {!escalade && u >= DD + 0.45 && (
         <div
           style={{
             position: "absolute",
@@ -332,13 +336,12 @@ const Intro: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, 
 // ---------- outro ----------
 const Outro: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fps }) => {
   if (t < OUTRO_START) return null;
-  const s = OUTRO_START;
   const lines: [string, number, string][] = [
-    ["حالا تو بگو", s + 0.0, "#fff"],
-    ["با این اختلاف قیمت", s + 0.6, "#fff"],
-    ["کدومو انتخاب می‌کنی؟!", s + 1.2, GOLD],
+    ["حالا تو بگو", 53.5, "#fff"],
+    ["با این اختلاف قیمت", 54.5, "#fff"],
+    ["کدومو انتخاب می‌کنی؟!", 55.6, GOLD],
   ];
-  const kc = pop(frame, s + 2.6, fps, 10);
+  const kc = pop(frame, 56.8, fps, 10);
   return (
     <AbsoluteFill>
       {lines.map(([l, ts, c], i) => {
@@ -366,7 +369,7 @@ const Outro: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, 
       })}
       <div style={{ position: "absolute", top: 560, left: 60, right: 60, display: "flex", flexWrap: "wrap", flexDirection: "row-reverse", justifyContent: "space-between", rowGap: 22 }}>
         {CARS.map((c, i) => {
-          const k = pop(frame, s + 1.5 + i * 0.09, fps, 12);
+          const k = pop(frame, 54.9 + i * 0.09, fps, 12);
           const sc = Math.min(210 / c.w, 110 / c.h);
           return (
             <div key={c.id} style={{ width: 225, height: 230, borderRadius: 20, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", transform: `scale(${k})`, position: "relative" }}>
@@ -391,7 +394,7 @@ const Outro: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, 
           fontSize: 50,
           color: "#1a1206",
           direction: "rtl",
-          opacity: t >= s + 2.6 ? kc : 0,
+          opacity: t >= 56.8 ? kc : 0,
           transform: `scale(${0.7 + 0.3 * kc + 0.03 * Math.sin(t * 8)})`,
           boxShadow: "0 0 40px rgba(255,207,90,0.5)",
         }}
@@ -463,14 +466,14 @@ export const V35Edit: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const idx = Math.floor((t - INTRO) / SLOT);
+  const idx = CARS.findIndex((c) => t >= c.start && t < c.end);
   const progress = frame / V35_FRAMES;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Bg t={t} />
       <Intro t={t} frame={frame} fps={fps} />
       {t >= INTRO && idx >= 0 && idx < CARS.length && (
-        <Slot car={CARS[idx]} i={idx} u={t - INTRO - idx * SLOT} frame={frame} fps={fps} start={INTRO + idx * SLOT} />
+        <Slot car={CARS[idx]} i={idx} u={t - CARS[idx].start} frame={frame} fps={fps} start={CARS[idx].start} />
       )}
       <Outro t={t} frame={frame} fps={fps} />
       <Brand t={t} frame={frame} fps={fps} />
