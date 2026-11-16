@@ -44,3 +44,17 @@
   - بقیه با ناشر خودمان است، بدون محدودیت: عنوان، توضیحات، تگ، تامبنیل، زیرنویس به چند زبان، پلی‌لیست، و عمومی کردن یا زمان‌بندی.
 - سهمیه‌ی روزانه‌ی پروژه‌ی خودمان: ۱۰٬۰۰۰ واحد. هر زیرنویس حدود ۴۰۰ واحد مصرف می‌کند، یعنی حدود ۲۰ زبان در روز. آپلود ویدیو طبق مستندات فعلی گوگل سهمیه‌ی جدای خودش را دارد (تا ۱۰۰ ویدیو در روز).
 - تامبنیل سفارشی فقط برای کانالی کار می‌کند که با شماره‌ی تلفن تأیید شده باشد (youtube.com/verify).
+
+## آمار زنده برای Claude (YouTube Analytics، یک بار، حدود ۵ دقیقه)
+بعد از این، Claude هر لحظه آمار واقعی (بازدید، ماندگاری، منبع بازدید، کشورها، و Impressions و CTR) را خودش از ناشر می‌گیرد.
+1. **console.cloud.google.com** ← پروژه‌ی `NFP Publisher` ← ☰ ← **APIs & Services** ← **Library**:
+   - `YouTube Analytics API` ← **Enable**
+   - `YouTube Reporting API` ← **Enable**
+2. **developers.google.com/oauthplayground** ← ⚙️ ← تیک **Use your own OAuth credentials** ← همان Client ID و Client secret ← Close.
+3. کادر «Input your own scopes» این دو را با یک فاصله بنویس:
+   `https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly`
+   ← **Authorize APIs** ← کانال **Footnote America** ← Advanced ← Go to NFP Publisher ← هر دو تیک را بزن ← Allow.
+4. **Exchange authorization code for tokens** ← Refresh token تازه را کپی کن.
+5. گیت‌هاب ← Settings ← Secrets and variables ← Actions ← `YT_REFRESH_TOKEN` ← **Update** ← توکن تازه ← Save. (Client ID و Secret عوض نمی‌شوند.)
+6. به Claude بگو «آمار رو وصل کردم». او `analytics` و `reach` را تست می‌کند.
+- دستورها: `analytics [روز] [metrics] [dimensions] [filters] [sort]` · `reach [روز]` (Impressions و CTR هر ویدیو؛ اولین بار فقط کار روزانه را می‌سازد و داده حدود ۲ روز بعد می‌رسد).

@@ -8,6 +8,8 @@
 //   whoami                                   channel name, id, subscribers, videos (connection test)
 //   videos [n]                               the last n uploads (id, privacy, title)
 //   stats [n]                                views, likes, comments of the last n uploads + channel totals
+//   analytics [days] [metrics] [dims] [filters] [sort]   any YouTube Analytics report (needs yt-analytics.readonly)
+//   reach [days]                             impressions + CTR per video (Reporting API; first run creates the job)
 //   upload <video.mp4> --meta <meta.json>    resumable upload + thumbnail + captions + playlist from the meta file
 //   update <videoId> --meta <meta.json>      change title / description / tags / category / privacy / publishAt only
 //   thumb <videoId> <image.png|jpg>          custom thumbnail (channel must be phone-verified)
@@ -144,6 +146,55 @@ async function stats(n = 12) {
   out({ channel: ch.items[0].statistics, videos: rows });
   summary(rows.map((r) => `- ${r.id} · ${r.published} · ${r.views} views · ${r.likes} likes · ${r.title}`).join("\n"));
 }
+// ── analytics (needs scope yt-analytics.readonly on the refresh token, and YouTube Analytics + Reporting APIs enabled)
+const YA = process.env.YT_TEST_BASE ? `${G}/ya` : "https://youtubeanalytics.googleapis.com/v2";
+const YR = process.env.YT_TEST_BASE ? `${G}/yr` : "https://youtubereporting.googleapis.com/v1";
+const day = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+/** analytics [days=7] [metrics] [dimensions] [filters] [sort] → any YouTube Analytics report, e.g.
+ *  analytics 28 views,averageViewPercentage,averageViewDuration video "" -views */
+async function analytics(days = 7, metrics = "views,estimatedMinutesWatched,subscribersGained,averageViewPercentage", dimensions = "", filters = "", sort = "") { // use "-" to skip a positional argument
+  const q = new URLSearchParams({ ids: "channel==MINE", startDate: day(days), endDate: day(0), metrics });
+  if (dimensions) q.set("dimensions", dimensions);
+  if (filters) q.set("filters", filters);
+  if (sort) q.set("sort", sort);
+  if (dimensions === "video") q.set("maxResults", "50");
+  const { j } = await call("GET", `${YA}/reports?${q}`);
+  const cols = (j.columnHeaders || []).map((c) => c.name);
+  const rows = (j.rows || []).map((r) => Object.fromEntries(r.map((v, i) => [cols[i], v])));
+  out({ from: day(days), to: day(0), rows });
+  summary([`| ${cols.join(" | ")} |`, `|${cols.map(() => "---").join("|")}|`, ...(j.rows || []).map((r) => `| ${r.join(" | ")} |`)].join("\n"));
+}
+/** reach: impressions + click-through rate per video from the YouTube Reporting API (bulk report channel_reach_basic_a1).
+ *  The first run creates the daily job; Google fills the reports ~2 days later. */
+async function reach(days = 14) {
+  const TYPE = "channel_reach_basic_a1";
+  const { j: jobs } = await call("GET", `${YR}/jobs`);
+  let job = (jobs.jobs || []).find((x) => x.reportTypeId === TYPE);
+  if (!job) {
+    const { j } = await call("POST", `${YR}/jobs`, { reportTypeId: TYPE, name: "nfp-reach" });
+    job = j; console.log(`✓ created reporting job ${job.id} (${TYPE}); first reports appear in ~2 days`);
+    summary(`✓ reach job created (${TYPE}); data in ~2 days`); return;
+  }
+  const { j: rep } = await call("GET", `${YR}/jobs/${job.id}/reports?startTimeAtOrAfter=${day(days)}T00:00:00Z`);
+  const list = (rep.reports || []).sort((a, b) => a.startTime.localeCompare(b.startTime));
+  if (!list.length) { console.log("no reach reports yet (Google needs ~2 days after the job was created)"); summary("reach: no reports yet"); return; }
+  const agg = {};
+  for (const r of list) {
+    const res = await fetch(r.downloadUrl, { headers: { authorization: `Bearer ${await token()}` } });
+    const csv = (await res.text()).trim().split("\n");
+    const h = csv[0].split(",");
+    const iv = h.indexOf("video_id"), ii = h.indexOf("video_thumbnail_impressions"), ic = h.indexOf("video_thumbnail_impressions_ctr");
+    for (const line of csv.slice(1)) {
+      const c = line.split(","); const v = c[iv]; if (!v) continue;
+      const imp = +c[ii] || 0, ctr = +c[ic] || 0;
+      agg[v] ??= { video: v, impressions: 0, clicks: 0 };
+      agg[v].impressions += imp; agg[v].clicks += imp * ctr;
+    }
+  }
+  const rows = Object.values(agg).map((a) => ({ ...a, clicks: Math.round(a.clicks), ctr: a.impressions ? +(100 * a.clicks / a.impressions).toFixed(2) : 0 })).sort((a, b) => b.impressions - a.impressions);
+  out({ reports: list.length, from: list[0].startTime, to: list.at(-1).endTime, rows });
+  summary(rows.map((r) => `- ${r.video} · ${r.impressions} impressions · CTR ${r.ctr}%`).join("\n"));
+}
 async function upload(file) {
   const m = readMeta();
   if (!m.title) die("meta needs a title");
@@ -220,9 +271,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), upload: () => upload(rest[0]), update: () => update(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats upload update thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach upload update thumb caption playlist privacy"}`);
 await run();
