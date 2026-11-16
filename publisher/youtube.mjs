@@ -218,8 +218,8 @@ async function upload(file) {
   summary(`✓ **${m.title}** → https://youtu.be/${v.id} (${v.status?.privacyStatus})`);
   out({ id: v.id, url: `https://youtu.be/${v.id}`, privacy: v.status?.privacyStatus });
 }
-async function update(videoId) {
-  const m = readMeta();
+async function update(videoId, meta) {
+  const m = meta || readMeta();
   const { j } = await call("GET", `${API}/videos?part=snippet,status&id=${videoId}`);
   const cur = j.items?.[0];
   if (!cur) die(`video ${videoId} not found on this channel`);
@@ -230,6 +230,11 @@ async function update(videoId) {
   console.log(`✓ updated ${videoId}`);
   await extras(videoId, m);
   summary(`✓ updated https://youtu.be/${videoId}`);
+}
+/** updates <json>: one file, many videos — [{ "id": "…", …same fields as --meta }] (one Actions run for a whole repackage) */
+async function updates(file) {
+  const list = JSON.parse(fs.readFileSync(need(file), "utf8"));
+  for (const { id, ...m } of list) await update(id, m);
 }
 async function privacy(videoId, p) {
   const { j } = await call("GET", `${API}/videos?part=status&id=${videoId}`);
@@ -271,9 +276,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), updates: () => updates(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach upload update thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach upload update updates thumb caption playlist privacy"}`);
 await run();
