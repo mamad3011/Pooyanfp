@@ -123,6 +123,68 @@
    },
    "credit": "buffalo, bison, buffalo bull, bull, nature, wildlife, canada, yukon, wild animals · brigachtal · Pixabay · Pixabay Content License",
    "shot": "bull-video"
+  },
+  "tuscany": {
+   "file": "v31/footage/tuscany.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.233,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.333,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "222682",
+   "title": "tuscany, italy, avenue of cypresses, bolgheri, scenic road, cypress trees, golden fields, lush greenery, countryside, aerial view, drone shot, iconic road, rural landscape, italian scenery, travel destination, picturesque route, natural beauty, italian countryside, tuscany landscape, mediterranean, summer drive",
+   "page": "https://pixabay.com/videos/id-222682/",
+   "author": "AttilaPergel",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "tuscany, italy, avenue of cypresses, bolgheri, scenic road, cypress trees, golden fields, lush greenery, countryside, aerial view, drone shot, iconic road, rural landscape, italian scenery, travel destination, picturesque route, natural beauty, italian countryside, tuscany landscape, mediterranean, summer drive · AttilaPergel · Pixabay · Pixabay Content License",
+   "shot": "italy-countryside-video"
+  },
+  "highland": {
+   "file": "v31/footage/highland.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 20.02,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.708,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "63662",
+   "title": "highland, cow, cattle, beef, horns, livestock, ruminants, bull, fur, prairie, nature, pastures, fauna",
+   "page": "https://pixabay.com/videos/id-63662/",
+   "author": "danydory",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "highland, cow, cattle, beef, horns, livestock, ruminants, bull, fur, prairie, nature, pastures, fauna · danydory · Pixabay · Pixabay Content License",
+   "shot": "bull-horns-video"
   }
  }
 }

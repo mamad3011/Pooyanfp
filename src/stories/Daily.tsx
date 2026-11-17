@@ -246,3 +246,22 @@ export const StoryD16: React.FC = () => {
     <Card T={T} at={5.0} y={1020} q={<>کدوم <Red>فلز</Red>؟</>} chips={["طلا", "نقره", "پلاتین"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۴ 👀" />
   </AbsoluteFill>);
 };
+
+// d17 · ناگفته‌ها #۳ teaser (17:00): Tuscan cypress road from the air → a real highland bull in the water —
+// «یه جمله‌ی انزو فراری… یه رقیب ساخت» + «تو تیمِ اسبی یا گاو؟» (the insult itself is not revealed).
+export const D17_DUR = 11;
+export const StoryD17: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.3 ? <OffthreadVideo src={staticFile("stories/r31e.mp4")} muted style={{ ...crop(0.5, 1.05 + T * 0.03), filter: "contrast(1.08) saturate(1.05)" }} />
+      : <Sequence from={Math.round(4.3 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r31f.mp4")} muted style={{ ...crop(0.62, 1.1 + (T - 4.3) * 0.02), filter: "contrast(1.1) saturate(0.95) brightness(0.9)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.15 + 0.5 * p(T, 5.2, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 76, lineHeight: 1.25, color: C.ink, opacity: p(T, 0.3, 0.3), transform: `translateY(${(1 - outB(p(T, 0.3, 0.4))) * 40}px)`, textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      یه جمله‌ی <Red>انزو فراری</Red>…</div>
+    <div style={{ position: "absolute", top: 410, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 76, color: C.ink, opacity: p(T, 1.8, 0.3), transform: `scale(${lerpS(1.3, 1, outB(p(T, 1.8, 0.35)))})`, textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      یه <span style={{ color: "#FFD21F" }}>رقیب</span> ساخت 😤</div>
+    <Card T={T} at={5.4} y={1020} q={<>تو تیمِ <Red>اسبی</Red> یا <span style={{ color: "#FFD21F" }}>گاو</span>؟</>} chips={["اسب 🐎", "گاو 🐂"]} foot="ناگفته‌ها #۳ · به‌زودی 👀" />
+  </AbsoluteFill>);
+};
