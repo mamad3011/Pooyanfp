@@ -47,6 +47,25 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 109.1, id: "cu_tunnel", from: 2, ox: 0.5, z: [1.0, 1.1] },
     ],
   },
+  // 2 · "Denmark was never asked" → ends: "WOULD YOU WANT TO KNOW?" (lines 28, 29, 16, 30)
+  b: {
+    segs: [[235.41, 242.75], [243.77, 245.85], [123.37, 134.05], [247.47, 257.15]],
+    kicker: "600 NUKES \u00b7 DENMARK'S ICE",
+    accent: ["three", "Denmark.", "never", "asked.", "nuclear", "told?", "missile", "know?", "ice..."],
+    end: 0.35,
+    shots: [
+      { t: 235.41, id: "film", from: 237.2, ox: 0.6, z: [1.0, 1.1], tag: "Satellite: NASA Blue Marble \u00b7 layout = illustration" },
+      { t: 241.3, id: "cu_trenchwide", from: 1, ox: 0.45, tag: ARMY },
+      { t: 243.77, id: "cu_flags", from: 1, ox: 0.5, tag: ARMY },
+      { t: 123.37, id: "cu_map", from: 1, ox: 0.55, z: [1.0, 1.1], tag: ARMY },
+      { t: 127.0, id: "polaris", from: 0.2, ox: 0.5, z: [1.0, 1.08], tag: "Universal Newsreel, 1960 \u00b7 PD" },
+      { t: 131.0, id: "cu_card", from: 6, ox: 0.5, oy: 0.5, z: [1.0, 1.06], tag: ARMY },
+      { t: 247.47, id: "cu_aerial", from: 9, ox: 0.5, z: [1.0, 1.12], tag: ARMY },
+      { t: 250.2, id: "film", from: 239.8, ox: 0.6, z: [1.08, 1.16], tag: "Satellite: NASA Blue Marble \u00b7 layout = illustration" },
+      { t: 253.6, id: "cu_tunnel", from: 2, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
+      { t: 255.6, id: "cu_crevasse", from: 1, ox: 0.5, z: [1.05, 1.15] },
+    ],
+  },
 };
 
 // fill: between a key shot and the next one, add hard cuts on narration words ≥ 1 s apart, cycling the listed shots
@@ -215,3 +234,4 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
 };
 
 export const V20ShortA: React.FC = () => <Short k="a" />;
+export const V20ShortB: React.FC = () => <Short k="b" />;

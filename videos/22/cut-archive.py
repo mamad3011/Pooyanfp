@@ -58,6 +58,12 @@ mo_parade 111-lc-41530 839.7
 mo_crowd 111-lc-41530 534.3
 mo_rockets 111-lc-41530 941.4
 wit_1 gov.archives.341-roswell-19 1534.5
+seis_man MenSteel1960 604.9
+seis_inst MenSteel1960 698.0
+gos_group Gossip1953 151.3
+gos_phone Gossip1953 319.4
+gos_women Gossip1953 386.6
+gos_whisper Gossip1953 453.8
 """.strip().split('\n')]
 want = set(sys.argv[1:])
 src = {}
