@@ -1,0 +1,97 @@
+{
+ "clips": {
+  "engine": {
+   "file": "v32/footage/engine.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.292,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "65",
+   "title": "Closeup of sports car engine",
+   "page": "https://mixkit.co/free-stock-video/closeup-of-sports-car-engine-65/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Closeup of sports car engine · Mixkit · Mixkit Free License",
+   "shot": "engine-video"
+  },
+  "goldbars": {
+   "file": "v32/footage/goldbars.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "69279",
+   "title": "gold, bars, ingots, finance, money, wealth, luxury, investment, market, success, financial, rich, treasure, saving, precious, exchange, commercial, profit, trade, economy, vault, deposit, economic, fortune, fund",
+   "page": "https://pixabay.com/videos/id-69279/",
+   "author": "motionstock",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "gold, bars, ingots, finance, money, wealth, luxury, investment, market, success, financial, rich, treasure, saving, precious, exchange, commercial, profit, trade, economy, vault, deposit, economic, fortune, fund · motionstock · Pixabay · Pixabay Content License",
+   "shot": "gold-bars-video"
+  },
+  "goldfine": {
+   "file": "v32/footage/goldfine.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 16.567,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.271,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "165407",
+   "title": "gold, jewelry, fine gold, wealth, currency, invest, investment, finance, economy, success, bank, profit, gold bars",
+   "page": "https://pixabay.com/videos/id-165407/",
+   "author": "Dimitri_K",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "gold, jewelry, fine gold, wealth, currency, invest, investment, finance, economy, success, bank, profit, gold bars · Dimitri_K · Pixabay · Pixabay Content License",
+   "shot": "gold-bars-video"
+  }
+ }
+}

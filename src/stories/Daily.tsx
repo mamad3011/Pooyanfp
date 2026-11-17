@@ -228,3 +228,21 @@ export const StoryD15: React.FC = () => {
   </AbsoluteFill>);
 };
 const lerpS = (a: number, b: number, t: number) => a + (b - a) * t;
+
+// d16 · ناگفته‌ها #۴ question (09:00): a real engine bay in the dark, a warm light sweep — «تو موتورخونه‌ی یه ابرماشین چی هست؟»
+export const D16_DUR = 11;
+export const StoryD16: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const z = 1.0 + T * 0.025;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r32a.mp4")} muted playbackRate={0.75} style={{ position: "absolute", height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - 0.62 * 3413 * z, top: (1920 - 1920 * z) / 2, filter: "contrast(1.15) brightness(0.85) saturate(0.9)" }} />
+    <AbsoluteFill style={{ background: `linear-gradient(105deg, transparent ${-30 + T * 18}%, rgba(255,196,64,0.28) ${-15 + T * 18}%, transparent ${0 + T * 18}%)`, mixBlendMode: "screen" }} />
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.15 + 0.5 * p(T, 4.8, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 80, lineHeight: 1.25, color: C.ink, opacity: p(T, 0.3, 0.3), transform: `translateY(${(1 - outB(p(T, 0.3, 0.4))) * 40}px)`, textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      تو موتورخونه‌ی یه ابرماشین…</div>
+    <div style={{ position: "absolute", top: 420, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 64, color: C.ink, opacity: p(T, 1.6, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      یه فلزِ <span style={{ color: "#FFD21F" }}>گرون‌قیمت</span> هست 👀</div>
+    <Card T={T} at={5.0} y={1020} q={<>کدوم <Red>فلز</Red>؟</>} chips={["طلا", "نقره", "پلاتین"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۴ 👀" />
+  </AbsoluteFill>);
+};
