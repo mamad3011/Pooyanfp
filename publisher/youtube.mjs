@@ -195,6 +195,23 @@ async function reach(days = 14) {
   out({ reports: list.length, from: list[0].startTime, to: list.at(-1).endTime, rows });
   summary(rows.map((r) => `- ${r.video} · ${r.impressions} impressions · CTR ${r.ctr}%`).join("\n"));
 }
+/** channel: read the channel's branding (description, keywords, trailer, country) and its home-page sections */
+async function channel() {
+  const { j } = await call("GET", `${API}/channels?part=brandingSettings,snippet&mine=true`);
+  const c = j.items[0]; const b = c.brandingSettings.channel || {};
+  const { j: sec } = await call("GET", `${API}/channelSections?part=snippet,contentDetails&mine=true`);
+  out({ id: c.id, title: c.snippet.title, description: b.description ?? c.snippet.description, keywords: b.keywords, unsubscribedTrailer: b.unsubscribedTrailer, country: b.country, defaultLanguage: b.defaultLanguage,
+    sections: (sec.items || []).map((x) => ({ id: x.id, type: x.snippet.type, position: x.snippet.position, title: x.snippet.title, playlists: x.contentDetails?.playlists })) });
+}
+/** channelset <json>: { description?, keywords?, unsubscribedTrailer?, country?, defaultLanguage? } → merged into brandingSettings.channel */
+async function channelset(file) {
+  const m = JSON.parse(fs.readFileSync(need(file), "utf8"));
+  const { j } = await call("GET", `${API}/channels?part=brandingSettings&mine=true`);
+  const c = j.items[0]; const ch = { ...(c.brandingSettings.channel || {}) };
+  for (const k of ["description", "keywords", "unsubscribedTrailer", "country", "defaultLanguage"]) if (m[k] !== undefined) ch[k] = m[k];
+  await call("PUT", `${API}/channels?part=brandingSettings`, { id: c.id, brandingSettings: { ...c.brandingSettings, channel: ch } });
+  console.log("✓ channel branding updated: " + Object.keys(m).join(", ")); summary("✓ channel updated");
+}
 async function upload(file) {
   const m = readMeta();
   if (!m.title) die("meta needs a title");
@@ -276,9 +293,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), updates: () => updates(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach upload update updates thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
 await run();
