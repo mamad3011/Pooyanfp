@@ -34,7 +34,7 @@ import { V10Look, V10Video, V10_FPS, V10_FRAMES, V10_LOOK } from "./v10/Video";
 import { V12Look, V12Video, V12_FPS, V12_FRAMES, V12_LOOK } from "./v12/Video";
 import { V13Edit, V13Look, V13_FPS, V13_FRAMES, V13_LOOK } from "./v13/Edit";
 import { V15Video, V15Look, V15_FPS, V15_FRAMES, V15_LOOK } from "./v15/Video";
-import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR } from "./stories/Daily";
+import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR, StoryD18, D18_DUR } from "./stories/Daily";
 import { V15Cover, V15CoverB } from "./v15/Cover";
 import { V17Video, V17Look, V17_FPS, V17_FRAMES, V17_LOOK } from "./v17/Video";
 import { V17Cover } from "./v17/Cover";
@@ -70,7 +70,7 @@ import { V08Look, V08Video, V08_FPS, V08_FRAMES, V08_LOOK } from "./v08/Video";
 import { V20Look, V20Silent, V20Video, V20_FPS, V20_FRAMES, V20_LOOK } from "./v20/Video";
 import { V22Look, V22Silent, V22Video, V22_FPS, V22_FRAMES, V22_LOOK } from "./v22/Video";
 import { V09ShortA, V09ShortB, shortFrames as v09ShortFrames } from "./v09/Shorts";
-import { V20ShortA, V20ShortB, shortFrames as v20ShortFrames } from "./v20/Shorts";
+import { V20ShortA, V20ShortB, V20ShortC, shortFrames as v20ShortFrames } from "./v20/Shorts";
 import { V22ShortA, V22ShortB, V22ShortC, shortFrames as v22ShortFrames } from "./v22/Shorts";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
@@ -138,6 +138,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V09-ShortB" component={V09ShortB} durationInFrames={v09ShortFrames("b")} fps={V09_FPS} width={1080} height={1920} />
       <Composition id="V20-ShortA" component={V20ShortA} durationInFrames={v20ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V20-ShortB" component={V20ShortB} durationInFrames={v20ShortFrames("b")} fps={30} width={1080} height={1920} />
+      <Composition id="V20-ShortC" component={V20ShortC} durationInFrames={v20ShortFrames("c")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortA" component={V22ShortA} durationInFrames={v22ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortB" component={V22ShortB} durationInFrames={v22ShortFrames("b")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortC" component={V22ShortC} durationInFrames={v22ShortFrames("c")} fps={30} width={1080} height={1920} />
@@ -189,6 +190,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Daily-Story15" component={StoryD15} durationInFrames={Math.round(D15_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story16" component={StoryD16} durationInFrames={Math.round(D16_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story17" component={StoryD17} durationInFrames={Math.round(D17_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
+      <Composition id="Daily-Story18" component={StoryD18} durationInFrames={Math.round(D18_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story4" component={StoryD4} durationInFrames={Math.round(D4_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="V15-Cover" component={V15Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V15-CoverB" component={V15CoverB} durationInFrames={1} fps={30} width={1080} height={1920} />

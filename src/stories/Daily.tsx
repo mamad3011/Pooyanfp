@@ -265,3 +265,27 @@ export const StoryD17: React.FC = () => {
     <Card T={T} at={5.4} y={1020} q={<>تو تیمِ <Red>اسبی</Red> یا <span style={{ color: "#FFD21F" }}>گاو</span>؟</>} chips={["اسب 🐎", "گاو 🐂"]} foot="ناگفته‌ها #۳ · به‌زودی 👀" />
   </AbsoluteFill>);
 };
+
+// d18 · answer to d16 (comeback story): real gold bars → «جواب: طلا!» → the engine bay washed gold —
+// «حدودِ ۱۶ گرم طلا تو موتورخونه‌ی یه ابرماشین · کدوم ماشین؟» (ناگفته‌ها #۴).
+export const D18_DUR = 11;
+export const StoryD18: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  const g = p(T, 4.4, 0.8);
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.4 ? <OffthreadVideo src={staticFile("stories/r32b.mp4")} muted style={{ ...crop(0.5, 1.05 + T * 0.03), filter: "contrast(1.1) saturate(1.1)" }} />
+      : <Sequence from={Math.round(4.4 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r32a.mp4")} muted playbackRate={0.75} style={{ ...crop(0.62, 1.05 + (T - 4.4) * 0.02), filter: "contrast(1.15) brightness(0.85)" }} /></Sequence>}
+    {T >= 4.4 ? <AbsoluteFill style={{ background: "#E8B23A", mixBlendMode: "color", opacity: 0.75 * g }} /> : null}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.15 + 0.5 * p(T, 5.4, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 72, color: C.ink, opacity: p(T, 0.3, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      جوابِ سؤالِ موتورخونه…</div>
+    <div style={{ position: "absolute", top: 420, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 1.2, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 140, color: "#0b0c0e", background: "#FFD21F", padding: "0 44px 26px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 1.2, 0.35)))})`, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>طلا! ✨</div>
+    </div>
+    {T >= 4.6 ? <div style={{ position: "absolute", top: 680, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 60, lineHeight: 1.3, color: C.ink, opacity: p(T, 4.6, 0.4), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      حدودِ <span style={{ color: "#FFD21F" }}>۱۶ گرم طلا</span><br />تو موتورخونه‌ی یه ابرماشین 😳</div> : null}
+    <Card T={T} at={6.0} y={1080} q={<>کدوم <Red>ماشین</Red>؟ 🤔</>} chips={["مک‌لارن", "فراری", "بوگاتی"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۴ 👀" />
+  </AbsoluteFill>);
+};

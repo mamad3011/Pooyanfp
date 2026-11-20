@@ -11,7 +11,7 @@ import { C, COND, Dust, E, FPS, HAVE_ALL, FilmLook, Kicker, S, SANS, SERIF, SERI
 import land from "../lib/geo/land.json";
 
 export const V22_FPS = FPS;
-const LAST = 37;
+const LAST = 39;
 const END = (HAVE_ALL ? E(LAST) : vo.total - 1.5) + 1.0; // end screen starts
 export const V22_TOTAL_SEC = HAVE_ALL ? E(LAST) + 3.5 : vo.total + 0.5; // gate: static screen ≤ 3–4 s after the last word
 export const V22_FRAMES = Math.ceil(V22_TOTAL_SEC * FPS);
@@ -802,17 +802,26 @@ add(S(25) - 0.2, S(26) - 0.2, (T) => (
   </>
 ), 0.3);
 
+// ---------- part 3 · video-first (owner lock 2026-11-15) ----------
+const SEIS = "“Men, Steel and Earthquakes” (1960) · Prelinger Archives, public domain";
+const GOS = "“Gossip” (1953) · Prelinger Archives, public domain";
+const ICEF = "U.S. Army film “City Under the Ice” · NARA, public domain";
+
 // 26 · Project Mogul: balloon trains with microphones; Top Secret
 add(S(26) - 0.2, S(27) - 0.2, (T) => (
   <>
-    {T < w(26, "classified") - 0.1 ? (
-      <Clips T={T} cuts={[["rw_mogul_letter", S(26) - 0.2], ["rw_launch2", w(26, "Strings") - 0.1], ["rw_balloon_high", w(26, "microphones,") - 0.2]]} end={w(26, "classified")} />
-    ) : (
-      <Photo id="usaf1995-p-880" T={T} a={w(26, "classified") - 0.1} b={S(27)} from={[0.1, 0.12, 0.95, 0.96]} to={[0.45, 0.12, 0.95, 0.6]} tag={`${USAF95} · balloon train vs. landmarks, to scale`} />
-    )}
+    <Montage T={T} end={S(27)} shots={[
+      { id: "rw_launch", t: S(26) - 0.2, tag: FILM },
+      { id: "rw_launch2", t: w(26, "Strings") - 0.1, tag: FILM },
+      { id: "rw_balloon_high", t: w(26, "microphones,") - 0.2, tag: FILM },
+      { id: "th_lab", t: w(26, "listening") - 0.1, from: 1, tag: THUN },
+      { id: "rw_nuke", t: w(26, "blast") - 0.15, tag: FILM },
+      { id: "rw_mogul_letter", t: w(26, "classified") - 0.1, from: 2.5, z: [1.05, 1.15], tag: FILM },
+      { id: "th_balloon", t: w(26, "Most") - 0.1, from: 1, tag: THUN },
+    ]} />
     <Big T={T} at={w(26, "Mogul.") - 0.3} until={w(26, "Strings") - 0.1} size={150} y={380}>PROJECT MOGUL</Big>
-    <Lbl T={T} at={w(26, "hundreds") - 0.1} until={w(26, "classified") - 0.1} y={160} color={C.cream} size={44}>Balloon trains · up to ~650 ft long</Lbl>
-    {T >= w(26, "Top") - 0.1 ? <Stamp T={T} at={w(26, "Top") - 0.1} text="TOP SECRET" x={600} y={420} size={100} /> : null}
+    <Lbl T={T} at={w(26, "hundreds") - 0.1} until={w(26, "listening") - 0.1} y={880} color={C.cream} size={44}>Balloon trains · up to ~650 ft long</Lbl>
+    {T >= w(26, "Top") - 0.1 ? <Stamp T={T} at={w(26, "Top") - 0.1} text="TOP SECRET" x={1300} y={300} size={100} /> : null}
     <Lbl T={T} at={w(26, "weather") - 0.2} y={900} color={C.cream}>Most of the crew were told: weather research</Lbl>
   </>
 ), 0.3);
@@ -820,103 +829,182 @@ add(S(26) - 0.2, S(27) - 0.2, (T) => (
 // 27 · the radar reflectors: balsa, foil, pink tape printed with flowers (loop 2 closed)
 add(S(27) - 0.2, S(28) - 0.2, (T) => (
   <>
-    {T < w(27, "toy") - 0.1 ? (
-      <Clips T={T} cuts={[["rw_target", S(27) - 0.2], ["rw_radar_truck", w(27, "balsa") - 0.1]]} end={w(27, "toy")} />
-    ) : (
-      <Photo id="usaf1995-p-878" T={T} a={w(27, "toy") - 0.1} b={S(28)} from={[0.1, 0.05, 0.9, 0.85]} to={[0.25, 0.25, 0.75, 0.65]} tag={`${USAF95} · Mogul radar targets`} />
-    )}
+    <Montage T={T} end={S(28)} shots={[
+      { id: "rw_target", t: S(27) - 0.2, tag: FILM },
+      { id: "rw_target2", t: w(27, "balsa") - 0.1, tag: FILM },
+      { id: "usaf1995-p-878", img: true, t: w(27, "toy") - 0.1, z: [1.1, 1.22], oy: 0.35, tag: `${USAF95} · Mogul radar targets` },
+      { id: "rw_radar_truck", t: w(27, "pink") - 0.25, tag: FILM },
+    ]} />
+    {T >= w(27, "pink") - 0.25 ? <AbsoluteFill style={{ background: "rgba(6,9,16,0.4)" }} /> : null}
     <Big T={T} at={w(27, "pink") - 0.2} until={w(27, "flowers.") - 0.2} size={110} y={760} color={C.red}>Pink tape.</Big>
     <Big T={T} at={w(27, "flowers.") - 0.3} size={110} y={760}>Printed with flowers.</Big>
-    <Tag T={T} at={S(27)} until={w(27, "toy")} top={70}>{FILM}</Tag>
   </>
 ), 0.3);
 
 // 28 · Flight 4: launched June 4 at Alamogordo, lost; ten days later, Brazel's debris
 add(S(28) - 0.2, S(29) - 0.2, (T) => (
   <>
-    <Geo T={T} g="newmexico" cam={[[0.8, 1200, 675], [1.15, ...GPX("newmexico", "White Sands")] as [number, number, number]]} mv={[S(28), w(28, "Alamogordo,")]}
-      lines={[{ ps: gc(PLACE.Alamogordo, PLACE["Foster ranch"], 24), at: w(28, "lost") - 0.1, dur: 1.6, color: C.red, dash: true }]}
-      pins={[{ name: "Alamogordo · Flight 4 launch", at: w(28, "Alamogordo,") - 0.1, color: C.red }, { name: "Foster ranch (approx.)", at: w(28, "Brazel") - 0.1, color: C.cream }, { name: "Roswell", at: S(28), color: C.cream2, size: 22 }]} />
+    {T < w(28, "Alamogordo,") - 0.1 ? (
+      <Montage T={T} end={w(28, "Alamogordo,")} shots={[{ id: "rw_launch3", t: S(28) - 0.2, tag: FILM }]} />
+    ) : T < w(28, "Ten") - 0.1 ? (
+      <Geo T={T} g="newmexico" cam={[[0.8, 1200, 675], [1.15, ...GPX("newmexico", "White Sands")] as [number, number, number]]} mv={[w(28, "Alamogordo,"), w(28, "lost")]}
+        lines={[{ ps: gc(PLACE.Alamogordo, PLACE["Foster ranch"], 24), at: w(28, "lost") - 0.1, dur: 1.6, color: C.red, dash: true }]}
+        pins={[{ name: "Alamogordo · Flight 4 launch", at: w(28, "Alamogordo,") - 0.1, color: C.red }, { name: "Foster ranch (approx.)", at: w(28, "never") - 0.1, color: C.cream }]} />
+    ) : (
+      <Montage T={T} end={S(29)} shots={[{ id: "cw_herd", t: w(28, "Ten") - 0.1, from: 2.5, tag: COW }]} />
+    )}
     <DateCard T={T} at={w(28, "June") - 0.1} until={w(28, "lost") - 0.1} text="JUNE 4" sub="Flight No. 4" x={140} y={140} />
     <DateCard T={T} at={w(28, "Ten") - 0.1} text="JUNE 14" sub="ten days later" x={140} y={140} color={C.red} />
   </>
 ), 0.3);
 
-// 29 · the Wright Field line was right
+// 29 · not everyone accepts it: critics vs. Charles Moore's wind analysis (fact: disputed, both sides shown)
 add(S(29) - 0.2, S(30) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={S(29) - 0.2} b={S(30)} src={FBI} from={[0.05, 0.48, 0.95, 0.55]} hl={[{ r: TL.borne, at: w(29, "borne") - 0.3, dur: 1.2 }]} />
-    <Big T={T} at={w(29, "ordinary") - 0.3} size={84} y={820}>It wasn't an ordinary weather balloon.</Big>
+    {T < w(29, "conclusion:") - 0.1 ? (
+      <Montage T={T} end={w(29, "conclusion:")} shots={[
+        { id: "th_archive", t: S(29) - 0.2, from: 1, tag: THUN },
+        { id: "nm_desert", t: w(29, "winds") - 0.1, from: 3, tag: "New Mexico high desert today · Pixabay (free licence)" },
+        { id: "tg_operator", t: w(29, "diary") - 0.15, from: 2, tag: TGM },
+        { id: "rw_launch", t: w(29, "Charles") - 0.1, from: 2.5, tag: FILM },
+        { id: "th_balloon", t: w(29, "worked") - 0.1, from: 3, tag: THUN },
+      ]} />
+    ) : (
+      <Geo T={T} g="newmexico" cam={[[1.15, ...GPX("newmexico", "White Sands")] as [number, number, number], [1.0, 1200, 675]]} mv={[w(29, "conclusion:"), E(29)]}
+        lines={[{ ps: gc(PLACE.Alamogordo, PLACE["Foster ranch"], 24), at: w(29, "conclusion:"), dur: 1.4, color: C.red }]}
+        pins={[{ name: "Alamogordo", at: w(29, "conclusion:"), color: C.red }, { name: "Foster ranch", at: w(29, "Brazel") - 0.2, color: C.cream }]} />
+    )}
+    {T < w(29, "conclusion:") - 0.1 ? <AbsoluteFill style={{ background: "rgba(6,9,16,0.35)" }} /> : null}
+    <Lbl T={T} at={w(29, "Critics") - 0.1} until={w(29, "But") - 0.1} y={880} color={C.cream} size={44}>Critics: the winds that week · Albert Crary's field diary</Lbl>
+    <Lbl T={T} at={w(29, "Charles") - 0.1} until={w(29, "conclusion:") - 0.1} y={880} color={C.cream} size={44}>Charles B. Moore · Mogul engineer (NYU)</Lbl>
+    <Lbl T={T} at={w(29, "Flight", 0) + 0.2} y={160} color={C.red} size={48}>Moore: Flight 4 could have come down near the ranch</Lbl>
   </>
 ), 0.3);
 
-// 30 · the sworn account: "it sure looks like some of the stuff you've been launching at Alamogordo"
+// 30 · the Wright Field line was right
 add(S(30) - 0.2, S(31) - 0.2, (T) => (
   <>
-    {T < w(30, "He") - 0.1 ? (
-      <Photo id="usaf1995-p-874" T={T} a={S(30) - 0.2} b={w(30, "He")} from={[0.08, 0.36, 0.92, 0.63]} to={[0.15, 0.38, 0.85, 0.6]} tag={`${USAF95} · NYU Mogul crew, Alamogordo`} />
-    ) : (
-      <TypeQuote T={T} at={w(30, "He") - 0.1} head="COL. ALBERT TRAKOWSKI, PROJECT MOGUL · SWORN INTERVIEW, 1994" text="“It sure looks like some of the stuff you've been launching at Alamogordo.”" src={`Recalling a call from Col. Marcellus Duffy at Wright Field, July 1947 · ${USAF95}, p. 27`} size={56} />
-    )}
+    <Montage T={T} end={S(31)} shots={[{ id: "rw_target2", t: S(30) - 0.2, from: 1, tag: FILM }, { id: "rw_balloon_rise", t: w(30, "It") - 0.1, from: 1, tag: FILM }]} />
+    <Pop id={TT} r={TL.borne} T={T} a={w(30, "Wright") - 0.2} b={w(30, "It") - 0.15} />
+    <Big T={T} at={w(30, "ordinary") - 0.3} size={84} y={820}>It wasn't an ordinary weather balloon.</Big>
   </>
 ), 0.3);
 
-// 31 · no order to lie; the secret was real, pointed at Moscow
+// 31 · the sworn account: "it sure looks like some of the stuff you've been launching at Alamogordo"
 add(S(31) - 0.2, S(32) - 0.2, (T) => (
   <>
-    <Geo T={T} g="globe" cam={[[1.2, ...GPX("globe", "Alamogordo")] as [number, number, number], [1.0, 1200, 675]]} mv={[S(31), w(31, "real.")]}
-      lines={[{ ps: gc(PLACE.Alamogordo, PLACE.Moscow), at: w(31, "pointed") - 0.3, dur: 1.2, color: C.red }]}
-      pins={[{ name: "Moscow", ll: PLACE.Moscow, at: w(31, "Moscow.") - 0.2, color: C.red }]} />
-    <Lbl T={T} at={S(31)} until={w(31, "engineer") - 0.1} y={160} color={C.cream} size={44}>No order to lie was ever found</Lbl>
-    <Lbl T={T} at={w(31, "engineer") - 0.1} until={w(31, "Either") - 0.1} y={160} color={C.cream} size={44}>Mogul's engineer: “some type of umbrella cover story”</Lbl>
-    <Big T={T} at={w(31, "pointed") - 0.3} size={110} y={820} color={C.red}>It was pointed at Moscow.</Big>
+    <Montage T={T} end={S(32)} shots={[
+      { id: "th_phone", t: S(31) - 0.2, from: 1, tag: THUN },
+      { id: "tt_switch", t: w(31, "colleague") - 0.1, from: 2, tag: TEL },
+      { id: "th_dayton", t: w(31, "Wright") - 0.1, from: 2, z: [1.05, 1.12], tag: THUN },
+      { id: "rw_target", t: w(31, "He") - 0.1, from: 4, tag: FILM },
+    ]} />
+    {T >= w(31, "He") - 0.1 ? <TypeQuote T={T} at={w(31, "He") - 0.1} head="COL. ALBERT TRAKOWSKI, PROJECT MOGUL · SWORN INTERVIEW, 1994" text="“It sure looks like some of the stuff you've been launching at Alamogordo.”" src={`Recalling a call from Col. Marcellus Duffy at Wright Field, July 1947 · ${USAF95}, p. 27`} size={56} overFilm /> : null}
   </>
 ), 0.3);
 
-// 32 · the bodies: 67 dummies, 1954–59; the 1956 KC-97 crash
+// 32 · no order to lie; the secret was real, pointed at Moscow
 add(S(32) - 0.2, S(33) - 0.2, (T) => (
   <>
-    <Clips T={T} cuts={[["rw_dummy_lab", S(32) - 0.2], ["rw_dummy_fall", w(32, "dropped") - 0.1], ["rw_dummy_ground", w(32, "dummies") - 0.1], ["rw_recovery", w(32, "Mexico.") - 0.1], ["rw_kc97", w(32, "tanker") - 0.1], ["rw_dummy_airmen", w(32, "Years") - 0.1]]} end={S(33)} />
-    <Big T={T} at={w(32, "sixty-seven") - 0.1} until={w(32, "Plus") - 0.1} size={150} y={760}>67 dummies</Big>
-    <Lbl T={T} at={w(32, "sixty-seven") + 0.4} until={w(32, "Plus") - 0.1} y={900} color={C.cream}>1954–1959 · high-altitude balloons over New Mexico</Lbl>
-    <Big T={T} at={w(32, "tanker") - 0.1} until={w(32, "Years") - 0.1} size={110} y={780} color={C.red}>1956 · 11 killed</Big>
-    <Big T={T} at={w(32, "July.") - 0.4} size={72} y={800} italic>Remembered as two days in July.</Big>
-    <Tag T={T} at={S(32)} until={S(33)} top={70}>{FILM}</Tag>
+    <Montage T={T} end={S(33)} shots={[
+      { id: "sam_officer", t: S(32) - 0.2, from: 2, tag: SAM },
+      { id: "th_lab", t: w(32, "engineer") - 0.1, from: 3, tag: THUN },
+      { id: "rw_launch3", t: w(32, "Either") - 0.1, from: 3, tag: FILM },
+      { id: "mo_square", t: w(32, "pointed") - 0.3, from: 2, tag: MOS },
+    ]} />
+    <AbsoluteFill style={{ background: "rgba(6,9,16,0.3)" }} />
+    <Lbl T={T} at={S(32)} until={w(32, "engineer") - 0.1} y={160} color={C.cream} size={44}>No order to lie was ever found</Lbl>
+    <Lbl T={T} at={w(32, "engineer") - 0.1} until={w(32, "Either") - 0.1} y={160} color={C.cream} size={44}>Mogul's engineer: “some type of umbrella cover story”</Lbl>
+    <Big T={T} at={w(32, "pointed") - 0.3} size={110} y={820} color={C.red}>It was pointed at Moscow.</Big>
   </>
 ), 0.3);
 
-// 33 · 2026: the Pentagon opens its UFO files again; black bars
+// 33 · the irony: Mogul cancelled early 1949; Joe-1 (Aug 29, 1949) caught by a WB-29 air-sampling flight (Sept 3, 1949)
 add(S(33) - 0.2, S(34) - 0.2, (T) => (
-  <Navy T={T}>
-    <Lbl T={T} at={S(33)} y={150} color={C.cream2}>Pentagon UFO files · 2026</Lbl>
-    <Big T={T} at={w(33, "Seven") - 0.1} size={120} y={230}>7 batches</Big>
-    <Lbl T={T} at={w(33, "Seven") + 0.4} y={380} color={C.cream}>May 8 – Oct 23, 2026 · more “on a rolling basis”</Lbl>
-    {[0, 1, 2, 3, 4].map((i) => (
-      <div key={i} style={{ position: "absolute", left: 420 + (i % 2) * 90, top: 520 + i * 70, width: lerp(0, 980 - (i % 3) * 160, ramp(T, w(33, "black") - 0.2 + i * 0.12, 0.35)), height: 44, background: "#050505", boxShadow: "0 0 0 2px rgba(255,255,255,0.05)" }} />
-    ))}
-    <Lbl T={T} at={w(33, "black") - 0.1} y={900} color={C.cream2} size={26}>Redaction bars recreated for illustration</Lbl>
-  </Navy>
+  <>
+    <Montage T={T} end={S(34)} shots={[
+      { id: "rw_balloon_rise", t: S(33) - 0.2, from: 2, tag: FILM },
+      { id: "th_archive", t: w(33, "Too") - 0.1, from: 3, tag: THUN },
+      { id: "seis_man", t: w(33, "seismic") - 0.1, from: 1, tag: SEIS },
+      { id: "b29_fly", t: w(33, "planes") - 0.1, from: 2, tag: B29 },
+      { id: "mo_parade", t: w(33, "Soviet") - 0.1, from: 1, tag: MOS },
+      { id: "rw_balloon_high", t: w(33, "microphone") - 0.2, from: 2, tag: FILM },
+      { id: "b29_land", t: w(33, "caught") - 0.1, from: 1, tag: B29 },
+      { id: "rw_nuke", t: w(33, "radioactive") - 0.2, from: 2, tag: FILM },
+    ]} />
+    <AbsoluteFill style={{ background: "rgba(6,9,16,0.25)" }} />
+    <DateCard T={T} at={w(33, "shut") - 0.1} until={w(33, "Cheaper") - 0.1} text="EARLY 1949" sub="Project Mogul cancelled" x={140} y={140} />
+    <DateCard T={T} at={w(33, "Soviet") - 0.1} until={w(33, "caught") - 0.1} text="AUG 29, 1949" sub="first Soviet atomic test" x={140} y={140} color={C.red} />
+    <DateCard T={T} at={w(33, "caught") - 0.1} text="SEPT 3, 1949" sub="detected by a WB-29 air-sampling flight" x={140} y={140} />
+  </>
 ), 0.3);
 
-// 34–35 · the screenshot line
-add(S(34) - 0.2, S(36) - 0.2, (T) => (
+// 34 · the bodies: 67 dummies, 1954–59; the 1956 KC-97 crash
+add(S(34) - 0.2, S(35) - 0.2, (T) => (
   <>
-    <Doc id={TT} T={T} a={S(34) - 0.2} b={S(36)} src={FBI} from={PAGE} to={[0.1, 0.4, 0.9, 0.6]} o={0.35} />
-    <Big T={T} at={S(34)} until={S(35) - 0.2} size={72} y={420}>None of it, so far, proves anyone is visiting us.</Big>
-    <Big T={T} at={S(35)} until={w(35, "People") - 0.1} size={80} y={380} italic>When a government keeps a real secret, the silence doesn't stay empty.</Big>
-    <Big T={T} at={w(35, "People") - 0.1} size={92} y={400}>People fill it. <span style={{ color: C.red }}>And the story is usually better than the truth.</span></Big>
+    <Clips T={T} cuts={[["rw_dummy_lab", S(34) - 0.2], ["rw_dummy_fall", w(34, "dropped") - 0.1], ["rw_dummy_ground", w(34, "dummies") - 0.1], ["rw_recovery", w(34, "Mexico.") - 0.1], ["rw_kc97", w(34, "tanker") - 0.1], ["rw_dummy_airmen", w(34, "Years") - 0.1]]} end={S(35)} />
+    <Big T={T} at={w(34, "sixty-seven") - 0.1} until={w(34, "Plus") - 0.1} size={150} y={760}>67 dummies</Big>
+    <Lbl T={T} at={w(34, "sixty-seven") + 0.4} until={w(34, "Plus") - 0.1} y={900} color={C.cream}>1954–1959 · high-altitude balloons over New Mexico</Lbl>
+    <Big T={T} at={w(34, "tanker") - 0.1} until={w(34, "Years") - 0.1} size={110} y={780} color={C.red}>1956 · 11 killed</Big>
+    <Big T={T} at={w(34, "July.") - 0.4} size={72} y={800} italic>Remembered as two days in July.</Big>
+    <Tag T={T} at={S(34)} until={S(35)} top={70}>{FILM}</Tag>
+  </>
+), 0.3);
+
+// 35 · 2026: the Pentagon opens its UFO files again; black bars
+add(S(35) - 0.2, S(36) - 0.2, (T) => (
+  <>
+    <Montage T={T} end={S(36)} shots={[
+      { id: "sam_desk", t: S(35) - 0.2, from: 2, tag: SAM },
+      { id: "th_pilots", t: w(35, "Pilots,") - 0.1, from: 1, tag: THUN },
+      { id: "sam_radar", t: w(35, "orbs,") - 0.1, from: 2, tag: SAM },
+      { id: "tg_rows", t: w(35, "Cases") - 0.1, from: 2, tag: TGM },
+    ]} />
+    <AbsoluteFill style={{ background: `rgba(6,9,16,${T > w(35, "black") - 0.3 ? 0.6 : 0.3})` }} />
+    <Lbl T={T} at={S(35)} y={150} color={C.cream2}>Pentagon UFO files · 2026</Lbl>
+    <Big T={T} at={w(35, "Seven") - 0.1} until={w(35, "Pilots,") - 0.1} size={120} y={230}>7 batches</Big>
+    <Lbl T={T} at={w(35, "Seven") + 0.4} until={w(35, "Pilots,") - 0.1} y={380} color={C.cream}>May 8 – Oct 23, 2026 · more “on a rolling basis”</Lbl>
+    {[0, 1, 2, 3, 4].map((i) => (
+      <div key={i} style={{ position: "absolute", left: 420 + (i % 2) * 90, top: 520 + i * 70, width: lerp(0, 980 - (i % 3) * 160, ramp(T, w(35, "black") - 0.2 + i * 0.12, 0.35)), height: 44, background: "#050505", boxShadow: "0 0 0 2px rgba(255,255,255,0.05)" }} />
+    ))}
+    <Lbl T={T} at={w(35, "black") - 0.1} y={900} color={C.cream2} size={26}>Redaction bars recreated for illustration · archive film: Pentagon briefing on “flying saucers,” 1952</Lbl>
+  </>
+), 0.3);
+
+// 36–37 · the screenshot line, over people talking
+add(S(36) - 0.2, S(38) - 0.2, (T) => (
+  <>
+    <Montage T={T} end={S(38)} shots={[
+      { id: "rw_balloon_high", t: S(36) - 0.2, from: 3.5, tag: FILM },
+      { id: "gos_phone", t: S(37) - 0.1, from: 1, tag: GOS },
+      { id: "gos_whisper", t: w(37, "People") - 0.1, from: 1, tag: GOS },
+      { id: "gos_women", t: w(37, "story") - 0.1, from: 1, tag: GOS },
+    ]} />
+    <AbsoluteFill style={{ background: "rgba(6,9,16,0.5)" }} />
+    <Big T={T} at={S(36)} until={S(37) - 0.2} size={72} y={420}>None of it, so far, proves anyone is visiting us.</Big>
+    <Big T={T} at={S(37)} until={w(37, "People") - 0.1} size={80} y={380} italic>When a government keeps a real secret, the silence doesn't stay empty.</Big>
+    <Big T={T} at={w(37, "People") - 0.1} size={92} y={400}>People fill it. <span style={{ color: C.red }}>And the story is usually better than the truth.</span></Big>
   </>
 ), 0.4);
 
-// 36 · bridge to Ep. 3 (Iceworm)
-add(S(36) - 0.2, END, (T) => (
-  <Navy T={T}>
-    <Lbl T={T} at={S(36)} y={170} color={C.cream2}>Next on Declassified</Lbl>
-    <div style={{ position: "absolute", left: 560, top: 260, width: 800, height: 450, opacity: ramp(T, w(36, "Greenland,") - 0.3, 0.5), boxShadow: "0 30px 90px rgba(0,0,0,0.8)", border: `3px solid ${C.cream}` }}>
-      <Img src={staticFile("v22/img/next-iceworm.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    </div>
-    <Big T={T} at={w(36, "next.") - 0.3} size={50} y={770} x={60} w={1800}>The Forgotten U.S. Nuclear Base Still Buried Under Greenland's Ice</Big>
-  </Navy>
+// 38 · bridge to Ep. 3 (Iceworm, already on the channel)
+add(S(38) - 0.2, END, (T) => (
+  <>
+    {T < w(38, "We") - 0.1 ? (
+      <Montage T={T} end={w(38, "We")} shots={[
+        { id: "cu_tunnelcar", t: S(38) - 0.2, from: 1, tag: ICEF },
+        { id: "cu_aerial", t: w(38, "Greenland,") - 0.2, from: 9, z: [1.0, 1.1], tag: ICEF },
+      ]} />
+    ) : (
+      <Navy T={T}>
+        <Lbl T={T} at={w(38, "We")} y={170} color={C.cream2}>Declassified · Episode 3</Lbl>
+        <div style={{ position: "absolute", left: 560, top: 260, width: 800, height: 450, opacity: ramp(T, w(38, "We") - 0.1, 0.4), boxShadow: "0 30px 90px rgba(0,0,0,0.8)", border: `3px solid ${C.cream}` }}>
+          <Img src={staticFile("v22/img/next-iceworm.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+        <Big T={T} at={w(38, "We") + 0.2} size={50} y={770} x={60} w={1800}>Project Iceworm: The Forgotten U.S. Nuclear Base Under Greenland's Ice</Big>
+      </Navy>
+    )}
+  </>
 ), 0.3);
 add(END, V22_TOTAL_SEC, (T) => (
   <Navy T={T}>
@@ -968,4 +1056,4 @@ export const V22Look: React.FC = () => {
   const T = V22_LOOK[Math.min(frame, V22_LOOK.length - 1)];
   return <Stack T={T} />;
 };
-void Foot; void NOCLIP; void dkAt; void Missiles; void USAF95; void GAO; void FILM; void Dust; void Kicker; void useMemo; void land; void lerp;
+void Photo; void PAGE; void Foot; void NOCLIP; void dkAt; void Missiles; void USAF95; void GAO; void FILM; void Dust; void Kicker; void useMemo; void land; void lerp;
