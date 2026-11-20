@@ -37,10 +37,16 @@ def sentences(text, lang):
     if lang in ("ja", "zh-CN"):
         parts = re.findall(r'[^。！？]+[。！？]?[」』”"]?', text)
     else:
-        parts = re.split(r'(?<=[.!?…؟।])["”»]?\s+', text)
+        text = re.sub(r'([.!?…])\s+»', r'\1»', text)
+        parts = re.split(r'(?<=[.!?…؟।])\s+|(?<=[.!?…؟।]["”»“」])\s+', text)
         # keep closing quotes with their sentence
         parts = [p for p in parts if p.strip()]
-    return [p.strip() for p in parts if p.strip()]
+    res = []
+    for p in (re.sub(r'([.!?…])»', '\\1\u00a0»', x.strip()) for x in parts if x.strip()):
+        if res and re.search(r'(^|\s)\d{1,2}\.$', res[-1]): res[-1] += " " + p
+        elif res and re.fullmatch(r'[»"”“」』\s.]+', p): res[-1] += "\u00a0" + p if p.startswith("»") else p
+        else: res.append(p)
+    return res
 
 def chunks(sent, lang):
     maxc = 18 if lang in ("ja", "zh-CN") else 24 if lang == "ko" else 44
