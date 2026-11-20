@@ -11,7 +11,7 @@ BEAT = {"And the files it leads to.": 0.4, "This is Footnote America.": 0.6, "Dr
         "being conducted.\"": 1.2, "this time, bodies.": 1.0, "I read every one.": 0.8, "more than a year.": 0.4,
         "on whose authority.": 1.0, "Just not what you think.": 1.5, "could hear them.": 0.8, "Printed with flowers.": 1.0,
         "found his debris.": 0.8, "launching at Alamogordo.\"": 0.8, "pointed at Moscow.": 1.2, "two days in July.": 1.0,
-        "black bars on them.": 0.8, "better than the truth.": 1.2, "That file is next.": 0.6}
+        "black bars on them.": 0.8, "better than the truth.": 1.2, "That file is next.": 0.6, "It's right here.": 0.6, "Brazel ranch.": 0.6, "radioactive dust.": 1.0}
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 clean = lambda p: re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', '', p)).strip()
 lines, words, segs, pieces = [], [], [], []
