@@ -289,3 +289,23 @@ export const StoryD18: React.FC = () => {
     <Card T={T} at={6.0} y={1080} q={<>کدوم <Red>ماشین</Red>؟ 🤔</>} chips={["مک‌لارن", "فراری", "بوگاتی"]} foot="جوابتو دایرکت بده · ناگفته‌ها #۴ 👀" />
   </AbsoluteFill>);
 };
+
+// d19 · poll (22:00): split screen — real highland bull (top) vs real fine-gold bars (bottom) — «ریلزِ بعدی کدوم؟»
+export const D19_DUR = 10;
+export const StoryD19: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const half = (src: string, top: number, fx: number) => (
+    <div style={{ position: "absolute", left: 0, top, width: 1080, height: 960, overflow: "hidden" }}>
+      <OffthreadVideo src={staticFile(src)} muted style={{ position: "absolute", height: 960 * 1.25, width: 1707 * 1.25, maxWidth: "none", left: 540 - fx * 1707 * 1.25, top: -120 + T * -4, filter: "contrast(1.08) saturate(1.05)" }} />
+    </div>);
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {half("stories/r31g.mp4", 0, 0.48)}
+    {half("stories/r32c.mp4", 960, 0.5)}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 952, height: 16, background: "#FFD21F" }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.25 + 0.3 * p(T, 3.2, 0.5)})` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 380, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 96, color: "#fff", opacity: p(T, 0.3, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>رازِ <span style={{ color: "#FFD21F" }}>گاو</span> 🐂</div>
+    <div style={{ position: "absolute", top: 1380, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 96, color: "#fff", opacity: p(T, 0.9, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>رازِ <span style={{ color: "#FFD21F" }}>طلا</span> ✨</div>
+    <Card T={T} at={3.4} y={760} q={<>ریلزِ <Red>بعدی</Red> کدوم باشه؟</>} chips={["لامبورگینی 🐂", "مک‌لارن ✨"]} foot="جوابتو دایرکت بده · ناگفته‌ها 👀" />
+  </AbsoluteFill>);
+};
