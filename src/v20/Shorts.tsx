@@ -66,6 +66,27 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 255.6, id: "cu_crevasse", from: 1, ox: 0.5, z: [1.05, 1.15] },
     ],
   },
+  // 3 · "Still down there": the waste under the ice, 2090, NASA radar (lines 48, 49, 50) → ends: "SO WHO CLEANS IT UP?"
+  c: {
+    segs: [[429.67, 444.23], [445.65, 459.15], [460.17, 472.01]],
+    kicker: "NUCLEAR WASTE \u00b7 UNDER THE ICE",
+    accent: ["still", "diesel.", "radioactive", "coolant.", "ninety.", "melt", "radar.", "accident.", "pops"],
+    end: 0.35,
+    shots: [
+      { t: 429.67, id: "film", from: 464.6, ox: 0.3, z: [1.0, 1.08], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
+      { t: 431.9, id: "film", from: 431.0, ox: 0.18, z: [1.05, 1.12], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
+      { t: 435.5, id: "film", from: 437.2, ox: 0.25, z: [1.0, 1.08], tag: "Inventory: Colgan et al., Geophysical Research Letters, 2016" },
+      { t: 439.0, id: "cu_pipes", from: 1, ox: 0.5, tag: ARMY },
+      { t: 441.8, id: "cu_radiation", from: 1, ox: 0.5, tag: ARMY },
+      { t: 445.65, id: "cu_whiteout", from: 1, ox: 0.5, tag: ARMY },
+      { t: 449.4, id: "film", from: 452.6, ox: 0.3, z: [1.0, 1.04], tag: "Colgan et al., GRL 2016 \u00b7 business-as-usual climate scenario" },
+      { t: 452.6, id: "cu_wind", from: 1, ox: 0.5, tag: ARMY },
+      { t: 456.4, id: "cu_hole", from: 1, ox: 0.5, z: [1.05, 1.15], tag: ARMY },
+      { t: 460.17, id: "film", from: 462.6, ox: 0.5, z: [1.0, 1.08], tag: "NASA JPL / Caltech, April 2024" },
+      { t: 464.6, id: "film", from: 466.6, ox: 0.3, z: [1.0, 1.1], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
+      { t: 468.0, id: "film", from: 469.6, ox: 0.5, z: [1.0, 1.06], tag: "Alex Gardner, NASA Jet Propulsion Laboratory" },
+    ],
+  },
 };
 
 // fill: between a key shot and the next one, add hard cuts on narration words ≥ 1 s apart, cycling the listed shots
@@ -235,3 +256,4 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
 
 export const V20ShortA: React.FC = () => <Short k="a" />;
 export const V20ShortB: React.FC = () => <Short k="b" />;
+export const V20ShortC: React.FC = () => <Short k="c" />;
