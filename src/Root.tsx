@@ -5,6 +5,7 @@ import { V33Edit, V33_FPS, V33_FRAMES } from "./v33/Edit";
 import { V34Edit, V34_FPS, V34_FRAMES } from "./v34/Edit";
 import { V35Edit, V35_FPS, V35_FRAMES } from "./v35/Edit";
 import { V36Look } from "./v36/Look";
+import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
 import { DEMO_FRAMES, PaperBlueprintDemo } from "./styles/paper-blueprint/Demo";
 import { LightSwarmDemo, SWARM_DEMO_FRAMES } from "./styles/light-swarm";
@@ -154,6 +155,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V33-Silent" component={V33Edit} durationInFrames={V33_FRAMES} fps={V33_FPS} width={1080} height={1920} />
       <Composition id="V34-Silent" component={V34Edit} durationInFrames={V34_FRAMES} fps={V34_FPS} width={1080} height={1920} />
       <Composition id="V35-Silent" component={V35Edit} durationInFrames={V35_FRAMES} fps={V35_FPS} width={1080} height={1920} />
+      <Composition id="V36-Silent" component={V36Silent} durationInFrames={V36_FRAMES} fps={V36_FPS} width={1080} height={1920} />
+      <Composition id="V36" component={V36Full} durationInFrames={V36_FRAMES} fps={V36_FPS} width={1080} height={1920} />
+      <Composition id="V36-EditLook" component={V36EditLook} durationInFrames={V36_LOOK.length} fps={V36_FPS} width={1080} height={1920} />
       <Composition id="V36-Look" component={V36Look} durationInFrames={4} fps={30} width={1080} height={1920} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
       <Composition id="V01" component={V01Video} durationInFrames={V01_FRAMES} fps={V01_FPS} width={1920} height={1080} />

@@ -15,7 +15,7 @@ export const C = {
   bone: "#f2efe8",
   dim: "rgba(242,239,232,0.62)",
 };
-const F = { text: "V36Text", black: "V36Black", num: "V36Num", hud: "V36Hud" };
+export const F = { text: "V36Text", black: "V36Black", num: "V36Num", hud: "V36Hud" };
 const FONTS: [string, string][] = [
   [F.text, "fonts/Vazirmatn-Bold.ttf"],
   [F.black, "fonts/Vazirmatn-Black.ttf"],
