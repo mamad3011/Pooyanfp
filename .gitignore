@@ -51,3 +51,13 @@ public/v31/footage/
 public/v33/clip.mp4
 public/v34/clip.mp4
 public/v32/footage/
+
+# v36 heavy/regenerable media
+public/audio/music/
+public/audio/sfx/
+public/v36/footage/s0[2-9]*.mp4
+public/v36/footage/s1*.mp4
+public/v36/music/
+public/v36/mix*.wav
+public/v36/voice.wav
+videos/_search/

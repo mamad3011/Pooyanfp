@@ -1,0 +1,531 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v36/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 10,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "source": "pixabay",
+   "id": "346444",
+   "title": "cyborg, android, design, calibration, analysis, robot, ai, artificial, intelligence, neural, network, brain, digital, technology, neurons, connections, synapse, data, processing, thinking, cyber, loop, seamless loop, animated wallpaper, ai generated",
+   "page": "https://pixabay.com/videos/id-346444/",
+   "author": "doktorkleinmusic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "cyborg, android, design, calibration, analysis, robot, ai, artificial, intelligence, neural, network, brain, digital, technology, neurons, connections, synapse, data, processing, thinking, cyber, loop, seamless loop, animated wallpaper, ai generated · doktorkleinmusic · Pixabay · Pixabay Content License",
+   "shot": "s01"
+  },
+  "s03a": {
+   "file": "v36/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 7.2,
+   "fps": 60,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.439
+   ],
+   "source": "pixabay",
+   "id": "330028",
+   "title": "brain, artificial intelligence, ai, neuroscience, neural network, technology, innovation, idea, creativity, science, concept, glowing, intelligence, mind, abstract, thinking, machine learning, digital, human brain, futuristic, energy, ai generated",
+   "page": "https://pixabay.com/videos/id-330028/",
+   "author": "WhiteHatDesigner",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, artificial intelligence, ai, neuroscience, neural network, technology, innovation, idea, creativity, science, concept, glowing, intelligence, mind, abstract, thinking, machine learning, digital, human brain, futuristic, energy, ai generated · WhiteHatDesigner · Pixabay · Pixabay Content License",
+   "shot": "s03"
+  },
+  "s05a": {
+   "file": "v36/footage/s05a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6.333,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.698,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "143567",
+   "title": "brain, brain synapses, synapses, neurons, mind, head, human brain, human brain neurons, human brain synapses",
+   "page": "https://pixabay.com/videos/id-143567/",
+   "author": "Ahsan-Ashraf",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, brain synapses, synapses, neurons, mind, head, human brain, human brain neurons, human brain synapses · Ahsan-Ashraf · Pixabay · Pixabay Content License",
+   "shot": "s05"
+  },
+  "s08b": {
+   "file": "v36/footage/s08b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10,
+   "fps": 30,
+   "in": 4,
+   "out": 14,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "69951",
+   "title": "face, head, human, facial, future, futuristic, geometric, id, identification, identity, information, intelligence, person, polygon, abstract, protection, recognition, safety, scan, scanner, scanning, science, secure",
+   "page": "https://pixabay.com/videos/id-69951/",
+   "author": "Gam-Ol",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "face, head, human, facial, future, futuristic, geometric, id, identification, identity, information, intelligence, person, polygon, abstract, protection, recognition, safety, scan, scanner, scanning, science, secure · Gam-Ol · Pixabay · Pixabay Content License",
+   "shot": "s08"
+  },
+  "s02a": {
+   "file": "v36/footage/s02a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.74,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "314346",
+   "title": "synapse, neurons, neuron, brain, mind, biology, science, thinking",
+   "page": "https://pixabay.com/videos/id-314346/",
+   "author": "u_ewmg9mu7q4",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "synapse, neurons, neuron, brain, mind, biology, science, thinking · u_ewmg9mu7q4 · Pixabay · Pixabay Content License",
+   "shot": "s02"
+  },
+  "s05b": {
+   "file": "v36/footage/s05b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.875,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.396,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "40521",
+   "title": "Eating salad with a fork",
+   "page": "https://mixkit.co/free-stock-video/eating-salad-with-a-fork-40521/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Eating salad with a fork · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s05c": {
+   "file": "v36/footage/s05c.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.4,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.635,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "16231",
+   "title": "Tying her shoes before jogging",
+   "page": "https://mixkit.co/free-stock-video/tying-her-shoes-before-jogging-16231/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Tying her shoes before jogging · Mixkit · Mixkit Free License",
+   "shot": "s05"
+  },
+  "s05d": {
+   "file": "v36/footage/s05d.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.333,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.667,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-close-up-of-handwriting-in-notebook",
+   "title": "Close-up of a Woman Writing in a Notebook Using a Pencil",
+   "page": "https://coverr.co/videos/close-up-of-handwriting-in-notebook",
+   "author": "",
+   "year": 2024,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Close-up of a Woman Writing in a Notebook Using a Pencil · Coverr · Coverr License",
+   "shot": "s05"
+  },
+  "s06a": {
+   "file": "v36/footage/s06a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 24,
+   "in": 0,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "260163",
+   "title": "brain, network, psychology, neurons, intelligence, head, link, synapses, think, neural pathways, nerve cell, science",
+   "page": "https://pixabay.com/videos/id-260163/",
+   "author": "AdisResic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, network, psychology, neurons, intelligence, head, link, synapses, think, neural pathways, nerve cell, science · AdisResic · Pixabay · Pixabay Content License",
+   "shot": "s06"
+  },
+  "s07a": {
+   "file": "v36/footage/s07a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 18.496,
+   "fps": 31.25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "201906",
+   "title": "brain, neurology, memory, exercise, cerebral, neurons, synapse, neural network, human, science, connection, neurological, study, cognitive, research, medicine, health, thought, mind, positivism, emotions, network",
+   "page": "https://pixabay.com/videos/id-201906/",
+   "author": "David_SMC",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, neurology, memory, exercise, cerebral, neurons, synapse, neural network, human, science, connection, neurological, study, cognitive, research, medicine, health, thought, mind, positivism, emotions, network · David_SMC · Pixabay · Pixabay Content License",
+   "shot": "s07"
+  },
+  "s09a": {
+   "file": "v36/footage/s09a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 24,
+   "in": 0,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.427,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "257739",
+   "title": "annoy, brain, nervous system, neurons, synapse, pulse, colour, art, light, loop",
+   "page": "https://pixabay.com/videos/id-257739/",
+   "author": "AdisResic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "annoy, brain, nervous system, neurons, synapse, pulse, colour, art, light, loop · AdisResic · Pixabay · Pixabay Content License",
+   "shot": "s09"
+  },
+  "s11a": {
+   "file": "v36/footage/s11a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 20.733,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4263",
+   "title": "Ride through the streets of London",
+   "page": "https://mixkit.co/free-stock-video/ride-through-the-streets-of-london-4263/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Ride through the streets of London · Mixkit · Mixkit Free License",
+   "shot": "s11"
+  },
+  "s13a": {
+   "file": "v36/footage/s13a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6.1,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.385,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "349622",
+   "title": "ai, neural, brain, mind, network, loop, seamless, digital, technology, thinking, connection, data, futuristic, intelligence, science, abstract, ai generated",
+   "page": "https://pixabay.com/videos/id-349622/",
+   "author": "doktorkleinmusic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "ai, neural, brain, mind, network, loop, seamless, digital, technology, thinking, connection, data, futuristic, intelligence, science, abstract, ai generated · doktorkleinmusic · Pixabay · Pixabay Content License",
+   "shot": "s13"
+  },
+  "s15a": {
+   "file": "v36/footage/s15a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 19.5,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4573",
+   "title": "Adult woman looking in the mirror",
+   "page": "https://mixkit.co/free-stock-video/adult-woman-looking-in-the-mirror-4573/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Adult woman looking in the mirror · Mixkit · Mixkit Free License",
+   "shot": "s15"
+  },
+  "s17a": {
+   "file": "v36/footage/s17a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12,
+   "fps": 30,
+   "in": 0,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "73798",
+   "title": "run, running man, runner, hologram, jogging",
+   "page": "https://pixabay.com/videos/id-73798/",
+   "author": "Jamick",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "run, running man, runner, hologram, jogging · Jamick · Pixabay · Pixabay Content License",
+   "shot": "s17"
+  },
+  "s18a": {
+   "file": "v36/footage/s18a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 19.88,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-urban-runner-catching-her-breath",
+   "title": "Happy Young Woman in Sportswear Jogging Outdoors",
+   "page": "https://coverr.co/videos/urban-runner-catching-her-breath",
+   "author": "",
+   "year": 2024,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Happy Young Woman in Sportswear Jogging Outdoors · Coverr · Coverr License",
+   "shot": "s18"
+  },
+  "s19a": {
+   "file": "v36/footage/s19a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 20,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "120848",
+   "title": "nodes, net, network, neurons, brain, technology, connections, tunnel, flying, neural, information, artificial intelligence",
+   "page": "https://pixabay.com/videos/id-120848/",
+   "author": "ChristianBodhi",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "nodes, net, network, neurons, brain, technology, connections, tunnel, flying, neural, information, artificial intelligence · ChristianBodhi · Pixabay · Pixabay Content License",
+   "shot": "s19"
+  }
+ }
+}
