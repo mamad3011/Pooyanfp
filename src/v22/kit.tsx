@@ -14,7 +14,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9'-]/g, "");
 // lines not recorded yet (part 2 pending) sit after the end of the narration, so a part-1 render still works
 export const S = (n: number) => vo.segs[n - 1]?.start ?? vo.total + 30 + n * 10;
 export const E = (n: number) => vo.segs[n - 1]?.end ?? vo.total + 36 + n * 10;
-export const HAVE_ALL = vo.segs.length >= 37;
+export const HAVE_ALL = vo.segs.length >= 39;
 export const missing: string[] = [];
 /** onset (s) of the k-th occurrence of `word` in line n */
 const strip = (s: string) => s.replace(/[^A-Za-z0-9'-]/g, "");
