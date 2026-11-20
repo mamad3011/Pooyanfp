@@ -47,7 +47,9 @@ const S: Shot[] = [
   { at: L(26).start - 0.05, clip: "s17a", focus: [0.5, 0.5], zoom: 1.0, boost: "grayscale(1) sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(0.95)" }, // U روز ۲۱ هنوز سخته
   { at: L(27).start - 0.05, clip: "s18a", grade: "clean", focus: [0.5, 0.45], zoom: 1.05 }, // V شکست نخوردی
   { at: L(28).start - 0.05, clip: "s19a", focus: [0.5, 0.5], zoom: 1.1, dim: 0.5, boost: "saturate(0.55) brightness(0.85)" }, // W نقشه از نو
-  { at: L(29).start - 0.05, clip: "s08b", from: 7, box: true }, // X باگ ۰۲
+  { at: L(29).start - 0.05, clip: "s18a", from: 9, grade: "cool", focus: [0.5, 0.42], zoom: 1.1 }, // X باگ ۰۲: آدم ۱
+  { at: L(29).start + 1.15, clip: "s15a", from: 6, grade: "cool", focus: [0.74, 0.42], zoom: 1.1 }, // X آدم ۲ (عوض شد)
+  { at: L(29).start + 2.55, clip: "s18a", from: 11, grade: "cool", focus: [0.5, 0.42], zoom: 1.1 }, // X آدم ۱
   { at: L(30).start - 0.1, clip: "s01a", from: 1, focus: [0.5, 0.42], zoom: 1.12 }, // Y لوپ
 ];
 const shotIndex = (t: number) => {
@@ -321,8 +323,8 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       over.push(<div key="o" style={{ position: "absolute", top: 1030, width: W, textAlign: "center", direction: "rtl", font: `900 60px ${F.black}`, color: C.bone }}>از کجا اومد؟</div>);
       break;
     }
-    case 17: case 19: case 24: {
-      code = i === 24 ? "BUG.02 · NEXT" : "BUG.01 · ORIGIN";
+    case 17: case 19: {
+      code = "BUG.01 · ORIGIN";
       const draw = easeOut(ramp(lt, 0.1, 0.9));
       over.push(
         <svg key="mk" width={W} height={H} style={{ position: "absolute" }}>
@@ -349,12 +351,16 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
           </div>,
         );
       }
-      if (i === 24) {
-        chip = <Chip y={200} label="باگ بعدی ·" value="کوری تغییر" dot={C.ice} />;
-        over.push(<Glitch key="g" t={t} at={s.at + 1.2} dur={0.2} />);
-        over.push(<Glitch key="g2" t={t} at={s.at + 2.6} dur={0.2} />);
-        over.push(<Big key="n" t={t} at={s.at} y={1100} size={80} color={C.ice}>باگ ۰۲ · به‌زودی</Big>);
-      }
+      break;
+    }
+    case 24: case 25: case 26: {
+      code = "BUG.02 · NEXT";
+      const x0 = L(29).start;
+      chip = <Chip y={200} label="باگ بعدی ·" value="کوری تغییر" dot={C.ice} />;
+      over.push(<Glitch key="g" t={t} at={x0 + 1.12} dur={0.22} />);
+      over.push(<Glitch key="g2" t={t} at={x0 + 2.52} dur={0.22} />);
+      over.push(<Big key="n" t={t} at={x0} y={420} size={84} color={C.ice}>باگ ۰۲ · به‌زودی</Big>);
+      over.push(<div key="sw" style={{ position: "absolute", top: 560, width: W, textAlign: "center", font: `500 26px ${F.hud}`, color: C.bug, letterSpacing: 6 }}>{i === 25 ? "SUBJECT B" : "SUBJECT A"}</div>);
       break;
     }
     case 18:
@@ -381,7 +387,7 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       );
       over.push(<div key="sig" style={{ position: "absolute", top: 1180, width: W, textAlign: "center", font: `500 28px ${F.hud}`, color: C.ice, letterSpacing: 6 }}>DARICHEH</div>);
       break;
-    case 25:
+    case 27:
       over.push(<div key="lt" style={{ position: "absolute", top: 470, width: W, textAlign: "center", font: `500 32px ${F.hud}`, color: C.bug, letterSpacing: 10 }}>LIVE TEST · AGAIN</div>);
       break;
   }
