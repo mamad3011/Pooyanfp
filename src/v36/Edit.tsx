@@ -41,7 +41,7 @@ const S: Shot[] = [
   { at: L(18).start - 0.05, clip: "s02a", from: 6, focus: [0.6, 0.5], zoom: 1.2, dim: 0.45 }, // N سؤال
   { at: L(19).start - 0.05, clip: "s06a", from: 6, focus: [0.5, 0.5], zoom: 1.25, dim: 0.5 }, // O از کجا؟
   { at: L(20).start - 0.08, clip: "s08b", box: true }, // P جراح
-  { at: L(22).start - 0.05, clip: "s15a", grade: "cool", focus: [0.55, 0.5], zoom: 1.05 }, // R آینه
+  { at: L(22).start - 0.05, clip: "s15a", grade: "cool", focus: [0.74, 0.42], zoom: 1.05 }, // R آینه
   { at: L(24).start - 0.05, clip: "s08b", from: 5, box: true }, // S نه به یه عادت تازه
   { at: L(25).start - 0.05, clip: "s02a", from: 9, zoom: 1.3, dim: 0.72 }, // T تقویم ۶۶
   { at: L(26).start - 0.05, clip: "s17a", focus: [0.5, 0.5], zoom: 1.0, boost: "grayscale(1) sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(0.95)" }, // U روز ۲۱ هنوز سخته
@@ -94,7 +94,7 @@ const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span styl
 
 /** زیرنویس کلمه‌به‌کلمه، تکه‌های ۲ تا ۴ کلمه‌ای */
 const KEY = ["تغییرت", "قلاب", "برعکس", "رژیم", "ورزش", "تصمیم", "بیست‌ویک", "خلبان", "خودکار", "خاموش", "شصت‌وشش", "صد", "جراح", "زیبایی", "صورتِ", "تازه‌شون", "نخوردی.", "نقشه", "دووم", "عادتِ", "خاموش...", "باگ"];
-const NOCAP = [1, 2, 5, 16, 17, 18, 19, 27, 28];
+const NOCAP = [1, 2, 5, 16, 17, 18, 19, 21, 27, 28];
 const chunks = (() => {
   const out: { line: number; ws: Word[]; s: number; e: number }[] = [];
   const lines = [...new Set(vo.words.map((w) => w.line))];
@@ -358,7 +358,7 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     }
     case 18:
-      over.push(<Source key="s" y={430} text="«حداقل حدود ۲۱ روز»" />);
+      over.push(<Source key="s" y={430} text="Maltz, 1960 · حداقل ۲۱ روز" />);
       break;
     case 20:
       code = "BUG.01 · GOOD NEWS";
