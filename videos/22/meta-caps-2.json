@@ -1,0 +1,49 @@
+{
+ "captions": [
+  {
+   "lang": "ar",
+   "name": "Arabic",
+   "file": "videos/22/subs/V22-Roswell.ar.srt"
+  },
+  {
+   "lang": "ru",
+   "name": "Russian",
+   "file": "videos/22/subs/V22-Roswell.ru.srt"
+  },
+  {
+   "lang": "ja",
+   "name": "Japanese",
+   "file": "videos/22/subs/V22-Roswell.ja.srt"
+  },
+  {
+   "lang": "ko",
+   "name": "Korean",
+   "file": "videos/22/subs/V22-Roswell.ko.srt"
+  },
+  {
+   "lang": "tr",
+   "name": "Turkish",
+   "file": "videos/22/subs/V22-Roswell.tr.srt"
+  },
+  {
+   "lang": "it",
+   "name": "Italian",
+   "file": "videos/22/subs/V22-Roswell.it.srt"
+  },
+  {
+   "lang": "pl",
+   "name": "Polish",
+   "file": "videos/22/subs/V22-Roswell.pl.srt"
+  },
+  {
+   "lang": "zh-CN",
+   "name": "Chinese (Simplified)",
+   "file": "videos/22/subs/V22-Roswell.zh-CN.srt"
+  },
+  {
+   "lang": "fa-IR",
+   "name": "Persian (Iran)",
+   "file": "videos/22/subs/V22-Roswell.fa-IR.srt"
+  }
+ ]
+}
