@@ -244,8 +244,8 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
     case 2:
       code = "BUG.01 · LIVE TEST";
       over.push(<div key="lt" style={{ position: "absolute", top: 470, width: W, textAlign: "center", font: `500 32px ${F.hud}`, color: C.bug, letterSpacing: 10 }}>LIVE TEST</div>);
-      over.push(<Countdown key="cd" t={t} at={L(3).start} />);
-      if (t >= wd(4, "برعکس")) over.push(<Big key="w" t={t} at={wd(4, "برعکس")} y={1040} size={64} color={C.bug}>⚠ الگوی ناآشنا</Big>);
+      if (t < L(5).start - 0.05) over.push(<Countdown key="cd" t={t} at={L(3).start} />);
+      if (t >= wd(4, "برعکس") && t < L(5).start - 0.05) over.push(<Big key="w" t={t} at={wd(4, "برعکس")} y={1040} size={64} color={C.bug}>⚠ الگوی ناآشنا</Big>);
       over.push(<Glitch key="g" t={t} at={wd(4, "برعکس")} dur={0.25} />);
       if (t >= L(5).start) {
         over.push(<Big key="q" t={t} at={L(5).start} y={720} size={150}>حس <Hi>کردی؟</Hi></Big>);
