@@ -1,0 +1,128 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v36/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 10,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.52
+   ],
+   "source": "pixabay",
+   "id": "346444",
+   "title": "cyborg, android, design, calibration, analysis, robot, ai, artificial, intelligence, neural, network, brain, digital, technology, neurons, connections, synapse, data, processing, thinking, cyber, loop, seamless loop, animated wallpaper, ai generated",
+   "page": "https://pixabay.com/videos/id-346444/",
+   "author": "doktorkleinmusic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "cyborg, android, design, calibration, analysis, robot, ai, artificial, intelligence, neural, network, brain, digital, technology, neurons, connections, synapse, data, processing, thinking, cyber, loop, seamless loop, animated wallpaper, ai generated · doktorkleinmusic · Pixabay · Pixabay Content License",
+   "shot": "s01"
+  },
+  "s03a": {
+   "file": "v36/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 7.2,
+   "fps": 60,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.439
+   ],
+   "source": "pixabay",
+   "id": "330028",
+   "title": "brain, artificial intelligence, ai, neuroscience, neural network, technology, innovation, idea, creativity, science, concept, glowing, intelligence, mind, abstract, thinking, machine learning, digital, human brain, futuristic, energy, ai generated",
+   "page": "https://pixabay.com/videos/id-330028/",
+   "author": "WhiteHatDesigner",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, artificial intelligence, ai, neuroscience, neural network, technology, innovation, idea, creativity, science, concept, glowing, intelligence, mind, abstract, thinking, machine learning, digital, human brain, futuristic, energy, ai generated · WhiteHatDesigner · Pixabay · Pixabay Content License",
+   "shot": "s03"
+  },
+  "s05a": {
+   "file": "v36/footage/s05a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6.333,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.698,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "143567",
+   "title": "brain, brain synapses, synapses, neurons, mind, head, human brain, human brain neurons, human brain synapses",
+   "page": "https://pixabay.com/videos/id-143567/",
+   "author": "Ahsan-Ashraf",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, brain synapses, synapses, neurons, mind, head, human brain, human brain neurons, human brain synapses · Ahsan-Ashraf · Pixabay · Pixabay Content License",
+   "shot": "s05"
+  },
+  "s08b": {
+   "file": "v36/footage/s08b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10,
+   "fps": 30,
+   "in": 4,
+   "out": 14,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "69951",
+   "title": "face, head, human, facial, future, futuristic, geometric, id, identification, identity, information, intelligence, person, polygon, abstract, protection, recognition, safety, scan, scanner, scanning, science, secure",
+   "page": "https://pixabay.com/videos/id-69951/",
+   "author": "Gam-Ol",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "face, head, human, facial, future, futuristic, geometric, id, identification, identity, information, intelligence, person, polygon, abstract, protection, recognition, safety, scan, scanner, scanning, science, secure · Gam-Ol · Pixabay · Pixabay Content License",
+   "shot": "s08"
+  }
+ }
+}
