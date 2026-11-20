@@ -99,6 +99,8 @@ async function caption(videoId, lang, file, name = lang) {
   console.log(`✓ caption ${lang} (${name})`);
 }
 async function addToPlaylist(videoId, playlistId) {
+  const { j: has } = await call("GET", `${API}/playlistItems?part=id&maxResults=1&playlistId=${playlistId}&videoId=${videoId}`);
+  if (has.items?.length) { console.log(`= playlist ${playlistId} (already in it)`); return; }
   await call("POST", `${API}/playlistItems?part=snippet`, { snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } } });
   console.log(`✓ playlist ${playlistId}`);
 }
@@ -117,7 +119,14 @@ function statusFrom(m, base = {}) {
 }
 async function extras(videoId, m) {
   if (m.thumbnail) await thumb(videoId, m.thumbnail);
-  for (const c of m.captions || []) await caption(videoId, c.lang, c.file, c.name || c.lang);
+  if (m.captions?.length) {
+    const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
+    const have = new Set((cl.items || []).filter((x) => x.snippet.trackKind !== "asr").map((x) => x.snippet.language));
+    for (const c of m.captions) {
+      if (have.has(c.lang)) { console.log(`= caption ${c.lang} (already there)`); continue; }
+      await caption(videoId, c.lang, c.file, c.name || c.lang);
+    }
+  }
   if (m.playlistId) await addToPlaylist(videoId, m.playlistId);
 }
 
@@ -249,6 +258,18 @@ async function update(videoId, meta) {
   summary(`✓ updated https://youtu.be/${videoId}`);
 }
 /** updates <json>: one file, many videos — [{ "id": "…", …same fields as --meta }] (one Actions run for a whole repackage) */
+/** inspect <id>: what the watch page has now (title, description, tags, thumbnail, captions, playlists) */
+async function inspect(videoId) {
+  const { j } = await call("GET", `${API}/videos?part=snippet,status,contentDetails&id=${videoId}`);
+  const v = j.items?.[0]; if (!v) die(`video ${videoId} not found`);
+  const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
+  const o = { id: videoId, privacy: v.status.privacyStatus, publishAt: v.status.publishAt, publishedAt: v.snippet.publishedAt, duration: v.contentDetails.duration,
+    title: v.snippet.title, descriptionChars: (v.snippet.description || "").length, descriptionStart: (v.snippet.description || "").slice(0, 160),
+    tags: v.snippet.tags || [], categoryId: v.snippet.categoryId, defaultLanguage: v.snippet.defaultLanguage, defaultAudioLanguage: v.snippet.defaultAudioLanguage,
+    madeForKids: v.status.selfDeclaredMadeForKids, thumbnails: Object.keys(v.snippet.thumbnails || {}), thumbUrl: v.snippet.thumbnails?.maxres?.url || v.snippet.thumbnails?.high?.url,
+    captions: (cl.items || []).map((x) => `${x.snippet.language}:${x.snippet.trackKind}`) };
+  out(o); summary("```json\n" + JSON.stringify(o, null, 1) + "\n```");
+}
 async function updates(file) {
   const list = JSON.parse(fs.readFileSync(need(file), "utf8"));
   for (const { id, ...m } of list) await update(id, m);
@@ -293,9 +314,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
 await run();
