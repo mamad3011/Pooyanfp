@@ -35,7 +35,7 @@ const S: Shot[] = [
   { at: L(10).start - 0.05, clip: "s07a", focus: [0.5, 0.45], zoom: 1.1 }, // H ۲۰٪
   { at: L(11).start - 0.05, clip: "s03a", from: 2, focus: [0.5, 0.45], zoom: 1.14 }, // I خلبان خودکار
   { at: L(12).start - 0.05, clip: "s09a", focus: [0.5, 0.5], zoom: 1.1, dim: 0.2, boost: "grayscale(1) sepia(1) hue-rotate(170deg) saturate(2.4) brightness(0.9)" }, // J خاموش
-  { at: L(14).start - 0.05, dim: 1 }, // K تقویم ۲۱
+  { at: L(14).start - 0.05, clip: "s06a", from: 9, zoom: 1.3, dim: 0.72 }, // K تقویم ۲۱
   { at: L(15).start - 0.05, clip: "s11a", grade: "cool", zoom: 1.05 }, // L UCL لندن
   { at: L(16).start - 0.05, clip: "s05a", focus: [0.55, 0.5], zoom: 1.1, dim: 0.35 }, // M ۶۶
   { at: L(18).start - 0.05, clip: "s02a", from: 6, focus: [0.6, 0.5], zoom: 1.2, dim: 0.45 }, // N سؤال
@@ -43,7 +43,7 @@ const S: Shot[] = [
   { at: L(20).start - 0.08, clip: "s08b", box: true }, // P جراح
   { at: L(22).start - 0.05, clip: "s15a", grade: "cool", focus: [0.55, 0.5], zoom: 1.05 }, // R آینه
   { at: L(24).start - 0.05, clip: "s08b", from: 5, box: true }, // S نه به یه عادت تازه
-  { at: L(25).start - 0.05, dim: 1 }, // T تقویم ۶۶
+  { at: L(25).start - 0.05, clip: "s02a", from: 9, zoom: 1.3, dim: 0.72 }, // T تقویم ۶۶
   { at: L(26).start - 0.05, clip: "s17a", focus: [0.5, 0.5], zoom: 1.0, boost: "grayscale(1) sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(0.95)" }, // U روز ۲۱ هنوز سخته
   { at: L(27).start - 0.05, clip: "s18a", grade: "clean", focus: [0.5, 0.45], zoom: 1.05 }, // V شکست نخوردی
   { at: L(28).start - 0.05, clip: "s19a", focus: [0.5, 0.5], zoom: 1.1, dim: 0.25 }, // W نقشه از نو
@@ -292,8 +292,8 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
     }
     case 12:
       code = "BUG.01 · MYTH";
-      over.push(<Big key="t" t={t} at={s.at} y={330} size={84}>«<Hi>{fa(21)} روز</Hi> تحمل کن»</Big>);
-      over.push(<Calendar key="c" t={t} t0={wd(14, "بیست‌ویک")} t1={wd(14, "عادت") + 0.4} n={21} cols={7} top={560} />);
+      over.push(<Big key="t" t={t} at={s.at} y={470} size={92}>«<Hi>{fa(21)} روز</Hi> تحمل کن»</Big>);
+      over.push(<Calendar key="c" t={t} t0={wd(14, "بیست‌ویک")} t1={wd(14, "عادت") + 0.4} n={21} cols={7} top={690} />);
       break;
     case 13:
       over.push(<Source key="s" y={430} text="UCL · LONDON" />);
@@ -362,8 +362,8 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     case 20:
       code = "BUG.01 · GOOD NEWS";
-      over.push(<Big key="t" t={t} at={s.at} y={320} size={62}>یه روز جا انداختی؟ <Hi>اشکال نداره</Hi></Big>);
-      over.push(<Calendar key="c" t={t} t0={s.at + 0.2} t1={L(26).start - 0.2} n={66} cols={11} skip={33} top={480} />);
+      over.push(<Big key="t" t={t} at={s.at} y={420} size={66}>یه روز جا انداختی؟ <Hi>اشکال نداره</Hi></Big>);
+      over.push(<Calendar key="c" t={t} t0={s.at + 0.2} t1={L(26).start - 0.2} n={66} cols={11} skip={33} top={600} />);
       over.push(<Source key="s" y={1180} text="Lally et al. · 2010" />);
       break;
     case 22:
