@@ -155,3 +155,4 @@
 6. **تامبنیل:** ۴۸ ساعت بعد از انتشار CTR با `reach`؛ زیر ۴٪ → تامبنیل تازه با قوانین showrunner و جایگزینی (اجازه‌ی دائم صاحب کانال، 2026-11-16).
 7. **شورت:** فقط موضوع خطر فوری؛ فریم اول روشن و متحرک با تیتر خطر؛ ≥۷۰٪ فیلم متحرک. (پایان بدون کارت ثابت = پیشنهاد، منتظر تصمیم صاحب کانال.)
 8. **صاحب کانال:** ویدیوهای خودمان را از ایران نبیند؛ کارهای کانال با VPN آمریکا.
+- **2026-11-20 · امشب: ویدیوی بلند Roswell (V22، ۸:۱۲)** آماده‌ی آپلود Private صاحب کانال: `videos/v22-roswell/V22-Roswell-YouTube-1080p.mp4`. آپلود امشب = این ویدیو، نه شورت. متادیتا: `videos/22/meta.json` (publishAt 19:00Z، تامبنیل v22-t1، پلی‌لیست Declassified، زیرنویس en). اگر بعد از 19:00Z آپلود شد، publishAt را حذف و فوراً عمومی کن. کامنت اول: «1994: if you'd found this teletype, what would you have believed? Every page, read in full, is in the video. Next file: Project Iceworm → https://youtu.be/Ca-9zN-iOYs».
