@@ -46,7 +46,7 @@ const S: Shot[] = [
   { at: L(25).start - 0.05, clip: "s02a", from: 9, zoom: 1.3, dim: 0.72 }, // T تقویم ۶۶
   { at: L(26).start - 0.05, clip: "s17a", focus: [0.5, 0.5], zoom: 1.0, boost: "grayscale(1) sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(0.95)" }, // U روز ۲۱ هنوز سخته
   { at: L(27).start - 0.05, clip: "s18a", grade: "clean", focus: [0.5, 0.45], zoom: 1.05 }, // V شکست نخوردی
-  { at: L(28).start - 0.05, clip: "s19a", focus: [0.5, 0.5], zoom: 1.1, dim: 0.25 }, // W نقشه از نو
+  { at: L(28).start - 0.05, clip: "s19a", focus: [0.5, 0.5], zoom: 1.1, dim: 0.5, boost: "saturate(0.55) brightness(0.85)" }, // W نقشه از نو
   { at: L(29).start - 0.05, clip: "s08b", from: 7, box: true }, // X باگ ۰۲
   { at: L(30).start - 0.1, clip: "s01a", from: 1, focus: [0.5, 0.42], zoom: 1.12 }, // Y لوپ
 ];
@@ -367,7 +367,7 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       over.push(<Source key="s" y={1180} text="Lally et al. · 2010" />);
       break;
     case 22:
-      over.push(<Big key="v" t={t} at={s.at} y={600} size={140}>شکست <Hi>نخوردی.</Hi></Big>);
+      over.push(<Big key="v" t={t} at={s.at} y={330} size={130}>شکست <Hi>نخوردی.</Hi></Big>);
       break;
     case 23:
       over.push(
