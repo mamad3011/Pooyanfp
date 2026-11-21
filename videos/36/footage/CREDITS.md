@@ -21,3 +21,4 @@
 | s17a | Pixabay | run, running man, runner, hologram, jogging | Jamick | Pixabay Content License | https://pixabay.com/videos/id-73798/ |
 | s18a | Coverr | Happy Young Woman in Sportswear Jogging Outdoors |  | Coverr License | https://coverr.co/videos/urban-runner-catching-her-breath |
 | s19a | Pixabay | nodes, net, network, neurons, brain, technology, connections, tunnel, flying, neural, information, artificial intelligence | ChristianBodhi | Pixabay Content License | https://pixabay.com/videos/id-120848/ |
+| s03h | Pixabay | hands, praying, worship, belief, crossed fingers, prayer, praying hands, religion, concept, idea, praying, worship, prayer, prayer, prayer, prayer, prayer, praying hands | doungtepro | Pixabay Content License | https://pixabay.com/photos/hands-praying-worship-belief-5441201/ |

@@ -37,12 +37,12 @@ def sentences(text, lang):
     if lang in ("ja", "zh-CN"):
         parts = re.findall(r'[^。！？]+[。！？]?[」』”"]?', text)
     else:
-        text = re.sub(r'([.!?…])\s+»', r'\1»', text)
+        if lang == "fr": text = re.sub(r'([.!?…])\s+»', r'\1»', text)
         parts = re.split(r'(?<=[.!?…؟।])\s+|(?<=[.!?…؟।]["”»“」])\s+', text)
         # keep closing quotes with their sentence
         parts = [p for p in parts if p.strip()]
     res = []
-    for p in (re.sub(r'([.!?…])»', '\\1\u00a0»', x.strip()) for x in parts if x.strip()):
+    for p in ((re.sub(r'([.!?…])»', '\\1\u00a0»', x.strip()) if lang == "fr" else x.strip()) for x in parts if x.strip()):
         if res and re.search(r'(^|\s)\d{1,2}\.$', res[-1]): res[-1] += " " + p
         elif res and re.fullmatch(r'[»"”“」』\s.]+', p): res[-1] += "\u00a0" + p if p.startswith("»") else p
         else: res.append(p)
@@ -53,7 +53,7 @@ def chunks(sent, lang):
     if len(sent) <= maxc: return [sent]
     if lang in ("ja", "zh-CN"):
         # break after commas, else hard cut
-        pieces = re.findall(r'[^、，,]+[、，,]?', sent)
+        pieces = re.findall(r'[^、，,：；]+[、，,：；]?', sent)
         out, cur = [], ""
         for p in pieces:
             if cur and len(cur) + len(p) > maxc: out.append(cur); cur = p
@@ -61,7 +61,7 @@ def chunks(sent, lang):
         if cur: out.append(cur)
         res = []
         for o in out:
-            while len(o) > maxc + 6: res.append(o[:maxc]); o = o[maxc:]
+            while len(o) > maxc + 10: res.append(o[:maxc]); o = o[maxc:]
             res.append(o)
         return res
     words = sent.split()

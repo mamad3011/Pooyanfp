@@ -526,6 +526,32 @@
    },
    "credit": "nodes, net, network, neurons, brain, technology, connections, tunnel, flying, neural, information, artificial intelligence · ChristianBodhi · Pixabay · Pixabay Content License",
    "shot": "s19"
+  },
+  "s03h": {
+   "file": "v36/footage/s03h.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 854,
+   "focus": [
+    0.344,
+    0.484
+   ],
+   "source": "pixabay",
+   "id": "5441201",
+   "title": "hands, praying, worship, belief, crossed fingers, prayer, praying hands, religion, concept, idea, praying, worship, prayer, prayer, prayer, prayer, prayer, praying hands",
+   "page": "https://pixabay.com/photos/hands-praying-worship-belief-5441201/",
+   "author": "doungtepro",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "hands, praying, worship, belief, crossed fingers, prayer, praying hands, religion, concept, idea, praying, worship, prayer, prayer, prayer, prayer, prayer, praying hands · doungtepro · Pixabay · Pixabay Content License",
+   "shot": "s03"
   }
  }
 }
