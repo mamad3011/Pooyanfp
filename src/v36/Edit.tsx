@@ -1,7 +1,7 @@
 // V36 · دریچه · باگ ۰۱ «۲۱ روز دروغه» — نسخه‌ی کامل (سبک «دریچه نئون»).
 // همه‌ی زمان‌ها از src/v36/vo.json (صدای ElevenLabs صاحب پیج، tempo 1.17، مکث‌های کارگردانی).
 import React from "react";
-import { AbsoluteFill, Html5Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Html5Audio, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FootageClip, FootageTime, Manifest, Media } from "../footage/footage";
 import manJson from "./footage.json";
 import voJson from "./vo.json";
@@ -107,7 +107,8 @@ const chunks = (() => {
     ws.forEach((w, i) => {
       cur.push(w);
       const left = ws.length - i - 1;
-      const brk = (/[،.؟:…]$/.test(w.w) && left !== 1) || (cur.length >= 4 && left !== 1) || i === ws.length - 1;
+      const long = cur.map((x) => x.w).join(" ").length >= 17;
+      const brk = (/[،.؟:…]$/.test(w.w) && left !== 1) || ((cur.length >= 4 || long) && left !== 1) || i === ws.length - 1;
       if (brk && (cur.length >= 2 || i === ws.length - 1)) {
         out.push({ line: ln, ws: cur, s: cur[0].s, e: cur[cur.length - 1].e });
         cur = [];
@@ -140,13 +141,13 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** شمارش ۳ ۲ ۱ دور یک حلقه */
-const Countdown: React.FC<{ t: number; at: number; y?: number }> = ({ t, at, y = 560 }) => {
+const Countdown: React.FC<{ t: number; at: number; y?: number; sc?: number }> = ({ t, at, y = 560, sc = 1 }) => {
   if (t < at || t > at + 3.2) return null;
   const n = 3 - Math.floor((t - at) / 0.9);
   const ph = ((t - at) % 0.9) / 0.9;
   const r = 170;
   return (
-    <div style={{ position: "absolute", left: W / 2 - 220, top: y, width: 440, height: 440 }}>
+    <div style={{ position: "absolute", left: W / 2 - 220, top: y, width: 440, height: 440, transform: `scale(${sc})`, transformOrigin: "50% 0" }}>
       <svg width={440} height={440}>
         <circle cx={220} cy={220} r={r} fill="rgba(5,7,12,0.55)" stroke="rgba(127,211,255,0.25)" strokeWidth={10} />
         <circle cx={220} cy={220} r={r} fill="none" stroke={C.ice} strokeWidth={10} strokeDasharray={`${2 * Math.PI * r * (1 - ph)} 2000`} transform="rotate(-90 220 220)" style={{ filter: `drop-shadow(0 0 10px ${C.ice})` }} />
@@ -245,9 +246,19 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     case 2:
       code = "BUG.01 · LIVE TEST";
-      over.push(<div key="lt" style={{ position: "absolute", top: 470, width: W, textAlign: "center", font: `500 32px ${F.hud}`, color: C.bug, letterSpacing: 10 }}>LIVE TEST</div>);
-      if (t < L(5).start - 0.05) over.push(<Countdown key="cd" t={t} at={L(3).start} />);
-      if (t >= wd(4, "برعکس") && t < L(5).start - 0.05) over.push(<Big key="w" t={t} at={wd(4, "برعکس")} y={1040} size={64} color={C.bug}>⚠ الگوی ناآشنا</Big>);
+      over.push(<div key="lt" style={{ position: "absolute", top: 545, width: W, textAlign: "center", font: `500 32px ${F.hud}`, color: C.bug, letterSpacing: 10 }}>LIVE TEST</div>);
+      if (t < L(5).start - 0.05) {
+        const flip = t >= wd(4, "برعکس");
+        const hk = easeOut(ramp(t, L(3).start - 0.1, L(3).start + 0.25));
+        over.push(
+          <div key="hands" style={{ position: "absolute", left: 0, top: 600, width: W, height: 720, overflow: "hidden", opacity: hk, WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 14%, #000 82%, transparent 100%)" }}>
+            <Img src={staticFile("v36/footage/s03h.jpg")} style={{ position: "absolute", left: 0, top: 0, width: W, height: 720, objectFit: "cover", transform: `scaleX(${flip ? -1 : 1}) scale(${1.04 + 0.05 * ramp(t, L(3).start, L(5).start)})`, filter: flip ? "sepia(0.5) saturate(1.6) hue-rotate(-12deg) brightness(1.15)" : "brightness(1.2) contrast(1.05)" }} />
+            <div style={{ position: "absolute", inset: 0, border: `2px solid ${flip ? C.bug : C.ice}`, opacity: 0.5, borderRadius: 4 }} />
+          </div>,
+        );
+        over.push(<Countdown key="cd" t={t} at={L(3).start} y={300} sc={0.5} />);
+      }
+      if (t >= wd(4, "برعکس") && t < L(5).start - 0.05) over.push(<Big key="w" t={t} at={wd(4, "برعکس")} y={1180} size={56} color={C.bug}>⚠ الگوی ناآشنا</Big>);
       over.push(<Glitch key="g" t={t} at={wd(4, "برعکس")} dur={0.25} />);
       if (t >= L(5).start) {
         over.push(<Big key="q" t={t} at={L(5).start} y={720} size={150}>حس <Hi>کردی؟</Hi></Big>);
@@ -388,6 +399,8 @@ export const V36Frame: React.FC<{ t: number }> = ({ t }) => {
       over.push(<div key="sig" style={{ position: "absolute", top: 1180, width: W, textAlign: "center", font: `500 28px ${F.hud}`, color: C.ice, letterSpacing: 6 }}>DARICHEH</div>);
       break;
     case 27:
+      chip = <Chip y={200} label="باگ بعدی ·" value="کوری تغییر" dot={C.ice} />;
+      over.push(<Big key="nx" t={t} at={s.at + 0.2} y={1110} size={60} color={C.ice}>باگ ۰۲ · به‌زودی</Big>);
       over.push(<div key="lt" style={{ position: "absolute", top: 470, width: W, textAlign: "center", font: `500 32px ${F.hud}`, color: C.bug, letterSpacing: 10 }}>LIVE TEST · AGAIN</div>);
       break;
   }
