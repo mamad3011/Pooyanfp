@@ -9,3 +9,9 @@
 - ✓ Title: The 1947 FBI Telegram That Kept Roswell Alive #Shorts.
 - ✓ 16 subtitles (`subs-a/`), quotes verbatim.
 Cleared to schedule after the owner's Private upload, and only after the full episode is live (Shorts are trailers).
+
+## Video-first rebuild · 2026-11-22 (owner lock "اول فیلم، بعد عکس")
+- v1 was ~33% moving film (mostly the teletype page) → fails the 70% lock. Rebuilt: every line on moving archive film — teletype tape (Telegram for America, 1956), teletype room (Telephone and Telegraph, 1946), operator, newspaper press (Newspaper Story, 1950), New Mexico aerial, radar target, Mogul launch, balloon rise, Project Thunderstorm phone + Dayton, C-47, special plane.
+- The FBI page only as two pop-ins on the quoted lines: 8.6–10.35 s and 164.95–166.75 s of the film clock (1.75 s + 1.8 s).
+- **Film share: 30.3 s of 33.9 s = 89% moving film** (end card + cover 1.95 s not counted) ✓ ≥ 70%.
+- First frame: moving teletype tape, bright, headline "FLYING DISC · RECOVERED" from frame 0 ✓. Loudness −13.6 LUFS ✓. Description line 1 = full video link ✓.

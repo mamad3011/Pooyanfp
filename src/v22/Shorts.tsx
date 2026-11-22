@@ -12,12 +12,16 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["fbi-p070", "fbi-p052", "fbi-p002", "fbi-p046", "usaf1995-p-857", "usaf1995-p-858", "usaf1995-p-878", "usaf1995-p-853"]);
-const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8 };
+const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7 };
 const FILMT = "USAF film \u201cThe Roswell Reports\u201d (1997) \u00b7 NARA";
 const FBIT = "FBI file 62-HQ-83894 \u00b7 teletype, July 8, 1947";
 const USAF = "USAF Roswell report (1995)";
 const GAOT = "GAO/NSIAD-95-187 (July 1995)";
 const TT = "fbi-p070";
+const TEL = "\u201cTelephone and Telegraph\u201d (1946) \u00b7 Prelinger Archives";
+const TGM = "\u201cTelegram for America\u201d (1956) \u00b7 Prelinger Archives";
+const NEWS = "\u201cNewspaper Story\u201d (1950) \u00b7 Prelinger Archives";
+const THUN = "USAF film, Project Thunderstorm, 1947 \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
   // 1 · "The FBI's 1947 UFO telegram" → ends: "SO WHAT DID WRIGHT FIELD FIND?" (lines 1, 14, 16, 17b)
@@ -26,20 +30,22 @@ export const SHORTS: Record<string, Cfg> = {
     kicker: "FLYING DISC \u00b7 RECOVERED",
     accent: ["urgent", "flying", "disc", "recovered", "Roswell,", "hexagonal", "balloon", "not", "borne", "special", "plane."],
     end: 0.35,
+    // video-first rebuild (2026-11-22): moving film on every line; the page itself only as two ≤2 s pop-ins on the quoted lines
     shots: [
-      { t: 0.4, id: TT, ox: 0.45, oy: 0.22, z: [1.55, 1.75], tag: FBIT },
-      { t: 2.85, id: TT, ox: 0.72, oy: 0.215, z: [2.3, 2.45], tag: FBIT },
-      { t: 5.5, id: "fbi-p052", ox: 0.3, oy: 0.12, z: [1.3, 1.45], tag: "FBI file 62-HQ-83894 \u00b7 1947 clipping" },
+      { t: 0.4, id: "tg_ticker", from: 0.5, ox: 0.62, z: [1.05, 1.15], tag: TGM },
+      { t: 2.85, id: "tt_room", from: 1, ox: 0.4, z: [1.0, 1.1], tag: TEL },
+      { t: 5.5, id: "tg_operator", from: 1, ox: 0.55, z: [1.05, 1.12], tag: TGM },
       { t: 8.6, id: TT, ox: 0.35, oy: 0.337, z: [2.1, 2.25], tag: FBIT },
-      { t: 10.35, id: TT, ox: 0.62, oy: 0.337, z: [2.3, 2.45], tag: FBIT },
+      { t: 10.35, id: "np_press2", from: 1, ox: 0.45, z: [1.05, 1.14], tag: NEWS },
       { t: 12.05, id: "rw_aerial_nm", from: 1, ox: 0.5, tag: FILMT },
-      { t: 144.52, id: TT, ox: 0.62, oy: 0.367, z: [2.1, 2.25], tag: FBIT },
+      { t: 144.52, id: "rw_target", from: 1, ox: 0.6, z: [1.0, 1.08], tag: FILMT },
       { t: 146.85, id: "rw_launch2", from: 0.5, ox: 0.5, tag: FILMT },
       { t: 149.7, id: "rw_balloon_rise", from: 0.5, ox: 0.5, tag: FILMT },
-      { t: 159.88, id: TT, ox: 0.35, oy: 0.517, z: [2.2, 2.35], tag: FBIT },
-      { t: 163.9, id: TT, ox: 0.66, oy: 0.517, z: [2.4, 2.55], tag: FBIT },
-      { t: 173.7, id: "rw_c47", from: 0.5, ox: 0.5, tag: FILMT },
-      { t: 178.4, id: TT, ox: 0.7, oy: 0.547, z: [2.3, 2.45], tag: FBIT },
+      { t: 159.88, id: "th_phone", from: 1, ox: 0.6, z: [1.0, 1.08], tag: THUN },
+      { t: 163.85, id: "th_dayton", from: 2, ox: 0.4, z: [1.05, 1.12], tag: THUN },
+      { t: 164.95, id: TT, ox: 0.66, oy: 0.517, z: [2.4, 2.55], tag: FBIT },
+      { t: 173.7, id: "rw_c47", from: 0, ox: 0.5, tag: FILMT },
+      { t: 178.35, id: "th_plane", from: 1, ox: 0.5, z: [1.0, 1.08], tag: THUN },
     ],
   },
   // 2 · "The Roswell debris had flowers on it" → ends: "WHY WOULD A FLYING SAUCER HAVE FLOWERED TAPE?" (lines 9b, 9a, 10, 12)
