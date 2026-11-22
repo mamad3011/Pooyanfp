@@ -309,3 +309,21 @@ export const StoryD19: React.FC = () => {
     <Card T={T} at={3.4} y={760} q={<>ریلزِ <Red>بعدی</Red> کدوم باشه؟</>} chips={["لامبورگینی 🐂", "مک‌لارن ✨"]} foot="جوابتو دایرکت بده · ناگفته‌ها 👀" />
   </AbsoluteFill>);
 };
+
+// d20 · answer to d18 (22:00): fine-gold bars → engine bay — «جواب: مک‌لارن F1 · موتورش هم مالِ BMW بود!»
+export const D20_DUR = 10.5;
+export const StoryD20: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.6 ? <OffthreadVideo src={staticFile("stories/r32d.mp4")} muted style={{ ...crop(0.5, 1.08 + T * 0.03), filter: "contrast(1.1) saturate(1.1)" }} />
+      : <Sequence from={Math.round(4.6 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r32a.mp4")} muted trimBefore={60} style={{ ...crop(0.55, 1.1 + (T - 4.6) * 0.02), filter: "contrast(1.15) brightness(0.8) sepia(0.35) saturate(1.3)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.2 + 0.45 * p(T, 4.6, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 72, color: C.ink, opacity: p(T, 0.3, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>اون ابرماشینِ طلایی…</div>
+    <div style={{ position: "absolute", top: 430, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 1.2, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 118, color: "#fff", background: C.red, padding: "0 40px 24px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 1.2, 0.35)))})`, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>مک‌لارن F1 🏎️</div>
+    </div>
+    <Card T={T} at={4.9} y={1000} q={<>موتورش هم مالِ <span style={{ color: "#81C4FF" }}>BMW</span> بود! 😳</>} chips={["یادته ناگفته‌ی #۱؟"]} foot="قصه‌ی کاملش تو ناگفته‌ها #۴ · به‌زودی 👀" />
+  </AbsoluteFill>);
+};
