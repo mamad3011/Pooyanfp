@@ -8,3 +8,7 @@
 - ✓ Title: Why Did the Roswell "UFO" Have Flowered Tape? #Shorts (curiosity + accurate).
 - ✓ 16 subtitles (`subs-b/`), quotes as printed, numbers as numerals.
 Cleared to schedule after the owner's Private upload, and only after the full episode is live (Shorts are trailers).
+
+## Video-first rebuild · 2026-11-22 (owner lock "اول فیلم، بعد عکس")
+- v1 had five USAF-page stills (~8 s of 25 s). Rebuilt on moving film: ranch, valley, herd and cattle ("American Cowboy", 1950, Prelinger), radar-target and Mogul launch film (USAF "The Roswell Reports", 1997, NARA). USAF page only as two pop-ins: 1.5 s + 1.6 s.
+- **Film share: 21.9 s of 25.0 s = 88% moving film** ✓ ≥ 70%. End card now says "ON THE CHANNEL" (the full episode is live). Description line 1 = full video link ✓.

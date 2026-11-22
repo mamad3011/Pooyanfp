@@ -12,7 +12,7 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["fbi-p070", "fbi-p052", "fbi-p002", "fbi-p046", "usaf1995-p-857", "usaf1995-p-858", "usaf1995-p-878", "usaf1995-p-853"]);
-const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7 };
+const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7, cw_ranch: 7, cw_herd: 7, cw_cattle: 7, cw_valley: 7 };
 const FILMT = "USAF film \u201cThe Roswell Reports\u201d (1997) \u00b7 NARA";
 const FBIT = "FBI file 62-HQ-83894 \u00b7 teletype, July 8, 1947";
 const USAF = "USAF Roswell report (1995)";
@@ -21,6 +21,7 @@ const TT = "fbi-p070";
 const TEL = "\u201cTelephone and Telegraph\u201d (1946) \u00b7 Prelinger Archives";
 const TGM = "\u201cTelegram for America\u201d (1956) \u00b7 Prelinger Archives";
 const NEWS = "\u201cNewspaper Story\u201d (1950) \u00b7 Prelinger Archives";
+const COW = "\u201cAmerican Cowboy\u201d (1950) \u00b7 Prelinger Archives";
 const THUN = "USAF film, Project Thunderstorm, 1947 \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
@@ -54,18 +55,19 @@ export const SHORTS: Record<string, Cfg> = {
     kicker: "ROSWELL DEBRIS \u00b7 1947",
     accent: ["Rubber", "Tinfoil.", "sticks.", "five", "pounds.", "flowers", "Twice.", "either"],
     end: 0.35,
+    // video-first rebuild (2026-11-22): ranch + radar-target film on every line; the USAF page only as two ≤1.6 s pop-ins
     shots: [
-      { t: 105.95, id: "usaf1995-p-857", ox: 0.5, oy: 0.22, z: [1.2, 1.35], tag: `${USAF} \u00b7 radar-target debris` },
-      { t: 107.05, id: "rw_target", from: 2, ox: 0.4, tag: FILMT },
+      { t: 98.25, id: "cw_ranch", from: 1, ox: 0.35, z: [1.0, 1.1], tag: COW },
+      { t: 99.9, id: "cw_valley", from: 1, ox: 0.5, z: [1.0, 1.08], tag: COW },
+      { t: 101.6, id: "cw_herd", from: 1, ox: 0.6, z: [1.05, 1.12], tag: COW },
+      { t: 105.95, id: "rw_target", from: 1, ox: 0.4, z: [1.15, 1.3], tag: FILMT },
+      { t: 107.05, id: "rw_target2", from: 0.5, ox: 0.5, tag: FILMT },
       { t: 108.0, id: "usaf1995-p-878", ox: 0.5, oy: 0.35, z: [1.3, 1.45], tag: `${USAF} \u00b7 Mogul radar targets` },
-      { t: 109.5, id: "rw_target2", from: 0.5, ox: 0.5, tag: FILMT },
-      { t: 98.25, id: "nm_desert", from: 1, ox: 0.4, tag: "New Mexico today \u00b7 Pixabay" },
-      { t: 99.9, id: "rw_aerial_nm", from: 2, ox: 0.5, tag: FILMT },
-      { t: 101.6, id: "nm_desert", from: 7, ox: 0.6, tag: "New Mexico today \u00b7 Pixabay" },
-      { t: 110.6, id: "usaf1995-p-857", ox: 0.62, oy: 0.25, z: [1.5, 1.65], tag: `${USAF} \u00b7 radar-target debris` },
+      { t: 109.5, id: "rw_target", from: 5, ox: 0.6, z: [1.05, 1.15], tag: FILMT },
+      { t: 110.6, id: "cw_cattle", from: 1, ox: 0.55, z: [1.0, 1.08], tag: COW },
       { t: 112.6, id: "rw_radar_truck", from: 0.5, ox: 0.5, tag: FILMT },
-      { t: 114.0, id: "usaf1995-p-858", ox: 0.5, oy: 0.3, z: [1.2, 1.3], tag: `${USAF} \u00b7 balloon-train diagram` },
-      { t: 115.8, id: "rw_target2", from: 2, ox: 0.5, tag: FILMT },
+      { t: 114.0, id: "rw_launch2", from: 0.3, ox: 0.5, tag: FILMT },
+      { t: 115.8, id: "rw_target2", from: 2, ox: 0.5, z: [1.1, 1.25], tag: FILMT },
       { t: 117.85, id: "usaf1995-p-878", ox: 0.4, oy: 0.25, z: [1.9, 2.05], tag: `${USAF} \u00b7 Mogul radar targets` },
       { t: 122.92, id: "rw_launch", from: 1, ox: 0.5, tag: FILMT },
       { t: 126.15, id: "rw_balloon_rise", from: 1.5, ox: 0.5, tag: FILMT },
