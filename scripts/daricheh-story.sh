@@ -17,12 +17,14 @@ read -r ID SRC SS T LEFT < <(python3 - <<'PY'
 import json,re
 b=json.load(open('videos/stories/bank.json'))['items']; done=set(re.findall(r'\| ([a-z0-9-]+) \|', open('videos/stories/log.md').read()))
 todo=[x for x in b if x['id'] not in done]
-print(*( [todo[0]['id'],todo[0]['src'],todo[0]['ss'],todo[0]['t'],len(todo)-1] if todo else ['NONE','-',0,0,0]))
+x=todo[0] if todo else None
+print(*( [x['id'], x.get('file') or x['src'], x.get('ss',0), x.get('t',0), len(todo)-1] if x else ['NONE','-',0,0,0]))
 PY
 )
 [ "$ID" = "NONE" ] && { echo "BANK_EMPTY"; exit 4; }
 mkdir -p out; OUT="$PWD/out/story-$ID.mp4"
-ffmpeg -v error -y -ss "$SS" -i "$SRC" -t "$T" -vf "scale=1080:1920,setsar=1" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -af "afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(max(0,$T-0.4))"):d=0.4" -movflags +faststart "$OUT" || { echo "CUT_FAILED"; exit 5; }
+if [ "$T" = "0" ]; then cp "$SRC" "$OUT" || { echo "CUT_FAILED"; exit 5; }; else
+ffmpeg -v error -y -ss "$SS" -i "$SRC" -t "$T" -vf "scale=1080:1920,setsar=1" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -af "afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(max(0,$T-0.4))"):d=0.4" -movflags +faststart "$OUT" || { echo "CUT_FAILED"; exit 5; }; fi
 C=$(composio execute INSTAGRAM_POST_IG_USER_MEDIA --account daricheh -d "{\"ig_user_id\":\"$IG\",\"media_type\":\"STORIES\",\"video_file\":\"$OUT\"}" 2>/dev/null | J "d['data']['id']")
 [ -n "$C" ] || { echo "CONTAINER_FAILED"; exit 5; }
 for i in $(seq 1 36); do

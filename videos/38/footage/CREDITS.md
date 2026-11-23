@@ -25,3 +25,5 @@
 | modernkey | Mixkit | Switching on a car with a modern key |  | Mixkit Free License | https://mixkit.co/free-stock-video/switching-on-a-car-with-a-modern-key-20813/ |
 | headlights | Mixkit | Headlights of a modern car |  | Mixkit Free License | https://mixkit.co/free-stock-video/headlights-of-a-modern-car-24822/ |
 | nightsnow | Pixabay | snow, cold, winter, dark, night, 4k, evening, snowing, city, urban, street, cars, traffic | Matthias_Groeneveld | Pixabay Content License | https://pixabay.com/videos/id-63972/ |
+| own | own | KMC dealership — filmed by the page owner (2026-11-23) | Black Garage | Own footage | undefined |
+| mri1 | Pixabay | head, magnetic resonance imaging, mrt, roentgen, x-ray image, brain, mrt, mrt, roentgen, brain, brain, brain, brain, brain | kalhh | Pixabay Content License | https://pixabay.com/photos/head-magnetic-resonance-imaging-mrt-254863/ |
