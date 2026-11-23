@@ -1,0 +1,376 @@
+{
+ "clips": {
+  "snowcars": {
+   "file": "v38/footage/snowcars.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.6,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.479,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "53441",
+   "title": "snow, car, driving, winter, christmas",
+   "page": "https://pixabay.com/videos/id-53441/",
+   "author": "Joyvideo123",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "snow, car, driving, winter, christmas · Joyvideo123 · Pixabay · Pixabay Content License",
+   "shot": "car-snow-driving-video"
+  },
+  "winterstreet": {
+   "file": "v38/footage/winterstreet.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15.315,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "7048",
+   "title": "winter, snow, street, driving, cars, cold",
+   "page": "https://pixabay.com/videos/id-7048/",
+   "author": "Joyvideo123",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "winter, snow, street, driving, cars, cold · Joyvideo123 · Pixabay · Pixabay Content License",
+   "shot": "car-snow-driving-video"
+  },
+  "startbtn": {
+   "file": "v38/footage/startbtn.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.508,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.271,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "21516",
+   "title": "Pressing the start button",
+   "page": "https://mixkit.co/free-stock-video/pressing-the-start-button-21516/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Pressing the start button · Mixkit · Mixkit Free License",
+   "shot": "car-start-engine-video"
+  },
+  "keyign": {
+   "file": "v38/footage/keyign.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 36.4,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "45301",
+   "title": "Close up of a car key ignition",
+   "page": "https://mixkit.co/free-stock-video/close-up-of-a-car-key-ignition-45301/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Close up of a car key ignition · Mixkit · Mixkit Free License",
+   "shot": "car-start-engine-video"
+  },
+  "womanstart": {
+   "file": "v38/footage/womanstart.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 27.861,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-woman-starting-a-car-2",
+   "title": "A woman starting a car",
+   "page": "https://coverr.co/videos/a-woman-starting-a-car-tv2trijtdx",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A woman starting a car · Coverr · Coverr License",
+   "shot": "car-start-engine-video"
+  },
+  "dash": {
+   "file": "v38/footage/dash.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 18.252,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.646,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "12054",
+   "title": "Car dashboard",
+   "page": "https://mixkit.co/free-stock-video/car-dashboard-12054/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car dashboard · Mixkit · Mixkit Free License",
+   "shot": "car-dashboard-gauges-video"
+  },
+  "dashaccel": {
+   "file": "v38/footage/dashaccel.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 17.042,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "64",
+   "title": "Accelerating car dashboard",
+   "page": "https://mixkit.co/free-stock-video/accelerating-car-dashboard-64/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Accelerating car dashboard · Mixkit · Mixkit Free License",
+   "shot": "car-dashboard-gauges-video"
+  },
+  "wipers": {
+   "file": "v38/footage/wipers.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.033,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "13957",
+   "title": "Car driver activating windshield wipers",
+   "page": "https://mixkit.co/free-stock-video/car-driver-activating-windshield-wipers-13957/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car driver activating windshield wipers · Mixkit · Mixkit Free License",
+   "shot": "windshield-wipers-snow-video"
+  },
+  "snowroad": {
+   "file": "v38/footage/snowroad.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 20.458,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "64473",
+   "title": "road, car, mercedes, mercedes-benz, snow, woods, trees, winter atmosphere, nature, 4k, evening, driving",
+   "page": "https://pixabay.com/videos/id-64473/",
+   "author": "SamedGojak",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "road, car, mercedes, mercedes-benz, snow, woods, trees, winter atmosphere, nature, 4k, evening, driving · SamedGojak · Pixabay · Pixabay Content License",
+   "shot": "car-snow-driving-video"
+  },
+  "aerial": {
+   "file": "v38/footage/aerial.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 21.388,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.25,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "28118",
+   "title": "Car driving along a frozen path",
+   "page": "https://mixkit.co/free-stock-video/car-driving-along-a-frozen-path-28118/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car driving along a frozen path · Mixkit · Mixkit Free License",
+   "shot": "car-snow-driving-video"
+  },
+  "tea": {
+   "file": "v38/footage/tea.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 17.083,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.351
+   ],
+   "source": "pixabay",
+   "id": "140897",
+   "title": "coffee, cup, steam, tea, drink, heat, work",
+   "page": "https://pixabay.com/videos/id-140897/",
+   "author": "discwog",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "coffee, cup, steam, tea, drink, heat, work · discwog · Pixabay · Pixabay Content License",
+   "shot": "tea-cup-steam-video"
+  },
+  "exhaust": {
+   "file": "v38/footage/exhaust.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 15,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.49,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "69991",
+   "title": "auto, automobile, automotive, car, engine, equipment, exhaust, gear, machine, mechanic, metal, motor, motorcycle, muffler, piston, power, service, spare part, stainless, steel, turbo, vehicle, wheel",
+   "page": "https://pixabay.com/videos/id-69991/",
+   "author": "F1Digitals",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "auto, automobile, automotive, car, engine, equipment, exhaust, gear, machine, mechanic, metal, motor, motorcycle, muffler, piston, power, service, spare part, stainless, steel, turbo, vehicle, wheel · F1Digitals · Pixabay · Pixabay Content License",
+   "shot": "car-exhaust-video"
+  }
+ }
+}
