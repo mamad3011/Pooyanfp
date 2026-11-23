@@ -344,3 +344,19 @@ export const StoryD21: React.FC = () => {
     <Card T={T} at={4.9} y={1000} q={<>ماشینتو <Red>چند دقیقه</Red> گرم می‌کنی؟</>} chips={["۳۰ ثانیه", "۲ دقیقه", "۱۰ دقیقه"]} foot="جوابِ درستش امشب تو ریلز 👀" />
   </AbsoluteFill>);
 };
+
+// d22 · teaser for tonight's V38 (17:00): the reel's own hook (before the stamp, with the narration) → the page owner's
+// own KMC cluster idling at 0.9 — «جوابش امشب ساعت ۶» (the 30-second answer is not shown).
+export const D22_DUR = 10.5;
+export const StoryD22: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 2.95 ? <OffthreadVideo src={staticFile("stories/r38c.mp4")} />
+      : <Sequence from={Math.round(2.95 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r38d.mp4")} muted style={{ position: "absolute", width: 1080, height: 1920, transform: `scale(${1.05 + (T - 2.95) * 0.02})`, filter: "contrast(1.1)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.45 * p(T, 3.0, 0.5)})` }} />
+    {T >= 2.95 ? <Brand /> : null}
+    {T >= 3.1 ? <div style={{ position: "absolute", top: 330, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 84, lineHeight: 1.25, color: C.ink, opacity: p(T, 3.1, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      خیلیا اینو<br /><Red>اشتباه</Red> انجام می‌دن 😬</div> : null}
+    <Card T={T} at={5.2} y={1040} q={<>درستش <span style={{ color: "#FFD21F" }}>چند دقیقه‌ست</span>؟</>} chips={["امشب ساعت ۶ 👀"]} foot="«اشتباهِ رایج» · صداتو روشن کن 🔊" />
+  </AbsoluteFill>);
+};
