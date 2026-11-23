@@ -133,17 +133,17 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // HOOK on frame 0: a car buried in snow + «۱۰ دقیقه درجا؟» → stamp «❌ اشتباه!»
     const mins = Math.min(10, Math.floor(1 + T * 5));
     body = (<>
-      <Cuts T={T} a={0} b={E(0) + 0.15} shots={[["snowcars", 0.5, 0.5, [0.32, 0.6], 1.25], ["keyign", 0.5, 1.2, [0.55, 0.5], 1.1]]} />
+      <Cuts T={T} a={0} b={E(0) + 0.15} shots={[["clearsnow", 0.55, 0.3, [0.62, 0.45], 1.0], ["modernkey", 0.45, 1.0, [0.45, 0.6], 1.15]]} />
       <Snow T={T} />
       <Head T={T} at={0} y={250} size={92}>ماشینتو <span style={{ color: ICE }}>۱۰ دقیقه</span><br />درجا گرم می‌کنی؟ 🥶</Head>
-      <div style={{ position: "absolute", top: 560, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.9)", letterSpacing: 4, opacity: T < WRONG ? 1 : 0.35 }}>{String(mins).padStart(2, "0")}:00</div>
+      <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.9)", letterSpacing: 4, opacity: T < WRONG ? 1 : 0.35 }}>{String(mins).padStart(2, "0")}:00</div>
       {T >= WRONG ? <div style={{ position: "absolute", left: 140, right: 140, top: 900, transform: `rotate(-6deg) scale(${lerp(1.9, 1, outQ(p(T, WRONG, 0.15)))})`, opacity: p(T, WRONG, 0.05), border: `10px solid ${C.red}`, borderRadius: 26, padding: "6px 0 20px", textAlign: "center", fontFamily: FA, fontSize: 104, color: "#fff", direction: "rtl", background: "rgba(227,38,44,0.88)" }}>❌ اشتباه!</div> : null}
     </>);
   } else if (scene === 1) {
     // «۳۰ ثانیه» — start button, a countdown ring
     const q = p(T, S(1) + 0.3, E(1) - S(1) - 0.4); const sec = Math.round(lerp(30, 0, q));
     body = (<>
-      <Cuts T={T} a={S(1) - 0.15} b={E(1) + 0.15} shots={[["startbtn", 0.45, 0.8, [0.42, 0.5], 1.15], ["dash", 0.55, 2, [0.62, 0.55], 1.25]]} />
+      <Cuts T={T} a={S(1) - 0.15} b={E(1) + 0.15} shots={[["startbtn", 0.45, 0.8, [0.42, 0.5], 1.15], ["bmwint", 0.55, 0.5, [0.45, 0.6], 1.1]]} />
       <Pill T={T} at={S(1)} y={250} text="بیشترِ خودروسازا می‌گن:" />
       <div style={{ position: "absolute", top: 380, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative", width: 380, height: 380 }}>
@@ -168,7 +168,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // drive off gently — snowy road, aerial; the drawn rev needle stays low
     const rpm = 1.8 + Math.sin(T * 2) * 0.25;
     body = (<>
-      <Cuts T={T} a={S(3) - 0.15} b={E(3) + 0.15} shots={[["aerial", 0.5, 2, [0.45, 0.5], 1.1], ["womanstart", 0.5, 8, [0.6, 0.5], 1.1]]} />
+      <Cuts T={T} a={S(3) - 0.15} b={E(3) + 0.15} shots={[["wheelsnow", 0.34, 2, [0.35, 0.5], 1.1], ["gears", 0.33, 1.5, [0.45, 0.55], 1.1], ["droneroad", 0.33, 6, [0.45, 0.6], 1.1]]} />
       <Snow T={T} op={0.5} />
       <Pill T={T} at={S(3) + 0.05} y={250} text="🐢 چند دقیقه‌ی اول: آروم" bg="rgba(155,227,255,0.92)" color="#0b0c0e" size={54} />
       <Pill T={T} at={W(3, 6)} y={370} text="❌ گازِ زیاد" bg="rgba(0,0,0,0.7)" />
@@ -178,7 +178,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     </>);
   } else if (scene === 4) {
     body = (<>
-      <Foot T={T} n="winterstreet" t0={S(4) - 0.15} len={E(4) - S(4) + 0.4} from={2} focus={[0.5, 0.5]} zoom={1.1} grade="cool" dim={0.3} />
+      <Foot T={T} n="nightsnow" t0={S(4) - 0.15} len={E(4) - S(4) + 0.4} from={8} focus={[0.62, 0.55]} zoom={1.1} grade="cool" dim={0.25} />
       <Snow T={T} />
       <Head T={T} at={S(4) + 0.05} y={300} size={88}>سرمای خیلی شدید؟ 🥶</Head>
       <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 150, color: ICE, textShadow: "0 10px 40px rgba(0,0,0,0.9)", opacity: p(T, W(4, 5), 0.1), transform: `scale(${outB(p(T, W(4, 5), 0.3))})` }}>۲ تا ۳ دقیقه</div>
@@ -187,7 +187,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
   } else if (scene === 5) {
     // CTA (before the end): the friend who leaves it running and goes for tea
     body = (<>
-      <Cuts T={T} a={S(5) - 0.15} b={E(5) + 0.15} shots={[["keyign", 0.45, 20, [0.55, 0.5], 1.15], ["tea", 0.55, 3, [0.5, 0.5], 1.0]]} grade="warm" />
+      <Cuts T={T} a={S(5) - 0.15} b={E(5) + 0.15} shots={[["headlights", 0.45, 1, [0.4, 0.55], 1.1], ["tea", 0.55, 3, [0.5, 0.5], 1.0]]} grade="warm" />
       <Pill T={T} at={S(5) + 0.05} y={250} text="📤 بفرستش برای اون رفیقت…" bg="rgba(255,210,31,0.95)" color="#0b0c0e" size={56} />
       <Head T={T} at={W(5, 6)} y={400} size={78}>که ۱۰ دقیقه روشنش می‌ذاره<br />و می‌ره <span style={{ color: YEL }}>چایی</span> می‌خوره ☕😅</Head>
     </>);
@@ -195,7 +195,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // comment question
     const opts = ["۳۰ ثانیه", "۲ دقیقه", "۱۰ دقیقه 😅"];
     body = (<>
-      <Foot T={T} n="wipers" t0={S(6) - 0.15} len={V38_DUR - S(6) + 0.4} from={2} focus={[0.45, 0.5]} zoom={1.1} grade="cool" dim={0.55} />
+      <Foot T={T} n="snowbokeh" t0={S(6) - 0.15} len={V38_DUR - S(6) + 0.4} from={2} focus={[0.5, 0.5]} zoom={1.1} grade="cool" dim={0.5} />
       <Snow T={T} op={0.5} />
       <Head T={T} at={S(6) + 0.05} y={380} size={92}>تو چند دقیقه<br /><span style={{ color: YEL }}>گرمش</span> می‌کنی؟ 👇</Head>
       <div style={{ position: "absolute", top: 720, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>

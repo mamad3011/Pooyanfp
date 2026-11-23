@@ -371,6 +371,285 @@
    },
    "credit": "auto, automobile, automotive, car, engine, equipment, exhaust, gear, machine, mechanic, metal, motor, motorcycle, muffler, piston, power, service, spare part, stainless, steel, turbo, vehicle, wheel · F1Digitals · Pixabay · Pixabay Content License",
    "shot": "car-exhaust-video"
+  },
+  "clearsnow": {
+   "file": "v38/footage/clearsnow.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.978,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.75,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "21569",
+   "title": "Preparing to clear snow from a car",
+   "page": "https://mixkit.co/free-stock-video/preparing-to-clear-snow-from-a-car-21569/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Preparing to clear snow from a car · Mixkit · Mixkit Free License",
+   "shot": "snow-car-cinematic-video"
+  },
+  "snowbokeh": {
+   "file": "v38/footage/snowbokeh.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 16.892,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.521,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "25923",
+   "title": "Snow falling as cars drive by",
+   "page": "https://mixkit.co/free-stock-video/snow-falling-as-cars-drive-by-25923/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Snow falling as cars drive by · Mixkit · Mixkit Free License",
+   "shot": "snow-car-cinematic-video"
+  },
+  "wheelsnow": {
+   "file": "v38/footage/wheelsnow.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 23.257,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.448,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "33491",
+   "title": "Car wheel turning in the snow, top view",
+   "page": "https://mixkit.co/free-stock-video/car-wheel-turning-in-the-snow-top-view-33491/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Car wheel turning in the snow, top view · Mixkit · Mixkit Free License",
+   "shot": "snow-car-cinematic-video"
+  },
+  "droneroad": {
+   "file": "v38/footage/droneroad.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 36.136,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "208064",
+   "title": "car, snow, snowfield, prairie, lake, grassland, mountains",
+   "page": "https://pixabay.com/videos/id-208064/",
+   "author": "书生李尔基",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, snow, snowfield, prairie, lake, grassland, mountains · 书生李尔基 · Pixabay · Pixabay Content License",
+   "shot": "snow-car-cinematic-video"
+  },
+  "bmwint": {
+   "file": "v38/footage/bmwint.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.172,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.594,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "24125",
+   "title": "bmw, amsterdam, interior, light stripes, car interior, night, car, road",
+   "page": "https://pixabay.com/videos/id-24125/",
+   "author": "WestNL",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "bmw, amsterdam, interior, light stripes, car interior, night, car, road · WestNL · Pixabay · Pixabay Content License",
+   "shot": "modern-car-interior-night-video"
+  },
+  "gears": {
+   "file": "v38/footage/gears.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.107,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.177,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "14945",
+   "title": "Switching gears in a modern car",
+   "page": "https://mixkit.co/free-stock-video/switching-gears-in-a-modern-car-14945/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Switching gears in a modern car · Mixkit · Mixkit Free License",
+   "shot": "modern-car-interior-night-video"
+  },
+  "modernkey": {
+   "file": "v38/footage/modernkey.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.12,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.438,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "20813",
+   "title": "Switching on a car with a modern key",
+   "page": "https://mixkit.co/free-stock-video/switching-on-a-car-with-a-modern-key-20813/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Switching on a car with a modern key · Mixkit · Mixkit Free License",
+   "shot": "modern-car-interior-night-video"
+  },
+  "headlights": {
+   "file": "v38/footage/headlights.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6.48,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.427,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "24822",
+   "title": "Headlights of a modern car",
+   "page": "https://mixkit.co/free-stock-video/headlights-of-a-modern-car-24822/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Headlights of a modern car · Mixkit · Mixkit Free License",
+   "shot": "modern-car-interior-night-video"
+  },
+  "nightsnow": {
+   "file": "v38/footage/nightsnow.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 28.654,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.344,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "63972",
+   "title": "snow, cold, winter, dark, night, 4k, evening, snowing, city, urban, street, cars, traffic",
+   "page": "https://pixabay.com/videos/id-63972/",
+   "author": "Matthias_Groeneveld",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "snow, cold, winter, dark, night, 4k, evening, snowing, city, urban, street, cars, traffic · Matthias_Groeneveld · Pixabay · Pixabay Content License",
+   "shot": "winter-car-4k-video"
   }
  }
 }
