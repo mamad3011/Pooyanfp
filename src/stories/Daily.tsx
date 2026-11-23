@@ -327,3 +327,20 @@ export const StoryD20: React.FC = () => {
     <Card T={T} at={4.9} y={1000} q={<>موتورش هم مالِ <span style={{ color: "#81C4FF" }}>BMW</span> بود! 😳</>} chips={["یادته ناگفته‌ی #۱؟"]} foot="قصه‌ی کاملش تو ناگفته‌ها #۴ · به‌زودی 👀" />
   </AbsoluteFill>);
 };
+
+// d21 · question for tonight's reel (V38, 09:00): clearing snow off a car → a modern key start —
+// «ماشینتو چند دقیقه گرم می‌کنی؟» (the answer, ~30 s, stays for the reel).
+export const D21_DUR = 10;
+export const StoryD21: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  const crop = (fx: number, z: number) => ({ position: "absolute" as const, height: 1920 * z, width: 3413 * z, maxWidth: "none", left: 540 - fx * 3413 * z, top: (1920 - 1920 * z) / 2 });
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    {T < 4.6 ? <OffthreadVideo src={staticFile("stories/r38a.mp4")} muted style={{ ...crop(0.6, 1.0 + T * 0.02), filter: "contrast(1.08) saturate(1.05)" }} />
+      : <Sequence from={Math.round(4.6 * D_FPS)} layout="none"><OffthreadVideo src={staticFile("stories/r38b.mp4")} muted style={{ ...crop(0.36, 1.0 + (T - 4.6) * 0.03), filter: "contrast(1.1)" }} /></Sequence>}
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.05) 35%, rgba(0,0,0,${0.15 + 0.5 * p(T, 4.8, 0.5)}))` }} />
+    <Brand />
+    <div style={{ position: "absolute", top: 300, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 84, lineHeight: 1.25, color: C.ink, opacity: p(T, 0.2, 0.3), textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>
+      صبحای زمستون… 🥶</div>
+    <Card T={T} at={4.9} y={1000} q={<>ماشینتو <Red>چند دقیقه</Red> گرم می‌کنی؟</>} chips={["۳۰ ثانیه", "۲ دقیقه", "۱۰ دقیقه"]} foot="جوابِ درستش امشب تو ریلز 👀" />
+  </AbsoluteFill>);
+};
