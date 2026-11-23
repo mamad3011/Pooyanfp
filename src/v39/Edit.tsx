@@ -3,7 +3,7 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FootageClip, FootageTime, Manifest, Media } from "../footage/footage";
-import { C, F } from "../v36/Look";
+import { C, Chip, F, Hud } from "../v36/Look";
 import manJson from "./footage.json";
 import voJson from "./vo.json";
 
@@ -19,23 +19,24 @@ const ramp = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 const L = (n: number) => vo.segs.find((s) => s.n === n)!;
 const wd = (line: number, w: string) => (vo.words.find((x) => x.line === line && x.w.replace(/[.،؟:…«»]/g, "").includes(w)) ?? { s: L(line).start }).s;
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
-const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", w: 1920, h: 1080 }) as FootageClip;
+const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", ...(["s01a", "s03a"].includes(n) ? { w: 1080, h: 1920 } : { w: 1920, h: 1080 }) }) as FootageClip;
 
 type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number };
 const c = (k: string) => man.clips[k];
 const S: Shot[] = [
-  { at: 0, id: "hook", clip: c("s01a"), zoom: 1.06, dim: 0.15 },
-  { at: L(2).start - 0.05, id: "withdraw", clip: c("s02a"), focus: [0.55, 0.45], zoom: 1.12, dim: 0.2 },
-  { at: L(3).start - 0.05, id: "scan", clip: V36("s02a"), zoom: 1.2, dim: 0.3 },
+  // سبک باگ ۰۱ (صاحب پیج: «مثل ویدیوی اول، موشن‌گرافیک و افکت مغز»): مغزهای نورانی + HUD، با چند کات انسانی
+  { at: 0, id: "hook", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.06, dim: 0.1 },
+  { at: L(2).start - 0.05, id: "withdraw", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
+  { at: L(3).start - 0.05, id: "scan", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
   { at: L(4).start - 0.05, id: "photo", clip: c("s04a"), zoom: 1.15, dim: 0.25 },
-  { at: wd(4, "همون") - 0.05, id: "craving", clip: V36("s19a"), zoom: 1.15, dim: 0.35 },
-  { at: L(5).start - 0.05, id: "song", clip: c("s05a"), zoom: 1.1, dim: 0.25 },
+  { at: wd(4, "همون") - 0.05, id: "craving", clip: V36("s19a"), zoom: 1.15, dim: 0.3 },
+  { at: L(5).start - 0.05, id: "song", clip: c("s01a"), zoom: 1.06, dim: 0.2 },
   { at: wd(5, "پیامِ") - 0.05, id: "msg", clip: c("s05b"), zoom: 1.1, dim: 0.2 },
-  { at: L(6).start - 0.05, id: "good", clip: c("s07a"), zoom: 1.1, dim: 0.15 },
-  { at: L(7).start - 0.05, id: "days", clip: c("s07b"), focus: [0.5, 0.4], zoom: 1.05, dim: 0.35 },
+  { at: L(6).start - 0.05, id: "good", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.15 },
+  { at: L(7).start - 0.05, id: "days", clip: V36("s02a"), zoom: 1.2, dim: 0.4 },
   { at: L(8).start - 0.05, id: "write", clip: c("s08a"), zoom: 1.1, dim: 0.3 },
   { at: L(9).start - 0.05, id: "list", clip: c("s09a"), zoom: 1.08, dim: 0.35 },
-  { at: L(10).start - 0.05, id: "send", clip: c("s10a"), zoom: 1.1, dim: 0.3 },
+  { at: L(10).start - 0.05, id: "send", clip: V36("s01a"), from: 3, focus: [0.5, 0.42], zoom: 1.12, dim: 0.15 },
 ];
 const shotIndex = (t: number) => S.reduce((k, s, i) => (t >= s.at ? i : k), 0);
 
@@ -46,7 +47,7 @@ const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   return (
     <AbsoluteFill style={{ background: "#080808", transform: `scale(${1 + (1 - k) * 0.06})`, opacity: 0.4 + 0.6 * k }}>
       {/* گرید سینمایی: کنتراست، اشباع کم، گرم در روشن‌ها */}
-      <AbsoluteFill style={{ filter: "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
+      <AbsoluteFill style={{ filter: s.clip.file.startsWith("v36") ? "contrast(1.08) saturate(1.1)" : "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
         <Media clip={s.clip} t0={s.at} len={until - s.at} w={W} h={H} from={s.from ?? 0} focus={s.focus ?? s.clip.focus} zoom={s.zoom ?? 1.06} push={0.06} grade="clean" />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `rgba(8,8,8,${s.dim ?? 0.2})` }} />
@@ -179,6 +180,8 @@ export const V39Frame: React.FC<{ t: number }> = ({ t }) => {
       <Bed i={i} t={t} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.15) 30%, rgba(8,8,8,0) 55%, rgba(8,8,8,0.75) 100%)" }} />
       {over}
+      <Hud t={t} code="BRAIN & HEART" />
+      <Chip y={200} label="دریچه ·" value="مغزِ عاشق" />
       <TopCaption t={t} />
       <div style={{ position: "absolute", top: 1640, width: W, textAlign: "center", font: `500 24px ${F.hud}`, color: "rgba(242,239,232,0.6)", letterSpacing: 6 }}>DARICHEH</div>
       {t >= endAt && (
