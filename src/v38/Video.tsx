@@ -133,7 +133,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // HOOK on frame 0: a car buried in snow + «۱۰ دقیقه درجا؟» → stamp «❌ اشتباه!»
     const mins = Math.min(10, Math.floor(1 + T * 5));
     body = (<>
-      <Cuts T={T} a={0} b={E(0) + 0.15} shots={[["clearsnow", 0.55, 0.3, [0.62, 0.45], 1.0], ["modernkey", 0.45, 1.0, [0.45, 0.6], 1.15]]} />
+      <Cuts T={T} a={0} b={E(0) + 0.15} shots={[["clearsnow", 0.55, 0.3, [0.62, 0.45], 1.0], ["own", 0.45, 0.6, [0.5, 0.55], 1.05]]} />
       <Snow T={T} />
       <Head T={T} at={0} y={250} size={92}>ماشینتو <span style={{ color: ICE }}>۱۰ دقیقه</span><br />درجا گرم می‌کنی؟ 🥶</Head>
       <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.9)", letterSpacing: 4, opacity: T < WRONG ? 1 : 0.35 }}>{String(mins).padStart(2, "0")}:00</div>
@@ -143,7 +143,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // «۳۰ ثانیه» — start button, a countdown ring
     const q = p(T, S(1) + 0.3, E(1) - S(1) - 0.4); const sec = Math.round(lerp(30, 0, q));
     body = (<>
-      <Cuts T={T} a={S(1) - 0.15} b={E(1) + 0.15} shots={[["startbtn", 0.45, 0.8, [0.42, 0.5], 1.15], ["bmwint", 0.55, 0.5, [0.45, 0.6], 1.1]]} />
+      <Cuts T={T} a={S(1) - 0.15} b={E(1) + 0.15} shots={[["startbtn", 0.45, 0.8, [0.42, 0.5], 1.15], ["own", 0.55, 5.1, [0.5, 0.45], 1.1]]} />
       <Pill T={T} at={S(1)} y={250} text="بیشترِ خودروسازا می‌گن:" />
       <div style={{ position: "absolute", top: 380, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div style={{ position: "relative", width: 380, height: 380 }}>
@@ -168,7 +168,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
     // drive off gently — snowy road, aerial; the drawn rev needle stays low
     const rpm = 1.8 + Math.sin(T * 2) * 0.25;
     body = (<>
-      <Cuts T={T} a={S(3) - 0.15} b={E(3) + 0.15} shots={[["wheelsnow", 0.34, 2, [0.35, 0.5], 1.1], ["gears", 0.33, 1.5, [0.45, 0.55], 1.1], ["droneroad", 0.33, 6, [0.45, 0.6], 1.1]]} />
+      <Cuts T={T} a={S(3) - 0.15} b={E(3) + 0.15} shots={[["wheelsnow", 0.34, 2, [0.35, 0.5], 1.1], ["own", 0.33, 10.5, [0.5, 0.6], 1.05], ["droneroad", 0.33, 6, [0.45, 0.6], 1.1]]} />
       <Snow T={T} op={0.5} />
       <Pill T={T} at={S(3) + 0.05} y={250} text="🐢 چند دقیقه‌ی اول: آروم" bg="rgba(155,227,255,0.92)" color="#0b0c0e" size={54} />
       <Pill T={T} at={W(3, 6)} y={370} text="❌ گازِ زیاد" bg="rgba(0,0,0,0.7)" />

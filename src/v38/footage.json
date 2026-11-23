@@ -650,6 +650,29 @@
    },
    "credit": "snow, cold, winter, dark, night, 4k, evening, snowing, city, urban, street, cars, traffic · Matthias_Groeneveld · Pixabay · Pixabay Content License",
    "shot": "winter-car-4k-video"
+  },
+  "own": {
+   "file": "v38/footage/own.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 16.15,
+   "fps": 30,
+   "audio": true,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "own",
+   "title": "KMC dealership — filmed by the page owner (2026-11-23)",
+   "author": "Black Garage",
+   "licence": {
+    "code": "own",
+    "name": "Own footage",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   }
   }
  }
 }
