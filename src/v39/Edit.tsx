@@ -34,7 +34,8 @@ const S: Shot[] = [
   { at: wd(5, "پیامِ") - 0.05, id: "msg", clip: c("s05b"), zoom: 1.1, dim: 0.2 },
   { at: L(6).start - 0.05, id: "good", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.15 },
   { at: L(7).start - 0.05, id: "days", clip: V36("s02a"), zoom: 1.2, dim: 0.4 },
-  { at: L(8).start - 0.05, id: "write", clip: c("s08a"), zoom: 1.1, dim: 0.3 },
+  { at: L(8).start - 0.05, id: "write", clip: V36("s05a"), zoom: 1.15, dim: 0.3 },
+  { at: wd(8, "نوشتنِ") - 0.05, id: "write", clip: c("s08a"), zoom: 1.1, dim: 0.3 },
   { at: L(9).start - 0.05, id: "list", clip: c("s09a"), zoom: 1.08, dim: 0.35 },
   { at: L(10).start - 0.05, id: "send", clip: V36("s01a"), from: 3, focus: [0.5, 0.42], zoom: 1.12, dim: 0.15 },
 ];
@@ -113,24 +114,147 @@ export const Tag: React.FC<{ y: number; text: string; t: number; at: number }> =
     </div>
   );
 
+
+// ───────── موشن‌گرافیک مغز (لایه‌های زنده روی هر شات) ─────────
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+/** سیگنال‌های عصبی: نقطه‌های نورانی که روی مسیرهای منحنی می‌دوند */
+const NeuralPulses: React.FC<{ t: number; cx: number; cy: number; r: number; n?: number; color?: string }> = ({ t, cx, cy, r, n = 14, color = GOLD }) => (
+  <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "screen" }}>
+    {Array.from({ length: n }, (_, i) => {
+      const a0 = rnd(i) * Math.PI * 2, a1 = a0 + (rnd(i + 9) - 0.5) * 2.4;
+      const x0 = cx + Math.cos(a0) * r * 0.15, y0 = cy + Math.sin(a0) * r * 0.15;
+      const x2 = cx + Math.cos(a1) * r, y2 = cy + Math.sin(a1) * r;
+      const x1 = cx + Math.cos((a0 + a1) / 2 + 0.6) * r * 0.7, y1 = cy + Math.sin((a0 + a1) / 2 + 0.6) * r * 0.7;
+      const u = ((t * (0.35 + rnd(i + 3) * 0.5) + rnd(i + 5)) % 1);
+      const px = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * x1 + u * u * x2, py = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * y1 + u * u * y2;
+      return (
+        <g key={i}>
+          <path d={`M${x0},${y0} Q${x1},${y1} ${x2},${y2}`} fill="none" stroke={color} strokeOpacity={0.12} strokeWidth={2} />
+          <circle cx={px} cy={py} r={5} fill={color} opacity={Math.sin(u * Math.PI)} style={{ filter: `drop-shadow(0 0 10px ${color})` }} />
+        </g>
+      );
+    })}
+  </svg>
+);
+/** ترکِ طلایی سراسری (بازی با کلمه‌ی «ترک») */
+const CrackFlash: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.35));
+  const pts = [[120, 520], [300, 610], [260, 720], [480, 800], [430, 930], [690, 1010], [640, 1120], [960, 1200]].map(([x, y]) => `${x},${y}`).join(" ");
+  const fl = t < at + 0.2 ? 1 : 0.65 + 0.35 * Math.sin(t * 12);
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
+      <defs><filter id="cf"><feGaussianBlur stdDeviation="10" /></filter></defs>
+      <polyline points={pts} fill="none" stroke={GOLD} strokeWidth={22} opacity={0.7 * fl} filter="url(#cf)" strokeDasharray="1800" strokeDashoffset={1800 * (1 - k)} />
+      <polyline points={pts} fill="none" stroke="#fff3d6" strokeWidth={5} strokeLinejoin="round" strokeDasharray="1800" strokeDashoffset={1800 * (1 - k)} />
+    </svg>
+  );
+};
+/** اسکن fMRI: خط اسکن + شبکه + برچسب نواحی */
+const ScanSweep: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const y = 520 + ((t - t0) * 420) % 900;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(127,211,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,211,255,0.07) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
+      <div style={{ position: "absolute", left: 0, top: y, width: W, height: 3, background: `linear-gradient(90deg, transparent, ${C.ice}, transparent)`, boxShadow: `0 0 24px ${C.ice}` }} />
+      {t >= t0 + 0.6 && (
+        <div style={{ position: "absolute", top: 1180, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, t0 + 0.6, t0 + 0.9)) }}>
+          <div style={{ direction: "rtl", padding: "14px 26px", borderRadius: 14, background: "rgba(8,8,8,0.8)", border: `1px solid ${GOLD}`, font: `700 32px ${F.text}`, color: C.bone }}>نواحیِ فعال: <span style={{ color: GOLD }}>سیستمِ پاداش و ولع</span></div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+/** اعلان‌های گوشی که روی کلمه‌ها می‌آیند */
+const Notif: React.FC<{ t: number; at: number; y: number; icon: string; text: string }> = ({ t, at, y, icon, text }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.3));
+  return (
+    <div style={{ position: "absolute", top: y, left: 120, width: W - 240, transform: `translateX(${(1 - k) * 120}px)`, opacity: k, display: "flex", alignItems: "center", gap: 20, padding: "22px 28px", borderRadius: 26, background: "rgba(20,22,30,0.82)", border: "1px solid rgba(242,239,232,0.15)", boxShadow: "0 12px 40px rgba(0,0,0,0.6)", direction: "rtl" }}>
+      <div style={{ width: 66, height: 66, borderRadius: 18, background: GOLD, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>{icon}</div>
+      <div style={{ font: `800 40px ${F.black}`, color: C.bone }}>{text}</div>
+    </div>
+  );
+};
+/** پرتوهای نور برای خبر خوب */
+const Burst: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.6));
+  return (
+    <div style={{ position: "absolute", left: W / 2 - 700, top: 900 - 700, width: 1400, height: 1400, opacity: 0.55 * k, transform: `rotate(${t * 8}deg) scale(${0.6 + 0.4 * k})`, background: `repeating-conic-gradient(rgba(245,166,35,0.35) 0deg 4deg, transparent 4deg 18deg)`, WebkitMaskImage: "radial-gradient(circle, #000 0%, transparent 60%)", mixBlendMode: "screen" }} />
+  );
+};
+/** هاله‌ی ورود هر شات (نور طلایی از لبه، نه فلش تمام‌قاب) */
+const Leak: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const u = (t - at) / 0.35;
+  if (u < 0 || u > 1) return null;
+  return <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${20 + 60 * u}% 30%, rgba(245,166,35,${0.45 * (1 - u)}), rgba(0,0,0,0) 55%)`, mixBlendMode: "screen" }} />;
+};
+/** آیکون ارسال (هواپیمای کاغذی) */
+const SendPlane: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const u = ease(ramp(t, at, at + 1.4));
+  return (
+    <svg width={140} height={140} viewBox="0 0 24 24" style={{ position: "absolute", left: 200 + 700 * u, top: 1300 - 420 * u, transform: `rotate(${-20 + 10 * u}deg)`, filter: `drop-shadow(0 0 14px ${GOLD})`, opacity: 1 - ramp(t, at + 1.2, at + 1.5) }}>
+      <path d="M2 21 23 12 2 3v7l15 2-15 2z" fill={GOLD} />
+    </svg>
+  );
+};
+
 export const V39Frame: React.FC<{ t: number }> = ({ t }) => {
   const i = shotIndex(t);
   const s = S[i];
   const over: React.ReactNode[] = [];
+  over.push(<Leak key="lk" t={t} at={s.at} />);
   switch (s.id) {
+    case "hook":
+      over.push(<NeuralPulses key="np" t={t} cx={470} cy={700} r={420} n={16} />);
+      break;
     case "withdraw":
-      over.push(<Big key="w" t={t} at={L(2).start} y={860} size={120}>مغزت داره <Hi>ترک</Hi> می‌کنه.</Big>);
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={820} r={520} n={12} color="#ff7a4a" />);
+      over.push(<CrackFlash key="cr" t={t} at={wd(2, "ترک") - 0.05} />);
+      over.push(<Big key="w" t={t} at={L(2).start} y={1180} size={120}>مغزت داره <Hi>ترک</Hi> می‌کنه.</Big>);
       break;
     case "scan":
+      over.push(<ScanSweep key="sc" t={t} t0={s.at} />);
       over.push(<Tag key="t" y={1500} text="fMRI · Fisher et al. · 2010" t={t} at={s.at + 0.3} />);
       break;
+    case "photo": {
+      const k = ease(ramp(t, s.at + 0.2, s.at + 0.6));
+      over.push(
+        <div key="ui" style={{ position: "absolute", top: 520, left: 0, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: k }}>
+          <div style={{ width: 210, height: 210, borderRadius: 105, padding: 8, background: `conic-gradient(${GOLD}, #ff4d6d, ${GOLD})`, transform: `scale(${1 + 0.04 * Math.sin(t * 6)})` }}>
+            <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "#1a1c22", display: "flex", alignItems: "center", justifyContent: "center", font: `110px ${F.num}`, color: C.dim }}>?</div>
+          </div>
+          <div style={{ marginTop: 16, font: `700 34px ${F.text}`, color: C.bone, direction: "rtl" }}><span style={{ color: GOLD }}>●</span> آنلاین</div>
+        </div>,
+      );
+      break;
+    }
     case "craving": {
       const p = 0.7 + 0.3 * Math.sin(t * 6);
-      over.push(<div key="g" style={{ position: "absolute", left: 540 - 240, top: 960 - 240, width: 480, height: 480, borderRadius: 240, background: `radial-gradient(circle, rgba(245,166,35,${0.75 * p}) 0%, rgba(245,166,35,0.2) 45%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
+      over.push(<div key="g" style={{ position: "absolute", left: 540 - 260, top: 900 - 260, width: 520, height: 520, borderRadius: 260, background: `radial-gradient(circle, rgba(245,166,35,${0.75 * p}) 0%, rgba(245,166,35,0.2) 45%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={900} r={520} n={20} />);
+      const m = ease(ramp(t, s.at + 0.2, s.at + 1.6));
+      over.push(
+        <div key="meter" style={{ position: "absolute", top: 520, left: 300, width: W - 600, direction: "rtl" }}>
+          <div style={{ font: `800 40px ${F.black}`, color: C.bone, textAlign: "center" }}>ولع</div>
+          <div style={{ marginTop: 10, height: 22, borderRadius: 11, background: "rgba(242,239,232,0.15)", overflow: "hidden" }}>
+            <div style={{ width: `${m * 100}%`, height: "100%", marginLeft: "auto", background: `linear-gradient(90deg, #ff4d3a, ${GOLD})`, boxShadow: `0 0 18px ${GOLD}` }} />
+          </div>
+        </div>,
+      );
       over.push(<Tag key="t" y={1500} text="REWARD · CRAVING" t={t} at={s.at + 0.2} />);
       break;
     }
+    case "song":
+    case "msg":
+      over.push(<Notif key="n1" t={t} at={wd(5, "عکس") - 0.05} y={520} icon="🖼" text="یه عکس" />);
+      over.push(<Notif key="n2" t={t} at={wd(5, "آهنگ") - 0.05} y={680} icon="🎵" text="یه آهنگ" />);
+      over.push(<Notif key="n3" t={t} at={wd(5, "پیامِ") - 0.05} y={840} icon="💬" text="یه پیامِ قدیمی" />);
+      break;
     case "good":
+      over.push(<Burst key="b" t={t} at={L(6).start} />);
       over.push(<Big key="g" t={t} at={L(6).start} y={820} size={130}><Hi>۲</Hi> تا خبرِ خوب</Big>);
       break;
     case "days": {
@@ -169,6 +293,8 @@ export const V39Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     }
     case "send":
+      over.push(<NeuralPulses key="np" t={t} cx={470} cy={700} r={420} n={10} />);
+      over.push(<SendPlane key="sp" t={t} at={L(10).start + 0.2} />);
       over.push(<Big key="s" t={t} at={L(10).start + 0.3} y={1440} size={58} color={GOLD}>بفرستش 📤</Big>);
       break;
   }
