@@ -361,32 +361,6 @@
    },
    "credit": "The Thinker · Auguste Rodin (French, 1840–1917) · Cleveland Museum of Art · CC0",
    "shot": "sc2"
-  },
-  "sc3": {
-   "file": "v39/footage/sc3.jpg",
-   "kind": "image",
-   "w": 1930,
-   "h": 3400,
-   "focus": [
-    0.5,
-    0.52
-   ],
-   "source": "cleveland",
-   "id": "98627",
-   "title": "The Age of Bronze",
-   "page": "https://clevelandart.org/art/1918.328",
-   "author": "Auguste Rodin (French, 1840–1917)",
-   "year": 1875,
-   "licence": {
-    "code": "cc0",
-    "name": "CC0",
-    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "verdict": "free",
-    "attr": false,
-    "sa": false
-   },
-   "credit": "The Age of Bronze · Auguste Rodin (French, 1840–1917) · Cleveland Museum of Art · CC0",
-   "shot": "sc3"
   }
  }
 }
