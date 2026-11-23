@@ -151,7 +151,8 @@ const chunks = (() => {
       cur.push(w);
       const left = ws.length - i - 1;
       const long = cur.map((x) => x.w).join(" ").length >= 17;
-      const brk = (/[،.؟:…»]$/.test(w.w) && left !== 1) || ((cur.length >= 4 || long) && left !== 1) || i === ws.length - 1;
+      const vlong = cur.map((x) => x.w).join(" ").length >= 21;
+      const brk = (/[،.؟:…»]$/.test(w.w) && left !== 1) || ((cur.length >= 4 || long) && left !== 1) || vlong || i === ws.length - 1;
       if (brk && (cur.length >= 2 || i === ws.length - 1)) {
         out.push({ ws: cur, s: cur[0].s, e: cur[cur.length - 1].e });
         cur = [];
