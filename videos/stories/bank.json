@@ -1,0 +1,15 @@
+{
+ "_": "بانک استوری دریچه. هر اسلات، اولین آیتمی که در log.md نیست منتشر می‌شود. src = ویدیوی تحویل‌شده در ریپو؛ ss/t = شروع و طول (ثانیه).",
+ "items": [
+  {"id": "b02-test",      "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 0.0,  "t": 7.3},
+  {"id": "b01-hook",      "src": "videos/v36-daricheh-bug01-short/v36-daricheh-bug01-short.mp4", "ss": 0.0,  "t": 8.0},
+  {"id": "b02-door",      "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 6.5,  "t": 10.3},
+  {"id": "b01-66",        "src": "videos/v36-daricheh-bug01-short/v36-daricheh-bug01-short.mp4", "ss": 20.6, "t": 7.4},
+  {"id": "b02-69",        "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 29.2, "t": 7.4},
+  {"id": "b01-surgeon",   "src": "videos/v36-daricheh-bug01-short/v36-daricheh-bug01-short.mp4", "ss": 29.9, "t": 9.0},
+  {"id": "b02-certain",   "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 39.4, "t": 8.0},
+  {"id": "b01-heal",      "src": "videos/v36-daricheh-bug01-short/v36-daricheh-bug01-short.mp4", "ss": 44.7, "t": 4.0},
+  {"id": "b02-spotlight", "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 22.5, "t": 6.7},
+  {"id": "b02-next",      "src": "videos/v37-daricheh-bug02/v37-daricheh-bug02.mp4",             "ss": 55.0, "t": 4.6}
+ ]
+}
