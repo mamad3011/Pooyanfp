@@ -29,6 +29,7 @@ for i in $(seq 1 36); do
   S=$(composio execute INSTAGRAM_GET_POST_STATUS --account daricheh -d "{\"creation_id\":\"$C\"}" 2>/dev/null | J "d['data'].get('status_code') or d['data'].get('status')")
   [ "$S" = "FINISHED" ] && break; [ "$S" = "ERROR" ] && { echo "IG_PROCESSING_ERROR"; exit 5; }; sleep 5
 done
+[ "${DRY:-0}" = "1" ] && { echo "DRY_OK $ID container=$C status=$S (not published)"; exit 0; }
 M=$(composio execute INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH --account daricheh -d "{\"ig_user_id\":\"$IG\",\"creation_id\":\"$C\"}" 2>/dev/null | J "d['data']['id']")
 [ -n "$M" ] || { echo "PUBLISH_FAILED (status $S)"; exit 5; }
 echo "| $(TZ=Asia/Tehran date '+%Y-%m-%d %H:%M') | $ID | $M |" >> videos/stories/log.md
