@@ -201,7 +201,7 @@ const DoorScene: React.FC<{ t: number; t0: number; swapAt: number }> = ({ t, t0,
         <div style={{ position: "absolute", right: 40, top: 330, width: 26, height: 26, borderRadius: 13, background: GOLD }} />
       </div>
       <Tag y={420} text="SIMONS & LEVIN · CORNELL · 1998" />
-      {swapped && <Big t={t} at={swapAt} y={1230} size={58} color={GOLD}>لباس ≠ · صدا ≠ · صورت ≠</Big>}
+      {swapped && <Big t={t} at={swapAt} y={500} size={58} color={GOLD}>لباس ≠ · صدا ≠ · صورت ≠</Big>}
     </AbsoluteFill>
   );
 };
@@ -241,7 +241,7 @@ export const V37Frame: React.FC<{ t: number }> = ({ t }) => {
       over.push(<Flicker key="f" t={t} t0={0} />);
       over.push(<AbsoluteFill key="sh" style={{ background: "linear-gradient(180deg, rgba(8,8,8,0.75) 0%, rgba(8,8,8,0) 30%, rgba(8,8,8,0) 62%, rgba(8,8,8,0.85) 100%)" }} />);
       over.push(<Big key="h" t={t} at={-0.3} y={1060} size={84}>یه چیزی داره <Hi>عوض</Hi> می‌شه</Big>);
-      if (t >= L(2).start) over.push(<Big key="h2" t={t} at={L(2).start} y={1250} size={110} color={GOLD}>پیداش کن.</Big>);
+      if (t >= L(2).start && t < L(3).start) over.push(<Big key="h2" t={t} at={L(2).start} y={1250} size={110} color={GOLD}>پیداش کن.</Big>);
       // نوار زمان ۵ ثانیه
       const p = ramp(t, 0, L(3).start);
       over.push(<div key="bar" style={{ position: "absolute", left: 120, top: 1490, width: (W - 240) * (1 - p), height: 8, borderRadius: 4, background: GOLD, boxShadow: `0 0 14px ${GOLD}` }} />);
