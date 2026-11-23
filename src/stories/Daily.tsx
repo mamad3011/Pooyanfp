@@ -374,3 +374,17 @@ export const StoryD23: React.FC = () => {
     <Card T={T} at={6.6} y={880} q={<>جوابِ <span style={{ color: "#FFD21F" }}>چند دقیقه؟</span> اینجاست</>} chips={["ببینش 👆 تو پیجه"]} foot="بفرستش برای اونی که ۱۰ دقیقه گرم می‌کنه 😅" />
   </AbsoluteFill>);
 };
+
+// d24 · answer to d21 (22:00): the reel's «حدودِ سی ثانیه… بعد راه بیفت» beat with the narration → «جواب: ۳۰ ثانیه ✅»
+export const D24_DUR = 10;
+export const StoryD24: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r38f.mp4")} style={{ filter: `blur(${16 * p(T, 3.9, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.6 * p(T, 3.9, 0.4)})` }} />
+    {T >= 4.0 ? <div style={{ position: "absolute", top: 520, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 4.0, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 112, color: "#0b0c0e", background: "#3DDC84", padding: "0 44px 26px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 4.0, 0.35)))})` }}>جواب: ۳۰ ثانیه ✅</div>
+    </div> : null}
+    <Card T={T} at={4.6} y={860} q={<>بعد <span style={{ color: "#FFD21F" }}>آروم</span> راه بیفت 🐢</>} chips={["کاملش تو ریلزِ امروز 👆"]} foot="بفرستش برای اونی که ۱۰ دقیقه گرم می‌کنه 😅" />
+  </AbsoluteFill>);
+};
