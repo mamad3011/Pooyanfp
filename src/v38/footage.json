@@ -673,32 +673,6 @@
     "attr": false,
     "sa": false
    }
-  },
-  "mri1": {
-   "file": "v38/footage/mri1.jpg",
-   "kind": "image",
-   "w": 1280,
-   "h": 1280,
-   "focus": [
-    0.609,
-    0.418
-   ],
-   "source": "pixabay",
-   "id": "254863",
-   "title": "head, magnetic resonance imaging, mrt, roentgen, x-ray image, brain, mrt, mrt, roentgen, brain, brain, brain, brain, brain",
-   "page": "https://pixabay.com/photos/head-magnetic-resonance-imaging-mrt-254863/",
-   "author": "kalhh",
-   "year": null,
-   "licence": {
-    "code": "pixabay",
-    "name": "Pixabay Content License",
-    "url": "https://pixabay.com/service/license-summary/",
-    "verdict": "free",
-    "attr": false,
-    "sa": false
-   },
-   "credit": "head, magnetic resonance imaging, mrt, roentgen, x-ray image, brain, mrt, mrt, roentgen, brain, brain, brain, brain, brain · kalhh · Pixabay · Pixabay Content License",
-   "shot": "s01"
   }
  }
 }

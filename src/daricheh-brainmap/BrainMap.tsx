@@ -34,7 +34,7 @@ const MapFrame: React.FC<{ r: Region; a: string; b: string; pills: [string, stri
       {/* نقشه با زاویه‌ی کج (لبه‌ها محو) */}
       <AbsoluteFill style={{ perspective: 1800 }}>
         <AbsoluteFill style={{ transform: "rotateX(12deg) scale(1.1)", transformOrigin: "50% 70%", WebkitMaskImage: "linear-gradient(180deg, transparent 20%, #000 30%, #000 68%, transparent 82%)" }}>
-          <Img src={staticFile("v38/footage/mri1.jpg")} style={{ position: "absolute", left: OX, top: OY, width: 800 * S, height: 800 * S, maxWidth: "none", filter: "contrast(1.25) brightness(1.35)" }} />
+          <Img src={staticFile("daricheh/mri1.jpg")} style={{ position: "absolute", left: OX, top: OY, width: 800 * S, height: 800 * S, maxWidth: "none", filter: "contrast(1.25) brightness(1.35)" }} />
           <div style={{ position: "absolute", left: OX, top: OY, width: 800 * S, height: 800 * S, background: "linear-gradient(170deg,#2f8fbf,#173a5c 55%,#3a2410)", mixBlendMode: "color", opacity: 0.85 }} />
           <div style={{ position: "absolute", left: OX, top: OY, width: 800 * S, height: 800 * S, background: "radial-gradient(ellipse at 50% 45%, rgba(255,190,120,0.25), rgba(0,0,0,0) 65%)", mixBlendMode: "screen" }} />
           <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
