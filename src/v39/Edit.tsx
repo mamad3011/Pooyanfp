@@ -77,41 +77,32 @@ const chunks = (() => {
   return out;
 })();
 const KEY = ["ضعیف", "ترک", "ولع", "اعتیاد", "عکس،", "آهنگ،", "پیامِ", "خوب.", "کمتر", "عیب‌های", "تلخه.", "لیست", "اذیتم", "منتظرِ"];
-const TopCaption: React.FC<{ t: number }> = ({ t }) => {
+export const TopCaption: React.FC<{ t: number; y?: number }> = ({ t, y = 1230 }) => {
+  // سبک «کادر مشکی»: متن سفید درشت روی کادر مشکی نیمه‌شفاف (درخواست صاحب پیج)
   const ch = chunks.find((x) => t >= x.s - 0.04 && t < x.e);
-  const talking = vo.words.some((w) => t >= w.s && t <= w.e);
+  if (!ch) return null;
+  const k = ease(ramp(t, ch.s - 0.04, ch.s + 0.12));
   return (
-    <div style={{ position: "absolute", top: 300, left: 0, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <div style={{ height: 120, display: "flex", alignItems: "center" }}>
-        {ch && (
-          <div style={{ direction: "rtl", textAlign: "center", font: `900 66px/1.35 ${F.black}`, color: C.bone, textShadow: "0 4px 24px rgba(0,0,0,0.95)", opacity: ease(ramp(t, ch.s - 0.04, ch.s + 0.12)) }}>
-            {ch.ws.map((w, i) => (
-              <span key={i} style={{ color: KEY.some((k) => w.w.startsWith(k.replace(/[.،]/g, ""))) ? GOLD : C.bone, opacity: t >= w.s - 0.03 ? 1 : 0.35 }}>
-                {w.w.replace(/\.\.\.$/, "")}
-                {i < ch.ws.length - 1 ? " " : ""}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-      {/* موج صدا */}
-      <div style={{ marginTop: 14, display: "flex", gap: 5, alignItems: "center", height: 30 }}>
-        {Array.from({ length: 46 }, (_, i) => {
-          const a = talking ? 0.35 + 0.65 * Math.abs(Math.sin(t * 13 + i * 0.9) * Math.sin(t * 7 + i * 0.37)) : 0.15;
-          return <div key={i} style={{ width: 4, height: 6 + 24 * a, borderRadius: 2, background: i % 9 === 4 ? GOLD : "rgba(242,239,232,0.85)" }} />;
-        })}
+    <div style={{ position: "absolute", top: y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: k }}>
+      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 200, padding: "14px 34px 22px", background: "rgba(0,0,0,0.66)", borderRadius: 6, font: `900 74px/1.35 ${F.black}`, color: "#fff", transform: `translateY(${(1 - k) * 12}px)` }}>
+        {ch.ws.map((w, i) => (
+          <span key={i} style={{ color: KEY.some((kk) => w.w.startsWith(kk.replace(/[.،]/g, ""))) ? GOLD : "#fff", opacity: t >= w.s - 0.03 ? 1 : 0.4 }}>
+            {w.w.replace(/\.\.\.$/, "")}
+            {i < ch.ws.length - 1 ? " " : ""}
+          </span>
+        ))}
       </div>
     </div>
   );
 };
 
-const Big: React.FC<{ t: number; at: number; y: number; size?: number; children: React.ReactNode; color?: string }> = ({ t, at, y, size = 110, children, color = C.bone }) => {
+export const Big: React.FC<{ t: number; at: number; y: number; size?: number; children: React.ReactNode; color?: string }> = ({ t, at, y, size = 110, children, color = C.bone }) => {
   if (t < at) return null;
   const k = ease(ramp(t, at, at + 0.3));
   return <div style={{ position: "absolute", top: y, left: 60, width: W - 120, textAlign: "center", direction: "rtl", font: `900 ${size}px/1.3 ${F.black}`, color, opacity: k, transform: `scale(${0.92 + 0.08 * k})`, textShadow: "0 6px 34px rgba(0,0,0,0.95)" }}>{children}</div>;
 };
-const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: GOLD }}>{children}</span>;
-const Tag: React.FC<{ y: number; text: string; t: number; at: number }> = ({ y, text, t, at }) =>
+export const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: GOLD }}>{children}</span>;
+export const Tag: React.FC<{ y: number; text: string; t: number; at: number }> = ({ y, text, t, at }) =>
   t < at ? null : (
     <div style={{ position: "absolute", top: y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, at, at + 0.3)) }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderRadius: 12, background: "rgba(8,8,8,0.78)", border: "1px solid rgba(245,166,35,0.5)", font: `500 28px ${F.hud}`, color: C.bone, letterSpacing: 1 }}>
@@ -177,7 +168,7 @@ export const V39Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     }
     case "send":
-      over.push(<Big key="s" t={t} at={L(10).start + 0.3} y={1180} size={58} color={GOLD}>بفرستش 📤</Big>);
+      over.push(<Big key="s" t={t} at={L(10).start + 0.3} y={1440} size={58} color={GOLD}>بفرستش 📤</Big>);
       break;
   }
   const endAt = vo.total - 0.7;

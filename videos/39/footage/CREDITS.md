@@ -14,3 +14,6 @@
 | s09a | Coverr | Woman Engaging in Creative Writing While Drinking Tea Outdoors |  | Coverr License | https://coverr.co/videos/creative-writing-session-outdoors |
 | s10a | Mixkit | Woman lying in bed looking at her phone in the dark |  | Mixkit Free License | https://mixkit.co/free-stock-video/woman-lying-in-bed-looking-at-her-phone-in-the-45984/ |
 | s07b | Coverr | Carefree Woman Relaxing While Enjoying the Morning Sun |  | Coverr License | https://coverr.co/videos/contemplative-woman-enjoying-the-sun |
+| sc1 | Cleveland Museum of Art | Heroic Head of Pierre de Wissant, One of the Burghers of Calais | Auguste Rodin (French, 1840–1917) | CC0 | https://clevelandart.org/art/1920.120 |
+| sc2 | Cleveland Museum of Art | The Thinker | Auguste Rodin (French, 1840–1917) | CC0 | https://clevelandart.org/art/1917.42 |
+| sc3 | Cleveland Museum of Art | The Age of Bronze | Auguste Rodin (French, 1840–1917) | CC0 | https://clevelandart.org/art/1918.328 |
