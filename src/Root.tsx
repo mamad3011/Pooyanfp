@@ -9,6 +9,7 @@ import { DaricheStories } from "./daricheh-stories/Story";
 import { BrainMapStills } from "./daricheh-brainmap/BrainMap";
 import { V39Full, V39Look, V39Silent, V39_FPS, V39_FRAMES, V39_LOOK } from "./v39/Edit";
 import { V39SFull, V39SLook, V39SSilent, V39S_FRAMES, V39S_LOOK } from "./v39/Sculpt";
+import { V39AFull, V39ALook, V39ASilent, V39A_FRAMES, V39A_LOOK } from "./v39/Ai";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
 import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
@@ -169,6 +170,9 @@ export const RemotionRoot: React.FC = () => {
       <BrainMapStills />
       <Composition id="V39-Silent" component={V39Silent} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
       <Composition id="V39" component={V39Full} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
+      <Composition id="V39A-Silent" component={V39ASilent} durationInFrames={V39A_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="V39A" component={V39AFull} durationInFrames={V39A_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="V39A-Look" component={V39ALook} durationInFrames={V39A_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="V39S-Silent" component={V39SSilent} durationInFrames={V39S_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S" component={V39SFull} durationInFrames={V39S_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S-Look" component={V39SLook} durationInFrames={V39S_LOOK.length} fps={30} width={1080} height={1920} />
