@@ -360,3 +360,17 @@ export const StoryD22: React.FC = () => {
     <Card T={T} at={5.2} y={1040} q={<>درستش <span style={{ color: "#FFD21F" }}>چند دقیقه‌ست</span>؟</>} chips={["امشب ساعت ۶ 👀"]} foot="«اشتباهِ رایج» · صداتو روشن کن 🔊" />
   </AbsoluteFill>);
 };
+
+// d23 · «ریلز جدید» (right after V38 went live): the reel's first 6 s with the narration → «ریلز جدید 🔥 تو پیجه»
+export const D23_DUR = 10;
+export const StoryD23: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r38e.mp4")} volume={(f) => (f / D_FPS < 5.6 ? 1 : Math.max(0, 1 - (f / D_FPS - 5.6) / 0.5))} style={{ filter: `blur(${16 * p(T, 6.0, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.6 * p(T, 6.0, 0.4)})` }} />
+    {T >= 6.1 ? <div style={{ position: "absolute", top: 560, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 6.1, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 120, color: "#fff", background: C.red, padding: "0 44px 26px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 6.1, 0.35)))})` }}>ریلز جدید 🔥</div>
+    </div> : null}
+    <Card T={T} at={6.6} y={880} q={<>جوابِ <span style={{ color: "#FFD21F" }}>چند دقیقه؟</span> اینجاست</>} chips={["ببینش 👆 تو پیجه"]} foot="بفرستش برای اونی که ۱۰ دقیقه گرم می‌کنه 😅" />
+  </AbsoluteFill>);
+};
