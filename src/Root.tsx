@@ -7,6 +7,7 @@ import { V35Edit, V35_FPS, V35_FRAMES } from "./v35/Edit";
 import { V36Look } from "./v36/Look";
 import { DaricheStories } from "./daricheh-stories/Story";
 import { BrainMapStills } from "./v38/BrainMap";
+import { V39Full, V39Look, V39Silent, V39_FPS, V39_FRAMES, V39_LOOK } from "./v39/Edit";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
 import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
@@ -165,6 +166,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V36-EditLook" component={V36EditLook} durationInFrames={V36_LOOK.length} fps={V36_FPS} width={1080} height={1920} />
       <DaricheStories />
       <BrainMapStills />
+      <Composition id="V39-Silent" component={V39Silent} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
+      <Composition id="V39" component={V39Full} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
+      <Composition id="V39-Look" component={V39Look} durationInFrames={V39_LOOK.length} fps={V39_FPS} width={1080} height={1920} />
       <Composition id="V37-Silent" component={V37Silent} durationInFrames={V37_FRAMES} fps={V37_FPS} width={1080} height={1920} />
       <Composition id="V37" component={V37Full} durationInFrames={V37_FRAMES} fps={V37_FPS} width={1080} height={1920} />
       <Composition id="V37-Look" component={V37Look} durationInFrames={V37_LOOK.length} fps={V37_FPS} width={1080} height={1920} />
