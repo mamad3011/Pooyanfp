@@ -1,0 +1,304 @@
+{
+ "clips": {
+  "s01p": {
+   "file": "v37/footage/s01p.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 854,
+   "focus": [
+    0.5,
+    0.421
+   ],
+   "source": "pixabay",
+   "id": "4335235",
+   "title": "woman, japan, street, shopping center, shops, lifestyle, city, japan, japan, japan, japan, japan",
+   "page": "https://pixabay.com/photos/woman-japan-street-shopping-center-4335235/",
+   "author": "ANTHR_Photoblog",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "woman, japan, street, shopping center, shops, lifestyle, city, japan, japan, japan, japan, japan · ANTHR_Photoblog · Pixabay · Pixabay Content License",
+   "shot": "s01"
+  },
+  "s01q": {
+   "file": "v37/footage/s01q.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 718,
+   "focus": [
+    0.589,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "8888959",
+   "title": "people, young, sitting, chairs, tables, terrace, restaurant, food, drink, relaxation, lifestyle, mannequin",
+   "page": "https://pixabay.com/photos/people-young-sitting-chairs-tables-8888959/",
+   "author": "Surprising_Media",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "people, young, sitting, chairs, tables, terrace, restaurant, food, drink, relaxation, lifestyle, mannequin · Surprising_Media · Pixabay · Pixabay Content License",
+   "shot": "s01"
+  },
+  "s03a": {
+   "file": "v37/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 14.792,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.698,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-college-students-walking-on-campus-8731",
+   "title": "College students walking on campus",
+   "page": "https://coverr.co/videos/college-students-walking-on-campus-uxrcpu2tzy",
+   "author": "",
+   "year": 2020,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "College students walking on campus · Coverr · Coverr License",
+   "shot": "s03"
+  },
+  "s03b": {
+   "file": "v37/footage/s03b.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 22.397,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.521,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-guy-crosses-a-road-in-a-city-1246",
+   "title": "A guy crosses a road in a city",
+   "page": "https://coverr.co/videos/a-guy-crosses-a-road-in-a-city-3ijfcqj0sq",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A guy crosses a road in a city · Coverr · Coverr License",
+   "shot": "s03"
+  },
+  "s06a": {
+   "file": "v37/footage/s06a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 13.64,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.521,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "6387",
+   "title": "people, commerce, shop, busy, mall, walking",
+   "page": "https://pixabay.com/videos/id-6387/",
+   "author": "Coverr-Free-Footage",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "people, commerce, shop, busy, mall, walking · Coverr-Free-Footage · Pixabay · Pixabay Content License",
+   "shot": "s06"
+  },
+  "s07a": {
+   "file": "v37/footage/s07a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 29.429,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.385,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "9387",
+   "title": "Person opening and closing eyes, macro close up",
+   "page": "https://mixkit.co/free-stock-video/person-opening-and-closing-eyes-macro-close-up-9387/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Person opening and closing eyes, macro close up · Mixkit · Mixkit Free License",
+   "shot": "s07"
+  },
+  "s09a": {
+   "file": "v37/footage/s09a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 12.012,
+   "fps": 59.94,
+   "in": 0,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.708,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "180386",
+   "title": "intersection, cars, pedestrian, night, urban, osaka, japan",
+   "page": "https://pixabay.com/videos/id-180386/",
+   "author": "Kanenori",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "intersection, cars, pedestrian, night, urban, osaka, japan · Kanenori · Pixabay · Pixabay Content License",
+   "shot": "s09"
+  },
+  "s10a": {
+   "file": "v37/footage/s10a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "40781",
+   "title": "dna, blood cells, medical, helix, strand, spiral, biology, research, science, microbiology, genetic, scientific, biochemistry, human, 3d, cancer, genes, technology, molecular, chromosome, genome, biotechnology, evolution",
+   "page": "https://pixabay.com/videos/id-40781/",
+   "author": "motionstock",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "dna, blood cells, medical, helix, strand, spiral, biology, research, science, microbiology, genetic, scientific, biochemistry, human, 3d, cancer, genes, technology, molecular, chromosome, genome, biotechnology, evolution · motionstock · Pixabay · Pixabay Content License",
+   "shot": "s10"
+  },
+  "s11a": {
+   "file": "v37/footage/s11a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10.267,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.406,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "254922",
+   "title": "law, justice, courtroom, legal system, authority, decision-making, governance, gavel",
+   "page": "https://pixabay.com/videos/id-254922/",
+   "author": "Mohamed_hassan",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "law, justice, courtroom, legal system, authority, decision-making, governance, gavel · Mohamed_hassan · Pixabay · Pixabay Content License",
+   "shot": "s11"
+  },
+  "s12a": {
+   "file": "v37/footage/s12a.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 7.257,
+   "fps": 23.976,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.421
+   ],
+   "source": "mixkit",
+   "id": "41186",
+   "title": "Eye looking at a tablet",
+   "page": "https://mixkit.co/free-stock-video/eye-looking-at-a-tablet-41186/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Eye looking at a tablet · Mixkit · Mixkit Free License",
+   "shot": "s12"
+  }
+ }
+}
