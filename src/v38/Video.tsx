@@ -136,7 +136,7 @@ export const V38Video: React.FC<{ times?: number[] }> = ({ times }) => {
       <Cuts T={T} a={0} b={E(0) + 0.15} shots={[["clearsnow", 0.55, 0.3, [0.62, 0.45], 1.0], ["modernkey", 0.45, 1.0, [0.45, 0.6], 1.15]]} />
       <Snow T={T} />
       <Head T={T} at={0} y={250} size={92}>ماشینتو <span style={{ color: ICE }}>۱۰ دقیقه</span><br />درجا گرم می‌کنی؟ 🥶</Head>
-      <div style={{ position: "absolute", top: 560, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.9)", letterSpacing: 4, opacity: T < WRONG ? 1 : 0.35 }}>{String(mins).padStart(2, "0")}:00</div>
+      <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 130, color: "#fff", textShadow: "0 10px 40px rgba(0,0,0,0.9)", letterSpacing: 4, opacity: T < WRONG ? 1 : 0.35 }}>{String(mins).padStart(2, "0")}:00</div>
       {T >= WRONG ? <div style={{ position: "absolute", left: 140, right: 140, top: 900, transform: `rotate(-6deg) scale(${lerp(1.9, 1, outQ(p(T, WRONG, 0.15)))})`, opacity: p(T, WRONG, 0.05), border: `10px solid ${C.red}`, borderRadius: 26, padding: "6px 0 20px", textAlign: "center", fontFamily: FA, fontSize: 104, color: "#fff", direction: "rtl", background: "rgba(227,38,44,0.88)" }}>❌ اشتباه!</div> : null}
     </>);
   } else if (scene === 1) {
