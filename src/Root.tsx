@@ -45,7 +45,7 @@ import { V10Look, V10Video, V10_FPS, V10_FRAMES, V10_LOOK } from "./v10/Video";
 import { V12Look, V12Video, V12_FPS, V12_FRAMES, V12_LOOK } from "./v12/Video";
 import { V13Edit, V13Look, V13_FPS, V13_FRAMES, V13_LOOK } from "./v13/Edit";
 import { V15Video, V15Look, V15_FPS, V15_FRAMES, V15_LOOK } from "./v15/Video";
-import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR, StoryD18, D18_DUR, StoryD19, D19_DUR, StoryD20, D20_DUR, StoryD21, D21_DUR, StoryD22, D22_DUR, StoryD23, D23_DUR, StoryD24, D24_DUR, StoryD25, D25_DUR, StoryD26, D26_DUR } from "./stories/Daily";
+import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR, StoryD18, D18_DUR, StoryD19, D19_DUR, StoryD20, D20_DUR, StoryD21, D21_DUR, StoryD22, D22_DUR, StoryD23, D23_DUR, StoryD24, D24_DUR, StoryD25, D25_DUR, StoryD26, D26_DUR, StoryD27, D27_DUR } from "./stories/Daily";
 import { V15Cover, V15CoverB } from "./v15/Cover";
 import { V17Video, V17Look, V17_FPS, V17_FRAMES, V17_LOOK } from "./v17/Video";
 import { V17Cover } from "./v17/Cover";
@@ -64,6 +64,10 @@ import { V38Cover } from "./v38/Cover";
 import { V40Video, V40Look, V40_FPS, V40_FRAMES, V40_LOOK } from "./v40/Video";
 import { V40Cover } from "./v40/Cover";
 import { V40AHook, V40AHookLook, V40A_FPS, V40A_HOOK_LOOK, HOOK_DUR } from "./v40a/Video";
+import { V40AHook2, V40AHook2Look, HOOK2_LOOK, HOOK2_DUR } from "./v40a/Hook2";
+import { V40BHook, V40BHookLook, V40B_HOOK_LOOK, V40B_HOOK_DUR } from "./v40b/Hook";
+import { V40BHook2, V40BHook2Look, V40B_HOOK2_LOOK, V40B_HOOK2_DUR } from "./v40b/Hook2";
+import { V40BReel, V40BReelLook, V40B_FRAMES, V40B_LOOK } from "./v40b/Reel";
 import { V26Edit, V26Look, V26_FPS, V26_FRAMES, V26_LOOK } from "./v26/Edit";
 import { V24Edit, V24Look, V24_FPS, V24_FRAMES, V24_LOOK } from "./v24/Edit";
 import { ZehnTest } from "./zehn/Test";
@@ -243,6 +247,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Daily-Story24" component={StoryD24} durationInFrames={Math.round(D24_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story25" component={StoryD25} durationInFrames={Math.round(D25_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story26" component={StoryD26} durationInFrames={Math.round(D26_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
+      <Composition id="Daily-Story27" component={StoryD27} durationInFrames={Math.round(D27_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story4" component={StoryD4} durationInFrames={Math.round(D4_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="V15-Cover" component={V15Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V15-CoverB" component={V15CoverB} durationInFrames={1} fps={30} width={1080} height={1920} />
@@ -271,6 +276,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V40-Look" component={V40Look} durationInFrames={V40_LOOK.length} fps={V40_FPS} width={1080} height={1920} />
       <Composition id="V40A-Hook" component={V40AHook} durationInFrames={Math.round(HOOK_DUR * V40A_FPS)} fps={V40A_FPS} width={1080} height={1920} />
       <Composition id="V40A-HookLook" component={V40AHookLook} durationInFrames={V40A_HOOK_LOOK.length} fps={V40A_FPS} width={1080} height={1920} />
+      <Composition id="V40A-Hook2" component={V40AHook2} durationInFrames={Math.round(HOOK2_DUR * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="V40A-Hook2Look" component={V40AHook2Look} durationInFrames={HOOK2_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Hook" component={V40BHook} durationInFrames={Math.round(V40B_HOOK_DUR * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-HookLook" component={V40BHookLook} durationInFrames={V40B_HOOK_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Hook2" component={V40BHook2} durationInFrames={Math.round(V40B_HOOK2_DUR * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Hook2Look" component={V40BHook2Look} durationInFrames={V40B_HOOK2_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Silent" component={V40BReel} durationInFrames={V40B_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Look" component={V40BReelLook} durationInFrames={V40B_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="V30-Look" component={V30Look} durationInFrames={V30_LOOK.length} fps={V30_FPS} width={1080} height={1920} />
       <Composition id="V29-Look" component={V29Look} durationInFrames={V29_LOOK.length} fps={V29_FPS} width={1080} height={1920} />
       <Composition id="V26-Silent" component={V26Edit} durationInFrames={V26_FRAMES} fps={V26_FPS} width={1080} height={1920} />
