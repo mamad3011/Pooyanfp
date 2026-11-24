@@ -74,7 +74,14 @@ const Card: React.FC<{ s: StoryCard }> = ({ s }) => {
       <AbsoluteFill style={{ padding: "330px 80px 0", alignItems: "center", direction: "rtl", textAlign: "center" }}>
         <In t={t} at={0.05}><Chip text={s.kicker} /></In>
         <div style={{ height: big ? 40 : 70 }} />
-        {s.kind === "vote" ? (
+        {s.kind === "sticker" ? (
+          <>
+            <In t={t} at={0.3}><div style={{ font: `900 ${s.title.length > 40 ? 78 : 88}px/1.4 ${F.black}`, color: C.bone, textShadow: "0 6px 30px rgba(0,0,0,0.85)" }}><Rich text={s.title} /></div></In>
+            {s.sub && <In t={t} at={0.9} style={{ marginTop: 26 }}><div style={{ font: `700 44px/1.5 ${F.text}`, color: "rgba(242,239,232,0.85)" }}>{s.sub}</div></In>}
+            {/* جای خالیِ استیکر (نظرسنجی/سؤال/کوییز) که صاحب پیج در اپ می‌گذارد */}
+            <In t={t} at={1.3} style={{ marginTop: 40 }}><div style={{ font: `800 42px ${F.black}`, color: GOLD, transform: `translateY(${8 * Math.sin(t * 5)}px)` }}>👇</div></In>
+          </>
+        ) : s.kind === "vote" ? (
           <>
             <In t={t} at={0.3}><div style={{ font: `900 86px/1.35 ${F.black}`, color: C.bone }}><Rich text={s.title} /></div></In>
             <div style={{ height: 60 }} />
