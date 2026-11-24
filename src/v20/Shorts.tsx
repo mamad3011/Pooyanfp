@@ -12,7 +12,7 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["nasa-campcentury_pho_1966_lrg", "crrel-p04"]);
-const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_tunnelcar: 8, cu_floor: 10, cu_vessel: 10, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12 };
+const CLIPLEN: Record<string, number> = { film: 518, polaris: 11, cu_whiteout: 20, cu_aerial: 22, cu_trench: 10, cu_card: 24, cu_flags: 8, cu_blower: 12, cu_archbuild: 16, cu_tunnel: 8, cu_trenchwide: 6, cu_pm2a: 8, cu_core: 12, cu_tunnelcar: 8, cu_floor: 10, cu_vessel: 10, cu_radiation: 10, cu_lab: 8, cu_xray: 6, cu_mess: 8, cu_lounge: 12, cu_portal: 6, cu_crew: 6, cu_trucktunnel: 12, cu_reactorbox: 12, cu_tank: 10, cu_pipes: 12, cu_well: 16, cu_wind: 6, cu_storm: 14, cu_hole: 6 };
 const ARMY = "U.S. Army film \u201cCity Under the Ice\u201d \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
@@ -72,19 +72,25 @@ export const SHORTS: Record<string, Cfg> = {
     kicker: "NUCLEAR WASTE \u00b7 UNDER THE ICE",
     accent: ["still", "diesel.", "radioactive", "coolant.", "ninety.", "melt", "radar.", "accident.", "pops"],
     end: 0.35,
+    // video-first rebuild (2026-11-24): Army film on every line; NASA's 2024 flight footage is real film too; graphics only as two pop-ins (2090 card 1.7 s, radar profile 1.5 s)
     shots: [
-      { t: 429.67, id: "film", from: 464.6, ox: 0.3, z: [1.0, 1.08], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
-      { t: 431.9, id: "film", from: 431.0, ox: 0.18, z: [1.05, 1.12], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
-      { t: 435.5, id: "film", from: 437.2, ox: 0.25, z: [1.0, 1.08], tag: "Inventory: Colgan et al., Geophysical Research Letters, 2016" },
-      { t: 439.0, id: "cu_pipes", from: 1, ox: 0.5, tag: ARMY },
-      { t: 441.8, id: "cu_radiation", from: 1, ox: 0.5, tag: ARMY },
+      { t: 429.67, id: "cu_tunnelcar", from: 0.5, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
+      { t: 431.9, id: "cu_tunnel", from: 0.5, ox: 0.5, z: [1.05, 1.15], tag: ARMY },
+      { t: 435.2, id: "cu_tank", from: 1, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
+      { t: 437.3, id: "cu_pipes", from: 1, ox: 0.45, z: [1.05, 1.12], tag: ARMY },
+      { t: 439.6, id: "cu_well", from: 2, ox: 0.5, z: [1.0, 1.08], tag: ARMY },
+      { t: 441.55, id: "cu_reactorbox", from: 1, ox: 0.5, z: [1.0, 1.08], tag: ARMY },
+      { t: 442.9, id: "cu_radiation", from: 1, ox: 0.5, z: [1.05, 1.15], tag: ARMY },
       { t: 445.65, id: "cu_whiteout", from: 1, ox: 0.5, tag: ARMY },
-      { t: 449.4, id: "film", from: 452.6, ox: 0.3, z: [1.0, 1.04], tag: "Colgan et al., GRL 2016 \u00b7 business-as-usual climate scenario" },
-      { t: 452.6, id: "cu_wind", from: 1, ox: 0.5, tag: ARMY },
-      { t: 456.4, id: "cu_hole", from: 1, ox: 0.5, z: [1.05, 1.15], tag: ARMY },
-      { t: 460.17, id: "film", from: 462.6, ox: 0.5, z: [1.0, 1.08], tag: "NASA JPL / Caltech, April 2024" },
-      { t: 464.6, id: "film", from: 466.6, ox: 0.3, z: [1.0, 1.1], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
-      { t: 468.0, id: "film", from: 469.6, ox: 0.5, z: [1.0, 1.06], tag: "Alex Gardner, NASA Jet Propulsion Laboratory" },
+      { t: 448.3, id: "cu_wind", from: 1, ox: 0.5, tag: ARMY },
+      { t: 451.3, id: "film", from: 453.5, ox: 0.3, z: [1.0, 1.04], tag: "Colgan et al., GRL 2016 \u00b7 business-as-usual climate scenario" },
+      { t: 453.0, id: "cu_storm", from: 1, ox: 0.5, tag: ARMY },
+      { t: 456.0, id: "cu_hole", from: 0.5, ox: 0.5, z: [1.05, 1.15], tag: ARMY },
+      { t: 460.17, id: "film", from: 462.0, ox: 0.5, z: [1.0, 1.08], tag: "NASA JPL / Caltech, April 2024" },
+      { t: 463.85, id: "film", from: 431.0, ox: 0.18, z: [1.05, 1.12], tag: "NASA/JPL-Caltech radar of Camp Century, 2024" },
+      { t: 465.35, id: "film", from: 464.0, ox: 0.6, z: [1.0, 1.06], tag: "NASA JPL / Caltech, April 2024" },
+      { t: 466.4, id: "cu_aerial", from: 2, ox: 0.5, z: [1.0, 1.08], tag: ARMY },
+      { t: 470.4, id: "cu_portal", from: 0.5, ox: 0.5, z: [1.0, 1.1], tag: ARMY },
     ],
   },
 };
