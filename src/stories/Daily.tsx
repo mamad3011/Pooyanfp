@@ -399,3 +399,17 @@ export const StoryD25: React.FC = () => {
     <Card T={T} at={3.0} y={700} q={<>داری ماشینِ <span style={{ color: "#FFD21F" }}>نو</span> تحویل می‌گیری…<br />اولین چیزی که چک می‌کنی چیه؟ 🤔</>} chips={["رنگ و بدنه 🎨", "لاستیک 🛞", "کیلومتر 🔢", "هیچی، امضا می‌کنم 😅"]} foot="یه چیزی هست که فروشنده‌ها هیچ‌وقت بهت نمی‌گن… به‌زودی 👀" />
   </AbsoluteFill>);
 };
+
+// D26 — 17:00 teaser: «فروشنده‌ها اینو بهت نمی‌گن» (owner's own footage, no answers revealed)
+export const D26_DUR = 10;
+export const StoryD26: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r39b.mp4")} style={{ filter: `blur(${12 * p(T, 2.4, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.4, 0.4)})` }} />
+    {T >= 0.3 ? <div style={{ position: "absolute", top: 260, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 0.3, 0.15) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 84, color: "#0b0c0e", background: "#FFD21F", padding: "0 40px 22px", borderRadius: 26, transform: `rotate(-2deg) scale(${lerpS(1.6, 1, outB(p(T, 0.3, 0.35)))})` }}>🤫 فروشنده‌ها نمی‌گن</div>
+    </div> : null}
+    <Card T={T} at={2.8} y={760} q={<>قبل از اینکه برگه‌ی تحویل رو <span style={{ color: "#FFD21F" }}>امضا</span> کنی…<br />۵ تا چیز رو باید با چشم خودت ببینی 👀</>} chips={["به‌زودی تو ریلز 🔔"]} foot="پیج رو فالو کن که از دستت نره · بفرستش برای اونی که داره ماشین می‌خره 🚗" />
+  </AbsoluteFill>);
+};
