@@ -122,13 +122,14 @@ const chunks = (() => {
   for (let i = 0; i < out.length; i++) out[i].e = Math.min(i + 1 < out.length ? out[i + 1].s : 1e9, Math.max(out[i].e + 0.35, out[i].s + 0.6));
   return out;
 })();
+const CAP_Y = 1270;
 const Caption: React.FC<{ t: number }> = ({ t }) => {
   const ch = chunks.find((x) => t >= x.s - 0.04 && t < x.e);
   if (!ch) return null;
   const k = ch.s === 0 ? 1 : ease(ramp(t, ch.s - 0.04, ch.s + 0.1));
   return (
-    <div style={{ position: "absolute", top: 330, left: 0, width: W, display: "flex", justifyContent: "center", opacity: k }}>
-      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 160, padding: "16px 36px 24px", background: "rgba(0,0,0,0.78)", borderRadius: 8, font: `900 80px/1.32 ${F.black}`, color: "#fff", transform: `scale(${0.96 + 0.04 * k})`, boxShadow: "0 10px 40px rgba(0,0,0,0.5)" }}>
+    <div style={{ position: "absolute", top: CAP_Y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: k }}>
+      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 120, padding: "18px 40px 26px", background: "#000", borderRadius: 14, borderBottom: `8px solid ${GOLD}`, font: `900 84px/1.3 ${F.black}`, color: "#fff", transform: `scale(${0.94 + 0.06 * k})`, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
         {ch.ws.map((w, i) => (
           <span key={i} style={{ color: KEY.some((kk) => clean(w.w).startsWith(kk)) ? GOLD : "#fff", opacity: t >= w.s - 0.03 || ch.s === 0 ? 1 : 0.45 }}>
             {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
@@ -140,7 +141,7 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Tag: React.FC<{ t: number; at: number; to: number; text: string; y?: number }> = ({ t, at, to, text, y = 1390 }) =>
+const Tag: React.FC<{ t: number; at: number; to: number; text: string; y?: number }> = ({ t, at, to, text, y = 1460 }) =>
   t < at || t >= to ? null : (
     <div style={{ position: "absolute", top: y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, at, at + 0.3)) }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderRadius: 12, background: "rgba(0,0,0,0.75)", border: "1px solid rgba(245,166,35,0.5)", font: `500 28px ${F.hud}`, color: C.bone, letterSpacing: 1 }}>
@@ -166,20 +167,20 @@ const Overlays: React.FC<{ t: number }> = ({ t }) => {
   if (t >= wd(6, "جاذبه") - 0.1 && t < L(7).start) {
     const k = ease(ramp(t, wd(6, "جاذبه") - 0.1, wd(6, "جاذبه") + 0.25));
     o.push(
-      <div key="nm" style={{ position: "absolute", top: 1180, width: W, textAlign: "center", direction: "rtl", opacity: k, transform: `scale(${0.9 + 0.1 * k})` }}>
+      <div key="nm" style={{ position: "absolute", top: 1090, width: W, textAlign: "center", direction: "rtl", opacity: k, transform: `scale(${0.9 + 0.1 * k})` }}>
         <div style={{ display: "inline-block", padding: "14px 34px", border: `2px solid ${GOLD}`, borderRadius: 14, background: "rgba(0,0,0,0.7)", font: `900 64px ${F.black}`, color: GOLD, boxShadow: `0 0 30px rgba(245,166,35,0.35)` }}>جاذبه‌ی ناکامی</div>
         <div style={{ marginTop: 14, font: `500 26px ${F.hud}`, color: "rgba(242,239,232,0.8)", direction: "ltr" }}>“frustration attraction” · Helen Fisher</div>
       </div>,
     );
   }
   if (t >= L(7).start && t < L(8).start - 0.2) {
-    o.push(<Pop key="p1" t={t} at={wd(7, "عکس") - 0.05} y={1020} x={560} icon="🖼" text="یه عکس" />);
-    o.push(<Pop key="p2" t={t} at={wd(7, "آهنگ") - 0.05} y={1140} x={520} icon="🎵" text="یه آهنگ" />);
-    o.push(<Pop key="p3" t={t} at={wd(7, "پیامِ") - 0.05} y={1260} x={420} icon="💬" text="یه پیامِ قدیمی" />);
+    o.push(<Pop key="p1" t={t} at={wd(7, "عکس") - 0.05} y={940} x={600} icon="🖼" text="یه عکس" />);
+    o.push(<Pop key="p2" t={t} at={wd(7, "آهنگ") - 0.05} y={1050} x={580} icon="🎵" text="یه آهنگ" />);
+    o.push(<Pop key="p3" t={t} at={wd(7, "پیامِ") - 0.05} y={1160} x={480} icon="💬" text="یه پیامِ قدیمی" />);
   }
   if (t >= L(9).start + 0.2 && t < L(10).start) {
     const d = Math.round(1 + 89 * ease(ramp(t, L(9).start + 0.3, L(9).end)));
-    o.push(<div key="d" style={{ position: "absolute", top: 1230, width: W, textAlign: "center", direction: "rtl", font: `800 46px ${F.black}`, color: C.bone, textShadow: "0 4px 24px #000" }}>روزِ <span style={{ font: `90px ${F.num}`, color: GOLD }}>{fa(d)}</span> بعد از جدایی</div>);
+    o.push(<div key="d" style={{ position: "absolute", top: 1130, width: W, textAlign: "center", direction: "rtl", font: `800 46px ${F.black}`, color: C.bone, textShadow: "0 4px 24px #000" }}>روزِ <span style={{ font: `90px ${F.num}`, color: GOLD }}>{fa(d)}</span> بعد از جدایی</div>);
   }
   o.push(<Tag key="b" t={t} at={L(9).start + 0.3} to={L(10).start} text="Fisher et al. · 2010" />);
   o.push(<Tag key="c" t={t} at={L(10).start + 0.3} to={L(11).start} text="Langeslag & Sanchez · 2018" />);
@@ -187,7 +188,7 @@ const Overlays: React.FC<{ t: number }> = ({ t }) => {
     const k = ease(ramp(t, wd(11, "لیست") - 0.1, wd(11, "لیست") + 0.3));
     const items = ["همیشه دیر جواب می‌داد", "حرفامو جدی نمی‌گرفت", "…"];
     o.push(
-      <div key="list" style={{ position: "absolute", top: 860, left: 150, width: W - 300, padding: "30px 38px", borderRadius: 18, background: "rgba(242,239,232,0.95)", direction: "rtl", opacity: k, transform: `rotate(-2deg) translateY(${(1 - k) * 60}px)`, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
+      <div key="list" style={{ position: "absolute", top: 820, left: 150, width: W - 300, padding: "30px 38px", borderRadius: 18, background: "rgba(242,239,232,0.95)", direction: "rtl", opacity: k, transform: `rotate(-2deg) translateY(${(1 - k) * 60}px)`, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
         <div style={{ font: `900 52px ${F.black}`, color: "#111" }}>چی اذیتم می‌کرد؟</div>
         {items.map((it, i) => (
           <div key={i} style={{ marginTop: 16, font: `700 40px ${F.text}`, color: "#333", borderBottom: "2px solid rgba(0,0,0,0.12)", paddingBottom: 6, opacity: t > wd(11, "اذیتم") + 0.3 + i * 0.5 ? 1 : 0 }}>{`${fa(i + 1)}. ${it}`}</div>
@@ -197,12 +198,12 @@ const Overlays: React.FC<{ t: number }> = ({ t }) => {
   }
   if (t >= wd(13, "بفرست") - 0.1 && t < L(14).start - 0.1) {
     const k = ease(ramp(t, wd(13, "بفرست") - 0.1, wd(13, "بفرست") + 0.25));
-    o.push(<div key="s" style={{ position: "absolute", top: 1200, width: W, textAlign: "center", direction: "rtl", opacity: k, font: `900 76px ${F.black}`, color: GOLD, textShadow: "0 6px 30px #000", transform: `translateY(${6 * Math.sin(t * 6)}px)` }}>بفرستش 📤</div>);
+    o.push(<div key="s" style={{ position: "absolute", top: 1150, width: W, textAlign: "center", direction: "rtl", opacity: k, font: `900 76px ${F.black}`, color: GOLD, textShadow: "0 6px 30px #000", transform: `translateY(${6 * Math.sin(t * 6)}px)` }}>بفرستش 📤</div>);
   }
   if (t >= L(14).start - 0.1) {
     const k = ease(ramp(t, L(14).start - 0.1, L(14).start + 0.3));
     o.push(
-      <div key="next" style={{ position: "absolute", top: 1050, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, direction: "rtl", opacity: k }}>
+      <div key="next" style={{ position: "absolute", top: 960, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, direction: "rtl", opacity: k }}>
         <div style={{ padding: "8px 26px", borderRadius: 999, border: `1.5px solid ${GOLD}`, font: `800 36px ${F.black}`, color: GOLD }}>باگ بعدی · ۰۴</div>
         <div style={{ font: `900 60px/1.4 ${F.black}`, color: C.bone, textAlign: "center", textShadow: "0 4px 24px #000" }}>ساعت ۲ شب<br />فکرت خاموش نمی‌شه؟</div>
       </div>,
@@ -235,7 +236,7 @@ export const OneFrame: React.FC<{ t: number }> = ({ t }) => {
       </div>
       <Caption t={t} />
       {/* لوگو */}
-      <div style={{ position: "absolute", top: 1600, left: W / 2 - 38, width: 76, height: 76, borderRadius: 38, border: `2px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.6)" }}>
+      <div style={{ position: "absolute", top: 1660, left: W / 2 - 38, width: 76, height: 76, borderRadius: 38, border: `2px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.6)" }}>
         <div style={{ width: 13, height: 32, borderRadius: 3, background: GOLD, boxShadow: `0 0 16px ${GOLD}` }} />
       </div>
       {t >= endAt && (
