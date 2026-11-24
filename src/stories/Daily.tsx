@@ -388,3 +388,14 @@ export const StoryD24: React.FC = () => {
     <Card T={T} at={4.6} y={860} q={<>بعد <span style={{ color: "#FFD21F" }}>آروم</span> راه بیفت 🐢</>} chips={["کاملش تو ریلزِ امروز 👆"]} foot="بفرستش برای اونی که ۱۰ دقیقه گرم می‌کنه 😅" />
   </AbsoluteFill>);
 };
+
+// D25 — 9:00 question: teaser for «فروشنده‌ها اینو بهت نمی‌گن» (owner's own footage)
+export const D25_DUR = 10;
+export const StoryD25: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r39a.mp4")} style={{ filter: `blur(${14 * p(T, 2.6, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.6, 0.4)})` }} />
+    <Card T={T} at={3.0} y={700} q={<>داری ماشینِ <span style={{ color: "#FFD21F" }}>نو</span> تحویل می‌گیری…<br />اولین چیزی که چک می‌کنی چیه؟ 🤔</>} chips={["رنگ و بدنه 🎨", "لاستیک 🛞", "کیلومتر 🔢", "هیچی، امضا می‌کنم 😅"]} foot="یه چیزی هست که فروشنده‌ها هیچ‌وقت بهت نمی‌گن… به‌زودی 👀" />
+  </AbsoluteFill>);
+};
