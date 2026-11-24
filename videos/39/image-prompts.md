@@ -29,3 +29,9 @@ Reply "ready" and wait for my shots.
 V1 · خط ۲: Vertical 9:16, 8 seconds. Locked-off tight side profile of the same man against black, glass-like transparent brain inside his head. A thin golden crack slowly spreads through the brain like breaking crystal, warm light pulsing out of it in time with his breathing. Subtle, slow, cinematic, no camera shake, no text.
 V2 · خط ۸: Vertical 9:16, 8 seconds. Same framing. The golden crack slowly fills with molten gold (kintsugi), the bright neural glow gently dims and cools, his shoulders relax and he exhales. Very slow, calm, no text.
 V3 · خط ۱: Vertical 9:16, 8 seconds. Dark bedroom at 2 AM, the same man in bed, phone light on his face, his thumb slowly scrolls; slow push-in toward his eyes as a faint golden glow begins inside his head. Moody, quiet, no readable screen, no text.
+
+## نسخه‌ی سفید (2026-11-24، قالب اصلی از باگ ۰۳)
+Create one vertical 9:16 image. Clean, bright, editorial, scroll-stopping. Pure white seamless studio background (#FFFFFF), soft high-key light, a soft natural shadow under the subject.
+Subject: the same young Iranian man as the attached reference (short dark wavy hair, light stubble, plain black t-shirt), side profile, looking down at his phone held at chest height. His brain is visible inside his head as semi-transparent glass with glowing amber-gold neural light; a bright golden crack runs through the glass brain, and a thin golden thread of light flows from the phone up into the crack.
+Composition: the man fills the upper-middle of the frame (from 12% to 62% of the height). The bottom 35% of the frame is completely empty clean white space, nothing in it. Subject sharp, crisp detail, minimal and graphic, premium magazine look. Colors: white, black, and amber-gold only.
+Strictly no text, letters, numbers, logos or watermark.
