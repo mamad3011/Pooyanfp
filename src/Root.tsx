@@ -66,6 +66,7 @@ import { V40Cover } from "./v40/Cover";
 import { V40AHook, V40AHookLook, V40A_FPS, V40A_HOOK_LOOK, HOOK_DUR } from "./v40a/Video";
 import { V40AHook2, V40AHook2Look, HOOK2_LOOK, HOOK2_DUR } from "./v40a/Hook2";
 import { V40BHook, V40BHookLook, V40B_HOOK_LOOK, V40B_HOOK_DUR } from "./v40b/Hook";
+import { V40BHook2, V40BHook2Look, V40B_HOOK2_LOOK, V40B_HOOK2_DUR } from "./v40b/Hook2";
 import { V26Edit, V26Look, V26_FPS, V26_FRAMES, V26_LOOK } from "./v26/Edit";
 import { V24Edit, V24Look, V24_FPS, V24_FRAMES, V24_LOOK } from "./v24/Edit";
 import { ZehnTest } from "./zehn/Test";
@@ -277,6 +278,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V40A-Hook2Look" component={V40AHook2Look} durationInFrames={HOOK2_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="V40B-Hook" component={V40BHook} durationInFrames={Math.round(V40B_HOOK_DUR * 30)} fps={30} width={1080} height={1920} />
       <Composition id="V40B-HookLook" component={V40BHookLook} durationInFrames={V40B_HOOK_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Hook2" component={V40BHook2} durationInFrames={Math.round(V40B_HOOK2_DUR * 30)} fps={30} width={1080} height={1920} />
+      <Composition id="V40B-Hook2Look" component={V40BHook2Look} durationInFrames={V40B_HOOK2_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="V30-Look" component={V30Look} durationInFrames={V30_LOOK.length} fps={V30_FPS} width={1080} height={1920} />
       <Composition id="V29-Look" component={V29Look} durationInFrames={V29_LOOK.length} fps={V29_FPS} width={1080} height={1920} />
       <Composition id="V26-Silent" component={V26Edit} durationInFrames={V26_FRAMES} fps={V26_FPS} width={1080} height={1920} />
