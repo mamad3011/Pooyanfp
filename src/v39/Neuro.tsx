@@ -5,8 +5,8 @@ import { AbsoluteFill, Html5Audio, staticFile, useCurrentFrame, useVideoConfig }
 import { FootageClip, FootageTime, Manifest, Media } from "../footage/footage";
 import { C, Chip, F, Hud } from "../v36/Look";
 import manJson from "./footage.json";
-import voJson from "./vo4.json";
-import envJson from "./env4.json";
+import voJson from "./vo5.json";
+import envJson from "./env5.json";
 
 const man = manJson as unknown as Manifest;
 type Word = { w: string; s: number; e: number; line: number };
@@ -21,18 +21,18 @@ const wd = (line: number, w: string) => (vo.words.find((x) => x.line === line &&
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", ...(["s01a", "s03a"].includes(n) ? { w: 1080, h: 1920 } : { w: 1920, h: 1080 }) }) as FootageClip;
 
-type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number };
+type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number; ring?: [number, number, number, string] };
 const c = (k: string) => man.clips[k];
 const S: Shot[] = [
-  { at: 0, id: "hook", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.06, dim: 0.1 },
+  { at: 0, id: "hook", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.06, dim: 0.1, ring: [470, 640, 230, "REWARD SYSTEM"] },
   { at: L(2).start - 0.05, id: "weak", clip: c("s10a"), zoom: 1.12, dim: 0 },
   { at: L(3).start - 0.05, id: "withdraw", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
-  { at: L(4).start - 0.05, id: "scan", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
+  { at: L(4).start - 0.05, id: "scan", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15, ring: [540, 860, 300, "fMRI · SCAN"] },
   { at: wd(4, "ولی") - 0.05, id: "still", clip: c("s05a"), zoom: 1.12, dim: 0.25 },
   { at: L(5).start - 0.05, id: "photo", clip: c("s04a"), zoom: 1.15, dim: 0.25 },
-  { at: wd(5, "همون") - 0.05, id: "craving", clip: V36("s19a"), zoom: 1.15, dim: 0.3 },
+  { at: wd(5, "همون") - 0.05, id: "craving", clip: V36("s19a"), zoom: 1.15, dim: 0.3, ring: [540, 800, 250, "VTA · CRAVING"] },
   { at: L(6).start - 0.05, id: "name", clip: V36("s06a"), zoom: 1.12, dim: 0.35 },
-  { at: wd(6, "مغزت") - 0.05, id: "want", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.15 },
+  { at: wd(6, "مغزت") - 0.05, id: "want", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.15, ring: [540, 760, 260, "WANTING ↑"] },
   { at: L(7).start - 0.05, id: "song", clip: c("s01a"), zoom: 1.06, dim: 0.2 },
   { at: wd(7, "پیامِ") - 0.05, id: "msg", clip: c("s05b"), zoom: 1.1, dim: 0.2 },
   { at: L(8).start - 0.05, id: "good", clip: V36("s05a"), zoom: 1.15, dim: 0.3 },
@@ -41,7 +41,7 @@ const S: Shot[] = [
   { at: wd(10, "هرچند") - 0.05, id: "bitter", clip: c("s02a"), zoom: 1.1, dim: 0.25 },
   { at: L(11).start - 0.05, id: "list", clip: c("s09a"), zoom: 1.08, dim: 0.35 },
   { at: L(12).start - 0.05, id: "calm", clip: c("s07b"), zoom: 1.1, dim: 0.25 },
-  { at: wd(12, "مغزته") - 0.05, id: "calmbrain", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.18, dim: 0.35 },
+  { at: wd(12, "مغزته") - 0.05, id: "calmbrain", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.18, dim: 0.35, ring: [540, 800, 260, "ATTACHMENT ↓"] },
   { at: L(13).start - 0.05, id: "send", clip: c("s07a"), zoom: 1.08, dim: 0.25 },
   { at: L(14).start - 0.1, id: "next", clip: V36("s09a"), zoom: 1.12, dim: 0.45 },
 ];
@@ -51,8 +51,9 @@ const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   const s = S[i];
   const until = i + 1 < S.length ? S[i + 1].at : vo.total + 0.3;
   const k = ease(ramp(t, s.at, s.at + 0.3));
+  const kk = ease(ramp(t, s.at, s.at + 0.32));
   return (
-    <AbsoluteFill style={{ background: "#080808", transform: `scale(${1 + (1 - k) * 0.06})`, opacity: 0.4 + 0.6 * k }}>
+    <AbsoluteFill style={{ background: "#080808", transform: `scale(${1 + (1 - kk) * 0.16})`, filter: kk < 1 ? `blur(${(1 - kk) * 10}px)` : undefined, opacity: 0.4 + 0.6 * k }}>
       {/* گرید سینمایی: کنتراست، اشباع کم، گرم در روشن‌ها */}
       <AbsoluteFill style={{ filter: s.clip.file.startsWith("v36") ? "contrast(1.08) saturate(1.1)" : "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
         <Media clip={s.clip} t0={s.at} len={until - s.at} w={W} h={H} from={s.from ?? 0} focus={s.focus ?? s.clip.focus} zoom={s.zoom ?? 1.06} push={0.06} grade="clean" />
@@ -130,7 +131,7 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
 export const Big: React.FC<{ t: number; at: number; y: number; size?: number; children: React.ReactNode; color?: string }> = ({ t, at, y, size = 110, children, color = C.bone }) => {
   if (t < at) return null;
   const k = ease(ramp(t, at, at + 0.3));
-  return <div style={{ position: "absolute", top: y, left: 60, width: W - 120, textAlign: "center", direction: "rtl", font: `900 ${size}px/1.3 ${F.black}`, color, opacity: k, transform: `scale(${0.92 + 0.08 * k})`, textShadow: "0 6px 34px rgba(0,0,0,0.95)" }}>{children}</div>;
+  return <div style={{ position: "absolute", top: y, left: 60, width: W - 120, textAlign: "center", direction: "rtl", font: `900 ${size}px/1.3 ${F.black}`, color, opacity: k, transform: `scale(${1.25 - 0.25 * backOut(ramp(t, at, at + 0.35))})`, filter: k < 1 ? `blur(${(1 - k) * 12}px)` : undefined, letterSpacing: `${(1 - k) * 12}px`, textShadow: "0 6px 34px rgba(0,0,0,0.95), 0 0 30px rgba(245,166,35,0.25)" }}>{children}</div>;
 };
 export const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: GOLD }}>{children}</span>;
 export const Tag: React.FC<{ y: number; text: string; t: number; at: number }> = ({ y, text, t, at }) =>
@@ -230,11 +231,79 @@ const SendPlane: React.FC<{ t: number; at: number }> = ({ t, at }) => {
   );
 };
 
+// ───────── موشن‌گرافیک سطح بالا (قفل صاحب پیج، 2026-11-24) ─────────
+/** حلقه‌های هدف‌گیری HUD که روی مغز «قفل» می‌شوند */
+const TargetRing: React.FC<{ t: number; at: number; cx: number; cy: number; r: number; label: string }> = ({ t, at, cx, cy, r, label }) => {
+  const k = backOut(ramp(t, at + 0.1, at + 0.55));
+  if (t < at + 0.1) return null;
+  const sc = 1.5 - 0.5 * k;
+  const lock = t > at + 0.55;
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: clamp(k * 1.3) }}>
+      <g transform={`translate(${cx},${cy}) scale(${sc})`}>
+        <circle r={r} fill="none" stroke={C.ice} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="6 14" transform={`rotate(${t * 25})`} />
+        <circle r={r * 0.78} fill="none" stroke={GOLD} strokeOpacity={0.8} strokeWidth={3} strokeDasharray={`${r * 0.9} ${r * 0.5}`} transform={`rotate(${-t * 40})`} style={{ filter: `drop-shadow(0 0 8px ${GOLD})` }} />
+        {Array.from({ length: 36 }, (_, i) => (
+          <line key={i} x1={0} y1={-r * 1.08} x2={0} y2={-r * (i % 3 ? 1.04 : 1.0)} stroke={C.ice} strokeOpacity={0.6} strokeWidth={2} transform={`rotate(${i * 10 + t * 8})`} />
+        ))}
+        {[0, 90, 180, 270].map((a) => (
+          <path key={a} d={`M ${-r * 0.35} ${-r * 1.18} L ${-r * 0.55} ${-r * 1.18} L ${-r * 0.55} ${-r * 0.98}`} fill="none" stroke={GOLD} strokeWidth={5} transform={`rotate(${a})`} />
+        ))}
+        <circle r={7} fill={GOLD} opacity={lock ? 0.6 + 0.4 * Math.sin(t * 10) : 0} />
+      </g>
+      <g opacity={lock ? 1 : 0}>
+        <line x1={cx + r * 0.7} y1={cy - r * 0.7} x2={cx + r * 1.05} y2={cy - r * 1.05} stroke={GOLD} strokeWidth={2} />
+        <rect x={Math.min(W - 330, cx + r * 1.05)} y={cy - r * 1.05 - 26} width={300} height={52} rx={10} fill="rgba(5,7,12,0.8)" stroke={GOLD} strokeWidth={1.5} />
+        <text x={Math.min(W - 330, cx + r * 1.05) + 150} y={cy - r * 1.05 + 9} textAnchor="middle" style={{ font: `500 24px ${F.hud}`, fill: C.bone, letterSpacing: 2 }}>{label}</text>
+      </g>
+    </svg>
+  );
+};
+/** نوار نور طلایی که روی هر کات رد می‌شود */
+const CutSweep: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const u = (t - at) / 0.4;
+  if (u < 0 || u > 1) return null;
+  const x = -300 + (W + 600) * ease(u);
+  return <div style={{ position: "absolute", left: x - 120, top: 0, width: 240, height: H, background: "linear-gradient(90deg, rgba(245,166,35,0), rgba(255,210,140,0.35), rgba(245,166,35,0))", transform: "skewX(-12deg)", mixBlendMode: "screen" }} />;
+};
+/** دانه‌ی فیلم */
+const Grain: React.FC<{ f: number }> = ({ f }) => (
+  <svg width={540} height={960} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, opacity: 0.08, mixBlendMode: "overlay", pointerEvents: "none" }}>
+    <filter id={`gr${f % 6}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={f % 6} /></filter>
+    <rect width="100%" height="100%" filter={`url(#gr${f % 6})`} />
+  </svg>
+);
+/** ذرات طلایی معلق (عمق) */
+const Bokeh: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    {Array.from({ length: 18 }, (_, i) => {
+      const x = (i * 263) % W, sp = 10 + (i % 4) * 6, sz = 4 + (i % 4) * 3;
+      const y = 1500 - ((t * sp + i * 211) % 1400);
+      return <div key={i} style={{ position: "absolute", left: x + 20 * Math.sin(t * 0.5 + i), top: y, width: sz, height: sz, borderRadius: sz, background: GOLD, opacity: 0.12 + 0.3 * Math.abs(Math.sin(t * 0.7 + i)), boxShadow: `0 0 ${sz * 3}px ${GOLD}`, filter: i % 3 === 0 ? "blur(2px)" : undefined }} />;
+    })}
+  </>
+);
+/** نمایشگر سیگنال کنار قاب (با بلندی صدای گوینده) */
+const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
+  const a = envAt(t);
+  return (
+    <div style={{ position: "absolute", left: 70, top: 300, display: "flex", flexDirection: "column", gap: 6, opacity: 0.85 }}>
+      <div style={{ font: `500 18px ${F.hud}`, color: C.ice, letterSpacing: 3 }}>SIGNAL</div>
+      {Array.from({ length: 8 }, (_, i) => {
+        const on = a * 8 > 7 - i;
+        return <div key={i} style={{ width: 34, height: 8, borderRadius: 2, background: on ? (i < 2 ? "#ff6a3d" : GOLD) : "rgba(127,211,255,0.18)", boxShadow: on ? `0 0 8px ${GOLD}` : undefined }} />;
+      })}
+    </div>
+  );
+};
+
 export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
   const i = shotIndex(t);
   const s = S[i];
   const over: React.ReactNode[] = [];
   over.push(<Leak key="lk" t={t} at={s.at} />);
+  over.push(<CutSweep key="sw" t={t} at={s.at} />);
+  if (s.ring) over.push(<TargetRing key="rg" t={t} at={s.at} cx={s.ring[0]} cy={s.ring[1]} r={s.ring[2]} label={s.ring[3]} />);
   switch (s.id) {
     case "hook":
       over.push(<NeuralPulses key="np" t={t} cx={470} cy={700} r={420} n={16} />);
@@ -365,11 +434,18 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
   const endAt = vo.total - 0.7;
   const dk = ease(ramp(t, endAt, endAt + 0.6));
   const half = (W / 2) * (1 - dk);
+  const hits = [wd(3, "ترک"), wd(6, "جاذبه"), wd(8, "دو"), wd(13, "بفرست")];
+  const sh = hits.reduce((m, h) => (t >= h - 0.02 && t < h + 0.45 ? 16 * (1 - (t - h) / 0.45) : m), 0);
   return (
     <AbsoluteFill style={{ background: "#080808" }}>
+      <AbsoluteFill style={{ transform: `translate(${sh * Math.sin(t * 95)}px, ${sh * 0.7 * Math.cos(t * 83)}px)` }}>
       <Bed i={i} t={t} />
+      <Bokeh t={t} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.15) 30%, rgba(8,8,8,0) 55%, rgba(8,8,8,0.75) 100%)" }} />
       {over}
+      </AbsoluteFill>
+      <Grain f={Math.round(t * 30)} />
+      <SignalMeter t={t} />
       <Hud t={t} code="BUG.03" />
       <Chip y={200} label="باگ ۰۳ ·" value="مغزِ عاشق" />
       <WaveCaption t={t} />
@@ -394,7 +470,7 @@ export const NeuroSilent: React.FC = () => {
 export const NeuroFull: React.FC = () => (
   <>
     <NeuroSilent />
-    <Html5Audio src={staticFile("v39/mix4-norm.wav")} />
+    <Html5Audio src={staticFile("v39/mix5-norm.wav")} />
   </>
 );
 export const NEURO_LOOK = S.map((s, i) => { const u = i + 1 < S.length ? S[i + 1].at : vo.total; return s.at + Math.min(1.4, (u - s.at) * 0.7); });
