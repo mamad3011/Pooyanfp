@@ -96,11 +96,11 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
   const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.08, ch.s + 0.22));
   const amp = envAt(t);
   const len = ch.ws.map((w) => w.w).join(" ").length;
-  const fs = len > 15 ? 74 : len > 12 ? 82 : 90;
+  const fs = len > 15 ? 84 : len > 12 ? 94 : 104;
   return (
     <div style={{ position: "absolute", top: 1250, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
       <div style={{ position: "relative", padding: 3, borderRadius: 30, background: `conic-gradient(from ${t * 90}deg, rgba(245,166,35,0.95), rgba(127,211,255,0.55), rgba(245,166,35,0.15), rgba(255,214,140,0.95), rgba(245,166,35,0.95))`, boxShadow: `0 0 ${24 + 30 * amp}px rgba(245,166,35,${0.25 + 0.25 * amp}), 0 18px 50px rgba(0,0,0,0.55)` }}>
-      <div style={{ position: "relative", overflow: "hidden", direction: "rtl", textAlign: "center", padding: "16px 40px 10px", borderRadius: 27, background: "linear-gradient(180deg, rgba(22,30,52,0.92) 0%, rgba(8,11,20,0.94) 55%, rgba(4,6,12,0.96) 100%)", font: `900 ${fs}px/1.3 ${F.black}`, whiteSpace: "nowrap", color: C.bone }}>
+      <div style={{ position: "relative", overflow: "hidden", direction: "rtl", textAlign: "center", padding: "16px 40px 10px", borderRadius: 27, background: "linear-gradient(180deg, rgba(18,24,42,0.97) 0%, rgba(6,9,16,0.98) 55%, rgba(2,4,8,0.99) 100%)", font: `900 ${fs}px/1.28 ${F.black}`, whiteSpace: "nowrap", color: C.bone }}>
         <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: 2, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)" }} />
         <div style={{ position: "absolute", top: -40, left: `${((t * 0.35) % 1) * 160 - 30}%`, width: 120, height: 400, background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,236,190,0.12), rgba(255,255,255,0))", transform: "rotate(20deg)" }} />
         <div>
@@ -112,7 +112,7 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
             const key = KEY.some((kk) => clean(w.w).startsWith(kk));
             const wave = (4 + 12 * amp) * Math.sin(t * 4.5 - i * 0.9);
             return (
-              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.22 + 0.78 * clamp(r * 1.3), color: active || key ? GOLD : C.bone, transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? "0 0 24px rgba(245,166,35,0.6)" : "0 3px 14px rgba(0,0,0,0.7)" }}>
+              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.55 + 0.45 * clamp(r * 1.3), color: active || key ? "#FFB52E" : "#ffffff", WebkitTextStroke: "1.5px rgba(0,0,0,0.55)", transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? "0 0 26px rgba(245,166,35,0.75), 0 4px 10px rgba(0,0,0,0.9)" : "0 4px 10px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9)" }}>
                 {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
               </span>
             );
