@@ -1,0 +1,409 @@
+// باگ ۰۳ · نسخه‌ی موشن‌گرافیک «سبک باگ ۰۱» (صاحب پیج: «با این سبک بساز، خیلی فالوور و ویو آورد») — متن و صدای نهایی (vo4): فیلم واقعی + گرید سینمایی +
+// زیرنویس بالای قاب با موج صدا (کلمه‌به‌کلمه) + یک لحظه‌ی علم (برچسب منبع) + ابزار آخر. مشکی و طلایی.
+import React from "react";
+import { AbsoluteFill, Html5Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { FootageClip, FootageTime, Manifest, Media } from "../footage/footage";
+import { C, Chip, F, Hud } from "../v36/Look";
+import manJson from "./footage.json";
+import voJson from "./vo4.json";
+import envJson from "./env4.json";
+
+const man = manJson as unknown as Manifest;
+type Word = { w: string; s: number; e: number; line: number };
+const vo = voJson as unknown as { total: number; words: Word[]; segs: { n: number; start: number; end: number }[] };
+export const N_FRAMES = Math.ceil((vo.total + 0.1) * 30);
+const W = 1080, H = 1920, GOLD = "#F5A623";
+const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+const ramp = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+const L = (n: number) => vo.segs.find((s) => s.n === n)!;
+const wd = (line: number, w: string) => (vo.words.find((x) => x.line === line && x.w.replace(/[.،؟:…«»]/g, "").includes(w)) ?? { s: L(line).start }).s;
+const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", ...(["s01a", "s03a"].includes(n) ? { w: 1080, h: 1920 } : { w: 1920, h: 1080 }) }) as FootageClip;
+
+type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number };
+const c = (k: string) => man.clips[k];
+const S: Shot[] = [
+  { at: 0, id: "hook", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.06, dim: 0.1 },
+  { at: L(2).start - 0.05, id: "weak", clip: c("s10a"), zoom: 1.12, dim: 0 },
+  { at: L(3).start - 0.05, id: "withdraw", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
+  { at: L(4).start - 0.05, id: "scan", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.08, dim: 0.15 },
+  { at: wd(4, "ولی") - 0.05, id: "still", clip: c("s05a"), zoom: 1.12, dim: 0.25 },
+  { at: L(5).start - 0.05, id: "photo", clip: c("s04a"), zoom: 1.15, dim: 0.25 },
+  { at: wd(5, "همون") - 0.05, id: "craving", clip: V36("s19a"), zoom: 1.15, dim: 0.3 },
+  { at: L(6).start - 0.05, id: "name", clip: V36("s06a"), zoom: 1.12, dim: 0.35 },
+  { at: wd(6, "مغزت") - 0.05, id: "want", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.15 },
+  { at: L(7).start - 0.05, id: "song", clip: c("s01a"), zoom: 1.06, dim: 0.2 },
+  { at: wd(7, "پیامِ") - 0.05, id: "msg", clip: c("s05b"), zoom: 1.1, dim: 0.2 },
+  { at: L(8).start - 0.05, id: "good", clip: V36("s05a"), zoom: 1.15, dim: 0.3 },
+  { at: L(9).start - 0.05, id: "days", clip: V36("s02a"), zoom: 1.2, dim: 0.4 },
+  { at: L(10).start - 0.05, id: "write", clip: c("s08a"), zoom: 1.1, dim: 0.3 },
+  { at: wd(10, "هرچند") - 0.05, id: "bitter", clip: c("s02a"), zoom: 1.1, dim: 0.25 },
+  { at: L(11).start - 0.05, id: "list", clip: c("s09a"), zoom: 1.08, dim: 0.35 },
+  { at: L(12).start - 0.05, id: "calm", clip: c("s07b"), zoom: 1.1, dim: 0.25 },
+  { at: wd(12, "مغزته") - 0.05, id: "calmbrain", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.18, dim: 0.35 },
+  { at: L(13).start - 0.05, id: "send", clip: c("s07a"), zoom: 1.08, dim: 0.25 },
+  { at: L(14).start - 0.1, id: "next", clip: V36("s09a"), zoom: 1.12, dim: 0.45 },
+];
+const shotIndex = (t: number) => S.reduce((k, s, i) => (t >= s.at ? i : k), 0);
+
+const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
+  const s = S[i];
+  const until = i + 1 < S.length ? S[i + 1].at : vo.total + 0.3;
+  const k = ease(ramp(t, s.at, s.at + 0.3));
+  return (
+    <AbsoluteFill style={{ background: "#080808", transform: `scale(${1 + (1 - k) * 0.06})`, opacity: 0.4 + 0.6 * k }}>
+      {/* گرید سینمایی: کنتراست، اشباع کم، گرم در روشن‌ها */}
+      <AbsoluteFill style={{ filter: s.clip.file.startsWith("v36") ? "contrast(1.08) saturate(1.1)" : "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
+        <Media clip={s.clip} t0={s.at} len={until - s.at} w={W} h={H} from={s.from ?? 0} focus={s.focus ?? s.clip.focus} zoom={s.zoom ?? 1.06} push={0.06} grade="clean" />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: `rgba(8,8,8,${s.dim ?? 0.2})` }} />
+    </AbsoluteFill>
+  );
+};
+
+// ───────── زیرنویس پایین (کادر سبک باگ ۰۱) + کلمه‌به‌کلمه موجی + اکوالایزر طلایی ─────────
+const NOCAP = [3, 8];
+const clean = (w: string) => w.replace(/[.،؟:…«»]/g, "");
+const chunks = (() => {
+  const out: { ws: Word[]; s: number; e: number }[] = [];
+  for (const ln of [...new Set(vo.words.map((w) => w.line))]) {
+    if (NOCAP.includes(ln)) continue;
+    const ws = vo.words.filter((w) => w.line === ln);
+    let cur: Word[] = [];
+    ws.forEach((w, i) => {
+      cur.push(w);
+      const left = ws.length - i - 1;
+      const len = cur.map((x) => x.w).join(" ").length;
+      const brk = (/[،.؟:…»]$/.test(w.w) && left !== 1) || ((cur.length >= 3 || len >= 14) && left !== 1) || len >= 17 || i === ws.length - 1;
+      if (brk && (cur.length >= 2 || i === ws.length - 1 || /[،.؟:…»]$/.test(w.w))) {
+        out.push({ ws: cur, s: cur[0].s, e: cur[cur.length - 1].e });
+        cur = [];
+      }
+    });
+  }
+  out[0].s = 0;
+  for (let i = 0; i < out.length; i++) out[i].e = Math.min(i + 1 < out.length ? out[i + 1].s : 1e9, Math.max(out[i].e + 0.35, out[i].s + 0.6));
+  return out;
+})();
+const KEY = ["یواشکی", "ضعیف", "ترک", "اسکن", "ولع", "اعتیاد", "ناکامی", "عکس", "آهنگ", "پیامِ", "خوب", "آروم‌تر", "کمتر", "بدتر", "لیست", "اذیتم", "ضعف", "بفرست", "منتظرِ", "دو"];
+const backOut = (x: number) => { const c1 = 1.9, c3 = c1 + 1; const u = clamp(x) - 1; return 1 + c3 * u * u * u + c1 * u * u; };
+const envAt = (t: number) => (envJson as number[])[Math.min((envJson as number[]).length - 1, Math.max(0, Math.round(t * 30)))] ?? 0;
+const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
+  const ch = chunks.find((x) => t >= x.s - 0.04 && t < x.e);
+  if (!ch) return null;
+  const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.08, ch.s + 0.22));
+  const amp = envAt(t);
+  const len = ch.ws.map((w) => w.w).join(" ").length;
+  const fs = len > 15 ? 74 : len > 12 ? 82 : 90;
+  return (
+    <div style={{ position: "absolute", top: 1250, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
+      <div style={{ direction: "rtl", textAlign: "center", padding: "16px 38px 10px", borderRadius: 26, background: "rgba(5,7,12,0.62)", border: "1px solid rgba(127,211,255,0.18)", font: `900 ${fs}px/1.3 ${F.black}`, whiteSpace: "nowrap", color: C.bone, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+        <div>
+          {ch.ws.map((w, i) => {
+            const next = ch.ws[i + 1]?.s ?? ch.e;
+            const r = ch.s === 0 ? 1 : ramp(t, w.s - 0.1, w.s + 0.24);
+            const lift = ch.s === 0 ? 0 : Math.sin(Math.PI * r);
+            const active = t >= w.s - 0.03 && t < next;
+            const key = KEY.some((kk) => clean(w.w).startsWith(kk));
+            const wave = (4 + 12 * amp) * Math.sin(t * 4.5 - i * 0.9);
+            return (
+              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.22 + 0.78 * clamp(r * 1.3), color: active || key ? GOLD : C.bone, transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? "0 0 24px rgba(245,166,35,0.6)" : "0 3px 14px rgba(0,0,0,0.7)" }}>
+                {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
+              </span>
+            );
+          })}
+        </div>
+        <div style={{ height: 50, marginTop: 4, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+          {Array.from({ length: 45 }, (_, i) => {
+            const d = Math.abs(i - 22) / 22;
+            const n = 0.35 + 0.65 * Math.abs(Math.sin(i * 2.31 + t * 13) * Math.cos(i * 0.73 - t * 7));
+            const hgt = 5 + 6 * n * (1 - d) + 40 * amp * (1 - 0.7 * d * d) * n;
+            return <div key={i} style={{ width: 5, height: hgt, borderRadius: 3, background: "linear-gradient(180deg, #ffe3a3, #F5A623 50%, #ffe3a3)", opacity: 1 - 0.6 * d, boxShadow: d < 0.3 ? "0 0 8px rgba(245,166,35,0.6)" : "none" }} />;
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Big: React.FC<{ t: number; at: number; y: number; size?: number; children: React.ReactNode; color?: string }> = ({ t, at, y, size = 110, children, color = C.bone }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.3));
+  return <div style={{ position: "absolute", top: y, left: 60, width: W - 120, textAlign: "center", direction: "rtl", font: `900 ${size}px/1.3 ${F.black}`, color, opacity: k, transform: `scale(${0.92 + 0.08 * k})`, textShadow: "0 6px 34px rgba(0,0,0,0.95)" }}>{children}</div>;
+};
+export const Hi: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: GOLD }}>{children}</span>;
+export const Tag: React.FC<{ y: number; text: string; t: number; at: number }> = ({ y, text, t, at }) =>
+  t < at ? null : (
+    <div style={{ position: "absolute", top: y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, at, at + 0.3)) }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderRadius: 12, background: "rgba(8,8,8,0.78)", border: "1px solid rgba(245,166,35,0.5)", font: `500 28px ${F.hud}`, color: C.bone, letterSpacing: 1 }}>
+        <span style={{ width: 10, height: 10, borderRadius: 5, background: GOLD }} />
+        {text}
+      </div>
+    </div>
+  );
+
+
+// ───────── موشن‌گرافیک مغز (لایه‌های زنده روی هر شات) ─────────
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+/** سیگنال‌های عصبی: نقطه‌های نورانی که روی مسیرهای منحنی می‌دوند */
+const NeuralPulses: React.FC<{ t: number; cx: number; cy: number; r: number; n?: number; color?: string }> = ({ t, cx, cy, r, n = 14, color = GOLD }) => (
+  <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "screen" }}>
+    {Array.from({ length: n }, (_, i) => {
+      const a0 = rnd(i) * Math.PI * 2, a1 = a0 + (rnd(i + 9) - 0.5) * 2.4;
+      const x0 = cx + Math.cos(a0) * r * 0.15, y0 = cy + Math.sin(a0) * r * 0.15;
+      const x2 = cx + Math.cos(a1) * r, y2 = cy + Math.sin(a1) * r;
+      const x1 = cx + Math.cos((a0 + a1) / 2 + 0.6) * r * 0.7, y1 = cy + Math.sin((a0 + a1) / 2 + 0.6) * r * 0.7;
+      const u = ((t * (0.35 + rnd(i + 3) * 0.5) + rnd(i + 5)) % 1);
+      const px = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * x1 + u * u * x2, py = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * y1 + u * u * y2;
+      return (
+        <g key={i}>
+          <path d={`M${x0},${y0} Q${x1},${y1} ${x2},${y2}`} fill="none" stroke={color} strokeOpacity={0.12} strokeWidth={2} />
+          <circle cx={px} cy={py} r={5} fill={color} opacity={Math.sin(u * Math.PI)} style={{ filter: `drop-shadow(0 0 10px ${color})` }} />
+        </g>
+      );
+    })}
+  </svg>
+);
+/** ترکِ طلایی سراسری (بازی با کلمه‌ی «ترک») */
+const CrackFlash: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.35));
+  const pts = [[120, 520], [300, 610], [260, 720], [480, 800], [430, 930], [690, 1010], [640, 1120], [960, 1200]].map(([x, y]) => `${x},${y}`).join(" ");
+  const fl = t < at + 0.2 ? 1 : 0.65 + 0.35 * Math.sin(t * 12);
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
+      <defs><filter id="cf"><feGaussianBlur stdDeviation="10" /></filter></defs>
+      <polyline points={pts} fill="none" stroke={GOLD} strokeWidth={22} opacity={0.7 * fl} filter="url(#cf)" strokeDasharray="1800" strokeDashoffset={1800 * (1 - k)} />
+      <polyline points={pts} fill="none" stroke="#fff3d6" strokeWidth={5} strokeLinejoin="round" strokeDasharray="1800" strokeDashoffset={1800 * (1 - k)} />
+    </svg>
+  );
+};
+/** اسکن fMRI: خط اسکن + شبکه + برچسب نواحی */
+const ScanSweep: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const y = 520 + ((t - t0) * 420) % 900;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(127,211,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,211,255,0.07) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
+      <div style={{ position: "absolute", left: 0, top: y, width: W, height: 3, background: `linear-gradient(90deg, transparent, ${C.ice}, transparent)`, boxShadow: `0 0 24px ${C.ice}` }} />
+      {t >= t0 + 0.6 && (
+        <div style={{ position: "absolute", top: 1180, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, t0 + 0.6, t0 + 0.9)) }}>
+          <div style={{ direction: "rtl", padding: "14px 26px", borderRadius: 14, background: "rgba(8,8,8,0.8)", border: `1px solid ${GOLD}`, font: `700 32px ${F.text}`, color: C.bone }}>نواحیِ فعال: <span style={{ color: GOLD }}>سیستمِ پاداش و ولع</span></div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+/** اعلان‌های گوشی که روی کلمه‌ها می‌آیند */
+const Notif: React.FC<{ t: number; at: number; y: number; icon: string; text: string }> = ({ t, at, y, icon, text }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.3));
+  return (
+    <div style={{ position: "absolute", top: y, left: 120, width: W - 240, transform: `translateX(${(1 - k) * 120}px)`, opacity: k, display: "flex", alignItems: "center", gap: 20, padding: "22px 28px", borderRadius: 26, background: "rgba(20,22,30,0.82)", border: "1px solid rgba(242,239,232,0.15)", boxShadow: "0 12px 40px rgba(0,0,0,0.6)", direction: "rtl" }}>
+      <div style={{ width: 66, height: 66, borderRadius: 18, background: GOLD, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>{icon}</div>
+      <div style={{ font: `800 40px ${F.black}`, color: C.bone }}>{text}</div>
+    </div>
+  );
+};
+/** پرتوهای نور برای خبر خوب */
+const Burst: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.6));
+  return (
+    <div style={{ position: "absolute", left: W / 2 - 700, top: 900 - 700, width: 1400, height: 1400, opacity: 0.55 * k, transform: `rotate(${t * 8}deg) scale(${0.6 + 0.4 * k})`, background: `repeating-conic-gradient(rgba(245,166,35,0.35) 0deg 4deg, transparent 4deg 18deg)`, WebkitMaskImage: "radial-gradient(circle, #000 0%, transparent 60%)", mixBlendMode: "screen" }} />
+  );
+};
+/** هاله‌ی ورود هر شات (نور طلایی از لبه، نه فلش تمام‌قاب) */
+const Leak: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const u = (t - at) / 0.35;
+  if (u < 0 || u > 1) return null;
+  return <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${20 + 60 * u}% 30%, rgba(245,166,35,${0.45 * (1 - u)}), rgba(0,0,0,0) 55%)`, mixBlendMode: "screen" }} />;
+};
+/** آیکون ارسال (هواپیمای کاغذی) */
+const SendPlane: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  if (t < at) return null;
+  const u = ease(ramp(t, at, at + 1.4));
+  return (
+    <svg width={140} height={140} viewBox="0 0 24 24" style={{ position: "absolute", left: 200 + 700 * u, top: 1300 - 420 * u, transform: `rotate(${-20 + 10 * u}deg)`, filter: `drop-shadow(0 0 14px ${GOLD})`, opacity: 1 - ramp(t, at + 1.2, at + 1.5) }}>
+      <path d="M2 21 23 12 2 3v7l15 2-15 2z" fill={GOLD} />
+    </svg>
+  );
+};
+
+export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
+  const i = shotIndex(t);
+  const s = S[i];
+  const over: React.ReactNode[] = [];
+  over.push(<Leak key="lk" t={t} at={s.at} />);
+  switch (s.id) {
+    case "hook":
+      over.push(<NeuralPulses key="np" t={t} cx={470} cy={700} r={420} n={16} />);
+      break;
+    case "withdraw":
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={820} r={520} n={12} color="#ff7a4a" />);
+      over.push(<CrackFlash key="cr" t={t} at={wd(3, "ترک") - 0.05} />);
+      over.push(<Big key="w" t={t} at={L(3).start} y={1180} size={120}>مغزت داره <Hi>ترک</Hi> می‌کنه.</Big>);
+      break;
+    case "scan":
+      over.push(<ScanSweep key="sc" t={t} t0={s.at} />);
+      over.push(<Tag key="t" y={1530} text="fMRI · Fisher et al. · 2010" t={t} at={s.at + 0.3} />);
+      break;
+    case "still":
+      over.push(<Tag key="t" y={1530} text="fMRI · Fisher et al. · 2010" t={t} at={s.at} />);
+      break;
+    case "photo": {
+      const k = ease(ramp(t, s.at + 0.2, s.at + 0.6));
+      over.push(
+        <div key="ui" style={{ position: "absolute", top: 520, left: 0, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: k }}>
+          <div style={{ width: 210, height: 210, borderRadius: 105, padding: 8, background: `conic-gradient(${GOLD}, #ff4d6d, ${GOLD})`, transform: `scale(${1 + 0.04 * Math.sin(t * 6)})` }}>
+            <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: "#1a1c22", display: "flex", alignItems: "center", justifyContent: "center", font: `110px ${F.num}`, color: C.dim }}>?</div>
+          </div>
+          <div style={{ marginTop: 16, font: `700 34px ${F.text}`, color: C.bone, direction: "rtl" }}><span style={{ color: GOLD }}>●</span> آنلاین</div>
+        </div>,
+      );
+      break;
+    }
+    case "craving": {
+      const p = 0.7 + 0.3 * Math.sin(t * 6);
+      over.push(<div key="g" style={{ position: "absolute", left: 540 - 260, top: 800 - 260, width: 520, height: 520, borderRadius: 260, background: `radial-gradient(circle, rgba(245,166,35,${0.75 * p}) 0%, rgba(245,166,35,0.2) 45%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={800} r={520} n={20} />);
+      const m = ease(ramp(t, s.at + 0.2, s.at + 1.6));
+      over.push(
+        <div key="meter" style={{ position: "absolute", top: 520, left: 300, width: W - 600, direction: "rtl" }}>
+          <div style={{ font: `800 40px ${F.black}`, color: C.bone, textAlign: "center" }}>ولع</div>
+          <div style={{ marginTop: 10, height: 22, borderRadius: 11, background: "rgba(242,239,232,0.15)", overflow: "hidden" }}>
+            <div style={{ width: `${m * 100}%`, height: "100%", marginLeft: "auto", background: `linear-gradient(90deg, #ff4d3a, ${GOLD})`, boxShadow: `0 0 18px ${GOLD}` }} />
+          </div>
+        </div>,
+      );
+      over.push(<Tag key="t" y={1530} text="REWARD · CRAVING" t={t} at={s.at + 0.2} />);
+      break;
+    }
+    case "name": {
+      const k = ease(ramp(t, wd(6, "جاذبه") - 0.1, wd(6, "جاذبه") + 0.3));
+      over.push(<Burst key="b" t={t} at={wd(6, "جاذبه") - 0.1} />);
+      over.push(
+        <div key="nm" style={{ position: "absolute", top: 640, width: W, textAlign: "center", direction: "rtl", opacity: k, transform: `scale(${0.85 + 0.15 * k})` }}>
+          <div style={{ font: `500 30px ${F.hud}`, color: C.ice, letterSpacing: 6, direction: "ltr" }}>BUG NAME</div>
+          <div style={{ marginTop: 12, display: "inline-block", padding: "16px 40px", border: `3px solid ${GOLD}`, borderRadius: 18, background: "rgba(5,7,12,0.7)", font: `900 92px ${F.black}`, color: GOLD, boxShadow: "0 0 40px rgba(245,166,35,0.4)" }}>جاذبه‌ی ناکامی</div>
+          <div style={{ marginTop: 14, font: `500 28px ${F.hud}`, color: "rgba(242,239,232,0.8)", direction: "ltr" }}>“frustration attraction” · Helen Fisher</div>
+        </div>,
+      );
+      break;
+    }
+    case "want": {
+      const p = 0.75 + 0.25 * Math.sin(t * 7);
+      over.push(<div key="g" style={{ position: "absolute", left: 540 - 300, top: 760 - 300, width: 600, height: 600, borderRadius: 300, background: `radial-gradient(circle, rgba(245,166,35,${0.6 * p}) 0%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={760} r={520} n={22} />);
+      break;
+    }
+    case "song":
+    case "msg":
+      over.push(<Notif key="n1" t={t} at={wd(7, "عکس") - 0.05} y={520} icon="🖼" text="یه عکس" />);
+      over.push(<Notif key="n2" t={t} at={wd(7, "آهنگ") - 0.05} y={680} icon="🎵" text="یه آهنگ" />);
+      over.push(<Notif key="n3" t={t} at={wd(7, "پیامِ") - 0.05} y={840} icon="💬" text="یه پیامِ قدیمی" />);
+      break;
+    case "good":
+      over.push(<Big key="q" t={t} at={L(8).start} y={620} size={96}>پس کِی <Hi>تموم</Hi> می‌شه؟</Big>);
+      over.push(<Burst key="b" t={t} at={wd(8, "دو") - 0.05} />);
+      over.push(<Big key="g" t={t} at={wd(8, "دو") - 0.05} y={1180} size={120}><Hi>۲</Hi> تا خبرِ خوب</Big>);
+      break;
+    case "days": {
+      const d = Math.round(1 + 89 * ease(ramp(t, s.at + 0.3, L(10).start - 0.3)));
+      const att = 1 - 0.7 * ease(ramp(t, s.at + 0.3, L(10).start - 0.3));
+      over.push(
+        <div key="d" style={{ position: "absolute", top: 640, left: 140, width: W - 280, direction: "rtl" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", font: `700 40px ${F.text}`, color: C.bone }}>
+            <span>روزهای بعد از جدایی</span>
+            <span style={{ font: `64px ${F.num}`, color: GOLD }}>{fa(d)}</span>
+          </div>
+          <div style={{ marginTop: 40, font: `700 36px ${F.text}`, color: C.bone }}>فعالیتِ بخشِ وابستگی</div>
+          <div style={{ marginTop: 14, height: 26, borderRadius: 13, background: "rgba(242,239,232,0.15)", overflow: "hidden" }}>
+            <div style={{ width: `${att * 100}%`, height: "100%", marginLeft: "auto", background: GOLD, borderRadius: 13, boxShadow: `0 0 18px ${GOLD}` }} />
+          </div>
+        </div>,
+      );
+      over.push(<Tag key="t" y={1530} text="Fisher et al. · 2010" t={t} at={s.at + 0.3} />);
+      break;
+    }
+    case "write":
+    case "bitter":
+      over.push(<Tag key="t" y={1530} text="Langeslag & Sanchez · 2018" t={t} at={L(10).start + 0.4} />);
+      break;
+    case "list": {
+      const items = ["همیشه دیر جواب می‌داد", "حرفامو نمی‌شنید", "…"];
+      over.push(
+        <div key="card" style={{ position: "absolute", top: 620, left: 150, width: W - 300, padding: "34px 40px", borderRadius: 18, background: "rgba(242,239,232,0.95)", boxShadow: "0 20px 60px rgba(0,0,0,0.7)", direction: "rtl", transform: "rotate(-1.5deg)", opacity: ease(ramp(t, wd(11, "لیست") - 0.1, wd(11, "لیست") + 0.3)) }}>
+          <div style={{ font: `900 52px ${F.black}`, color: "#1b1d22" }}>«چی اذیتم می‌کرد؟»</div>
+          {items.map((x, k) => (
+            <div key={k} style={{ marginTop: 18, font: `700 40px ${F.text}`, color: "#3a3d44", opacity: t >= wd(11, "اذیتم") + 0.3 + k * 0.6 ? 1 : 0 }}>
+              <span style={{ color: "#d9620f" }}>{fa(k + 1)}.</span> {x}
+            </div>
+          ))}
+        </div>,
+      );
+      break;
+    }
+    case "calmbrain":
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={800} r={460} n={8} />);
+      break;
+    case "send":
+      over.push(<SendPlane key="sp" t={t} at={wd(13, "بفرست") - 0.1} />);
+      over.push(<Big key="s" t={t} at={wd(13, "بفرست")} y={700} size={80} color={GOLD}>بفرستش 📤</Big>);
+      break;
+    case "next": {
+      const k = ease(ramp(t, s.at, s.at + 0.4));
+      over.push(
+        <div key="nx" style={{ position: "absolute", top: 600, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, direction: "rtl", opacity: k, transform: `scale(${0.9 + 0.1 * k})` }}>
+          <div style={{ padding: "8px 28px", borderRadius: 999, background: GOLD, font: `800 38px ${F.black}`, color: "#000" }}>باگ بعدی · ۰۴</div>
+          <div style={{ font: `900 84px/1.35 ${F.black}`, color: C.bone, textAlign: "center", textShadow: "0 6px 30px #000" }}>ساعت <Hi>۲ شب</Hi><br />فکرت خاموش نمی‌شه؟</div>
+        </div>,
+      );
+      break;
+    }
+  }
+  const endAt = vo.total - 0.7;
+  const dk = ease(ramp(t, endAt, endAt + 0.6));
+  const half = (W / 2) * (1 - dk);
+  return (
+    <AbsoluteFill style={{ background: "#080808" }}>
+      <Bed i={i} t={t} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.15) 30%, rgba(8,8,8,0) 55%, rgba(8,8,8,0.75) 100%)" }} />
+      {over}
+      <Hud t={t} code="BUG.03" />
+      <Chip y={200} label="باگ ۰۳ ·" value="مغزِ عاشق" />
+      <WaveCaption t={t} />
+      <div style={{ position: "absolute", top: 1640, width: W, textAlign: "center", font: `500 24px ${F.hud}`, color: "rgba(242,239,232,0.6)", letterSpacing: 6 }}>DARICHEH</div>
+      {t >= endAt && (
+        <AbsoluteFill>
+          <div style={{ position: "absolute", left: 0, top: 0, width: W / 2 - half, height: H, background: "#080808" }} />
+          <div style={{ position: "absolute", right: 0, top: 0, width: W / 2 - half, height: H, background: "#080808" }} />
+          <div style={{ position: "absolute", left: W / 2 - half - 3, top: 0, width: 6, height: H, background: GOLD, boxShadow: `0 0 40px ${GOLD}`, opacity: 1 - dk }} />
+          <div style={{ position: "absolute", left: W / 2 + half - 3, top: 0, width: 6, height: H, background: GOLD, boxShadow: `0 0 40px ${GOLD}`, opacity: 1 - dk }} />
+        </AbsoluteFill>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const NeuroSilent: React.FC = () => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return <NeuroFrame t={f / fps} />;
+};
+export const NeuroFull: React.FC = () => (
+  <>
+    <NeuroSilent />
+    <Html5Audio src={staticFile("v39/mix4-norm.wav")} />
+  </>
+);
+export const NEURO_LOOK = S.map((s, i) => { const u = i + 1 < S.length ? S[i + 1].at : vo.total; return s.at + Math.min(1.4, (u - s.at) * 0.7); });
+export const NeuroLook: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = NEURO_LOOK[Math.min(f, NEURO_LOOK.length - 1)];
+  return (
+    <FootageTime.Provider value={t}>
+      <NeuroFrame t={t} />
+    </FootageTime.Provider>
+  );
+};
