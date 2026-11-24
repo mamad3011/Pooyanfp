@@ -6,6 +6,7 @@ import { V34Edit, V34_FPS, V34_FRAMES } from "./v34/Edit";
 import { V35Edit, V35_FPS, V35_FRAMES } from "./v35/Edit";
 import { V36Look } from "./v36/Look";
 import { DaricheStories } from "./daricheh-stories/Story";
+import { DaricheBrand } from "./daricheh-brand/Brand";
 import { BrainMapStills } from "./daricheh-brainmap/BrainMap";
 import { V39Full, V39Look, V39Silent, V39_FPS, V39_FRAMES, V39_LOOK } from "./v39/Edit";
 import { V39SFull, V39SLook, V39SSilent, V39S_FRAMES, V39S_LOOK } from "./v39/Sculpt";
@@ -168,6 +169,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V36" component={V36Full} durationInFrames={V36_FRAMES} fps={V36_FPS} width={1080} height={1920} />
       <Composition id="V36-EditLook" component={V36EditLook} durationInFrames={V36_LOOK.length} fps={V36_FPS} width={1080} height={1920} />
       <DaricheStories />
+      <DaricheBrand />
       <BrainMapStills />
       <Composition id="V39-Silent" component={V39Silent} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
       <Composition id="V39" component={V39Full} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
