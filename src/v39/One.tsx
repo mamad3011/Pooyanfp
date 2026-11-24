@@ -138,9 +138,11 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
   if (!ch) return null;
   const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.06, ch.s + 0.2));
   const amp = envAt(t);
+  const len = ch.ws.map((w) => w.w).join(" ").length;
+  const fs = len > 15 ? 80 : len > 12 ? 90 : 98;
   return (
     <div style={{ position: "absolute", top: CAP_Y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5) }}>
-      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 70, padding: "20px 38px 14px", background: "#000", borderRadius: 16, borderBottom: `10px solid ${GOLD}`, font: `900 100px/1.28 ${F.black}`, color: "#fff", transform: `scale(${0.9 + 0.1 * k})`, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 70, padding: "20px 38px 14px", background: "#000", borderRadius: 16, borderBottom: `10px solid ${GOLD}`, font: `900 ${fs}px/1.28 ${F.black}`, whiteSpace: "nowrap", color: "#fff", transform: `scale(${0.9 + 0.1 * k})`, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
         <div>
           {ch.ws.map((w, i) => {
             const next = ch.ws[i + 1]?.s ?? ch.e;
@@ -150,18 +152,19 @@ const Caption: React.FC<{ t: number }> = ({ t }) => {
             const key = KEY.some((kk) => clean(w.w).startsWith(kk));
             const wave = r >= 1 ? (3 + 9 * amp) * Math.sin(t * 5 + i * 1.1) : 0;
             return (
-              <span key={i} style={{ display: "inline-block", margin: "0 13px", opacity: 0.3 + 0.7 * clamp(r * 1.4), color: active || key ? GOLD : "#fff", transform: `translateY(${-16 * bump + wave}px) scale(${(1 + 0.16 * bump) * (active ? 1.06 : 1)})`, textShadow: active ? `0 0 22px rgba(245,166,35,0.55)` : "none" }}>
+              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.3 + 0.7 * clamp(r * 1.4), color: active || key ? GOLD : "#fff", transform: `translateY(${-16 * bump + wave}px) scale(${(1 + 0.16 * bump) * (active ? 1.06 : 1)})`, textShadow: active ? `0 0 22px rgba(245,166,35,0.55)` : "none" }}>
                 {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
               </span>
             );
           })}
         </div>
-        {/* موج صدا */}
-        <div style={{ height: 30, marginTop: 4, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-          {Array.from({ length: 31 }, (_, i) => {
-            const d = Math.abs(i - 15) / 15;
-            const hgt = 4 + 26 * amp * (1 - 0.7 * d) * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + t * 11)));
-            return <div key={i} style={{ width: 6, height: hgt, borderRadius: 3, background: GOLD, opacity: 0.85 - 0.4 * d }} />;
+        {/* اکوالایزر صدا (مثل shekarchi): نوار نازک قرینه، با بلندی صدا */}
+        <div style={{ height: 34, marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 3 }}>
+          {Array.from({ length: 71 }, (_, i) => {
+            const d = Math.abs(i - 35) / 35;
+            const n = 0.35 + 0.65 * Math.abs(Math.sin(i * 2.31 + t * 13) * Math.cos(i * 0.73 - t * 7));
+            const hgt = 4 + 6 * n * (1 - d) + 26 * amp * (1 - 0.75 * d * d) * n;
+            return <div key={i} style={{ width: 3, height: hgt, borderRadius: 2, background: d < 0.25 ? GOLD : "rgba(242,239,232,0.85)", opacity: 1 - 0.55 * d }} />;
           })}
         </div>
       </div>
