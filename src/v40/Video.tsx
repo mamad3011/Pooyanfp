@@ -50,14 +50,14 @@ const clip = (n: string): FootageClip => ({ ...MAN[n], file: MAN[n]?.file ?? `v4
 
 const glass: React.CSSProperties = { background: "rgba(10,12,16,0.62)", backdropFilter: "blur(18px)", border: "1.5px solid rgba(255,255,255,0.16)", borderRadius: 30, boxShadow: "0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)" };
 
-const Grain: React.FC<{ f: number }> = ({ f }) => (
+export const Grain: React.FC<{ f: number }> = ({ f }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.06, mixBlendMode: "overlay", pointerEvents: "none" }}>
     <filter id="v40g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 97} /><feColorMatrix type="saturate" values="0" /></filter>
     <rect width={1080} height={1920} filter="url(#v40g)" />
   </svg>
 );
 // speed lines streaking outward from the vanishing point (the hook / fast shots)
-const Streaks: React.FC<{ T: number; op?: number; cy?: number }> = ({ T, op = 0.5, cy = 900 }) => (
+export const Streaks: React.FC<{ T: number; op?: number; cy?: number }> = ({ T, op = 0.5, cy = 900 }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: op, mixBlendMode: "screen" }}>
     {Array.from({ length: 34 }).map((_, i) => {
       const a = random(`a${i}`) * Math.PI * 2, sp = 0.9 + random(`s${i}`) * 1.6;
@@ -87,10 +87,10 @@ const Head: React.FC<{ T: number; at: number; y?: number; size?: number; childre
   const k = outB(p(T, at, 0.22));
   return <div style={{ position: "absolute", top: y, left: 40, right: 40, textAlign: "center", direction: "rtl", opacity: p(T, at, 0.06), transform: `translateY(${(1 - k) * 40}px) scale(${lerp(0.85, 1, k)})`, fontFamily: FA, fontSize: size, lineHeight: 1.2, color: C.ink, textShadow: "0 10px 40px rgba(0,0,0,0.95)" }}>{children}</div>;
 };
-const Pill: React.FC<{ T: number; at: number; y: number; text: React.ReactNode; bg?: string; color?: string; size?: number; rot?: number }> = ({ T, at, y, text, bg = "rgba(0,0,0,0.7)", color = C.ink, size = 50, rot = 0 }) =>
+export const Pill: React.FC<{ T: number; at: number; y: number; text: React.ReactNode; bg?: string; color?: string; size?: number; rot?: number }> = ({ T, at, y, text, bg = "rgba(0,0,0,0.7)", color = C.ink, size = 50, rot = 0 }) =>
   T < at ? null : <div style={{ position: "absolute", top: y, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, at, 0.08), transform: `scale(${outB(p(T, at, 0.25))}) rotate(${rot}deg)` }}>
     <span style={{ fontFamily: FAB, fontSize: size, color, background: bg, padding: "8px 30px 14px", borderRadius: 20, direction: "rtl", boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>{text}</span></div>;
-const Stamp: React.FC<{ T: number; at: number; y: number; children: React.ReactNode; bg?: string; size?: number }> = ({ T, at, y, children, bg = RED, size = 120 }) =>
+export const Stamp: React.FC<{ T: number; at: number; y: number; children: React.ReactNode; bg?: string; size?: number }> = ({ T, at, y, children, bg = RED, size = 120 }) =>
   T < at ? null : <div style={{ position: "absolute", top: y, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, at, 0.05) }}>
     <div style={{ transform: `rotate(-4deg) scale(${lerp(2.0, 1, outQ(p(T, at, 0.16)))})`, fontFamily: FA, fontSize: size, lineHeight: 1.1, color: "#fff", background: bg, padding: "0 40px 24px", borderRadius: 30, direction: "rtl", boxShadow: "0 24px 70px rgba(0,0,0,0.6)", border: "6px solid rgba(255,255,255,0.9)" }}>{children}</div></div>;
 const Foot: React.FC<{ T: number; n: string; t0: number; len: number; from?: number; focus?: [number, number]; zoom?: number; push?: number; dim?: number; grade?: "cool" | "vivid" | "clean" | "warm"; rate?: number }> =
@@ -109,7 +109,7 @@ const Cuts: React.FC<{ T: number; a: number; b: number; shots: Sh[]; grade?: "co
 };
 
 // ── premium speedometer (0–200), red zone from 120, glowing needle, digital readout
-const Gauge: React.FC<{ v: number; size?: number }> = ({ v, size = 560 }) => {
+export const Gauge: React.FC<{ v: number; size?: number }> = ({ v, size = 560 }) => {
   const A0 = 135, SW = 270, MAX = 200; const ang = (x: number) => ((A0 + (x / MAX) * SW) * Math.PI) / 180;
   const arc = (r: number, a: number, b: number) => `M ${Math.cos(ang(a)) * r} ${Math.sin(ang(a)) * r} A ${r} ${r} 0 ${b - a > MAX * (180 / SW) ? 1 : 0} 1 ${Math.cos(ang(b)) * r} ${Math.sin(ang(b)) * r}`;
   const t = ang(v);
@@ -137,7 +137,7 @@ const Gauge: React.FC<{ v: number; size?: number }> = ({ v, size = 560 }) => {
   );
 };
 // a race clock card
-const Clock: React.FC<{ label: string; sec: number; done: boolean; accent: string; win?: boolean }> = ({ label, sec, done, accent, win }) => (
+export const Clock: React.FC<{ label: string; sec: number; done: boolean; accent: string; win?: boolean }> = ({ label, sec, done, accent, win }) => (
   <div style={{ ...glass, width: 440, padding: "22px 0 26px", textAlign: "center", borderColor: done ? accent : "rgba(255,255,255,0.16)", boxShadow: done ? `0 0 0 3px ${accent}55, 0 24px 60px rgba(0,0,0,0.55)` : glass.boxShadow }}>
     <div style={{ fontFamily: FAB, fontSize: 40, color: accent, direction: "rtl" }}>{label}</div>
     <div style={{ fontFamily: LAT, fontSize: 112, color: "#fff", letterSpacing: 4, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>{mmss(sec).replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))}</div>
