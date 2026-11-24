@@ -99,7 +99,10 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
   const fs = len > 15 ? 74 : len > 12 ? 82 : 90;
   return (
     <div style={{ position: "absolute", top: 1250, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
-      <div style={{ direction: "rtl", textAlign: "center", padding: "16px 38px 10px", borderRadius: 26, background: "rgba(5,7,12,0.62)", border: "1px solid rgba(127,211,255,0.18)", font: `900 ${fs}px/1.3 ${F.black}`, whiteSpace: "nowrap", color: C.bone, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+      <div style={{ position: "relative", padding: 3, borderRadius: 30, background: `conic-gradient(from ${t * 90}deg, rgba(245,166,35,0.95), rgba(127,211,255,0.55), rgba(245,166,35,0.15), rgba(255,214,140,0.95), rgba(245,166,35,0.95))`, boxShadow: `0 0 ${24 + 30 * amp}px rgba(245,166,35,${0.25 + 0.25 * amp}), 0 18px 50px rgba(0,0,0,0.55)` }}>
+      <div style={{ position: "relative", overflow: "hidden", direction: "rtl", textAlign: "center", padding: "16px 40px 10px", borderRadius: 27, background: "linear-gradient(180deg, rgba(22,30,52,0.92) 0%, rgba(8,11,20,0.94) 55%, rgba(4,6,12,0.96) 100%)", font: `900 ${fs}px/1.3 ${F.black}`, whiteSpace: "nowrap", color: C.bone }}>
+        <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: 2, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)" }} />
+        <div style={{ position: "absolute", top: -40, left: `${((t * 0.35) % 1) * 160 - 30}%`, width: 120, height: 400, background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,236,190,0.12), rgba(255,255,255,0))", transform: "rotate(20deg)" }} />
         <div>
           {ch.ws.map((w, i) => {
             const next = ch.ws[i + 1]?.s ?? ch.e;
@@ -120,9 +123,10 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
             const d = Math.abs(i - 22) / 22;
             const n = 0.35 + 0.65 * Math.abs(Math.sin(i * 2.31 + t * 13) * Math.cos(i * 0.73 - t * 7));
             const hgt = 5 + 6 * n * (1 - d) + 40 * amp * (1 - 0.7 * d * d) * n;
-            return <div key={i} style={{ width: 5, height: hgt, borderRadius: 3, background: "linear-gradient(180deg, #ffe3a3, #F5A623 50%, #ffe3a3)", opacity: 1 - 0.6 * d, boxShadow: d < 0.3 ? "0 0 8px rgba(245,166,35,0.6)" : "none" }} />;
+            return <div key={i} style={{ width: 5, height: hgt, borderRadius: 3, background: "linear-gradient(180deg, #fff1c9, #F5A623 50%, #fff1c9)", opacity: 1 - 0.55 * d, boxShadow: `0 0 ${6 + 10 * amp}px rgba(245,166,35,${0.4 + 0.4 * (1 - d)})` }} />;
           })}
         </div>
+      </div>
       </div>
     </div>
   );
@@ -231,6 +235,91 @@ const SendPlane: React.FC<{ t: number; at: number }> = ({ t, at }) => {
   );
 };
 
+// ───────── موشن‌گرافیک نورون: جسم سلولی، دندریت‌ها، آکسون، سیناپس (صاحب پیج: «مردم درکش می‌کنن») ─────────
+type Br = { d: string; len: number; w: number };
+/** درخت دندریت قطعی از یک نقطه */
+const dendrites = (x: number, y: number, seed: number, n: number, L0: number): Br[] => {
+  const out: Br[] = [];
+  const grow = (x0: number, y0: number, a: number, L: number, w: number, depth: number, sd: number) => {
+    if (depth === 0 || L < 18) return;
+    const bend = (rnd(sd) - 0.5) * 0.9;
+    const x1 = x0 + Math.cos(a + bend * 0.5) * L * 0.5, y1 = y0 + Math.sin(a + bend * 0.5) * L * 0.5;
+    const x2 = x0 + Math.cos(a + bend) * L, y2 = y0 + Math.sin(a + bend) * L;
+    out.push({ d: `M${x0.toFixed(1)},${y0.toFixed(1)} Q${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, len: L * 1.05, w });
+    const k = 2 + (rnd(sd + 1) > 0.6 ? 1 : 0);
+    for (let j = 0; j < k; j++) grow(x2, y2, a + bend + (j - (k - 1) / 2) * 0.7 + (rnd(sd + j + 2) - 0.5) * 0.3, L * (0.55 + 0.15 * rnd(sd + j + 5)), w * 0.62, depth - 1, sd * 1.7 + j * 13.1);
+  };
+  for (let i = 0; i < n; i++) grow(x, y, (i / n) * Math.PI * 2 + rnd(seed + i) * 0.6, L0 * (0.8 + 0.4 * rnd(seed + i + 7)), 7, 4, seed * 3.1 + i * 7.7);
+  return out;
+};
+/** یک نورون زنده: جسم سلولی درخشان، دندریت‌هایی که رشد می‌کنند، آکسون با سیگنال‌های دونده */
+const Neuron: React.FC<{ t: number; at: number; x: number; y: number; seed: number; size?: number; color?: string; axon?: [number, number][]; rate?: number; fade?: number }> = ({ t, at, x, y, seed, size = 150, color = GOLD, axon, rate = 1.2, fade = 0 }) => {
+  if (t < at) return null;
+  const g = ease(ramp(t, at, at + 1.0));
+  const br = React.useMemo(() => dendrites(x, y, seed, 6, size), [x, y, seed, size]);
+  const pulse = 0.75 + 0.25 * Math.sin(t * 6 + seed);
+  const alive = 1 - fade;
+  const id = `ng${seed}`;
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "screen" }}>
+      <defs>
+        <radialGradient id={id}><stop offset="0%" stopColor="#fff6dc" /><stop offset="35%" stopColor={color} /><stop offset="100%" stopColor={color} stopOpacity={0} /></radialGradient>
+        <filter id={`${id}f`}><feGaussianBlur stdDeviation="3" /></filter>
+      </defs>
+      <g opacity={0.35 + 0.65 * alive}>
+        {br.map((b, i) => (
+          <path key={i} d={b.d} fill="none" stroke={color} strokeWidth={b.w} strokeLinecap="round" strokeOpacity={0.85 * alive + 0.15} strokeDasharray={b.len} strokeDashoffset={b.len * (1 - g)} />
+        ))}
+        {br.map((b, i) => (i % 3 === 0 ? <path key={`h${i}`} d={b.d} fill="none" stroke={color} strokeWidth={b.w * 3} strokeOpacity={0.25 * alive} filter={`url(#${id}f)`} strokeDasharray={b.len} strokeDashoffset={b.len * (1 - g)} /> : null))}
+      </g>
+      {axon ? (
+        <>
+          <polyline points={axon.map((p) => p.join(",")).join(" ")} fill="none" stroke={color} strokeWidth={6} strokeOpacity={0.55 * g * (0.4 + 0.6 * alive)} strokeLinecap="round" />
+          {Array.from({ length: 3 }, (_, j) => {
+            const u = (((t - at) * rate * 0.45 + j / 3) % 1 + 1) % 1;
+            const seg = u * (axon.length - 1), k0 = Math.floor(seg), f = seg - k0;
+            const p0 = axon[k0], p1 = axon[Math.min(axon.length - 1, k0 + 1)];
+            return <circle key={j} cx={p0[0] + (p1[0] - p0[0]) * f} cy={p0[1] + (p1[1] - p0[1]) * f} r={9} fill="#fff1c9" opacity={g * alive} style={{ filter: `drop-shadow(0 0 12px ${color})` }} />;
+          })}
+        </>
+      ) : null}
+      <circle cx={x} cy={y} r={size * 0.42 * pulse} fill={`url(#${id})`} opacity={g * (0.4 + 0.6 * alive)} />
+      <circle cx={x} cy={y} r={size * 0.13} fill="#fff3d6" opacity={g * (0.5 + 0.5 * alive)} />
+    </svg>
+  );
+};
+/** سیناپس: کیسه‌های دوپامین آزاد می‌شوند، از شکاف رد می‌شوند و گیرنده‌ها روشن می‌شوند */
+const Synapse: React.FC<{ t: number; at: number; cx: number; cy: number; label?: string; gap?: number }> = ({ t, at, cx, cy, label = "DOPAMINE", gap = 120 }) => {
+  if (t < at) return null;
+  const k = ease(ramp(t, at, at + 0.5));
+  const top = cy - gap / 2, bot = cy + gap / 2;
+  const recv = Array.from({ length: 7 }, (_, i) => cx - 210 + i * 70);
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k }}>
+      <defs><radialGradient id="ves"><stop offset="0%" stopColor="#fff3d6" /><stop offset="100%" stopColor={GOLD} /></radialGradient></defs>
+      {/* پایانه‌ی آکسون */}
+      <path d={`M${cx - 260},${top - 260} C${cx - 260},${top - 40} ${cx - 240},${top} ${cx},${top} C${cx + 240},${top} ${cx + 260},${top - 40} ${cx + 260},${top - 260}`} fill="rgba(245,166,35,0.12)" stroke={GOLD} strokeWidth={5} style={{ filter: `drop-shadow(0 0 10px ${GOLD})` }} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <circle key={i} cx={cx - 160 + (i % 5) * 80 + (i > 4 ? 40 : 0)} cy={top - 70 - (i > 4 ? 70 : 0) + 6 * Math.sin(t * 3 + i)} r={22} fill="url(#ves)" opacity={0.85} />
+      ))}
+      {/* غشای پس‌سیناپسی */}
+      <path d={`M${cx - 280},${bot + 200} C${cx - 280},${bot + 30} ${cx - 240},${bot} ${cx},${bot} C${cx + 240},${bot} ${cx + 280},${bot + 30} ${cx + 280},${bot + 200}`} fill="rgba(127,211,255,0.08)" stroke={C.ice} strokeWidth={4} />
+      {recv.map((rx, i) => {
+        const hit = 0.5 + 0.5 * Math.sin(t * 7 + i * 1.3);
+        return <rect key={i} x={rx - 14} y={bot - 6} width={28} height={22} rx={6} fill={hit > 0.6 ? GOLD : "rgba(127,211,255,0.6)"} style={{ filter: hit > 0.6 ? `drop-shadow(0 0 12px ${GOLD})` : undefined }} />;
+      })}
+      {/* مولکول‌هایی که از شکاف رد می‌شوند */}
+      {Array.from({ length: 26 }, (_, i) => {
+        const u = (((t - at) * (0.8 + rnd(i) * 0.6) + rnd(i + 3)) % 1 + 1) % 1;
+        const px = cx - 200 + rnd(i + 9) * 400 + 20 * Math.sin(t * 2 + i);
+        return <circle key={i} cx={px} cy={top + u * (bot - top)} r={6} fill="#ffd27a" opacity={Math.sin(u * Math.PI)} style={{ filter: `drop-shadow(0 0 8px ${GOLD})` }} />;
+      })}
+      <rect x={cx + 150} y={cy - 26} width={200} height={50} rx={10} fill="rgba(5,7,12,0.85)" stroke={GOLD} strokeWidth={1.5} />
+      <text x={cx + 250} y={cy + 9} textAnchor="middle" style={{ font: `500 24px ${F.hud}`, fill: C.bone, letterSpacing: 2 }}>{label}</text>
+    </svg>
+  );
+};
+
 // ───────── موشن‌گرافیک سطح بالا (قفل صاحب پیج، 2026-11-24) ─────────
 /** حلقه‌های هدف‌گیری HUD که روی مغز «قفل» می‌شوند */
 const TargetRing: React.FC<{ t: number; at: number; cx: number; cy: number; r: number; label: string }> = ({ t, at, cx, cy, r, label }) => {
@@ -287,7 +376,7 @@ const Bokeh: React.FC<{ t: number }> = ({ t }) => (
 const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
   const a = envAt(t);
   return (
-    <div style={{ position: "absolute", left: 70, top: 300, display: "flex", flexDirection: "column", gap: 6, opacity: 0.85 }}>
+    <div style={{ position: "absolute", left: 74, top: 270, display: "flex", flexDirection: "column", gap: 6, opacity: 0.85 }}>
       <div style={{ font: `500 18px ${F.hud}`, color: C.ice, letterSpacing: 3 }}>SIGNAL</div>
       {Array.from({ length: 8 }, (_, i) => {
         const on = a * 8 > 7 - i;
@@ -307,6 +396,7 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
   switch (s.id) {
     case "hook":
       over.push(<NeuralPulses key="np" t={t} cx={470} cy={700} r={420} n={16} />);
+      over.push(<Neuron key="n1" t={t} at={0.6} x={820} y={1050} seed={5} size={110} axon={[[800, 1030], [700, 900], [560, 760]]} rate={2.2} />);
       break;
     case "withdraw":
       over.push(<NeuralPulses key="np" t={t} cx={540} cy={820} r={520} n={12} color="#ff7a4a" />);
@@ -335,7 +425,7 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
     case "craving": {
       const p = 0.7 + 0.3 * Math.sin(t * 6);
       over.push(<div key="g" style={{ position: "absolute", left: 540 - 260, top: 800 - 260, width: 520, height: 520, borderRadius: 260, background: `radial-gradient(circle, rgba(245,166,35,${0.75 * p}) 0%, rgba(245,166,35,0.2) 45%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
-      over.push(<NeuralPulses key="np" t={t} cx={540} cy={800} r={520} n={20} />);
+      over.push(<Synapse key="sy" t={t} at={s.at + 0.15} cx={540} cy={860} />);
       const m = ease(ramp(t, s.at + 0.2, s.at + 1.6));
       over.push(
         <div key="meter" style={{ position: "absolute", top: 520, left: 300, width: W - 600, direction: "rtl" }}>
@@ -351,6 +441,11 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
     case "name": {
       const k = ease(ramp(t, wd(6, "جاذبه") - 0.1, wd(6, "جاذبه") + 0.3));
       over.push(<Burst key="b" t={t} at={wd(6, "جاذبه") - 0.1} />);
+      {
+        const gap = 260 + 220 * ease(ramp(t, s.at, L(7).start));
+        over.push(<Neuron key="n1" t={t} at={s.at} x={540 - gap / 2 - 60} y={1060} seed={3} size={110} axon={[[540 - gap / 2, 1060], [540 + gap / 2 - 60, 1060]]} rate={1 + 2 * ease(ramp(t, s.at, L(7).start))} />);
+        over.push(<Neuron key="n2" t={t} at={s.at + 0.2} x={540 + gap / 2} y={1060} seed={8} size={110} color="#ff9a5a" />);
+      }
       over.push(
         <div key="nm" style={{ position: "absolute", top: 640, width: W, textAlign: "center", direction: "rtl", opacity: k, transform: `scale(${0.85 + 0.15 * k})` }}>
           <div style={{ font: `500 30px ${F.hud}`, color: C.ice, letterSpacing: 6, direction: "ltr" }}>BUG NAME</div>
@@ -364,6 +459,8 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
       const p = 0.75 + 0.25 * Math.sin(t * 7);
       over.push(<div key="g" style={{ position: "absolute", left: 540 - 300, top: 760 - 300, width: 600, height: 600, borderRadius: 300, background: `radial-gradient(circle, rgba(245,166,35,${0.6 * p}) 0%, rgba(245,166,35,0) 70%)`, mixBlendMode: "screen" }} />);
       over.push(<NeuralPulses key="np" t={t} cx={540} cy={760} r={520} n={22} />);
+      over.push(<Neuron key="n1" t={t} at={s.at} x={300} y={1040} seed={11} size={120} axon={[[330, 1030], [460, 960], [620, 980], [770, 900]]} rate={3} />);
+      over.push(<Neuron key="n2" t={t} at={s.at + 0.25} x={800} y={880} seed={17} size={110} />);
       break;
     }
     case "song":
@@ -375,6 +472,7 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
     case "good":
       over.push(<Big key="q" t={t} at={L(8).start} y={620} size={96}>پس کِی <Hi>تموم</Hi> می‌شه؟</Big>);
       over.push(<Burst key="b" t={t} at={wd(8, "دو") - 0.05} />);
+      over.push(<Neuron key="n1" t={t} at={s.at + 0.1} x={540} y={960} seed={23} size={170} color={C.ice} />);
       over.push(<Big key="g" t={t} at={wd(8, "دو") - 0.05} y={1180} size={120}><Hi>۲</Hi> تا خبرِ خوب</Big>);
       break;
     case "days": {
@@ -392,6 +490,8 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
           </div>
         </div>,
       );
+      over.push(<Neuron key="n1" t={t} at={s.at} x={380} y={1020} seed={31} size={120} axon={[[410, 1020], [560, 1000], [700, 1010]]} rate={1.5 * (1 - ease(ramp(t, s.at + 0.3, L(10).start - 0.3))) + 0.2} fade={0.8 * ease(ramp(t, s.at + 0.3, L(10).start - 0.3))} />);
+      over.push(<Neuron key="n2" t={t} at={s.at + 0.2} x={740} y={1010} seed={37} size={100} fade={0.8 * ease(ramp(t, s.at + 0.3, L(10).start - 0.3))} />);
       over.push(<Tag key="t" y={1530} text="Fisher et al. · 2010" t={t} at={s.at + 0.3} />);
       break;
     }
@@ -415,6 +515,7 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
     }
     case "calmbrain":
       over.push(<NeuralPulses key="np" t={t} cx={540} cy={800} r={460} n={8} />);
+      over.push(<Neuron key="n1" t={t} at={s.at} x={540} y={1000} seed={41} size={140} rate={0.6} />);
       break;
     case "send":
       over.push(<SendPlane key="sp" t={t} at={wd(13, "بفرست") - 0.1} />);
@@ -448,6 +549,12 @@ export const NeuroFrame: React.FC<{ t: number }> = ({ t }) => {
       <SignalMeter t={t} />
       <Hud t={t} code="BUG.03" />
       <Chip y={200} label="باگ ۰۳ ·" value="مغزِ عاشق" />
+      <div style={{ position: "absolute", top: 172, left: 74, display: "flex", alignItems: "center", gap: 10, padding: "6px 16px 6px 8px", borderRadius: 999, background: "rgba(5,7,12,0.75)", border: "1px solid rgba(245,166,35,0.45)" }}>
+        <div style={{ width: 38, height: 38, borderRadius: 19, border: `2px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 7, height: 17, borderRadius: 2, background: GOLD, boxShadow: `0 0 10px ${GOLD}` }} />
+        </div>
+        <div style={{ font: `800 25px ${F.black}`, color: "#fff" }}>دریچه</div>
+      </div>
       <WaveCaption t={t} />
       <div style={{ position: "absolute", top: 1640, width: W, textAlign: "center", font: `500 24px ${F.hud}`, color: "rgba(242,239,232,0.6)", letterSpacing: 6 }}>DARICHEH</div>
       {t >= endAt && (
