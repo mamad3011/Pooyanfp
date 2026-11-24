@@ -19,8 +19,9 @@ MUSIC = [  # file, at, offset, end, gain, fade in, fade out
  (M + "synthwave/cyber-anxiety.mp3", W(6, 8) + 0.1, 12.0, en(7) + 0.1, -13 + G, 0.05, 0.4),
  (M + "calm/night-driving.mp3", st(8) - 0.1, 0.0, DUR, -15 + G, 0.3, 0.9),
 ]
-SFX = [("impact/subdrop-punch.wav", 0.0, -9), ("whoosh/pass-by.wav", 0.3, -12), ("mechanical/gear-ratchet.wav", 0.5, -16),
-       ("pop/pop-3.wav", W(0, 5), -12),
+SFX = [("impact/subdrop-punch.wav", 0.0, -8), ("whoosh/pass-by.wav", 0.02, -11), ("mechanical/gear-ratchet.wav", 0.1, -14),
+       ("transition/whoosh-hit-1.wav", 0.9, -11), ("mechanical/clock-tick-tock.wav", 1.05, -13), ("riser/quick-1s.wav", 1.05, -15),
+       ("impact/classic-stamp.wav", 2.0, -6), ("impact/cinematic-heavy.wav", 2.0, -11), ("pop/pop-3.wav", 2.35, -11),
        ("whoosh/fast-bright.wav", st(1) - 0.2, -14), ("mechanical/clock-tick-tock.wav", W(1, 4), -15), ("pop/pop-1.wav", W(1, 15), -11),
        ("transition/whoosh-hit-1.wav", st(2) - 0.15, -12), ("impact/classic-stamp.wav", st(2), -7), ("pop/pop-1.wav", W(2, 6), -13), ("pop/pop-1.wav", W(2, 7), -13), ("pop/pop-1.wav", W(2, 8), -13), ("impact/punchy-short.wav", W(2, 10), -11),
        ("whoosh/soft-medium.wav", st(3) - 0.2, -14), ("mechanical/classic-ticks.wav", W(3, 6), -16), ("impact/classic-stamp.wav", W(3, 10), -9),

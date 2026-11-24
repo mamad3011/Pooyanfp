@@ -26,7 +26,7 @@ type Word = { w: string; s: number; e: number; line: number };
 const SEG = (vo as { segs?: { start: number; end: number }[] }).segs;
 const HAS_VO = !!SEG?.length;
 const LINES: [number, number][] = HAS_VO ? SEG!.map((s) => [s.start, s.end])
-  : [[0, 2.9], [3.1, 7.5], [7.7, 11.0], [11.2, 15.8], [16.0, 19.0], [19.2, 23.4], [23.6, 26.6], [26.8, 30.0], [30.2, 35.2]];
+  : [[0, 3.0], [3.1, 7.5], [7.7, 11.0], [11.2, 15.8], [16.0, 19.0], [19.2, 23.4], [23.6, 26.6], [26.8, 30.0], [30.2, 35.2]];
 export const V40_DUR = LINES[LINES.length - 1][1] + 1.4;
 export const V40_FRAMES = Math.round(V40_DUR * V40_FPS);
 export const V40_LOOK = LINES.flatMap(([a, b]) => [a + 0.15, (a + b) / 2, b - 0.1]);
@@ -228,7 +228,7 @@ export const V40Video: React.FC<{ times?: number[] }> = ({ times }) => {
   const e = T - (scene ? S(scene) - 0.15 : 0);
   const tx = scene > 0 ? (1 - outQ(clamp(e / 0.18))) * (scene % 2 ? 560 : -560) : 0;
   const blur = scene > 0 ? (1 - outQ(clamp(e / 0.16))) * 20 : 0;
-  const hits = [0.05, W(2, 0), W(4, 8), W(5, 9), W(6, 8), W(7, 3)];
+  const hits = [0.02, 1.0, 2.0, W(2, 0), W(4, 8), W(5, 9), W(6, 8), W(7, 3)];
   const amp = hits.reduce((a, h) => a + (T >= h && T < h + 0.3 ? 16 * (1 - (T - h) / 0.3) : 0), 0);
   const n = Math.floor(T * 60);
   const jx = (random(`x${n}`) - 0.5) * 2 * amp, jy = (random(`y${n}`) - 0.5) * 2 * amp;
@@ -236,17 +236,33 @@ export const V40Video: React.FC<{ times?: number[] }> = ({ times }) => {
   let body: React.ReactNode = null;
 
   if (scene === 0) {
-    // HOOK on frame 0: tunnel POV, the needle shoves 100 → 120, «حدس بزن چقدر زودتر؟»
-    const v = T < 0.5 ? 100 : lerp(100, 120, outQ(p(T, 0.5, 0.9))) + Math.sin(T * 40) * 0.8;
-    const guess = W(0, 5);
-    body = (<>
-      <Foot T={T} n="tunnel" t0={0} len={E(0) + 0.5} from={22} focus={[0.5, 0.5]} zoom={1.15} push={0.3} dim={0.3} grade="vivid" rate={1.3} />
-      <Streaks T={T} op={0.55} cy={980} />
-      <Head T={T} at={0} y={240} size={98}><span style={{ color: YEL }}>۱۲۰</span> تا می‌ری<br />که زودتر برسی؟</Head>
-      <div style={{ position: "absolute", top: 640, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${outB(p(T, 0.05, 0.35))})` }}><Gauge v={v} size={600} /></div>
-      {T >= guess ? <div style={{ position: "absolute", top: 1200, left: 0, right: 0, textAlign: "center", fontFamily: FA, fontSize: 64, color: "#0b0c0e", opacity: p(T, guess, 0.08) }}>
-        <span style={{ background: YEL, padding: "4px 34px 16px", borderRadius: 22, display: "inline-block", transform: `scale(${outB(p(T, guess, 0.3))})` }}>حدس بزن چقدر زودتر؟ ⏱</span></div> : null}
-    </>);
+    // HOOK · 3 beats in 3 s (text-only version, no VO): ① needle slams to 120 ② «چقدر زودتر می‌رسی؟» clocks spin ③ red stamp
+    const B1 = 1.0, B2 = 2.0;
+    const v = Math.min(124, lerp(60, 120, outB(p(T, 0.0, 0.45)))) + (T > 0.45 ? Math.sin(T * 50) * 1.2 : 0);
+    const beat = T < B1 ? 0 : T < B2 ? 1 : 2; const bt = T - [0, B1, B2][beat];
+    const whip = beat ? (1 - outQ(clamp(bt / 0.14))) : 0;
+    const spin = (k: number) => Math.floor(random(`sp${Math.floor(T * 24)}${k}`) * 60);
+    body = (<AbsoluteFill style={{ transform: `translateX(${whip * (beat === 1 ? -480 : 480)}px) scale(${1 + whip * 0.15})`, filter: whip > 0.02 ? `blur(${whip * 22}px)` : undefined }}>
+      {beat === 0 ? <>
+        <Foot T={T} n="tunnel" t0={0} len={1.3} from={22.4} focus={[0.5, 0.5]} zoom={lerp(1.45, 1.15, outQ(p(T, 0, 0.6)))} push={0} dim={0.25} grade="vivid" rate={1.8} />
+        <Streaks T={T * 1.6} op={0.75} cy={960} />
+        <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 55%, transparent 35%, rgba(227,38,44,${v > 110 ? 0.45 : 0}) 100%)` }} />
+        <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 150, lineHeight: 1.1, color: "#fff", textShadow: "0 14px 50px rgba(0,0,0,0.95)", transform: `scale(${lerp(1.7, 1, outQ(p(T, 0, 0.18)))})` }}><span style={{ color: YEL }}>۱۲۰</span> برونی…</div>
+        <div style={{ position: "absolute", top: 560, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${lerp(1.3, 1.08, outQ(p(T, 0, 0.3)))})` }}><Gauge v={v} size={680} /></div>
+      </> : beat === 1 ? <>
+        <Foot T={T} n="dronecity" t0={B1} len={1.3} from={4} focus={[0.5, 0.5]} zoom={lerp(1.35, 1.15, outQ(p(T, B1, 0.8)))} push={0} dim={0.35} grade="cool" rate={1.5} />
+        <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 124, lineHeight: 1.15, color: "#fff", textShadow: "0 14px 50px rgba(0,0,0,0.95)", transform: `scale(${outB(p(T, B1, 0.22))})` }}>چقدر <span style={{ color: YEL }}>زودتر</span><br />می‌رسی؟ ⏱</div>
+        <div style={{ position: "absolute", top: 800, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 40, transform: `scale(0.82) translateY(${(1 - outQ(p(T, B1 + 0.1, 0.25))) * 120}px)`, opacity: p(T, B1 + 0.1, 0.1) }}>
+          <Clock label="با ۱۲۰" sec={spin(1) * 60 + spin(2)} done={false} accent={YEL} />
+          <Clock label="با ۱۰۰" sec={spin(3) * 60 + spin(4)} done={false} accent="#ffffff" />
+        </div>
+      </> : <>
+        <Foot T={T} n="traces" t0={B2} len={1.4} from={24} focus={[0.5, 0.5]} zoom={lerp(1.4, 1.15, outQ(p(T, B2, 0.8)))} push={0} dim={0.3} grade="vivid" />
+        <AbsoluteFill style={{ background: `rgba(227,38,44,${0.3 * (0.5 + 0.5 * Math.sin(T * 26))})` }} />
+        <Stamp T={T} at={B2} y={560} size={118}>جوابش <span style={{ color: YEL }}>شوکه‌ت</span><br />می‌کنه 😳</Stamp>
+        <Pill T={T} at={B2 + 0.35} y={1010} text="تا آخر ببین 👇" bg="rgba(255,255,255,0.94)" color="#0b0c0e" size={52} />
+      </>}
+    </AbsoluteFill>);
   } else if (scene === 1) {
     // 50 km: a route drawn over a night drone shot; two clocks race (100 → 30:00, 120 → 25:00)
     const a = W(1, 4), D = Math.max(1.2, E(1) - a - 0.1); const m = 30 * inOut(p(T, a, D));
