@@ -413,3 +413,14 @@ export const StoryD26: React.FC = () => {
     <Card T={T} at={2.8} y={760} q={<>قبل از اینکه برگه‌ی تحویل رو <span style={{ color: "#FFD21F" }}>امضا</span> کنی…<br />۵ تا چیز رو باید با چشم خودت ببینی 👀</>} chips={["به‌زودی تو ریلز 🔔"]} foot="پیج رو فالو کن که از دستت نره · بفرستش برای اونی که داره ماشین می‌خره 🚗" />
   </AbsoluteFill>);
 };
+
+// D27 — 22:00 poll: «تو جاده با چند می‌ری؟» over the new animated hook (teases the time-saving reel, no answer)
+export const D27_DUR = 10;
+export const StoryD27: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r40a.mp4")} style={{ filter: `blur(${14 * p(T, 3.1, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 3.1, 0.4)})` }} />
+    <Card T={T} at={3.4} y={640} q={<>تو جاده معمولاً<br />با <span style={{ color: "#FFD21F" }}>چند</span> می‌ری؟ 🛣️</>} chips={["۱۰۰ 🚗", "۱۱۰", "۱۲۰ 🏎️", "بیشتر 😅"]} foot="جواب علمی‌ش به‌زودی تو ریلز… شوکه می‌شی 👀" />
+  </AbsoluteFill>);
+};
