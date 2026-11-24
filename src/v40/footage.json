@@ -1,0 +1,314 @@
+{
+ "clips": {
+  "tunnel": {
+   "file": "v40/footage/tunnel.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 29.533,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.552,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "5715",
+   "title": "car, traffic, road, travel, city, urban, highway, transportation, night, motion, freeway, speed, transport, drive, motorway, blur, rush, autobahn, headlight, light, fast, red, driving, street, lane, bright, vehicle, direction, automobile, auto, time lapse",
+   "page": "https://pixabay.com/videos/id-5715/",
+   "author": "VariousPhotography",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car, traffic, road, travel, city, urban, highway, transportation, night, motion, freeway, speed, transport, drive, motorway, blur, rush, autobahn, headlight, light, fast, red, driving, street, lane, bright, vehicle, direction, automobile, auto, time lapse · VariousPhotography · Pixabay · Pixabay Content License",
+   "shot": "s01"
+  },
+  "dronecity": {
+   "file": "v40/footage/dronecity.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 9.443,
+   "fps": 59.94,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "377157",
+   "title": "aerial view, drone shot, highway, city lights, night view, traffic, expressway, urban, flyover, lighting, night photography, cityscape",
+   "page": "https://pixabay.com/videos/id-377157/",
+   "author": "Vitsuyaa",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "aerial view, drone shot, highway, city lights, night view, traffic, expressway, urban, flyover, lighting, night photography, cityscape · Vitsuyaa · Pixabay · Pixabay Content License",
+   "shot": "s02"
+  },
+  "nightcurve": {
+   "file": "v40/footage/nightcurve.mp4",
+   "kind": "video",
+   "w": 1928,
+   "h": 1080,
+   "dur": 16.833,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.552,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "12769",
+   "title": "highway, traffic, lights, vehicles, cars, night, headlights, night shot, brake lights, darkness, road, lights track, sissach, time lapse, timelapse",
+   "page": "https://pixabay.com/videos/id-12769/",
+   "author": "adege",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "highway, traffic, lights, vehicles, cars, night, headlights, night shot, brake lights, darkness, road, lights track, sissach, time lapse, timelapse · adege · Pixabay · Pixabay Content License",
+   "shot": "s03"
+  },
+  "jam": {
+   "file": "v40/footage/jam.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.12,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "36371",
+   "title": "Traffic jam on a highway taken from above",
+   "page": "https://mixkit.co/free-stock-video/traffic-jam-on-a-highway-taken-from-above-36371/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Traffic jam on a highway taken from above · Mixkit · Mixkit Free License",
+   "shot": "s04"
+  },
+  "motorway": {
+   "file": "v40/footage/motorway.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.275,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "1101",
+   "title": "road, driving, motorway, freeway, street, trip, journey, travel, highway, speed, road trip, freedom, asphalt, motion, traffic, 133583015",
+   "page": "https://pixabay.com/videos/id-1101/",
+   "author": "Vimeo-Free-Videos",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "road, driving, motorway, freeway, street, trip, journey, travel, highway, speed, road trip, freedom, asphalt, motion, traffic, 133583015 · Vimeo-Free-Videos · Pixabay · Pixabay Content License",
+   "shot": "s05"
+  },
+  "fastmotion": {
+   "file": "v40/footage/fastmotion.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 8.04,
+   "fps": 25,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.729,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "31064",
+   "title": "Highway traffic in fast motion",
+   "page": "https://mixkit.co/free-stock-video/highway-traffic-in-fast-motion-31064/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Highway traffic in fast motion · Mixkit · Mixkit Free License",
+   "shot": "s06"
+  },
+  "nightflow": {
+   "file": "v40/footage/nightflow.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 25.733,
+   "fps": 30,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.167,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "87884",
+   "title": "highway, road, traffic, vehicles, flow, night, lighting, traffic jam, cars, urban",
+   "page": "https://pixabay.com/videos/id-87884/",
+   "author": "MagicTV",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "highway, road, traffic, vehicles, flow, night, lighting, traffic jam, cars, urban · MagicTV · Pixabay · Pixabay Content License",
+   "shot": "s07"
+  },
+  "rainbrake": {
+   "file": "v40/footage/rainbrake.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 10,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "28176",
+   "title": "cars, traffic, rain, danger, autumn, winter, city, transport, vehicle, lead, brake light, visibility, drops, jam, clean windshield, traveling, highway, madrid, cloudy, rainy, raining, moisture, wet, aquaplaning, overtaking",
+   "page": "https://pixabay.com/videos/id-28176/",
+   "author": "josemdelaa",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "cars, traffic, rain, danger, autumn, winter, city, transport, vehicle, lead, brake light, visibility, drops, jam, clean windshield, traveling, highway, madrid, cloudy, rainy, raining, moisture, wet, aquaplaning, overtaking · josemdelaa · Pixabay · Pixabay Content License",
+   "shot": "s08"
+  },
+  "traces": {
+   "file": "v40/footage/traces.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 35.208,
+   "fps": 24,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.417,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "21770",
+   "title": "light traces, traffic, highway, time lapse, long exposure, road, lighting, brake light, automobile, move, tail lights, removed, timelapse",
+   "page": "https://pixabay.com/videos/id-21770/",
+   "author": "adege",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "light traces, traffic, highway, time lapse, long exposure, road, lighting, brake light, automobile, move, tail lights, removed, timelapse · adege · Pixabay · Pixabay Content License",
+   "shot": "s09"
+  },
+  "bokeh": {
+   "file": "v40/footage/bokeh.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 17.05,
+   "fps": 29.97,
+   "in": 0,
+   "out": null,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "2326",
+   "title": "car lights, rain, water, blur, bokeh, traffic, street, road, defocused, jam, red",
+   "page": "https://pixabay.com/videos/id-2326/",
+   "author": "Life-Of-Vids",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "car lights, rain, water, blur, bokeh, traffic, street, road, defocused, jam, red · Life-Of-Vids · Pixabay · Pixabay Content License",
+   "shot": "s10"
+  }
+ }
+}
