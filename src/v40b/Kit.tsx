@@ -101,18 +101,18 @@ export const Hyper: React.FC<{ T: number; at: number; y: number; deltas?: number
     <g transform="translate(100 40)">
       {sp.map((v, i) => { const s = 3600 / v, bq = outQ(p(T, at + i * 0.08, 0.4)); return <g key={v}>
         <rect x={tx(v) - bw * 0.34} y={ty(s * bq)} width={bw * 0.68} height={h - ty(s * bq)} fill={i < 2 ? "#5a1418" : "#2a2830"} stroke="rgba(0,0,0,0.6)" />
-        <text x={tx(v)} y={h + 44} fill="rgba(255,255,255,0.65)" fontSize={26} fontFamily={FA} textAnchor="middle">{fa(v)}</text>
-        {T >= deltas && i > 0 ? <text x={tx(v) - bw / 2} y={ty(3600 / v) - 40 - (i % 2) * 34} fill={i < 3 ? YEL : "rgba(255,255,255,0.7)"} fontSize={i < 3 ? 34 : 26} fontFamily={FA} textAnchor="middle" opacity={p(T, deltas + i * 0.12, 0.15)}>{fa(`-${(3600 / sp[i - 1] - 3600 / v).toFixed(1).replace(".0", "")}`)}</text> : null}
+        <text x={tx(v)} y={h + 48} fill="rgba(255,255,255,0.75)" fontSize={36} fontFamily={FA} textAnchor="middle">{fa(v)}</text>
+        {T >= deltas && i > 0 ? <text x={tx(v) - bw / 2} y={ty(3600 / v) - 40 - (i % 2) * 34} fill={i < 3 ? YEL : "rgba(255,255,255,0.85)"} fontSize={i < 3 ? 50 : 38} fontFamily={FA} textAnchor="middle" opacity={p(T, deltas + i * 0.12, 0.15)}>{fa(`-${(3600 / sp[i - 1] - 3600 / v).toFixed(1).replace(".0", "")}`)}</text> : null}
       </g>; })}
       <path d={path} stroke={RED} strokeWidth={10} fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 14px ${RED})` }} />
       {T >= ball ? <circle cx={tx(bv)} cy={ty(3600 / bv) - 18} r={18} fill="#eee" stroke="#000" strokeWidth={3} /> : null}
-      <text x={w} y={h + 90} fill="rgba(255,255,255,0.55)" fontSize={24} fontFamily={FAB} textAnchor="end">سرعت (km/h) · ارتفاع = ثانیه برای ۱ کیلومتر</text>
+      <text x={w} y={h + 100} fill="rgba(255,255,255,0.6)" fontSize={30} fontFamily={FAB} textAnchor="end">سرعت (km/h) · ارتفاع = ثانیه برای ۱ کیلومتر</text>
     </g>
   </svg>);
 };
 
 // braking: top view, two lanes heading up to a roadblock; car 100 stops just before it, car 120 hits it at ~75 km/h
-export const BrakeTop: React.FC<{ T: number; at: number; react: number }> = ({ T, at, react }) => {
+export const BrakeTop: React.FC<{ T: number; at: number; react: number; showB?: boolean }> = ({ T, at, react, showB = true }) => {
   // physics (μ≈0.82, 1 s reaction) mapped to screen: 1 m = 9 px; barrier at y=560
   const PX = 9.2, by = 560, mu = 8.04;
   const run = (v0kmh: number) => { const v0 = v0kmh / 3.6; const t = Math.max(0, (T - react) * 1.0); // simulated seconds after the hazard appears
@@ -132,26 +132,27 @@ export const BrakeTop: React.FC<{ T: number; at: number; react: number }> = ({ T
       {Array.from({ length: 6 }).map((_, i) => <g key={`c${i}`} transform={`translate(${290 + i * 100} ${by + 40})`}><circle r={18} fill="#ff5a1f" /><circle r={9} fill="#fff" /></g>)}
     </svg>
     <div style={{ position: "absolute", left: 395, top: yA, transform: "translate(-50%, -50%)" }}><CarTop color="#ffffff" w={70} /></div>
-    <div style={{ position: "absolute", left: 685, top: yB, transform: `translate(-50%, -50%) rotate(${hit ? Math.sin(T * 40) * 6 : 0}deg)` }}><CarTop color={YEL} w={70} /></div>
+    {showB ? <div style={{ position: "absolute", left: 685, top: yB, transform: `translate(-50%, -50%) rotate(${hit ? Math.sin(T * 40) * 6 : 0}deg)` }}><CarTop color={YEL} w={70} /></div> : null}
     {T >= react ? <>
-      <div style={{ position: "absolute", left: 300, top: Math.min(1500, yA + 120), transform: "translateX(-50%)", fontFamily: FA, fontSize: 58, color: "#fff", background: "rgba(0,0,0,0.7)", padding: "0 16px 8px" }}>{fa(Math.round(a.v))}</div>
-      <div style={{ position: "absolute", left: 780, top: Math.min(1500, yB + 120), transform: "translateX(-50%)", fontFamily: FA, fontSize: 58, color: hit ? RED : YEL, background: "rgba(0,0,0,0.7)", padding: "0 16px 8px" }}>{fa(Math.round(hit ? 75 : b.v))}</div>
+      <div style={{ position: "absolute", left: 175, top: yA - 40, transform: "translateX(-50%)", fontFamily: FA, fontSize: 80, color: "#fff", background: "rgba(0,0,0,0.75)", padding: "0 18px 10px" }}>{fa(Math.round(a.v))}</div>
+      {showB ? <div style={{ position: "absolute", left: 905, top: yB - 40, transform: "translateX(-50%)", fontFamily: FA, fontSize: 80, color: hit ? RED : YEL, background: "rgba(0,0,0,0.75)", padding: "0 18px 10px" }}>{fa(Math.round(hit ? 75 : b.v))}</div> : null}
     </> : null}
     <div style={{ position: "absolute", top: by - 110, left: 0, right: 0, display: "flex", justifyContent: "center" }}><span style={{ fontFamily: FA, fontSize: 44, color: "#fff", background: RED, padding: "2px 22px 10px", transform: "rotate(-2deg)" }}>⚠️ محدوده‌ی عملیات جاده‌ای</span></div>
-    <div style={{ position: "absolute", top: 1560, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 26, color: "rgba(255,255,255,0.55)", direction: "rtl" }}>زمان واکنش ۱ ثانیه · ترمز یکسان · آسفالت خشک (حدودی)</div>
+    <div style={{ position: "absolute", top: 1440, left: 0, right: 0, textAlign: "center", fontFamily: FAB, fontSize: 30, color: "rgba(255,255,255,0.6)", direction: "rtl" }}>زمان واکنش ۱ ثانیه · ترمز یکسان · آسفالت خشک (حدودی)</div>
   </>);
 };
 
 // two horizontal bars: braking distance 100 vs 120 (×1.44) + the 20% → 44% badges
 export const BrakeBars: React.FC<{ T: number; at: number; at2: number; y: number }> = ({ T, at, at2, y }) => {
-  const q1 = outQ(p(T, at, 0.6)), q2 = outQ(p(T, at2, 0.9)), full = 640;
+  const q1 = outQ(p(T, at, 0.6)), q2 = outQ(p(T, at2, 0.9)), full = 700;
   const row = (kmh: number, m: number, k: number, q: number, c: string) => (<div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 26, direction: "ltr" }}>
-    <div style={{ width: 150, fontFamily: FA, fontSize: 52, color: c, textAlign: "right" }}>{fa(kmh)}</div>
-    <div style={{ width: (full / 1.44) * k * q, height: 64, background: `repeating-linear-gradient(135deg, ${c} 0 22px, ${c}bb 22px 44px)` }} />
-    <div style={{ fontFamily: FA, fontSize: 48, color: "#fff", opacity: q }}>{fa(m)} متر</div>
+    <div style={{ width: 140, fontFamily: FA, fontSize: 70, color: c, textAlign: "right" }}>{fa(kmh)}</div>
+    <div style={{ width: (full / 1.44) * k * q * 0.82, height: 96, background: `repeating-linear-gradient(135deg, ${c} 0 22px, ${c}bb 22px 44px)` }} />
+    <div style={{ fontFamily: FA, fontSize: 56, color: "#fff", opacity: q, whiteSpace: "nowrap" }}>{fa(m)} متر</div>
   </div>);
   return (<div style={{ position: "absolute", top: y, left: 40, right: 40 }}>
-    <div style={{ fontFamily: FA, fontSize: 70, color: "#fff", textAlign: "center", direction: "rtl" }}>مسافت ترمزگیری</div>
+    <div style={{ fontFamily: FA, fontSize: 96, color: "#fff", textAlign: "center", direction: "rtl" }}>مسافت ترمزگیری</div>
+    <div style={{ fontFamily: FAB, fontSize: 28, color: "rgba(255,255,255,0.55)", textAlign: "center", direction: "rtl" }}>آسفالت خشک · حدودی</div>
     {row(100, 48, 1, q1, "#e9e6e0")}{row(120, 69, 1.44, q2, RED)}
     <div style={{ display: "flex", justifyContent: "center", gap: 30, marginTop: 50, direction: "rtl", alignItems: "center" }}>
       <span style={{ fontFamily: FA, fontSize: 72, color: YEL, opacity: p(T, at2, 0.1) }}>+۲۰٪ <span style={{ fontSize: 36, color: "#fff" }}>سرعت</span></span>

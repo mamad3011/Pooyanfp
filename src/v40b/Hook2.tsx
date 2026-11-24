@@ -54,7 +54,7 @@ const RoadLine: React.FC<{ draw: number; done: number }> = ({ draw, done }) => {
   </svg>);
 };
 // flat speedometer: dark arc, red sweep, ticks, needle
-const FlatGauge: React.FC<{ v: number; size: number }> = ({ v, size }) => {
+export const FlatGauge: React.FC<{ v: number; size: number }> = ({ v, size }) => {
   const a0 = 150, sw = 240, ang = (x: number) => ((a0 + (x / 160) * sw) * Math.PI) / 180, r = 90;
   const arc = (x0: number, x1: number) => `M ${Math.cos(ang(x0)) * r} ${Math.sin(ang(x0)) * r} A ${r} ${r} 0 ${(x1 - x0) / 160 * sw > 180 ? 1 : 0} 1 ${Math.cos(ang(x1)) * r} ${Math.sin(ang(x1)) * r}`;
   return (<svg width={size} height={size} viewBox="-110 -110 220 220">
@@ -66,9 +66,9 @@ const FlatGauge: React.FC<{ v: number; size: number }> = ({ v, size }) => {
   </svg>);
 };
 
-export const V40BHook2: React.FC<{ times?: number[] }> = ({ times }) => {
+export const V40BHook2: React.FC<{ times?: number[]; noCap?: boolean; t?: number }> = ({ times, noCap, t }) => {
   const f = useCurrentFrame();
-  const T = times ? times[Math.min(f, times.length - 1)] : f / 30;
+  const T = t ?? (times ? times[Math.min(f, times.length - 1)] : f / 30);
   // race: yellow leaves at A, arrives at B; white leaves with it but is at 25/30 of the way at B
   const ty = clamp(inOut(p(T, A, B - A))), tw = clamp(inOut(p(T, A, B - A)) * (25 / 30));
   const [yx, yy, ya] = route(ty, 15), [wx, wy, wa] = route(tw, -15);
@@ -133,7 +133,7 @@ export const V40BHook2: React.FC<{ times?: number[] }> = ({ times }) => {
       </> : null}
 
       {/* captions */}
-      {(() => { const ws = [["۱۲۰", "y"], ["تا"], ["می‌ری"], ["که"], ["زودتر", "y"], ["برسی؟"]]; const k = Math.min(ws.length, Math.floor(p(T, 0.05, 1.6) * ws.length) + 1);
+      {noCap ? null : (() => { const ws = [["۱۲۰", "y"], ["تا"], ["می‌ری"], ["که"], ["زودتر", "y"], ["برسی؟"]]; const k = Math.min(ws.length, Math.floor(p(T, 0.05, 1.6) * ws.length) + 1);
         return <div style={{ position: "absolute", top: 1500, left: 50, right: 50, textAlign: "center", direction: "rtl", fontFamily: FA, fontSize: 66 }}>
           {ws.map(([w, h], i) => <span key={i} style={{ color: i >= k ? "rgba(255,255,255,0.3)" : h ? YEL : INK, textShadow: "0 6px 24px rgba(0,0,0,0.95)" }}>{w} </span>)}</div>; })()}
       <div style={{ position: "absolute", top: 62, left: 0, right: 0, textAlign: "center", fontFamily: LAT, fontSize: 24, letterSpacing: 6, color: "rgba(255,255,255,0.6)" }}>BLACK GARAGE · <span style={{ fontFamily: FAB, letterSpacing: 0 }}>اشتباهِ رایج #۲</span></div>
