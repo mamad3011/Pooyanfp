@@ -96,7 +96,7 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
   const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.08, ch.s + 0.22));
   const amp = envAt(t);
   const len = ch.ws.map((w) => w.w).join(" ").length;
-  const fs = len > 15 ? 84 : len > 12 ? 94 : 104;
+  const fs = len > 15 ? 88 : len > 12 ? 98 : 108;
   return (
     <div style={{ position: "absolute", top: 1250, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
       <div style={{ position: "relative", padding: 3, borderRadius: 30, background: `conic-gradient(from ${t * 90}deg, rgba(245,166,35,0.95), rgba(127,211,255,0.55), rgba(245,166,35,0.15), rgba(255,214,140,0.95), rgba(245,166,35,0.95))`, boxShadow: `0 0 ${24 + 30 * amp}px rgba(245,166,35,${0.25 + 0.25 * amp}), 0 18px 50px rgba(0,0,0,0.55)` }}>
@@ -112,19 +112,22 @@ const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
             const key = KEY.some((kk) => clean(w.w).startsWith(kk));
             const wave = (4 + 12 * amp) * Math.sin(t * 4.5 - i * 0.9);
             return (
-              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.55 + 0.45 * clamp(r * 1.3), color: active || key ? "#FFB52E" : "#ffffff", WebkitTextStroke: "1.5px rgba(0,0,0,0.55)", transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? "0 0 26px rgba(245,166,35,0.75), 0 4px 10px rgba(0,0,0,0.9)" : "0 4px 10px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9)" }}>
+              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.7 + 0.3 * clamp(r * 1.3), color: active || key ? "#FFB52E" : "#ffffff", WebkitTextStroke: "2.2px rgba(0,0,0,0.7)", paintOrder: "stroke fill", transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? "0 0 26px rgba(245,166,35,0.75), 0 4px 10px rgba(0,0,0,0.9)" : "0 4px 10px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9)" }}>
                 {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
               </span>
             );
           })}
         </div>
-        <div style={{ height: 50, marginTop: 4, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
-          {Array.from({ length: 45 }, (_, i) => {
-            const d = Math.abs(i - 22) / 22;
-            const n = 0.35 + 0.65 * Math.abs(Math.sin(i * 2.31 + t * 13) * Math.cos(i * 0.73 - t * 7));
-            const hgt = 5 + 6 * n * (1 - d) + 40 * amp * (1 - 0.7 * d * d) * n;
-            return <div key={i} style={{ width: 5, height: hgt, borderRadius: 3, background: "linear-gradient(180deg, #fff1c9, #F5A623 50%, #fff1c9)", opacity: 1 - 0.55 * d, boxShadow: `0 0 ${6 + 10 * amp}px rgba(245,166,35,${0.4 + 0.4 * (1 - d)})` }} />;
+        {/* اکوالایزر ریز و ظریف: میله‌های نازک قرینه با بازتاب، رنگ طلایی تا یخی، با بلندی صدا */}
+        <div style={{ position: "relative", height: 44, marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 3 }}>
+          {Array.from({ length: 75 }, (_, i) => {
+            const d = Math.abs(i - 37) / 37;
+            const n = 0.3 + 0.7 * Math.abs(Math.sin(i * 1.93 + t * 14) * Math.cos(i * 0.61 - t * 6.5));
+            const hgt = 3 + 4 * n * (1 - d) + 36 * amp * (1 - 0.8 * d * d) * n;
+            const col = d < 0.45 ? "linear-gradient(180deg, rgba(255,240,200,0.95), #F5A623 45%, #F5A623 55%, rgba(255,240,200,0.95))" : "linear-gradient(180deg, rgba(190,230,255,0.9), rgba(127,211,255,0.9))";
+            return <div key={i} style={{ width: 3, height: hgt, borderRadius: 2, background: col, opacity: 1 - 0.65 * d, boxShadow: d < 0.4 ? `0 0 ${4 + 8 * amp}px rgba(245,166,35,0.55)` : "none" }} />;
           })}
+          <div style={{ position: "absolute", left: "8%", right: "8%", top: "50%", height: 1, background: "linear-gradient(90deg, transparent, rgba(255,230,170,0.6), transparent)" }} />
         </div>
       </div>
       </div>
