@@ -136,35 +136,36 @@ const envAt = (t: number) => (envJson as number[])[Math.min((envJson as number[]
 const Caption: React.FC<{ t: number }> = ({ t }) => {
   const ch = chunks.find((x) => t >= x.s - 0.04 && t < x.e);
   if (!ch) return null;
-  const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.06, ch.s + 0.2));
+  const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.08, ch.s + 0.22));
   const amp = envAt(t);
   const len = ch.ws.map((w) => w.w).join(" ").length;
   const fs = len > 15 ? 80 : len > 12 ? 90 : 98;
   return (
-    <div style={{ position: "absolute", top: CAP_Y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5) }}>
-      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 70, padding: "20px 38px 14px", background: "#000", borderRadius: 16, borderBottom: `10px solid ${GOLD}`, font: `900 ${fs}px/1.28 ${F.black}`, whiteSpace: "nowrap", color: "#fff", transform: `scale(${0.9 + 0.1 * k})`, boxShadow: "0 14px 40px rgba(0,0,0,0.45)" }}>
+    <div style={{ position: "absolute", top: CAP_Y, left: 0, width: W, display: "flex", justifyContent: "center", opacity: clamp(k * 1.5), transform: `translateY(${(1 - k) * 40}px)` }}>
+      <div style={{ direction: "rtl", textAlign: "center", maxWidth: W - 70, padding: "18px 40px 12px", background: "rgba(10,14,24,0.6)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, borderBottom: `6px solid ${GOLD}`, font: `900 ${fs}px/1.28 ${F.black}`, whiteSpace: "nowrap", color: "#fff", boxShadow: "0 14px 40px rgba(0,0,0,0.35)" }}>
         <div>
           {ch.ws.map((w, i) => {
             const next = ch.ws[i + 1]?.s ?? ch.e;
-            const r = ch.s === 0 && i === 0 ? 1 : ch.s === 0 ? Math.max(0.999, 0) : ramp(t, w.s - 0.06, w.s + 0.16);
-            const bump = ch.s === 0 ? 0 : Math.sin(Math.PI * r);
+            const r = ch.s === 0 ? 1 : ramp(t, w.s - 0.1, w.s + 0.24);
+            const lift = ch.s === 0 ? 0 : Math.sin(Math.PI * r);
             const active = t >= w.s - 0.03 && t < next;
             const key = KEY.some((kk) => clean(w.w).startsWith(kk));
-            const wave = r >= 1 ? (3 + 9 * amp) * Math.sin(t * 5 + i * 1.1) : 0;
+            // موج روان: موجی که از راست به چپ روی کلمه‌ها رد می‌شود و با بلندی صدا بزرگ‌تر می‌شود
+            const wave = (4 + 12 * amp) * Math.sin(t * 4.5 - i * 0.9);
             return (
-              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.3 + 0.7 * clamp(r * 1.4), color: active || key ? GOLD : "#fff", transform: `translateY(${-16 * bump + wave}px) scale(${(1 + 0.16 * bump) * (active ? 1.06 : 1)})`, textShadow: active ? `0 0 22px rgba(245,166,35,0.55)` : "none" }}>
+              <span key={i} style={{ display: "inline-block", margin: "0 10px", opacity: 0.22 + 0.78 * clamp(r * 1.3), color: active || key ? GOLD : "#fff", transform: `translateY(${-26 * lift + wave}px) rotate(${-4 * lift}deg) scale(${(1 + 0.18 * lift) * (active ? 1.06 : 1)})`, textShadow: active ? `0 0 24px rgba(245,166,35,0.6)` : "0 3px 12px rgba(0,0,0,0.5)" }}>
                 {w.w.replace(/\.\.\.$/, "").replace(/[«»]/g, "")}
               </span>
             );
           })}
         </div>
-        {/* اکوالایزر صدا (مثل shekarchi): نوار نازک قرینه، با بلندی صدا */}
-        <div style={{ height: 34, marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 3 }}>
-          {Array.from({ length: 71 }, (_, i) => {
-            const d = Math.abs(i - 35) / 35;
+        {/* اکوالایزر صدا: میله‌های طلایی قرینه، دقیقاً با بلندی صدای گوینده */}
+        <div style={{ height: 54, marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+          {Array.from({ length: 45 }, (_, i) => {
+            const d = Math.abs(i - 22) / 22;
             const n = 0.35 + 0.65 * Math.abs(Math.sin(i * 2.31 + t * 13) * Math.cos(i * 0.73 - t * 7));
-            const hgt = 4 + 6 * n * (1 - d) + 26 * amp * (1 - 0.75 * d * d) * n;
-            return <div key={i} style={{ width: 3, height: hgt, borderRadius: 2, background: d < 0.25 ? GOLD : "rgba(242,239,232,0.85)", opacity: 1 - 0.55 * d }} />;
+            const hgt = 5 + 6 * n * (1 - d) + 44 * amp * (1 - 0.7 * d * d) * n;
+            return <div key={i} style={{ width: 5, height: hgt, borderRadius: 3, background: "linear-gradient(180deg, #ffe3a3, #F5A623 50%, #ffe3a3)", opacity: 1 - 0.6 * d, boxShadow: d < 0.3 ? "0 0 8px rgba(245,166,35,0.6)" : "none" }} />;
           })}
         </div>
       </div>
