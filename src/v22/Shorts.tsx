@@ -12,16 +12,18 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["fbi-p070", "fbi-p052", "fbi-p002", "fbi-p046", "usaf1995-p-857", "usaf1995-p-858", "usaf1995-p-878", "usaf1995-p-853"]);
-const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7, cw_ranch: 7, cw_herd: 7, cw_cattle: 7, cw_valley: 7 };
+const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7, cw_ranch: 7, cw_herd: 7, cw_cattle: 7, cw_valley: 7, tt_women: 7, th_archive: 7, tg_rows: 7, tg_envelope: 7, tg_key: 7, np_type: 7, np_phone: 7, tt_machines: 7, gos_phone: 7, tg_wallphone: 7 };
 const FILMT = "USAF film \u201cThe Roswell Reports\u201d (1997) \u00b7 NARA";
 const FBIT = "FBI file 62-HQ-83894 \u00b7 teletype, July 8, 1947";
 const USAF = "USAF Roswell report (1995)";
 const GAOT = "GAO/NSIAD-95-187 (July 1995)";
 const TT = "fbi-p070";
+void GAOT;
 const TEL = "\u201cTelephone and Telegraph\u201d (1946) \u00b7 Prelinger Archives";
 const TGM = "\u201cTelegram for America\u201d (1956) \u00b7 Prelinger Archives";
 const NEWS = "\u201cNewspaper Story\u201d (1950) \u00b7 Prelinger Archives";
 const COW = "\u201cAmerican Cowboy\u201d (1950) \u00b7 Prelinger Archives";
+const GOS = "\u201cGossip\u201d (1953) \u00b7 Prelinger Archives";
 const THUN = "USAF film, Project Thunderstorm, 1947 \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
@@ -80,19 +82,23 @@ export const SHORTS: Record<string, Cfg> = {
     kicker: "ROSWELL RECORDS \u00b7 DESTROYED",
     accent: ["destroyed.", "every", "two", "teletype.", "who", "when.", "authority."],
     end: 0.35,
+    // video-first rebuild (2026-11-24): moving film on every line; the two surviving documents only as pop-ins (1.4 s + 1.15 s)
     shots: [
-      { t: 241.98, id: "usaf1995-p-853", ox: 0.5, oy: 0.2, z: [1.3, 1.45], tag: "Combined History, 509th Bomb Group & Roswell AAF, 1947" },
-      { t: 243.7, id: "rw_shelves", from: 0.5, ox: 0.5, tag: FILMT },
-      { t: 245.5, id: "rw_archive", from: 0.5, ox: 0.5, tag: GAOT },
+      { t: 241.98, id: "tt_women", from: 1, ox: 0.5, z: [1.0, 1.08], tag: TEL },
+      { t: 244.3, id: "th_archive", from: 1, ox: 0.6, z: [1.05, 1.12], tag: THUN },
+      { t: 246.55, id: "tg_rows", from: 1, ox: 0.6, z: [1.0, 1.1], tag: TGM },
+      { t: 248.5, id: "tg_envelope", from: 1, ox: 0.4, z: [1.05, 1.15], tag: TGM },
+      { t: 249.75, id: "tg_key", from: 1, ox: 0.6, z: [1.05, 1.12], tag: TGM },
       { t: 222.5, id: "rw_capitol", from: 0.3, ox: 0.5, tag: FILMT },
-      { t: 225.5, id: "fbi-p046", ox: 0.4, oy: 0.2, z: [1.4, 1.55], tag: "FBI file 62-HQ-83894" },
-      { t: 227.3, id: "rw_shelves", from: 3, ox: 0.5, tag: FILMT },
-      { t: 232.68, id: "rw_archive", from: 3, ox: 0.5, tag: FILMT },
-      { t: 234.0, id: "usaf1995-p-853", ox: 0.5, oy: 0.3, z: [1.1, 1.2], tag: "Combined History, 509th Bomb Group & Roswell AAF, 1947" },
+      { t: 225.0, id: "rw_archive", from: 0.5, ox: 0.4, z: [1.0, 1.08], tag: FILMT },
+      { t: 227.6, id: "rw_shelves", from: 0.5, ox: 0.5, tag: FILMT },
+      { t: 232.68, id: "np_phone", from: 1, ox: 0.6, z: [1.0, 1.1], tag: NEWS },
+      { t: 236.5, id: "usaf1995-p-853", ox: 0.5, oy: 0.2, z: [1.3, 1.45], tag: "Combined History, 509th Bomb Group & Roswell AAF, 1947" },
+      { t: 237.9, id: "tt_machines", from: 1, ox: 0.45, z: [1.0, 1.08], tag: TEL },
       { t: 238.7, id: TT, ox: 0.5, oy: 0.35, z: [1.05, 1.15], tag: FBIT },
-      { t: 248.56, id: "rw_mogul_letter", from: 2.5, ox: 0.5, tag: FILMT },
-      { t: 251.5, id: "fbi-p002", ox: 0.5, oy: 0.3, z: [1.3, 1.45], tag: "FBI file 62-HQ-83894" },
-      { t: 253.65, id: TT, ox: 0.5, oy: 0.6, z: [1.4, 1.55], tag: FBIT },
+      { t: 251.48, id: "gos_phone", from: 1, ox: 0.45, z: [1.0, 1.08], tag: GOS },
+      { t: 253.65, id: "tg_wallphone", from: 1, ox: 0.4, z: [1.05, 1.12], tag: TGM },
+      { t: 254.75, id: "th_phone", from: 2, ox: 0.6, z: [1.0, 1.08], tag: THUN },
     ],
   },
 };

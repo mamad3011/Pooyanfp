@@ -3,8 +3,8 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { C, F } from "../v36/Look";
-import voJson from "./vo4.json";
-import envJson from "./env4.json";
+import voJson from "./vo5.json";
+import envJson from "./env5.json";
 
 type Word = { w: string; s: number; e: number; line: number };
 const vo = voJson as unknown as { total: number; words: Word[]; segs: { n: number; start: number; end: number }[] };
@@ -298,7 +298,7 @@ export const OneSilent: React.FC = () => <OneFrame t={useCurrentFrame() / FPS} /
 export const OneFull: React.FC = () => (
   <>
     <OneSilent />
-    <Html5Audio src={staticFile("v39/mix4-norm.wav")} />
+    <Html5Audio src={staticFile("v39/mix5-norm.wav")} />
   </>
 );
 export const ONE_LOOK = S.map((s, i) => s.at + Math.min(1.4, (until(i) - s.at) * 0.6));

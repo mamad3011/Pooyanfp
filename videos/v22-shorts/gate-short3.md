@@ -9,3 +9,7 @@
 - ✓ Title: Roswell's Records Were Destroyed. Nobody Knows Who. #Shorts.
 - ✓ 16 subtitles (`subs-c/`).
 Cleared to schedule after the owner's Private upload, and only after the full episode is live (Shorts are trailers).
+
+## Video-first rebuild · 2026-11-24 (owner lock "اول فیلم، بعد عکس")
+- v1 had six page stills. Rebuilt on moving film: clerks and archive (Telephone and Telegraph 1946, Project Thunderstorm 1947), telegram rows, envelope and key (Telegram for America 1956), Capitol, archive research and shelves (USAF "The Roswell Reports" 1997), newsroom (Newspaper Story 1950), phone calls (Gossip 1953). Pages only as two pop-ins on "a short Army unit history" (1.4 s) and "this teletype" (1.15 s).
+- **Film share: 24.0 s of 26.6 s = 90% moving film** ✓ ≥ 70%. QC: replaced a newspaper-type clip whose unrelated headline ("Girl in…") was readable. Description line 1 = full video link ✓. End card "ON THE CHANNEL" ✓.

@@ -270,6 +270,21 @@ async function inspect(videoId) {
     captions: (cl.items || []).map((x) => `${x.snippet.language}:${x.snippet.trackKind}`) };
   out(o); summary("```json\n" + JSON.stringify(o, null, 1) + "\n```");
 }
+/** studio: full channel review in one run (channel totals, every video, 28/7-day analytics, traffic, geography, audience, CTR) */
+async function studio() {
+  const sec = (t) => console.log(`\n===== ${t} =====`);
+  sec("channel"); await whoami();
+  sec("videos (lifetime)"); await stats(40);
+  sec("28d totals"); await analytics(28, "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,comments,shares");
+  sec("28d per video"); await analytics(28, "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,shares", "video", "", "-views");
+  sec("28d daily"); await analytics(28, "views,subscribersGained", "day", "", "day");
+  sec("28d traffic"); await analytics(28, "views,estimatedMinutesWatched", "insightTrafficSourceType", "", "-views");
+  sec("28d countries"); await analytics(28, "views", "country", "", "-views");
+  sec("28d age/gender"); await analytics(28, "viewerPercentage", "ageGroup,gender", "", "");
+  sec("28d subscribed vs not"); await analytics(28, "views,averageViewPercentage", "subscribedStatus", "", "");
+  sec("28d devices"); await analytics(28, "views", "deviceType", "", "-views");
+  sec("reach (CTR)"); await reach(28);
+}
 async function updates(file) {
   const list = JSON.parse(fs.readFileSync(need(file), "utf8"));
   for (const { id, ...m } of list) await update(id, m);
@@ -314,9 +329,9 @@ async function diag() {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect studio stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
 await run();
