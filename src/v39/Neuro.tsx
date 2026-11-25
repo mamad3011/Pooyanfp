@@ -90,7 +90,7 @@ const chunks = (() => {
 const KEY = ["یواشکی", "ضعیف", "ترک", "اسکن", "ولع", "اعتیاد", "ناکامی", "عکس", "آهنگ", "پیامِ", "خوب", "آروم‌تر", "کمتر", "بدتر", "لیست", "اذیتم", "ضعف", "بفرست", "منتظرِ", "دو"];
 const backOut = (x: number) => { const c1 = 1.9, c3 = c1 + 1; const u = clamp(x) - 1; return 1 + c3 * u * u * u + c1 * u * u; };
 const envAt = (t: number) => (envJson as number[])[Math.min((envJson as number[]).length - 1, Math.max(0, Math.round(t * 30)))] ?? 0;
-const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
+export const WaveCaption: React.FC<{ t: number }> = ({ t }) => {
   const ch = chunks.find((x) => t >= x.s - 0.04 && t < x.e);
   if (!ch) return null;
   const k = ch.s === 0 ? 1 : backOut(ramp(t, ch.s - 0.08, ch.s + 0.22));
