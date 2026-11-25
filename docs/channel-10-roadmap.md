@@ -16,6 +16,8 @@ Baseline = the Nov 11 audit. Each row: score now → what "10" means (measurable
 | 11 | Target audience | 2 | ≥ 50% of views from the US/Canada/UK | O: US VPN for every upload and channel action, don't watch our own videos often; C: US-centric hooks and titles, track geography weekly |
 | 12 | Engagement | 2 | ≥ 1 real comment per 200 views, every comment answered within 1 h | C: question in every video + first comment, draft replies daily; O: reply/heart in the first hour, Community post twice a week (polls) |
 
+Quality views (LOCKED by the owner, 2026-11-26): `docs/ref-quality-views-20261126.md`. Every weekly report adds subs per 1,000 views, Save+Share per 1,000 views, US/CA/UK share and Short→long views; 2–3 brand keywords (declassified · the file · American history) in VO + screen + title of every video; topics that bring the wrong audience get a US angle or are dropped.
+
 Also required for monetization: paid ElevenLabs plan before YPP (commercial rights), own Google Cloud project for the YouTube API (owner, Nov 11).
 
 ## YPP baseline (Studio Earn, data as of Nov 7, 2026; screenshots in `uploads/channel/`)
