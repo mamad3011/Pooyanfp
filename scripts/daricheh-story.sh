@@ -13,6 +13,26 @@ if ! composio whoami 2>/dev/null | grep -q '"email"'; then
   echo "LOGIN_NEEDED $(composio login --no-wait --no-skill-install 2>&1 | grep -o 'https://dashboard[^ ]*' | head -1)"; exit 2; fi
 U=$(composio execute INSTAGRAM_GET_USER_INFO --account daricheh -d '{}' 2>/dev/null | J "d['data']['username']")
 [ "$U" = "daricheh.story" ] || { echo "WRONG_ACCOUNT '$U'"; exit 3; }
+# اسلات ۲۱ تهران: استوری تعاملی دستی (استیکر واقعی؛ API استیکر ندارد) — قفل صاحب پیج 2026-11-24
+H=$(TZ=Asia/Tehran date +%H)
+if [ "$H" = "20" ] || [ "$H" = "21" ]; then
+  python3 - <<'PY'
+import json,re
+items=json.load(open('videos/stories/interactive.json'))['items']
+done=set(re.findall(r'\| ([a-z0-9-]+) \|', open('videos/stories/log.md').read()))
+todo=[x for x in items if x['id'] not in done]
+if not todo: print("INTERACTIVE_EMPTY"); raise SystemExit
+x=todo[0]
+print("INTERACTIVE", x['id'], x['file'], x['sticker'], "|", x['text'], "|", " / ".join(x['options']), "| left", len(todo)-1)
+PY
+  ID=$(python3 -c "
+import json,re
+items=json.load(open('videos/stories/interactive.json'))['items']
+done=set(re.findall(r'\| ([a-z0-9-]+) \|', open('videos/stories/log.md').read()))
+t=[x for x in items if x['id'] not in done]; print(t[0]['id'] if t else '')")
+  [ -n "$ID" ] && echo "| $(TZ=Asia/Tehran date '+%Y-%m-%d %H:%M') | $ID | manual-sticker |" >> videos/stories/log.md && git add videos/stories/log.md >/dev/null 2>&1 && git commit -q -m "Daricheh story: $ID (manual sticker slot)" >/dev/null 2>&1; git push -q origin HEAD >/dev/null 2>&1
+  exit 0
+fi
 read -r ID SRC SS T LEFT < <(python3 - <<'PY'
 import json,re
 b=json.load(open('videos/stories/bank.json'))['items']; done=set(re.findall(r'\| ([a-z0-9-]+) \|', open('videos/stories/log.md').read()))

@@ -1,0 +1,11 @@
+{
+ "_": "اسلات ۲۱:۰۰ تهران = استوری تعاملی با استیکر واقعی اینستاگرام (نظرسنجی/سؤال/کوییز/اسلایدر). API استیکر ندارد، پس Claude کارت و متن استیکر را می‌فرستد و صاحب پیج در اپ منتشر می‌کند (قفل صاحب پیج 2026-11-24).",
+ "items": [
+  {"id": "i-ex-poll", "file": "videos/stories/cards/i-ex-poll.mp4", "sticker": "POLL", "text": "یواشکی چک کردی؟", "options": ["آره 🙈", "نه، هیچ‌وقت"]},
+  {"id": "i-night-poll", "file": "videos/stories/cards/i-night-poll.mp4", "sticker": "POLL", "text": "فکرت شب‌ها خاموش می‌شه؟", "options": ["تقریباً هر شب 😩", "نه، راحت می‌خوابم"]},
+  {"id": "i-habit-q", "file": "videos/stories/cards/i-habit-q.mp4", "sticker": "QUESTIONS", "text": "اون عادت چیه؟", "options": []},
+  {"id": "i-habit-quiz", "file": "videos/stories/cards/i-habit-quiz.mp4", "sticker": "QUIZ", "text": "میانگینِ ساختِ عادت؟", "options": ["۲۱ روز", "۶۶ روز ✅ (درست)", "۷ روز"]},
+  {"id": "i-mind-slider", "file": "videos/stories/cards/i-mind-slider.mp4", "sticker": "EMOJI SLIDER", "text": "شلوغیِ ذهن", "options": ["🧠"]},
+  {"id": "i-topic-poll", "file": "videos/stories/cards/i-topic-poll.mp4", "sticker": "POLL", "text": "کدوم؟", "options": ["حرفِ مردم 👀", "فکرای شبونه 🌙"]}
+ ]
+}

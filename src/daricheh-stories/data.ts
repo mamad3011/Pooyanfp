@@ -1,7 +1,7 @@
 // استوری‌های دریچه: هر کارت ۷ ثانیه، ۱۰۸۰×۱۹۲۰. فکت‌ها در videos/stories/facts.md.
 export type StoryCard = {
   id: string;
-  kind: "question" | "answer" | "insight" | "fact" | "stroop" | "blindspot" | "vote";
+  kind: "question" | "answer" | "insight" | "fact" | "stroop" | "blindspot" | "vote" | "sticker";
   kicker: string; // چیپ بالا
   title: string; // متن اصلی؛ بخش طلایی بین [[ ]]
   sub?: string;
@@ -24,4 +24,11 @@ export const STORIES: StoryCard[] = [
   { id: "vote", kind: "vote", kicker: "تو انتخاب کن", title: "باگ ۰۴ کدوم باشه؟", options: ["چرا هر سال [[تندتر]] می‌گذره؟", "چرا [[صدای توی سرت]] صدای خودته؟"], cta: "۱ یا ۲ رو ریپلای کن 👇", bg: "v36/footage/s07a.mp4" },
   { id: "freq-q", kind: "question", kicker: "سؤالِ امشب", title: "یه ماشین می‌خری… یهو [[همه‌جا]] می‌بینیش. چرا؟", sub: "جوابش فردا صبح ساعت ۹", cta: "حدستو ریپلای کن 👇", bg: "v36/footage/s11a.mp4" },
   { id: "freq-a", kind: "answer", kicker: "جوابِ سؤالِ دیشب", title: "اون ماشین [[زیادتر نشده]]؛ مغزت حالا دنبالش می‌گرده.", sub: "اسمش «توهم فراوانی»ه: توجهت یه فیلتر تازه گرفته.", source: "Zwicky · 2005", cta: "تو آخرین بار چی رو همه‌جا دیدی؟", bg: "v36/footage/s09a.mp4" },
+  // ───── اسلات ۲۱ (تعاملی، دستی با استیکر اینستاگرام؛ API استیکر ندارد) ─────
+  { id: "i-ex-poll", kind: "sticker", kicker: "نظرسنجیِ امشب", title: "تا حالا [[یواشکی]] پیجِ اکستو چک کردی؟", sub: "کسی نمی‌فهمه کی چی زده 🙈", bg: "v36/footage/s13a.mp4", dur: 10 },
+  { id: "i-night-poll", kind: "sticker", kicker: "نظرسنجیِ امشب", title: "شب‌ها قبلِ خواب [[فکرت خاموش]] نمی‌شه؟", sub: "باگِ بعدیِ دریچه درباره‌ی همینه", bg: "v36/footage/s02a.mp4", dur: 10 },
+  { id: "i-habit-q", kind: "sticker", kicker: "سؤالِ امشب", title: "کدوم [[عادت]] رو هر بار می‌خوای ترک کنی و نمی‌شه؟", sub: "جوابای جالب رو (بی‌اسم) استوری می‌کنیم", bg: "v36/footage/s05a.mp4", dur: 10 },
+  { id: "i-habit-quiz", kind: "sticker", kicker: "کوییزِ امشب", title: "ساختنِ یه عادت به‌طور [[میانگین]] چند روز طول می‌کشه؟", sub: "حدس بزن، جوابش تو کوییزه", source: "Lally et al. · UCL · 2010", bg: "v36/footage/s07a.mp4", dur: 10 },
+  { id: "i-mind-slider", kind: "sticker", kicker: "امشب بگو", title: "الان ذهنت [[چقدر شلوغه]]؟", sub: "اسلایدر رو بکش", bg: "v36/footage/s06a.mp4", dur: 10 },
+  { id: "i-topic-poll", kind: "sticker", kicker: "تو انتخاب کن", title: "کدوم بیشتر [[اذیتت]] می‌کنه؟", sub: "برنده می‌شه باگِ بعدی", bg: "v36/footage/s19a.mp4", dur: 10 },
 ];
