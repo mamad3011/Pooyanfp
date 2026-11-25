@@ -424,3 +424,14 @@ export const StoryD27: React.FC = () => {
     <Card T={T} at={3.4} y={640} q={<>تو جاده معمولاً<br />با <span style={{ color: "#FFD21F" }}>چند</span> می‌ری؟ 🛣️</>} chips={["۱۰۰ 🚗", "۱۱۰", "۱۲۰ 🏎️", "بیشتر 😅"]} foot="جواب علمی‌ش به‌زودی تو ریلز… شوکه می‌شی 👀" />
   </AbsoluteFill>);
 };
+
+// D28 — 9:00 challenge: «کدوم بیشتر زمان ذخیره می‌کنه؟ ۴۰→۵۰ یا ۸۰→۱۳۰» (answer in tonight's reel)
+export const D28_DUR = 10;
+export const StoryD28: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r40b.mp4")} style={{ filter: `blur(${12 * p(T, 3.6, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 3.6, 0.4)})` }} />
+    <Card T={T} at={3.8} y={640} q={<>تو ۱ کیلومتر، کدوم بیشتر<br />زمان <span style={{ color: "#FFD21F" }}>ذخیره</span> می‌کنه؟ 🤔</>} chips={["الف: ۴۰ ← ۵۰", "ب: ۸۰ ← ۱۳۰"]} foot="جوابش امشب تو ریلز… بیشتر آدما اشتباه می‌گن 😳" />
+  </AbsoluteFill>);
+};
