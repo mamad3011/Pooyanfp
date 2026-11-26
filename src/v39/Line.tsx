@@ -17,17 +17,17 @@ const io = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2
 const ramp = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 const L = (n: number) => vo.segs.find((s) => s.n === n)!;
 const wd = (line: number, w: string) => (vo.words.find((x) => x.line === line && x.w.includes(w)) ?? { s: L(line).start }).s;
-const glow = (c = GOLD, r = 8) => `drop-shadow(0 0 ${r}px ${c})`;
+export const glow = (c = GOLD, r = 8) => `drop-shadow(0 0 ${r}px ${c})`;
 
 /** خطی که خودش را می‌کشد */
-const Draw: React.FC<{ d: string; t: number; a: number; dur?: number; w?: number; c?: string; o?: number; fill?: string }> = ({ d, t, a, dur = 0.9, w = 3, c = INK, o = 1, fill = "none" }) => {
+export const Draw: React.FC<{ d: string; t: number; a: number; dur?: number; w?: number; c?: string; o?: number; fill?: string }> = ({ d, t, a, dur = 0.9, w = 3, c = INK, o = 1, fill = "none" }) => {
   const k = io(ramp(t, a, a + dur));
   if (k <= 0) return null;
   return <path d={d} pathLength={1} fill={fill} stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1" strokeDashoffset={1 - k} opacity={o} style={{ filter: glow(c === INK ? "rgba(245,166,35,0.55)" : c, 6) }} />;
 };
 
 /** نورِ دریچه: شخصیت ثابت */
-const Light: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+export const Light: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
   const p = 1 + 0.12 * Math.sin(t * 5);
   return (
     <>
@@ -37,7 +37,7 @@ const Light: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y
   );
 };
 
-const Stars: React.FC<{ t: number }> = ({ t }) => (
+export const Stars: React.FC<{ t: number }> = ({ t }) => (
   <>
     {Array.from({ length: 40 }, (_, i) => {
       const x = (i * 271) % W, y = (i * 613) % H;
@@ -47,9 +47,9 @@ const Stars: React.FC<{ t: number }> = ({ t }) => (
 );
 
 // مغز خطی (نیم‌رخ)
-const BRAIN = "M300,820 C270,720 320,610 420,585 C470,540 560,530 620,560 C700,540 790,580 810,650 C860,690 860,780 800,820 C790,880 720,910 650,890 C610,930 520,935 470,900 C400,920 320,890 300,820 Z";
-const GYRI = ["M370,700 C420,660 470,690 505,650", "M525,615 C565,660 600,640 645,670", "M700,630 C720,690 765,700 790,742", "M350,795 C405,760 450,805 500,772", "M528,760 C570,720 622,762 662,730", "M560,845 C602,812 652,852 702,820", "M650,890 C690,932 760,926 782,880"];
-const CRACK = "M600,545 L585,610 L615,650 L570,705 L605,760 L560,820 L590,880 L575,925";
+export const BRAIN = "M300,820 C270,720 320,610 420,585 C470,540 560,530 620,560 C700,540 790,580 810,650 C860,690 860,780 800,820 C790,880 720,910 650,890 C610,930 520,935 470,900 C400,920 320,890 300,820 Z";
+export const GYRI = ["M370,700 C420,660 470,690 505,650", "M525,615 C565,660 600,640 645,670", "M700,630 C720,690 765,700 790,742", "M350,795 C405,760 450,805 500,772", "M528,760 C570,720 622,762 662,730", "M560,845 C602,812 652,852 702,820", "M650,890 C690,932 760,926 782,880"];
+export const CRACK = "M600,545 L585,610 L615,650 L570,705 L605,760 L560,820 L590,880 L575,925";
 
 export const LineFrame: React.FC<{ t: number }> = ({ t }) => {
   const a2 = L(3).start - 0.15, a3 = L(4).start - 0.1;
