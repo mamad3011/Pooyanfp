@@ -216,6 +216,316 @@
    },
    "credit": "woman, female, room, phone, candle, pose, modeling, bed, tired, relax, resting, night · Yasir1120 · Pixabay · Pixabay Content License",
    "shot": "s26a"
+  },
+  "s30aa": {
+   "file": "v95/footage/s30aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 30,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "176794",
+   "title": "brain, circuit, artificial intelligence, electronics, board, technology, digital",
+   "page": "https://pixabay.com/videos/id-176794/",
+   "author": "olenchic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, circuit, artificial intelligence, electronics, board, technology, digital · olenchic · Pixabay · Pixabay Content License",
+   "shot": "s30a"
+  },
+  "s31aa": {
+   "file": "v95/footage/s31aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 25,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "208682",
+   "title": "brain, robot, computer science, face, digital, technology, digitization, network, head, think, web, communication, data exchange, computer, artificial intelligence, future",
+   "page": "https://pixabay.com/videos/id-208682/",
+   "author": "NickyPe",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, robot, computer science, face, digital, technology, digitization, network, head, think, web, communication, data exchange, computer, artificial intelligence, future · NickyPe · Pixabay · Pixabay Content License",
+   "shot": "s31a"
+  },
+  "s32aa": {
+   "file": "v95/footage/s32aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.479,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "267058",
+   "title": "gpu, electrical brain, microchip, circuit board, background, abstract cyberspace, active compile, circuitry connect, cloud computing, ai networking, analysis information, artificial intelligence, big data, component close-up, computer processor, computing equipment, connection motherboard, binary code, cyber system, chip illustration, digital concept, electric part, electronic software",
+   "page": "https://pixabay.com/videos/id-267058/",
+   "author": "Chandreshuike",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "gpu, electrical brain, microchip, circuit board, background, abstract cyberspace, active compile, circuitry connect, cloud computing, ai networking, analysis information, artificial intelligence, big data, component close-up, computer processor, computing equipment, connection motherboard, binary code, cyber system, chip illustration, digital concept, electric part, electronic software · Chandreshuike · Pixabay · Pixabay Content License",
+   "shot": "s32a"
+  },
+  "s33aa": {
+   "file": "v95/footage/s33aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.51,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "37422",
+   "title": "brain, medical, anatomy, mind, human, medicine, biology, 3d animation",
+   "page": "https://pixabay.com/videos/id-37422/",
+   "author": "Animateon",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, medical, anatomy, mind, human, medicine, biology, 3d animation · Animateon · Pixabay · Pixabay Content License",
+   "shot": "s33a"
+  },
+  "s34aa": {
+   "file": "v95/footage/s34aa.mp4",
+   "kind": "video",
+   "w": 2050,
+   "h": 1080,
+   "dur": 7,
+   "fps": 24,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.729,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "6282",
+   "title": "skull, radiology, healthcare, x-ray, brain, teeth, human, anatomy, medicine, 3d, medical graphics, scan",
+   "page": "https://pixabay.com/videos/id-6282/",
+   "author": "sbtlneet",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "skull, radiology, healthcare, x-ray, brain, teeth, human, anatomy, medicine, 3d, medical graphics, scan · sbtlneet · Pixabay · Pixabay Content License",
+   "shot": "s34a"
+  },
+  "s35aa": {
+   "file": "v95/footage/s35aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 25,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "49225",
+   "title": "Stressed man having a headache",
+   "page": "https://mixkit.co/free-stock-video/stressed-man-having-a-headache-49225/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Stressed man having a headache · Mixkit · Mixkit Free License",
+   "shot": "s35a"
+  },
+  "s36aa": {
+   "file": "v95/footage/s36aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 25,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.521,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "17416",
+   "title": "Signing a contract with a pen, close up",
+   "page": "https://mixkit.co/free-stock-video/signing-a-contract-with-a-pen-close-up-17416/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Signing a contract with a pen, close up · Mixkit · Mixkit Free License",
+   "shot": "s36a"
+  },
+  "s37aa": {
+   "file": "v95/footage/s37aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 6,
+   "fps": 30,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.271,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "4508",
+   "title": "Surprised man with hands on head",
+   "page": "https://mixkit.co/free-stock-video/surprised-man-with-hands-on-head-4508/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Surprised man with hands on head · Mixkit · Mixkit Free License",
+   "shot": "s37a"
+  },
+  "s38aa": {
+   "file": "v95/footage/s38aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.281,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-girl-writes-a-reminder-on-a-sticky-note-7378",
+   "title": "A girl writes a reminder on a sticky note",
+   "page": "https://coverr.co/videos/a-girl-writes-a-reminder-on-a-sticky-note-btlpqaonnj",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A girl writes a reminder on a sticky note · Coverr · Coverr License",
+   "shot": "s38a"
+  },
+  "s39aa": {
+   "file": "v95/footage/s39aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-friends-embrace-each-other-when-they-meet-5518",
+   "title": "Friends embrace each other when they meet",
+   "page": "https://coverr.co/videos/friends-embrace-each-other-when-they-meet-pj46mf4ktg",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Friends embrace each other when they meet · Coverr · Coverr License",
+   "shot": "s39a"
   }
  }
 }

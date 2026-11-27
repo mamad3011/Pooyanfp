@@ -26,29 +26,30 @@ const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", ...([
 type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number; ring?: [number, number, number, string] };
 const c = (k: string) => man.clips[k];
 const c39 = (k: string) => man39.clips[k];
+void c39;
 const S: Shot[] = [
-  { at: 0, id: "digits", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.35, ring: [540, 760, 250, "WORKING MEMORY"] },
-  { at: L(8).start - 0.1, id: "landlord", clip: c("s26aa"), zoom: 1.06, dim: 0.15 },
+  { at: 0, id: "digits", clip: c("s30aa"), focus: [0.5, 0.5], zoom: 1.08, dim: 0.35, ring: [540, 760, 250, "WORKING MEMORY"] },
+  { at: L(8).start - 0.1, id: "landlord", clip: c("s35aa"), focus: [0.4, 0.4], zoom: 1.08, dim: 0.15 },
   { at: L(10).start - 0.15, id: "blank", clip: V36("s08b"), zoom: 1.1, dim: 0.6 },
-  { at: L(11).start - 0.05, id: "notyou", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.2 },
+  { at: L(11).start - 0.05, id: "notyou", clip: c("s31aa"), focus: [0.5, 0.4], zoom: 1.1, dim: 0.15 },
   { at: L(12).start - 0.05, id: "rich", clip: c("s20aa"), zoom: 1.15, dim: 0.25 },
-  { at: L(13).start - 0.05, id: "empty", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.08, dim: 0.15, ring: [470, 640, 220, "RAM · FREE"] },
-  { at: L(14).start - 0.05, id: "ram", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.2, ring: [540, 820, 280, "WORKING MEMORY"] },
+  { at: L(13).start - 0.05, id: "empty", clip: c("s30aa"), focus: [0.62, 0.5], zoom: 1.15, dim: 0.25, ring: [470, 640, 220, "RAM · FREE"] },
+  { at: L(14).start - 0.05, id: "ram", clip: c("s32aa"), zoom: 1.1, dim: 0.25, ring: [540, 820, 280, "WORKING MEMORY"] },
   { at: L(16).start - 0.05, id: "expense", clip: c("s21aa"), zoom: 1.12, dim: 0.25 },
-  { at: L(17).start - 0.05, id: "iq", clip: V36("s19a"), zoom: 1.15, dim: 0.35 },
+  { at: L(17).start - 0.05, id: "iq", clip: c("s37aa"), focus: [0.5, 0.35], zoom: 1.1, dim: 0.35 },
   { at: L(19).start - 0.05, id: "farm", clip: c("s22aa"), zoom: 1.1, dim: 0.15 },
   { at: L(20).start - 0.05, id: "before", clip: c("s23aa"), zoom: 1.12, dim: 0.25 },
-  { at: L(21).start - 0.05, id: "after", clip: V36("s05a"), zoom: 1.15, dim: 0.35 },
-  { at: L(23).start - 0.05, id: "same", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.12, dim: 0.15, ring: [470, 640, 220, "SAME BRAIN"] },
+  { at: L(21).start - 0.05, id: "after", clip: c("s30aa"), focus: [0.3, 0.5], zoom: 1.3, dim: 0.4 },
+  { at: L(23).start - 0.05, id: "same", clip: c("s31aa"), focus: [0.5, 0.4], zoom: 1.22, dim: 0.15, ring: [470, 640, 220, "SAME BRAIN"] },
   { at: L(25).start - 0.05, id: "tunnel", clip: c("s24aa"), zoom: 1.08, dim: 0.1 },
   { at: L(27).start - 0.05, id: "today", clip: c("s25aa"), zoom: 1.15, dim: 0.15 },
-  { at: L(29).start - 0.05, id: "loan", clip: c39("s04a"), zoom: 1.12, dim: 0.3 },
-  { at: L(31).start - 0.05, id: "tool", clip: c39("s09a"), zoom: 1.08, dim: 0.3 },
-  { at: L(33).start - 0.05, id: "positive", clip: c39("s07b"), zoom: 1.1, dim: 0.35 },
-  { at: L(34).start - 0.05, id: "weapon", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.2, dim: 0.3 },
-  { at: L(36).start - 0.05, id: "send", clip: c39("s07a"), zoom: 1.08, dim: 0.25 },
+  { at: L(29).start - 0.05, id: "loan", clip: c("s36aa"), zoom: 1.12, dim: 0.25 },
+  { at: L(31).start - 0.05, id: "tool", clip: c("s38aa"), zoom: 1.08, dim: 0.3 },
+  { at: L(33).start - 0.05, id: "positive", clip: c("s32aa"), focus: [0.7, 0.5], zoom: 1.3, dim: 0.5 },
+  { at: L(34).start - 0.05, id: "weapon", clip: c("s31aa"), focus: [0.5, 0.35], zoom: 1.35, dim: 0.35 },
+  { at: L(36).start - 0.05, id: "send", clip: c("s39aa"), zoom: 1.08, dim: 0.2 },
   { at: L(38).start - 0.1, id: "again", clip: V36("s08b"), zoom: 1.1, dim: 0.55 },
-  { at: L(39).start - 0.05, id: "next", clip: V36("s09a"), zoom: 1.12, dim: 0.45 },
+  { at: L(39).start - 0.05, id: "next", clip: c("s34aa"), zoom: 1.1, dim: 0.2 },
 ];
 const shotIndex = (t: number) => S.reduce((k, s, i) => (t >= s.at ? i : k), 0);
 
