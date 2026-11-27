@@ -25,3 +25,7 @@ Not used (unverified): exact collision time, exact jettison altitude, the "recei
 | 17 | 2001 assessment: recovery would cost millions (reported "starting at $5 million") with "a very low possibility" of finding the bomb | CBS / AOL citing the 2001 AF assessment [S] | ✓ (script says "millions") |
 | 18 | The B-47 belonged to the Strategic Air Command; crews trained with real weapons on board | DoD 1981 [P] (weapon on board a SAC training flight) | ✓ (context line) |
 | 19 | A hydrogen bomb = fission primary (with plutonium core/"capsule") that ignites a fusion secondary | standard physics [S] | ✓ |
+| 20 | No one died in the collision; Stewart ejected and parachuted to safety | Wikipedia/NPR [S] | ✓ |
+| 21 | Wassaw Sound: shallow sound south of Tybee, where the Wilmington River meets the Atlantic | USGS/NOAA charts; Wikipedia "Wassaw Sound" [S] | ✓ |
+| 22 | DoD 1981 "Narrative Summaries" lists 32 accidents involving U.S. nuclear weapons, 1950–1980 ("Broken Arrows") | DoD 1981 [P] | ✓ |
+| 23 | Tybee Island is a small beach town (~3,000 residents) with heavy summer tourism | U.S. Census 2020 (3,114) [P] | ✓ (say "a few thousand") |
