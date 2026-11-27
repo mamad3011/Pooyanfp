@@ -4,7 +4,7 @@
 import json, re, difflib, subprocess, os
 R = '/home/user/Pooyanfp'
 LEAD = 0.45
-TXT = {1: 'part1.txt', 2: 'part2.txt', 3: 'part3.txt'}
+TXT = {1: 'part1.txt', 2: 'part2.txt', 3: 'part3.txt', 4: 'part4.txt'}
 BEAT = {"better that way.": 1.0, "and then took back.": 0.6, "This is Footnote America.": 0.8, "The cargo is not.": 0.8,
         "destroyed Hiroshima.": 0.5, "look a lot like a war.": 0.6, "Until he hits it.": 0.9, "how long it will hold.": 0.6,
         "next to a city.": 0.6, "somewhere in the dark.": 1.4, "Distinguished Flying Cross.": 0.6, "Whether it was armed.": 1.5,
@@ -12,13 +12,14 @@ BEAT = {"better that way.": 1.0, "and then took back.": 0.6, "This is Footnote A
         "With a nuclear capsule.": 1.2, "no hydrogen bomb.": 0.6, "off a beach town.": 0.8, "always said the same.": 0.8,
         "I read every one.": 1.5, "to look again.": 0.5, "set that explosive off.": 0.6, "the best course of action.\"": 1.0,
         "Not a bomb.": 0.8, "And no one is looking.": 1.2, "swim every summer.": 1.0, "off the coast of Georgia.": 0.6,
-        "to leave it there.": 1.2, "The bomb didn't.": 2.0, "That file is next.": 0.8}
+        "to leave it there.": 1.2, "The bomb didn't.": 2.0, "That file is next.": 0.8, "was a hydrogen bomb.": 1.0, "hide a bomb for good.": 0.8, "called them Broken Arrows.": 0.7, "under the mud.": 1.0, "leave it where it is?": 1.6}
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 clean = lambda p: re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', '', p)).strip()
 lines, words, segs, pieces = [], [], [], []
+ITEMS = {}
 t_out = LEAD
 pieces.append(('sil', LEAD))
-parts = [p for p in (1, 2, 3) if os.path.exists(f'{R}/out/v41/stt/p{p}.json') and os.path.exists(f'{R}/uploads/v41/vo-part{p}.mp3')]
+parts = [p for p in (1, 2, 3, 4) if os.path.exists(f'{R}/out/v41/stt/p{p}.json') and os.path.exists(f'{R}/uploads/v41/vo-part{p}.mp3')]
 for part in parts:
     paras = [clean(p) for p in open(f'{R}/videos/41/vo-text/{TXT[part]}').read().split('\n') if p.strip()]
     stt = [w for w in json.load(open(f'{R}/out/v41/stt/p{part}.json'))['words'] if w.get('type', 'word') == 'word']
@@ -40,17 +41,22 @@ for part in parts:
     last = [max(times[i][1] for i, (li, _) in enumerate(toks) if li == L) for L in range(len(paras))]
     cuts = [max(0.0, first[0] - 0.15)] + [(last[L] + first[L + 1]) / 2 for L in range(len(paras) - 1)] + [min(dur, last[-1] + 0.6)]
     for L, p in enumerate(paras):
-        a, b = cuts[L], cuts[L + 1]
+        ITEMS[(part, L)] = (p, cuts[L], cuts[L + 1], first[L], last[L], [(w, times[i]) for i, (li, w) in enumerate(toks) if li == L], L == len(paras) - 1)
+ORDER = [(1, L) for L in range(11)] + [(4, 0), (1, 11), (2, 0), (4, 2), (2, 1), (4, 1)] + [(2, L) for L in range(2, 10)] + \
+        [(3, L) for L in range(7)] + [(4, 3), (3, 7), (3, 8), (4, 4)] + [(3, L) for L in range(9, 12)]
+ORDER = [o for o in ORDER if o in ITEMS] + [o for o in ITEMS if o not in ORDER]
+for part, L in ORDER:
+    if True:
+        p, a, b, f0, l0, wl, lastp = ITEMS[(part, L)]
         off = t_out - a
         n = len(lines) + 1
         lines.append(p)
-        segs.append({'n': n, 'sp': 'A', 'start': round(first[L] + off, 3), 'end': round(last[L] + off, 3)})
-        for i, (li, w) in enumerate(toks):
-            if li == L: words.append({'w': w, 's': round(times[i][0] + off, 3), 'e': round(times[i][1] + off, 3), 'line': n})
+        segs.append({'n': n, 'sp': 'A', 'start': round(f0 + off, 3), 'end': round(l0 + off, 3)})
+        for w, tt in wl: words.append({'w': w, 's': round(tt[0] + off, 3), 'e': round(tt[1] + off, 3), 'line': n})
         pieces.append(('cut', part, a, b))
         t_out += b - a
         extra = next((v for k, v in BEAT.items() if p.endswith(k)), 0)
-        if L == len(paras) - 1: extra = max(extra, 0.8)
+        if lastp and part != 4: extra = max(extra, 0.8)
         if extra: pieces.append(('sil', extra)); t_out += extra
 TAIL = 2.0
 pieces.append(('sil', TAIL)); t_out += TAIL

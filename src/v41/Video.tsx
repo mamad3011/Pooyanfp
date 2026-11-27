@@ -720,9 +720,10 @@ sc("And Tybee was not a one-off", (T) => {
   const k = "And Tybee was not a one-off";
   return (<>
     <Montage T={T} end={SK("Navy divers and ships")} shots={[
-      { id: "cg_dc", t: SK(k) - 0.2, from: 1, tag: NEWS51 },
+      { id: "cg_dc", t: SK(k) - 0.2, from: 4.5, tag: NEWS51 },
       { id: "rw_shelves", t: wk(k, "thirty-two") - 0.1, from: 0.5, tag: RR },
-      { id: "th_archive", t: wk(k, "Broken") - 0.1, from: 1, tag: THUN },
+      { id: "cg_house", t: wk(k, "involving") - 0.1, from: 1, tag: NEWS51 },
+      { id: "ca_atoll", t: wk(k, "Broken") - 0.1, from: 3, dim: 0.3, tag: CAST },
     ]} />
     <Term T={T} at={wk(k, "thirty-two")} until={1e9} kick="By the Pentagon's own count, 1950–1980" text="32 BROKEN ARROWS" />
   </>);
@@ -799,7 +800,7 @@ sc("It listed nuclear weapons", (T) => {
   const k = "It listed nuclear weapons";
   return (<>
     <Montage T={T} end={SK("To see why that matters")} shots={[
-      { id: "th_archive", t: SK(k) - 0.2, from: 3, tag: THUN },
+      { id: "tg_ticker", t: SK(k) - 0.2, from: 3.5, tag: TGM },
       { id: "cg_members", t: wk(k, "complete") - 0.1, from: 3, tag: NEWS51 },
       { id: "ca_dome", t: wk(k, "With") - 0.1, from: 2, dim: 0.35, tag: CAST },
     ]} />
@@ -864,7 +865,8 @@ sc("In two thousand, a retired", (T) => {
   const k = "In two thousand, a retired";
   return (<>
     <Montage T={T} end={SK("The Air Force answered")} shots={[
-      { id: "th_archive", t: SK(k) - 0.2, from: 5, tag: THUN },
+      { id: "b47_chute", t: SK(k) - 0.2, from: 3, tag: B47 },
+      { id: "th_archive", t: wk(k, "found") - 0.1, from: 4, tag: THUN },
       { id: "cg_capitol", t: wk(k, "congressman,") - 0.2, from: 1, tag: NEWS51 },
       { id: "cg_members", t: wk(k, "Kingston.") - 0.2, from: 1, tag: NEWS51 },
       { id: "th_phone", t: wk(k, "asked") - 0.1, from: 1, tag: THUN },
@@ -907,7 +909,7 @@ sc("Its conclusion", (T) => {
   const k = "Its conclusion";
   return (<>
     <Montage T={T} end={SK("Duke didn't stop")} shots={[{ id: "ty_sea", t: SK(k) - 0.2, from: 1, dim: 0.2, tag: TYB }]} />
-    {T > wk(k, "leaving") - 0.3 ? <TypeQuote T={T} at={wk(k, "leaving") - 0.2} text="Leaving the bomb in place: “the best course of action.”" src="USAF Search & Recovery Assessment of the 1958 Savannah, GA B-47 Accident (2001)" head="U.S. AIR FORCE · 2001" overFilm size={46} rate={30} /> : null}
+    {T > wk(k, "leaving") - 0.3 ? <TypeQuote T={T} at={wk(k, "leaving") - 0.2} text="Leaving the bomb in place: “the best course of action.”" src="USAF Search & Recovery Assessment of the 1958 Savannah, GA B-47 Accident (2001)" head="U.S. AIR FORCE · 2001" overFilm size={64} rate={30} /> : null}
   </>);
 });
 // 27 · 2004 radiation
@@ -968,7 +970,7 @@ sc("And Tybee is not the only", (T) => {
   const k = "And Tybee is not the only";
   return (<>
     <Montage T={T} end={SK("The Air Force's logic")} shots={[
-      { id: "cg_dc", t: SK(k) - 0.2, from: 3, tag: NEWS51 },
+      { id: "cg_dc", t: SK(k) - 0.2, from: 5, tag: NEWS51 },
       { id: "rw_shelves", t: wk(k, "admitted") - 0.1, from: 4, tag: RR },
       { id: "ty_sea", t: wk(k, "Georgia.") - 0.5, from: 2, tag: TYB },
     ]} />
