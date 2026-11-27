@@ -12,7 +12,7 @@ type Cfg = { segs: [number, number][]; shots: Shot[]; kicker: string; accent: st
 const WORDS = (vo as { words: { w: string; s: number; e: number }[] }).words;
 
 const IMG = new Set(["fbi-p070", "fbi-p052", "fbi-p002", "fbi-p046", "usaf1995-p-857", "usaf1995-p-858", "usaf1995-p-878", "usaf1995-p-853"]);
-const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7, cw_ranch: 7, cw_herd: 7, cw_cattle: 7, cw_valley: 7, tt_women: 7, th_archive: 7, tg_rows: 7, tg_envelope: 7, tg_key: 7, np_type: 7, np_phone: 7, tt_machines: 7, gos_phone: 7, tg_wallphone: 7 };
+const CLIPLEN: Record<string, number> = { nm_desert: 14, rw_aerial_nm: 8, rw_launch: 6, rw_launch2: 4, rw_launch3: 6, rw_balloon_rise: 5, rw_target: 10, rw_target2: 4, rw_radar_truck: 4, rw_c47: 5, rw_archive: 6, rw_shelves: 6, rw_capitol: 4, rw_mogul_letter: 8, tg_ticker: 7, tt_room: 7, tg_operator: 7, np_press2: 7, th_phone: 7, th_dayton: 7, th_plane: 7, cw_ranch: 7, cw_herd: 7, cw_cattle: 7, cw_valley: 7, tt_women: 7, th_archive: 7, tg_rows: 7, tg_envelope: 7, tg_key: 7, np_type: 7, np_phone: 7, tt_machines: 7, gos_phone: 7, tg_wallphone: 7, rw_dummy_airmen: 4, rw_dummy_fall: 8, rw_dummy_ground: 6, rw_dummy_lab: 6, rw_dummy_launch: 6, rw_dummy_recover: 8, rw_kc97: 6, rw_hospital: 5, rw_nuke: 6, mo_square: 7, mo_kremlin: 7, mo_rockets: 7, mo_parade: 7, rw_balloon_high: 6, seis_man: 7, seis_inst: 7, b29_fly: 7, b29_land: 7, th_balloon: 7, th_lab: 7, gos_whisper: 7, gos_women: 7, gos_group: 7 };
 const FILMT = "USAF film \u201cThe Roswell Reports\u201d (1997) \u00b7 NARA";
 const FBIT = "FBI file 62-HQ-83894 \u00b7 teletype, July 8, 1947";
 const USAF = "USAF Roswell report (1995)";
@@ -24,6 +24,9 @@ const TGM = "\u201cTelegram for America\u201d (1956) \u00b7 Prelinger Archives";
 const NEWS = "\u201cNewspaper Story\u201d (1950) \u00b7 Prelinger Archives";
 const COW = "\u201cAmerican Cowboy\u201d (1950) \u00b7 Prelinger Archives";
 const GOS = "\u201cGossip\u201d (1953) \u00b7 Prelinger Archives";
+const MOS = "May Day parade, Moscow \u00b7 newsreel, NARA";
+const SEIS = "\u201cMen, Steel and Earthquakes\u201d (1960) \u00b7 Prelinger Archives";
+const B29 = "Army Air Forces film, B-29 Superfortress \u00b7 NARA";
 const THUN = "USAF film, Project Thunderstorm, 1947 \u00b7 NARA";
 
 export const SHORTS: Record<string, Cfg> = {
@@ -99,6 +102,70 @@ export const SHORTS: Record<string, Cfg> = {
       { t: 251.48, id: "gos_phone", from: 1, ox: 0.45, z: [1.0, 1.08], tag: GOS },
       { t: 253.65, id: "tg_wallphone", from: 1, ox: 0.4, z: [1.05, 1.12], tag: TGM },
       { t: 254.75, id: "th_phone", from: 2, ox: 0.6, z: [1.0, 1.08], tag: THUN },
+    ],
+  },
+  // 4 · "The Roswell bodies were crash-test dummies" (lines 34 + 37), video-first: all moving film
+  d: {
+    segs: [[417.17, 439.71], [464.25, 473.33]],
+    kicker: "THE ROSWELL BODIES \u00b7 FOUND",
+    accent: ["bodies?", "sixty-seven", "crash-test", "dummies", "tanker", "eleven", "July.", "secret,", "fill", "truth."],
+    end: 0.35,
+    shots: [
+      { t: 417.17, id: "rw_dummy_fall", from: 3.6, ox: 0.4, z: [1.1, 1.2], tag: FILMT },
+      { t: 418.2, id: "rw_dummy_lab", from: 1, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 421.4, id: "rw_dummy_launch", from: 1, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 425.1, id: "rw_dummy_ground", from: 1, ox: 0.5, z: [1.05, 1.12], tag: FILMT },
+      { t: 427.75, id: "rw_balloon_high", from: 1, ox: 0.5, tag: FILMT },
+      { t: 430.35, id: "rw_kc97", from: 0.5, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 433.3, id: "rw_hospital", from: 0.5, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 435.1, id: "rw_dummy_recover", from: 1, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 437.3, id: "rw_dummy_airmen", from: 0.5, ox: 0.5, z: [1.05, 1.12], tag: FILMT },
+      { t: 464.25, id: "gos_phone", from: 1, ox: 0.45, z: [1.0, 1.08], tag: GOS },
+      { t: 466.55, id: "gos_whisper", from: 1, ox: 0.5, z: [1.0, 1.08], tag: GOS },
+      { t: 468.95, id: "gos_group", from: 1, ox: 0.5, z: [1.0, 1.08], tag: GOS },
+      { t: 470.3, id: "gos_women", from: 1, ox: 0.5, z: [1.0, 1.08], tag: GOS },
+    ],
+  },
+  // 5 · "Microphones in the sky" (lines 25 + 26), video-first: all moving film
+  e: {
+    segs: [[269.08, 280.76], [281.87, 301.19]],
+    kicker: "PROJECT MOGUL \u00b7 TOP SECRET",
+    accent: ["Soviet", "atomic", "bomb.", "sealed", "hear", "Mogul.", "microphones,", "nuclear", "blast", "Top", "Secret.", "weather"],
+    end: 0.35,
+    shots: [
+      { t: 269.08, id: "rw_nuke", from: 0.5, ox: 0.5, z: [1.05, 1.15], tag: FILMT },
+      { t: 272.7, id: "mo_parade", from: 2, ox: 0.5, z: [1.0, 1.08], tag: MOS },
+      { t: 275.65, id: "mo_kremlin", from: 1, ox: 0.5, z: [1.0, 1.08], tag: MOS },
+      { t: 277.75, id: "mo_rockets", from: 1, ox: 0.5, z: [1.0, 1.08], tag: MOS },
+      { t: 278.85, id: "th_lab", from: 1, ox: 0.4, z: [1.0, 1.08], tag: THUN },
+      { t: 281.87, id: "rw_launch", from: 0.5, ox: 0.5, tag: FILMT },
+      { t: 285.1, id: "rw_launch2", from: 0.3, ox: 0.5, tag: FILMT },
+      { t: 287.95, id: "rw_balloon_high", from: 0.5, ox: 0.5, tag: FILMT },
+      { t: 290.75, id: "seis_inst", from: 1, ox: 0.5, z: [1.05, 1.12], tag: SEIS },
+      { t: 292.4, id: "rw_nuke", from: 3, ox: 0.5, z: [1.0, 1.08], tag: FILMT },
+      { t: 295.5, id: "rw_mogul_letter", from: 2.5, ox: 0.5, z: [1.05, 1.15], tag: FILMT },
+      { t: 298.0, id: "th_balloon", from: 1, ox: 0.5, z: [1.0, 1.08], tag: THUN },
+    ],
+  },
+  // 6 · "The irony" (line 32 end + line 33), video-first: all moving film
+  f: {
+    segs: [[385.41, 390.95], [392.89, 415.49]],
+    kicker: "THE ROSWELL SECRET \u00b7 MOSCOW",
+    accent: ["real.", "Moscow.", "irony?", "expensive.", "seismic", "planes", "first", "atomic", "microphone", "caught", "radioactive"],
+    end: 0.35,
+    shots: [
+      { t: 385.41, id: "rw_balloon_rise", from: 1.5, ox: 0.5, z: [1.0, 1.1], tag: FILMT },
+      { t: 389.0, id: "mo_kremlin", from: 3, ox: 0.5, z: [1.05, 1.12], tag: MOS },
+      { t: 392.89, id: "rw_launch3", from: 1, ox: 0.5, tag: FILMT },
+      { t: 394.2, id: "th_balloon", from: 3, ox: 0.5, z: [1.0, 1.08], tag: THUN },
+      { t: 397.3, id: "th_archive", from: 3, ox: 0.5, z: [1.0, 1.08], tag: THUN },
+      { t: 400.5, id: "seis_man", from: 1, ox: 0.5, z: [1.0, 1.08], tag: SEIS },
+      { t: 401.75, id: "b29_fly", from: 2, ox: 0.5, z: [1.0, 1.06], tag: B29 },
+      { t: 403.8, id: "mo_parade", from: 1, ox: 0.5, z: [1.0, 1.08], tag: MOS },
+      { t: 406.6, id: "rw_nuke", from: 0.5, ox: 0.5, z: [1.05, 1.15], tag: FILMT },
+      { t: 408.15, id: "rw_balloon_high", from: 2, ox: 0.5, tag: FILMT },
+      { t: 410.9, id: "b29_land", from: 1, ox: 0.5, z: [1.0, 1.06], tag: B29 },
+      { t: 413.0, id: "rw_nuke", from: 3, ox: 0.5, z: [1.0, 1.1], tag: FILMT },
     ],
   },
 };
@@ -271,3 +338,6 @@ const Short: React.FC<{ k: string }> = ({ k }) => {
 export const V22ShortA: React.FC = () => <Short k="a" />;
 export const V22ShortB: React.FC = () => <Short k="b" />;
 export const V22ShortC: React.FC = () => <Short k="c" />;
+export const V22ShortD: React.FC = () => <Short k="d" />;
+export const V22ShortE: React.FC = () => <Short k="e" />;
+export const V22ShortF: React.FC = () => <Short k="f" />;

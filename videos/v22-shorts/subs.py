@@ -47,7 +47,7 @@ for k in sys.argv[1:]:
     block = tsx.split(f'\n  {k}: {{', 1)[1]
     segs = [(float(a), float(b)) for a, b in re.findall(r'\[([\d.]+), ([\d.]+)\]', block.split('segs:', 1)[1].split('\n', 1)[0])]
     out = f'{R}/videos/v22-shorts/subs-{k}'; os.makedirs(out, exist_ok=True)
-    n = 'abc'.index(k) + 1
+    n = 'abcdef'.index(k) + 1
     for lang in ORDER:
         cues, acc = [], 0.0
         for i, (a, b) in enumerate(segs):

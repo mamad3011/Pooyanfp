@@ -435,3 +435,28 @@ export const StoryD28: React.FC = () => {
     <Card T={T} at={3.8} y={640} q={<>تو ۱ کیلومتر، کدوم بیشتر<br />زمان <span style={{ color: "#FFD21F" }}>ذخیره</span> می‌کنه؟ 🤔</>} chips={["الف: ۴۰ ← ۵۰", "ب: ۸۰ ← ۱۳۰"]} foot="جوابش امشب تو ریلز… بیشتر آدما اشتباه می‌گن 😳" />
   </AbsoluteFill>);
 };
+
+// D29 — answer to d28: «الف (۴۰ ← ۵۰)» with the 1-km race from V40B; points to the reel
+export const D29_DUR = 10;
+export const StoryD29: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r40c.mp4")} style={{ filter: `blur(${12 * p(T, 4.9, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 4.9, 0.4)})` }} />
+    {T >= 5.0 ? <div style={{ position: "absolute", top: 460, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 5.0, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 104, color: "#0b0c0e", background: "#3DDC84", padding: "0 44px 26px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 5.0, 0.35)))})` }}>جواب: الف ✅</div>
+    </div> : null}
+    <Card T={T} at={5.6} y={800} q={<>۴۰ ← ۵۰: <span style={{ color: "#3DDC84" }}>۱۸ ثانیه</span> جلو<br />۸۰ ← ۱۳۰: فقط <span style={{ color: "#E3262C" }}>۱۷ ثانیه</span> 😳</>} chips={["کاملش تو ریلز 👆"]} foot="بفرستش برای اونی که همیشه گازشو گرفته 🏎️" />
+  </AbsoluteFill>);
+};
+
+// D30 — poll: which «اشتباهِ رایج» next? (background: the 3600/v curve from V40B)
+export const D30_DUR = 10;
+export const StoryD30: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r40d.mp4")} style={{ filter: `blur(${12 * p(T, 3.2, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 3.2, 0.4)})` }} />
+    <Card T={T} at={3.4} y={600} q={<>«اشتباهِ رایج» بعدی<br />کدوم باشه؟ 🤔</>} chips={["باد لاستیک: صبح یا بعد رانندگی؟ 🛞", "کولر واقعاً بنزین می‌خوره؟ ❄️", "دست‌دوم: ۵ جای مخفی 🔍"]} foot="کامنت کن یا ریپلای بزن 👇" />
+  </AbsoluteFill>);
+};
