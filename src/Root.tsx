@@ -7,6 +7,7 @@ import { V35Edit, V35_FPS, V35_FRAMES } from "./v35/Edit";
 import { V36Look } from "./v36/Look";
 import { DaricheStories } from "./daricheh-stories/Story";
 import { DaricheBrand } from "./daricheh-brand/Brand";
+import { DaricheCarousels } from "./daricheh-carousel/Carousel";
 import { BrainMapStills } from "./daricheh-brainmap/BrainMap";
 import { V39Full, V39Look, V39Silent, V39_FPS, V39_FRAMES, V39_LOOK } from "./v39/Edit";
 import { V39SFull, V39SLook, V39SSilent, V39S_FRAMES, V39S_LOOK } from "./v39/Sculpt";
@@ -14,6 +15,7 @@ import { V39AFull, V39ALook, V39ASilent, V39A_FRAMES, V39A_LOOK } from "./v39/Ai
 import { V39MFull, V39MLook, V39MSilent, V39M_FRAMES, V39M_LOOK } from "./v39/Modern";
 import { OneCover, OneFull, OneLook, OneSilent, ONE_FRAMES, ONE_LOOK } from "./v39/One";
 import { NeuroFull, NeuroLook, NeuroSilent, N_FRAMES, NEURO_LOOK } from "./v39/Neuro";
+import { LineTest, LINE_FRAMES } from "./v39/Line";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
 import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
@@ -91,7 +93,7 @@ import { V20Look, V20Silent, V20Video, V20_FPS, V20_FRAMES, V20_LOOK } from "./v
 import { V22Look, V22Silent, V22Video, V22_FPS, V22_FRAMES, V22_LOOK } from "./v22/Video";
 import { V09ShortA, V09ShortB, shortFrames as v09ShortFrames } from "./v09/Shorts";
 import { V20ShortA, V20ShortB, V20ShortC, shortFrames as v20ShortFrames } from "./v20/Shorts";
-import { V22ShortA, V22ShortB, V22ShortC, shortFrames as v22ShortFrames } from "./v22/Shorts";
+import { V22ShortA, V22ShortB, V22ShortC, V22ShortD, V22ShortE, V22ShortF, shortFrames as v22ShortFrames } from "./v22/Shorts";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
 import { V05ThumbA, V05ThumbB } from "./v05/Thumb";
@@ -162,6 +164,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V22-ShortA" component={V22ShortA} durationInFrames={v22ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortB" component={V22ShortB} durationInFrames={v22ShortFrames("b")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortC" component={V22ShortC} durationInFrames={v22ShortFrames("c")} fps={30} width={1080} height={1920} />
+      <Composition id="V22-ShortD" component={V22ShortD} durationInFrames={v22ShortFrames("d")} fps={30} width={1080} height={1920} />
+      <Composition id="V22-ShortE" component={V22ShortE} durationInFrames={v22ShortFrames("e")} fps={30} width={1080} height={1920} />
+      <Composition id="V22-ShortF" component={V22ShortF} durationInFrames={v22ShortFrames("f")} fps={30} width={1080} height={1920} />
       <Composition id="V09-Look" component={V09Look} durationInFrames={V09_LOOK.length} fps={V09_FPS} width={1920} height={1080} />
       <Composition id="V05" component={V05Video} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-Silent" component={V05Silent} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
@@ -179,6 +184,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V36-EditLook" component={V36EditLook} durationInFrames={V36_LOOK.length} fps={V36_FPS} width={1080} height={1920} />
       <DaricheStories />
       <DaricheBrand />
+      <DaricheCarousels />
       <BrainMapStills />
       <Composition id="V39-Silent" component={V39Silent} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
       <Composition id="V39" component={V39Full} durationInFrames={V39_FRAMES} fps={V39_FPS} width={1080} height={1920} />
@@ -195,6 +201,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Bug03N-Silent" component={NeuroSilent} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N" component={NeuroFull} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N-Look" component={NeuroLook} durationInFrames={NEURO_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="LineTest" component={LineTest} durationInFrames={LINE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S-Silent" component={V39SSilent} durationInFrames={V39S_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S" component={V39SFull} durationInFrames={V39S_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S-Look" component={V39SLook} durationInFrames={V39S_LOOK.length} fps={30} width={1080} height={1920} />

@@ -25,6 +25,6 @@ for k in sys.argv[1:]:
     vid = f'{o}/{k}-full.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{o}/{k}-silent.mp4', '-i', f'{o}/endcard-{k}.mp4', '-i', f'{o}/cover-{k}.mp4', '-filter_complex',
                     '[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]setsar=1[v1];[2:v]setsar=1[v2];[v0][v1][v2]concat=n=3:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '17', vid], check=True)
-    out = f'{R}/videos/v22-shorts/roswell-short-{ {"a": 1, "b": 2, "c": 3}[k] }.mp4'.replace(' ', '')
+    out = f'{R}/videos/v22-shorts/roswell-short-{ {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "f": 6}[k] }.mp4'.replace(' ', '')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', f'{o}/{k}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     print(out, segs, f'{total + EC + CV:.2f}s')
