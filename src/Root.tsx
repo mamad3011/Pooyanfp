@@ -93,6 +93,7 @@ import { V20Look, V20Silent, V20Video, V20_FPS, V20_FRAMES, V20_LOOK } from "./v
 import { V22Look, V22Silent, V22Video, V22_FPS, V22_FRAMES, V22_LOOK } from "./v22/Video";
 import { V09ShortA, V09ShortB, shortFrames as v09ShortFrames } from "./v09/Shorts";
 import { V20ShortA, V20ShortB, V20ShortC, shortFrames as v20ShortFrames } from "./v20/Shorts";
+import { V41Video, V41Silent, V41Look, V41_FRAMES, V41_LOOK } from "./v41/Video";
 import { V22ShortA, V22ShortB, V22ShortC, V22ShortD, V22ShortE, V22ShortF, shortFrames as v22ShortFrames } from "./v22/Shorts";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
@@ -167,6 +168,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V22-ShortD" component={V22ShortD} durationInFrames={v22ShortFrames("d")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortE" component={V22ShortE} durationInFrames={v22ShortFrames("e")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortF" component={V22ShortF} durationInFrames={v22ShortFrames("f")} fps={30} width={1080} height={1920} />
+      <Composition id="V41" component={V41Video} durationInFrames={V41_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="V41-Silent" component={V41Silent} durationInFrames={V41_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="V41-Look" component={V41Look} durationInFrames={V41_LOOK.length} fps={30} width={1920} height={1080} />
       <Composition id="V09-Look" component={V09Look} durationInFrames={V09_LOOK.length} fps={V09_FPS} width={1920} height={1080} />
       <Composition id="V05" component={V05Video} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
       <Composition id="V05-Silent" component={V05Silent} durationInFrames={V05_FRAMES} fps={V05_FPS} width={1920} height={1080} />
