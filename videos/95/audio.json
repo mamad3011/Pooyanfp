@@ -2,10 +2,10 @@
  "vo": "public/v95/voicep.wav",
  "voJson": "src/v95/vo.json",
  "music": [
-  ["public/audio/music/dark/game-over-4.mp3", "0", 0.2, "E:26+0.15", 0.35],
-  ["public/audio/music/chill/deja-vu.mp3", "S:27+0.5", 1.2, "end", 1.2]
+  ["public/audio/music/dark/game-over-4.mp3", "0", 0.2, "E:33+0.15", 0.35],
+  ["public/audio/music/chill/deja-vu.mp3", "S:34+0.5", 1.2, "end", 1.2]
  ],
- "musicKeys": [[0, 0.17], ["E:8", 0.17], ["E:8+0.1", 0.0], ["S:10", 0.0], ["S:10+0.4", 0.15], ["S:13", 0.12], ["S:21", 0.16], ["E:26", 0.0], ["S:27+0.5", 0.0], ["S:27+1.5", 0.15], ["end-1.2", 0.22], ["end", 0.0]],
+ "musicKeys": [[0, 0.17], ["E:9", 0.17], ["E:9+0.1", 0.0], ["S:11", 0.0], ["S:11+0.4", 0.15], ["S:16", 0.12], ["S:26", 0.16], ["E:33", 0.0], ["S:34+0.5", 0.0], ["S:34+1.5", 0.15], ["end-1.2", 0.22], ["end", 0.0]],
  "beds": [],
  "sfx": [
   ["public/audio/sfx/ui/tick-001.wav", "S:2", 0.5, 0.0],
@@ -15,18 +15,18 @@
   ["public/audio/sfx/ui/tick-001.wav", "S:6", 0.5, 0.0],
   ["public/audio/sfx/ui/tick-001.wav", "S:7", 0.5, 0.0],
   ["public/audio/sfx/impact/classic-stamp.wav", "E:7+0.08", 0.65, 0.012],
-  ["public/audio/sfx/notification/notify-ding.wav", "S:8", 0.35, 0.137],
-  ["public/audio/sfx/impact/subdrop-short.wav", "W:8:سی", 0.5, 0.003],
-  ["public/audio/sfx/impact/subdrop-long.wav", "W:14:سیزده", 0.5, 0.002],
-  ["public/audio/sfx/glitch/short-2.wav", "W:14:سیزده", 0.35, 0.032],
-  ["public/audio/sfx/impact/soft-thump.wav", "S:19", 0.4, 0.011],
-  ["public/audio/sfx/impact/soft-thump.wav", "W:19:مغز", 0.4, 0.011],
-  ["public/audio/sfx/whoosh/deep.wav", "S:21", 0.35, 0.371],
-  ["public/audio/sfx/impact/classic-stamp.wav", "W:24:قسطِ", 0.55, 0.012],
-  ["public/audio/sfx/impact/bell-heavy-000.wav", "S:27-0.05", 0.25, 0.001],
-  ["public/audio/sfx/whoosh/swish-thin.wav", "W:29:بفرست", 0.35, 0.137],
-  ["public/audio/sfx/ui/tick-002.wav", "S:31", 0.45, 0.0],
-  ["public/audio/sfx/impact/soft-medium-000.wav", "S:33", 0.3, 0.005]
+  ["public/audio/sfx/notification/notify-ding.wav", "S:9", 0.35, 0.137],
+  ["public/audio/sfx/impact/subdrop-short.wav", "W:9:سی", 0.5, 0.003],
+  ["public/audio/sfx/impact/subdrop-long.wav", "W:17:سیزده", 0.5, 0.002],
+  ["public/audio/sfx/glitch/short-2.wav", "W:17:سیزده", 0.35, 0.032],
+  ["public/audio/sfx/impact/soft-thump.wav", "S:23", 0.4, 0.011],
+  ["public/audio/sfx/impact/soft-thump.wav", "W:23:مغز", 0.4, 0.011],
+  ["public/audio/sfx/whoosh/deep.wav", "S:26", 0.35, 0.371],
+  ["public/audio/sfx/impact/classic-stamp.wav", "W:29:قسطِ", 0.55, 0.012],
+  ["public/audio/sfx/impact/bell-heavy-000.wav", "S:34-0.05", 0.25, 0.001],
+  ["public/audio/sfx/whoosh/swish-thin.wav", "W:36:بفرست", 0.35, 0.137],
+  ["public/audio/sfx/ui/tick-002.wav", "S:38", 0.45, 0.0],
+  ["public/audio/sfx/impact/soft-medium-000.wav", "S:40", 0.3, 0.005]
  ],
  "sfxGain": 0.45, "voGain": 1.1
 }

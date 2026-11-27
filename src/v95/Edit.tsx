@@ -29,25 +29,26 @@ const c39 = (k: string) => man39.clips[k];
 const S: Shot[] = [
   { at: 0, id: "digits", clip: V36("s07a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.35, ring: [540, 760, 250, "WORKING MEMORY"] },
   { at: L(8).start - 0.1, id: "landlord", clip: c("s26aa"), zoom: 1.06, dim: 0.15 },
-  { at: L(9).start - 0.15, id: "blank", clip: V36("s08b"), zoom: 1.1, dim: 0.6 },
-  { at: L(10).start - 0.05, id: "notyou", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.2 },
-  { at: L(11).start - 0.05, id: "rich", clip: c("s20aa"), zoom: 1.15, dim: 0.25 },
-  { at: L(12).start - 0.05, id: "empty", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.08, dim: 0.15, ring: [470, 640, 220, "RAM · FREE"] },
-  { at: L(13).start - 0.05, id: "expense", clip: c("s21aa"), zoom: 1.12, dim: 0.25 },
-  { at: L(14).start - 0.05, id: "iq", clip: V36("s19a"), zoom: 1.15, dim: 0.35 },
-  { at: L(15).start - 0.05, id: "farm", clip: c("s22aa"), zoom: 1.1, dim: 0.15 },
-  { at: L(16).start - 0.05, id: "before", clip: c("s23aa"), zoom: 1.12, dim: 0.25 },
-  { at: L(17).start - 0.05, id: "after", clip: V36("s05a"), zoom: 1.15, dim: 0.35 },
-  { at: L(19).start - 0.05, id: "same", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.12, dim: 0.15, ring: [470, 640, 220, "SAME BRAIN"] },
-  { at: L(21).start - 0.05, id: "tunnel", clip: c("s24aa"), zoom: 1.08, dim: 0.1 },
-  { at: L(22).start - 0.05, id: "today", clip: c("s25aa"), zoom: 1.15, dim: 0.15 },
-  { at: L(24).start - 0.05, id: "loan", clip: c39("s04a"), zoom: 1.12, dim: 0.3 },
-  { at: L(25).start - 0.05, id: "tool", clip: c39("s09a"), zoom: 1.08, dim: 0.3 },
-  { at: L(26).start - 0.05, id: "positive", clip: c39("s07b"), zoom: 1.1, dim: 0.35 },
-  { at: L(27).start - 0.05, id: "weapon", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.2, dim: 0.3 },
-  { at: L(29).start - 0.05, id: "send", clip: c39("s07a"), zoom: 1.08, dim: 0.25 },
-  { at: L(31).start - 0.1, id: "again", clip: V36("s08b"), zoom: 1.1, dim: 0.55 },
-  { at: L(32).start - 0.05, id: "next", clip: V36("s09a"), zoom: 1.12, dim: 0.45 },
+  { at: L(10).start - 0.15, id: "blank", clip: V36("s08b"), zoom: 1.1, dim: 0.6 },
+  { at: L(11).start - 0.05, id: "notyou", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.12, dim: 0.2 },
+  { at: L(12).start - 0.05, id: "rich", clip: c("s20aa"), zoom: 1.15, dim: 0.25 },
+  { at: L(13).start - 0.05, id: "empty", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.08, dim: 0.15, ring: [470, 640, 220, "RAM · FREE"] },
+  { at: L(14).start - 0.05, id: "ram", clip: V36("s03a"), focus: [0.5, 0.45], zoom: 1.1, dim: 0.2, ring: [540, 820, 280, "WORKING MEMORY"] },
+  { at: L(16).start - 0.05, id: "expense", clip: c("s21aa"), zoom: 1.12, dim: 0.25 },
+  { at: L(17).start - 0.05, id: "iq", clip: V36("s19a"), zoom: 1.15, dim: 0.35 },
+  { at: L(19).start - 0.05, id: "farm", clip: c("s22aa"), zoom: 1.1, dim: 0.15 },
+  { at: L(20).start - 0.05, id: "before", clip: c("s23aa"), zoom: 1.12, dim: 0.25 },
+  { at: L(21).start - 0.05, id: "after", clip: V36("s05a"), zoom: 1.15, dim: 0.35 },
+  { at: L(23).start - 0.05, id: "same", clip: V36("s01a"), focus: [0.5, 0.42], zoom: 1.12, dim: 0.15, ring: [470, 640, 220, "SAME BRAIN"] },
+  { at: L(25).start - 0.05, id: "tunnel", clip: c("s24aa"), zoom: 1.08, dim: 0.1 },
+  { at: L(27).start - 0.05, id: "today", clip: c("s25aa"), zoom: 1.15, dim: 0.15 },
+  { at: L(29).start - 0.05, id: "loan", clip: c39("s04a"), zoom: 1.12, dim: 0.3 },
+  { at: L(31).start - 0.05, id: "tool", clip: c39("s09a"), zoom: 1.08, dim: 0.3 },
+  { at: L(33).start - 0.05, id: "positive", clip: c39("s07b"), zoom: 1.1, dim: 0.35 },
+  { at: L(34).start - 0.05, id: "weapon", clip: V36("s13a"), focus: [0.5, 0.45], zoom: 1.2, dim: 0.3 },
+  { at: L(36).start - 0.05, id: "send", clip: c39("s07a"), zoom: 1.08, dim: 0.25 },
+  { at: L(38).start - 0.1, id: "again", clip: V36("s08b"), zoom: 1.1, dim: 0.55 },
+  { at: L(39).start - 0.05, id: "next", clip: V36("s09a"), zoom: 1.12, dim: 0.45 },
 ];
 const shotIndex = (t: number) => S.reduce((k, s, i) => (t >= s.at ? i : k), 0);
 
@@ -68,7 +69,7 @@ const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
 };
 
 // ───────── زیرنویس پایین (کادر سبک باگ ۰۱) + کلمه‌به‌کلمه موجی + اکوالایزر طلایی ─────────
-const NOCAP = [9, 31];
+const NOCAP = [10, 38];
 const clean = (w: string) => w.replace(/[.،؟:…«»]/g, "");
 const chunks = (() => {
   const out: { ws: Word[]; s: number; e: number }[] = [];
@@ -198,11 +199,6 @@ const ScanSweep: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
     <AbsoluteFill>
       <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(127,211,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(127,211,255,0.07) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
       <div style={{ position: "absolute", left: 0, top: y, width: W, height: 3, background: `linear-gradient(90deg, transparent, ${C.ice}, transparent)`, boxShadow: `0 0 24px ${C.ice}` }} />
-      {t >= t0 + 0.6 && (
-        <div style={{ position: "absolute", top: 1180, left: 0, width: W, display: "flex", justifyContent: "center", opacity: ease(ramp(t, t0 + 0.6, t0 + 0.9)) }}>
-          <div style={{ direction: "rtl", padding: "14px 26px", borderRadius: 14, background: "rgba(8,8,8,0.8)", border: `1px solid ${GOLD}`, font: `700 32px ${F.text}`, color: C.bone }}>نواحیِ فعال: <span style={{ color: GOLD }}>سیستمِ پاداش و ولع</span></div>
-        </div>
-      )}
     </AbsoluteFill>
   );
 };
@@ -393,7 +389,7 @@ const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-void CrackFlash; void ScanSweep; void Synapse;
+void CrackFlash; void Synapse;
 export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
   const i = shotIndex(t);
   const s = S[i];
@@ -426,11 +422,11 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     }
     case "landlord":
-      over.push(<Notif key="n" t={t} at={L(8).start + 0.1} y={520} icon="🏠" text="صاحبخونه: اجاره ۳۰٪ میره بالا" />);
+      over.push(<Notif key="n" t={t} at={L(9).start - 0.05} y={520} icon="🏠" text="صاحبخونه: اجاره ۳۰٪ میره بالا" />);
       break;
     case "blank":
       over.push(<Slots key="sl" />);
-      over.push(<Big key="q" t={t} at={L(9).start} y={1250} size={104}>عدد <Hi>چی</Hi> بود؟</Big>);
+      over.push(<Big key="q" t={t} at={L(10).start} y={1250} size={104}>عدد <Hi>چی</Hi> بود؟</Big>);
       break;
     case "rich":
       over.push(<Tag key="t" y={1530} text="SCARCITY · Mullainathan & Shafir · 2013" t={t} at={s.at + 0.3} />);
@@ -438,13 +434,18 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
     case "empty":
       over.push(<Bar key="b" label="اشغالِ رَمِ ذهن" v={0.25} y={1060} t0={s.at + 0.3} color={C.ice} />);
       break;
+    case "ram":
+      over.push(<ScanSweep key="sc" t={t} t0={s.at} />);
+      over.push(<Bar key="b" label="اشغالِ رَمِ ذهن" v={0.35} y={1060} t0={s.at + 0.4} color={C.ice} />);
+      over.push(<Tag key="t" y={1530} text="working memory · limited capacity" t={t} at={s.at + 0.3} />);
+      break;
     case "expense":
-      over.push(<Notif key="n" t={t} at={wd(13, "خرجِ") - 0.05} y={520} icon="💸" text="خرجِ ناگهانی!" />);
-      over.push(<Bar key="b" label="اشغالِ رَمِ ذهن" v={0.92} y={1060} t0={wd(13, "خرجِ")} color="#ff6a3d" />);
+      over.push(<Notif key="n" t={t} at={wd(16, "خرجِ") - 0.05} y={520} icon="💸" text="خرجِ ناگهانی!" />);
+      over.push(<Bar key="b" label="اشغالِ رَمِ ذهن" v={0.92} y={1060} t0={wd(16, "خرجِ")} color="#ff6a3d" />);
       over.push(<Tag key="t" y={1530} text="Mani et al. · Science · 2013" t={t} at={s.at + 0.3} />);
       break;
     case "iq": {
-      const at = wd(14, "سیزده") - 0.05, k = ease(ramp(t, at, at + 0.5));
+      const at = wd(17, "سیزده") - 0.05, k = ease(ramp(t, at, at + 0.5));
       const flick = t > at && t < at + 0.6 ? (Math.sin(t * 60) > 0 ? 1 : 0.4) : 1;
       over.push(<div key="iq" style={{ position: "absolute", top: 520, width: W, textAlign: "center", opacity: flick }}>
         <div style={{ font: `220px/1 ${F.num}`, color: t > at ? "#ff6a3d" : GOLD, textShadow: `0 0 40px ${t > at ? "#ff6a3d" : GOLD}`, direction: "ltr" }}>{t > at ? "−۱۳" : "IQ"}</div>
@@ -464,7 +465,7 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     case "after":
       over.push(<Bar key="b1" label="قبل از برداشت" v={0.55} y={980} t0={s.at} color="#ff6a3d" />);
-      over.push(<Bar key="b2" label="بعد از برداشت" v={0.85} y={1110} t0={L(18).start} color="#6ee7a8" />);
+      over.push(<Bar key="b2" label="بعد از برداشت" v={0.85} y={1110} t0={L(22).start} color="#6ee7a8" />);
       over.push(<Neuron key="n1" t={t} at={s.at} x={540} y={700} seed={23} size={150} color={C.ice} />);
       break;
     case "same":
@@ -476,11 +477,11 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     }
     case "today":
-      over.push(<Big key="a" t={t} at={wd(22, "امروز") - 0.05} y={560} size={110} color={GOLD}>🔥 امروز</Big>);
-      if (t >= L(23).start - 0.05) over.push(<div key="b" style={{ position: "absolute", top: 760, width: W, textAlign: "center", font: `900 100px ${F.black}`, color: "rgba(242,239,232,0.25)", textDecoration: "line-through", direction: "rtl", opacity: 1 - 0.6 * ramp(t, L(23).start, L(23).end) }}>فردا</div>);
+      over.push(<Big key="a" t={t} at={wd(27, "امروز") - 0.05} y={560} size={110} color={GOLD}>🔥 امروز</Big>);
+      if (t >= L(28).start - 0.05) over.push(<div key="b" style={{ position: "absolute", top: 760, width: W, textAlign: "center", font: `900 100px ${F.black}`, color: "rgba(242,239,232,0.25)", textDecoration: "line-through", direction: "rtl", opacity: 1 - 0.6 * ramp(t, L(28).start, L(28).end) }}>فردا</div>);
       break;
     case "loan": {
-      const at = wd(24, "قسطِ") - 0.05, k = backOut(ramp(t, at, at + 0.3));
+      const at = wd(29, "قسطِ") - 0.05, k = backOut(ramp(t, at, at + 0.3));
       over.push(<div key="st" style={{ position: "absolute", top: 560, width: W, display: "flex", justifyContent: "center", opacity: ramp(t, at - 0.05, at + 0.05) }}>
         <div style={{ transform: `rotate(-12deg) scale(${2.2 - 1.2 * k})`, padding: "16px 40px", border: "8px solid #ff4d3a", borderRadius: 18, font: `900 90px ${F.black}`, color: "#ff4d3a", direction: "rtl", background: "rgba(5,7,12,0.4)" }}>قسطِ گرون ✔</div>
       </div>);
@@ -495,20 +496,20 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
       break;
     case "positive":
       over.push(<div key="q" style={{ position: "absolute", top: 600, width: W, textAlign: "center", direction: "rtl", font: `900 90px ${F.black}`, color: C.bone, opacity: ease(ramp(t, s.at + 0.1, s.at + 0.4)) }}>
-        «فقط <span style={{ position: "relative" }}>مثبت فکر کن<span style={{ position: "absolute", left: 0, right: 0, top: "52%", height: 10, background: "#ff4d3a", transform: `scaleX(${ease(ramp(t, L(26).end - 0.3, L(26).end + 0.2))})`, transformOrigin: "right" }} /></span>»
+        «فقط <span style={{ position: "relative" }}>مثبت فکر کن<span style={{ position: "absolute", left: 0, right: 0, top: "52%", height: 10, background: "#ff4d3a", transform: `scaleX(${ease(ramp(t, L(33).end - 0.3, L(33).end + 0.2))})`, transformOrigin: "right" }} /></span>»
       </div>);
       break;
     case "weapon":
-      over.push(<Burst key="b" t={t} at={L(27).start} />);
-      over.push(<Big key="w" t={t} at={L(27).start} y={600} size={112}>من <Hi>احمق</Hi> نیستم</Big>);
+      over.push(<Burst key="b" t={t} at={L(34).start} />);
+      over.push(<Big key="w" t={t} at={L(34).start} y={600} size={112}>من <Hi>احمق</Hi> نیستم</Big>);
       break;
     case "send":
-      over.push(<SendPlane key="sp" t={t} at={wd(29, "بفرست") - 0.1} />);
-      over.push(<Big key="s" t={t} at={wd(29, "بفرست")} y={600} size={80} color={GOLD}>بفرستش 📤</Big>);
+      over.push(<SendPlane key="sp" t={t} at={wd(36, "بفرست") - 0.1} />);
+      over.push(<Big key="s" t={t} at={wd(36, "بفرست")} y={600} size={80} color={GOLD}>بفرستش 📤</Big>);
       break;
     case "again":
       over.push(<Slots key="sl" q />);
-      over.push(<Big key="q" t={t} at={L(31).start} y={1250} size={104}>حالا... عدد چی بود؟</Big>);
+      over.push(<Big key="q" t={t} at={L(38).start} y={1250} size={104}>حالا... عدد چی بود؟</Big>);
       break;
     case "next": {
       const k = ease(ramp(t, s.at, s.at + 0.4));
@@ -522,7 +523,7 @@ export const B05Frame: React.FC<{ t: number }> = ({ t }) => {
   const endAt = vo.total - 0.7;
   const dk = ease(ramp(t, endAt, endAt + 0.6));
   const half = (W / 2) * (1 - dk);
-  const hits = [L(7).end + 0.08, wd(8, "سی"), wd(14, "سیزده"), wd(24, "قسطِ"), L(27).start];
+  const hits = [L(7).end + 0.08, wd(9, "سی"), wd(17, "سیزده"), wd(29, "قسطِ"), L(34).start];
   const sh = hits.reduce((m, h) => (t >= h - 0.02 && t < h + 0.45 ? 16 * (1 - (t - h) / 0.45) : m), 0);
   return (
     <AbsoluteFill style={{ background: "#080808" }}>
