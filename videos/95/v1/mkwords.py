@@ -1,6 +1,6 @@
 import json, re, difflib, subprocess
-S=[l.strip() for l in open('videos/40/v1/sentences.txt') if l.strip()]
-W=json.load(open('videos/40/v1/whisper.json'))
+S=[l.strip() for l in open('videos/95/v1/sentences.txt') if l.strip()]
+W=json.load(open('videos/95/v1/whisper.json'))
 norm=lambda s: re.sub(r'[^؀-ۿ0-9a-zA-Z]','',s.replace('‌','')).replace('ي','ی').replace('ك','ک')
 # script tokens
 T=[]
@@ -36,7 +36,7 @@ for k,t in enumerate(T):
         s0=p['e'] if p else 0; s1=q['s'] if q else s0+0.4
         t['s']=s0; t['e']=max(s0+0.05,s1); print('interp',t['w'])
 # snap sentence boundaries to silences
-out=subprocess.run(['ffmpeg','-hide_banner','-i','videos/40/v1/take2.wav','-af','silencedetect=noise=-40dB:d=0.1','-f','null','-'],capture_output=True,text=True).stderr
+out=subprocess.run(['ffmpeg','-hide_banner','-i','videos/95/v1/take2.wav','-af','silencedetect=noise=-40dB:d=0.1','-f','null','-'],capture_output=True,text=True).stderr
 st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',out)]; en=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',out)]
 sil=list(zip(st,en))
 for si in range(len(S)-1):
@@ -47,6 +47,6 @@ for si in range(len(S)-1):
         x,y=min(cands,key=lambda z:abs(z[0]-last['e']))
         last['e']=round(x,3); first['s']=round(y,3)
     else: print('no silence after',si)
-json.dump(T,open('videos/40/v1/words.json','w'),ensure_ascii=False)
+json.dump(T,open('videos/95/v1/words.json','w'),ensure_ascii=False)
 for si in range(len(S)):
     ws=[t for t in T if t['si']==si]; print(si, ws[0]['s'], ws[-1]['e'], S[si][:30])

@@ -17,6 +17,7 @@ import { OneCover, OneFull, OneLook, OneSilent, ONE_FRAMES, ONE_LOOK } from "./v
 import { NeuroFull, NeuroLook, NeuroSilent, N_FRAMES, NEURO_LOOK } from "./v39/Neuro";
 import { LineTest, LINE_FRAMES } from "./v39/Line";
 import { LineFull, LF_FRAMES } from "./v39/LineFull";
+import { B05Full, B05Look, B05Silent, B05_FRAMES, B05_LOOK } from "./v95/Edit";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
 import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
@@ -199,6 +200,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Bug03N-Silent" component={NeuroSilent} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N" component={NeuroFull} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N-Look" component={NeuroLook} durationInFrames={NEURO_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="Bug05-Silent" component={B05Silent} durationInFrames={B05_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Bug05" component={B05Full} durationInFrames={B05_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Bug05-Look" component={B05Look} durationInFrames={B05_LOOK.length} fps={30} width={1080} height={1920} />
       <Composition id="Bug03L" component={LineFull} durationInFrames={LF_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="LineTest" component={LineTest} durationInFrames={LINE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V39S-Silent" component={V39SSilent} durationInFrames={V39S_FRAMES} fps={30} width={1080} height={1920} />
