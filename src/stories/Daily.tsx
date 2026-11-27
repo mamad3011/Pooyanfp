@@ -449,3 +449,14 @@ export const StoryD29: React.FC = () => {
     <Card T={T} at={5.6} y={800} q={<>۴۰ ← ۵۰: <span style={{ color: "#3DDC84" }}>۱۸ ثانیه</span> جلو<br />۸۰ ← ۱۳۰: فقط <span style={{ color: "#E3262C" }}>۱۷ ثانیه</span> 😳</>} chips={["کاملش تو ریلز 👆"]} foot="بفرستش برای اونی که همیشه گازشو گرفته 🏎️" />
   </AbsoluteFill>);
 };
+
+// D30 — poll: which «اشتباهِ رایج» next? (background: the 3600/v curve from V40B)
+export const D30_DUR = 10;
+export const StoryD30: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r40d.mp4")} style={{ filter: `blur(${12 * p(T, 3.2, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 3.2, 0.4)})` }} />
+    <Card T={T} at={3.4} y={600} q={<>«اشتباهِ رایج» بعدی<br />کدوم باشه؟ 🤔</>} chips={["باد لاستیک: صبح یا بعد رانندگی؟ 🛞", "کولر واقعاً بنزین می‌خوره؟ ❄️", "دست‌دوم: ۵ جای مخفی 🔍"]} foot="کامنت کن یا ریپلای بزن 👇" />
+  </AbsoluteFill>);
+};
