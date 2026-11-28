@@ -64,3 +64,14 @@ When auditing a video draft, evaluate it second-by-second across three strict ti
 - **تکرار کلیپ:** قبل از رندر کامل، شمارش استفاده‌ی هر کلیپ (`grep -o 'id="cu_[a-z0-9]*"'` و `cuts`) و فاصله‌ی دو استفاده‌ی هر کلیپ را چک کن: بیشتر از ۲ بار یا کمتر از ۶۰ ثانیه فاصله = ✗.
 - **سکوت مطلق:** `ffmpeg -af silencedetect=n=-50dB:d=0.3` روی میکس نهایی؛ هر سکوت = ✗ تا زیرش بستر محیطی (-30 تا -35dB) بیاید.
 - **Video first (owner lock, 2026-11-15):** every narration line is covered by real moving footage first; documents and stills only as ≤2 s pop-ins or when no film exists for that moment. Gate item: ≥70% of runtime is moving film, counted and written in `gate.md`. Below 70% = fail.
+
+## 5. Channel audit fixes (owner, 2026-11-28: «ازین به بعد برطرف کن») — gate items, every video and Short
+Real stats (Nov 28): 13 Shorts, most land ~1,200 views; the 4 long videos 7–77 views. Shorts reach people, the long videos don't. Weak Shorts: Iceworm 2 (396), Iceworm 3 (43), the horizontal 31 s clip GvTJT6F5EYk (4, not ours, now unlisted).
+- **No clip twice in a long video.** Count every clip id across the WHOLE edit before render (`grep -o 'id: "…"' | sort | uniq -c`); any count > 1 fails the gate. A new offset in the same 7 s clip is still the same shot. (V41 shipped with repeats: owner caught the pipe spray, the archive couple and the loader.)
+- **9:16 safe area.** Nothing readable may touch the edge or sit under the top title bar: map labels, source lines, chart captions, archival title cards. Check the first, middle and last frame of every shot at full size. Reframed 16:9 frames with text (title cards, charts) get re-laid for 9:16 or replaced, never center-cropped.
+- **Shorts captions:** normal words pure white #FFFFFF, keyword in bright red (#FF3B30 or brighter), never dark grey for "inactive" words; stroke/shadow for contrast.
+- **Short hook stands alone.** The first line must make sense with zero context (no "So here's…", "That…", "Then…"). The first 2 s show the most shocking moving image.
+- **No static end card.** The Short ends on its last spoken line, cut so it loops. The long-video link goes in description line 1 + pinned comment (Related video is not available on this channel).
+- **Max 3 Shorts per long video**, the best angle first; when a Short drops below 50% of the channel's Short median, stop that episode and move to the next one.
+- **Titles: curiosity + search term, not encyclopedia.** Personal or contrarian angle ("I Read…", "Wasn't Aliens"), the proven hook number (600 nukes, 7,600 lb). Fact lock wins over any suggested title (e.g. "without telling Denmark" is false for Camp Century; Denmark was not told about Iceworm's missiles).
+- **One upload per format:** never post a horizontal cut-down; long = 16:9 full episode, Short = 9:16 built for Shorts.
