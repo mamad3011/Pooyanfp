@@ -460,3 +460,14 @@ export const StoryD30: React.FC = () => {
     <Card T={T} at={3.4} y={600} q={<>«اشتباهِ رایج» بعدی<br />کدوم باشه؟ 🤔</>} chips={["باد لاستیک: صبح یا بعد رانندگی؟ 🛞", "کولر واقعاً بنزین می‌خوره؟ ❄️", "دست‌دوم: ۵ جای مخفی 🔍"]} foot="کامنت کن یا ریپلای بزن 👇" />
   </AbsoluteFill>);
 };
+
+// D31 — 14:00 question: tyre pressure — check it in the morning or after driving? (answer at 20:30)
+export const D31_DUR = 10;
+export const StoryD31: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r41a.mp4")} style={{ filter: `blur(${12 * p(T, 2.6, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.6, 0.4)})` }} />
+    <Card T={T} at={2.8} y={640} q={<>باد لاستیک رو کِی<br />باید <span style={{ color: "#FFD21F" }}>چک</span> کنی؟ 🛞</>} chips={["صبح، قبل رانندگی 🌅", "بعد رانندگی 🚗", "فرقی نمی‌کنه 🤷"]} foot="جوابش امشب ساعت ۲۰:۳۰ 👀" />
+  </AbsoluteFill>);
+};

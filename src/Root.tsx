@@ -47,7 +47,7 @@ import { V10Look, V10Video, V10_FPS, V10_FRAMES, V10_LOOK } from "./v10/Video";
 import { V12Look, V12Video, V12_FPS, V12_FRAMES, V12_LOOK } from "./v12/Video";
 import { V13Edit, V13Look, V13_FPS, V13_FRAMES, V13_LOOK } from "./v13/Edit";
 import { V15Video, V15Look, V15_FPS, V15_FRAMES, V15_LOOK } from "./v15/Video";
-import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR, StoryD18, D18_DUR, StoryD19, D19_DUR, StoryD20, D20_DUR, StoryD21, D21_DUR, StoryD22, D22_DUR, StoryD23, D23_DUR, StoryD24, D24_DUR, StoryD25, D25_DUR, StoryD26, D26_DUR, StoryD27, D27_DUR, StoryD28, D28_DUR, StoryD29, D29_DUR, StoryD30, D30_DUR } from "./stories/Daily";
+import { StoryD1, StoryD2, StoryD3, StoryD4, StoryD5, StoryD6, StoryD7, StoryD8, D1_DUR, D2_DUR, D3_DUR, D4_DUR, D5_DUR, D6_DUR, D7_DUR, D8_DUR, StoryD9, StoryD10, D9_DUR, D10_DUR, D_FPS, StoryD11, D11_DUR, StoryD12, D12_DUR, StoryD13, D13_DUR, StoryD14, D14_DUR, StoryD15, D15_DUR, StoryD16, D16_DUR, StoryD17, D17_DUR, StoryD18, D18_DUR, StoryD19, D19_DUR, StoryD20, D20_DUR, StoryD21, D21_DUR, StoryD22, D22_DUR, StoryD23, D23_DUR, StoryD24, D24_DUR, StoryD25, D25_DUR, StoryD26, D26_DUR, StoryD27, D27_DUR, StoryD28, D28_DUR, StoryD29, D29_DUR, StoryD30, D30_DUR, StoryD31, D31_DUR } from "./stories/Daily";
 import { V15Cover, V15CoverB } from "./v15/Cover";
 import { V17Video, V17Look, V17_FPS, V17_FRAMES, V17_LOOK } from "./v17/Video";
 import { V17Cover } from "./v17/Cover";
@@ -258,6 +258,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Daily-Story28" component={StoryD28} durationInFrames={Math.round(D28_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story29" component={StoryD29} durationInFrames={Math.round(D29_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story30" component={StoryD30} durationInFrames={Math.round(D30_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
+      <Composition id="Daily-Story31" component={StoryD31} durationInFrames={Math.round(D31_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story4" component={StoryD4} durationInFrames={Math.round(D4_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="V15-Cover" component={V15Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V15-CoverB" component={V15CoverB} durationInFrames={1} fps={30} width={1080} height={1920} />
