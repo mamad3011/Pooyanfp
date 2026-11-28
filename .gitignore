@@ -72,3 +72,8 @@ public/v39/music/
 public/v39/mix*.wav
 public/v39/voice.wav
 public/v40/footage/*.mp4
+public/v95/mix*.wav
+
+# V41 clips are rebuilt by videos/41/cut-archive.py (sources: archive.org, list inside the script); narration by videos/41/build-vo.py
+public/v41/clips/
+public/v41/vo.wav

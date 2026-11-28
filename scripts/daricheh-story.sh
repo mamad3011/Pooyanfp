@@ -12,7 +12,7 @@ J() { python3 -c "import json,sys;d=json.load(sys.stdin);print(eval(sys.argv[1])
 if ! composio whoami 2>/dev/null | grep -q '"email"'; then
   echo "LOGIN_NEEDED $(composio login --no-wait --no-skill-install 2>&1 | grep -o 'https://dashboard[^ ]*' | head -1)"; exit 2; fi
 U=$(composio execute INSTAGRAM_GET_USER_INFO --account daricheh -d '{}' 2>/dev/null | J "d['data']['username']")
-[ "$U" = "daricheh.story" ] || { echo "WRONG_ACCOUNT '$U'"; exit 3; }
+[ "$U" = "daricheh.story" ] || [ "$U" = "darycheh_" ] || { echo "WRONG_ACCOUNT '$U'"; exit 3; }
 # اسلات ۲۱ تهران: استوری تعاملی دستی (استیکر واقعی؛ API استیکر ندارد) — قفل صاحب پیج 2026-11-24
 H=$(TZ=Asia/Tehran date +%H)
 if [ "$H" = "20" ] || [ "$H" = "21" ]; then
