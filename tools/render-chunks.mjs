@@ -13,6 +13,18 @@ import path from "node:path";
 
 const [comp, totalArg, outDir, finalOut, chunkArg, ...extra] = process.argv.slice(2);
 const total = Number(totalArg), chunk = Number(chunkArg ?? 150);
+// owner lock 2026-11-28: no clip twice in a video. Refuse to render while src/vNN/*.tsx uses a clip id more than once.
+{
+  const m = /^V(\d+)(?:-|$)/.exec(comp || "");
+  const dir = m && path.join("src", `v${m[1]}`);
+  if (dir && fs.existsSync(dir) && !process.env.ALLOW_REPEAT) {
+    const seen = {};
+    for (const f of fs.readdirSync(dir).filter((x) => /^Video.*\.tsx$/.test(x)))
+      for (const [, id] of fs.readFileSync(path.join(dir, f), "utf8").matchAll(/\bid: "([a-z0-9_]+)"/g)) seen[id] = (seen[id] || 0) + 1;
+    const rep = Object.entries(seen).filter(([, c]) => c > 1);
+    if (rep.length) { console.error(`✗ GATE: clip used more than once (owner lock): ${rep.map(([k, c]) => k + "×" + c).join(", ")}`); process.exit(2); }
+  }
+}
 const budget = Number(process.env.RENDER_BUDGET_SEC ?? 0);
 const start = Date.now();
 fs.mkdirSync(outDir, { recursive: true });
