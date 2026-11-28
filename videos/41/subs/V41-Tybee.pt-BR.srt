@@ -1,0 +1,827 @@
+1
+00:00:00,450 --> 00:00:02,168
+Em algum lugar debaixo desta água,
+
+2
+00:00:02,208 --> 00:00:03,810
+existe uma bomba de hidrogênio.
+
+3
+00:00:04,590 --> 00:00:06,410
+Três toneladas e meia.
+
+4
+00:00:06,930 --> 00:00:09,850
+Perdida pela Força Aérea dos EUA em 1958.
+
+5
+00:00:10,730 --> 00:00:11,790
+Ela nunca foi encontrada.
+
+6
+00:00:12,290 --> 00:00:15,290
+E a Força Aérea decidiu que é melhor assim.
+
+7
+00:00:16,950 --> 00:00:18,782
+Por que alguém deixaria uma bomba de
+
+8
+00:00:18,822 --> 00:00:19,810
+hidrogênio na água?
+
+9
+00:00:20,450 --> 00:00:22,190
+Hoje, vamos descobrir.
+
+10
+00:00:22,610 --> 00:00:23,690
+Por que ela foi lançada.
+
+11
+00:00:24,150 --> 00:00:25,490
+Por que a busca parou.
+
+12
+00:00:25,870 --> 00:00:29,085
+E o que o Pentágono disse ao Congresso em
+
+13
+00:00:29,125 --> 00:00:31,110
+1966, e depois desmentiu.
+
+14
+00:00:32,350 --> 00:00:34,150
+Hoje, lemos o arquivo.
+
+15
+00:00:34,950 --> 00:00:36,730
+Aqui é a Footnote America.
+
+16
+00:00:38,570 --> 00:00:40,290
+5 de fevereiro de 1958.
+
+17
+00:00:41,030 --> 00:00:43,470
+Madrugada, sobre a costa da Geórgia.
+
+18
+00:00:44,150 --> 00:00:46,898
+Um B-47 Stratojet, um bombardeiro de seis
+
+19
+00:00:46,938 --> 00:00:49,930
+motores, faz uma missão de combate simulada.
+
+20
+00:00:50,490 --> 00:00:51,290
+É um treino.
+
+21
+00:00:51,670 --> 00:00:52,990
+A carga não é.
+
+22
+00:00:54,390 --> 00:00:56,091
+No compartimento de bombas:
+
+23
+00:00:56,131 --> 00:00:58,130
+uma bomba termonuclear Mark 15.
+
+24
+00:00:58,530 --> 00:01:00,847
+Uma arma projetada para ser mais de cem
+
+25
+00:01:00,887 --> 00:01:03,506
+vezes mais poderosa que a bomba que destruiu
+
+26
+00:01:03,546 --> 00:01:04,346
+Hiroshima.
+
+27
+00:01:05,630 --> 00:01:07,483
+Por que levar uma bomba de hidrogênio num
+
+28
+00:01:07,523 --> 00:01:08,323
+voo de treino?
+
+29
+00:01:08,850 --> 00:01:10,714
+Porque o Comando Aéreo Estratégico queria
+
+30
+00:01:10,754 --> 00:01:12,618
+suas tripulações prontas para a guerra de
+
+31
+00:01:12,658 --> 00:01:13,458
+verdade.
+
+32
+00:01:13,650 --> 00:01:16,550
+Em 1958, a Guerra Fria estava tão quente que
+
+33
+00:01:16,590 --> 00:01:19,330
+um treino podia parecer muito uma guerra.
+
+34
+00:01:20,630 --> 00:01:22,730
+O piloto é o major Howard Richardson.
+
+35
+00:01:23,650 --> 00:01:25,261
+Em algum lugar no escuro,
+
+36
+00:01:25,301 --> 00:01:27,810
+um caça F-86 treina uma interceptação.
+
+37
+00:01:28,330 --> 00:01:30,856
+O piloto dele, o tenente Clarence Stewart,
+
+38
+00:01:30,896 --> 00:01:32,790
+procura o bombardeiro no radar.
+
+39
+00:01:33,430 --> 00:01:34,510
+Ele não o vê.
+
+40
+00:01:34,690 --> 00:01:36,090
+Até bater nele.
+
+41
+00:01:37,510 --> 00:01:39,210
+O caça rasga o bombardeiro.
+
+42
+00:01:39,890 --> 00:01:41,830
+Stewart se ejeta, e sobrevive.
+
+43
+00:01:42,590 --> 00:01:45,210
+O B-47 de Richardson continua no ar.
+
+44
+00:01:45,710 --> 00:01:46,510
+Danificado.
+
+45
+00:01:46,590 --> 00:01:48,630
+E ele não sabe quanto tempo vai aguentar.
+
+46
+00:01:49,910 --> 00:01:51,857
+Então por que um piloto jogaria fora uma
+
+47
+00:01:51,897 --> 00:01:52,890
+bomba de hidrogênio?
+
+48
+00:01:53,510 --> 00:01:56,148
+Porque ele estava prestes a pousar um avião
+
+49
+00:01:56,188 --> 00:01:58,515
+avariado, com três toneladas e meia de
+
+50
+00:01:58,555 --> 00:02:00,820
+explosivo e material nuclear a bordo,
+
+51
+00:02:00,860 --> 00:02:02,230
+ao lado de uma cidade.
+
+52
+00:02:03,610 --> 00:02:05,410
+Richardson vira para o mar.
+
+53
+00:02:05,750 --> 00:02:07,890
+Perto da ilha Tybee, na costa de Savannah.
+
+54
+00:02:08,430 --> 00:02:09,410
+E solta a bomba.
+
+55
+00:02:10,030 --> 00:02:10,830
+Nenhum clarão.
+
+56
+00:02:11,110 --> 00:02:11,910
+Nenhuma explosão.
+
+57
+00:02:12,350 --> 00:02:14,610
+Só um respingo, em algum lugar no escuro.
+
+58
+00:02:16,590 --> 00:02:18,930
+Depois ele pousa o bombardeiro quebrado na
+
+59
+00:02:18,970 --> 00:02:19,990
+Base Aérea Hunter.
+
+60
+00:02:20,670 --> 00:02:23,107
+Mais tarde, a Força Aérea lhe daria a Cruz
+
+61
+00:02:23,147 --> 00:02:24,090
+de Voo Distinto.
+
+62
+00:02:25,130 --> 00:02:28,230
+Stewart desceu de paraquedas, vivo.
+
+63
+00:02:28,910 --> 00:02:32,330
+Dois aviões, uma colisão, e ninguém morreu.
+
+64
+00:02:32,990 --> 00:02:34,888
+A única coisa perdida naquela noite foi uma
+
+65
+00:02:34,928 --> 00:02:35,830
+bomba de hidrogênio.
+
+66
+00:02:37,820 --> 00:02:39,775
+Agora, se você estivesse no comando naquela
+
+67
+00:02:39,815 --> 00:02:41,677
+manhã, qual seria a primeira coisa que ia
+
+68
+00:02:41,717 --> 00:02:42,280
+querer saber?
+
+69
+00:02:42,320 --> 00:02:44,160
+Não onde está a bomba.
+
+70
+00:02:44,540 --> 00:02:45,440
+Se ela estava armada.
+
+71
+00:02:47,371 --> 00:02:49,551
+Os militares têm um codinome para isso.
+
+72
+00:02:50,271 --> 00:02:52,119
+Broken Arrow, a "flecha quebrada":
+
+73
+00:02:52,159 --> 00:02:53,507
+uma arma nuclear perdida,
+
+74
+00:02:53,547 --> 00:02:54,991
+ou envolvida num acidente.
+
+75
+00:02:56,381 --> 00:02:58,341
+E Tybee não foi um caso isolado.
+
+76
+00:02:59,041 --> 00:03:01,498
+Pela contagem do próprio Pentágono,
+
+77
+00:03:01,538 --> 00:03:04,351
+houve trinta e dois acidentes graves com
+
+78
+00:03:04,391 --> 00:03:07,601
+armas nucleares americanas entre 1950 e 1980.
+
+79
+00:03:08,361 --> 00:03:10,261
+Ele os chamou de Broken Arrows.
+
+80
+00:03:12,151 --> 00:03:14,066
+Mergulhadores e navios da Marinha entraram
+
+81
+00:03:14,106 --> 00:03:14,906
+em Wassaw Sound.
+
+82
+00:03:15,451 --> 00:03:17,151
+Vasculharam o fundo com sonar.
+
+83
+00:03:17,611 --> 00:03:19,271
+Procuraram na lama com as mãos.
+
+84
+00:03:19,851 --> 00:03:20,651
+Durante semanas.
+
+85
+00:03:21,861 --> 00:03:24,454
+Wassaw Sound é uma baía rasa logo ao sul da
+
+86
+00:03:24,494 --> 00:03:27,149
+ilha Tybee, onde o rio Wilmington encontra o
+
+87
+00:03:27,189 --> 00:03:27,989
+Atlântico.
+
+88
+00:03:28,681 --> 00:03:30,661
+Rasa o bastante para atravessar a pé na maré baixa.
+
+89
+00:03:31,321 --> 00:03:33,158
+Funda o bastante para esconder uma bomba
+
+90
+00:03:33,198 --> 00:03:33,998
+para sempre.
+
+91
+00:03:35,151 --> 00:03:36,311
+A água ali é turva.
+
+92
+00:03:36,891 --> 00:03:38,071
+O fundo é mole.
+
+93
+00:03:38,611 --> 00:03:40,471
+Cada maré mexe o sedimento.
+
+94
+00:03:41,451 --> 00:03:44,340
+Em 16 de abril de 1958, os militares
+
+95
+00:03:44,380 --> 00:03:47,391
+anunciaram: a busca tinha fracassado.
+
+96
+00:03:47,951 --> 00:03:50,111
+A bomba estava perdida para sempre.
+
+97
+00:03:50,751 --> 00:03:53,071
+E por décadas, a história ficou em silêncio.
+
+98
+00:03:55,151 --> 00:03:57,495
+Então, em 1994, uma carta foi
+
+99
+00:03:57,535 --> 00:03:58,851
+desclassificada.
+
+100
+00:03:59,871 --> 00:04:00,951
+Abril de 1966.
+
+101
+00:04:01,811 --> 00:04:03,864
+Do secretário-assistente de Defesa,
+
+102
+00:04:03,904 --> 00:04:06,197
+W. J. Howard, para o Comitê Conjunto de
+
+103
+00:04:06,237 --> 00:04:07,971
+Energia Atômica do Congresso.
+
+104
+00:04:08,931 --> 00:04:10,680
+Ela listava as armas nucleares que os
+
+105
+00:04:10,720 --> 00:04:12,131
+Estados Unidos tinham perdido.
+
+106
+00:04:12,171 --> 00:04:15,277
+E descrevia a bomba de Tybee como uma arma
+
+107
+00:04:15,317 --> 00:04:16,117
+completa.
+
+108
+00:04:16,451 --> 00:04:17,951
+Com uma cápsula nuclear.
+
+109
+00:04:19,811 --> 00:04:21,317
+Para entender por que isso importa,
+
+110
+00:04:21,357 --> 00:04:23,173
+você precisa saber uma coisa sobre a bomba
+
+111
+00:04:23,213 --> 00:04:24,013
+de hidrogênio.
+
+112
+00:04:24,431 --> 00:04:25,991
+Na verdade, são duas bombas.
+
+113
+00:04:26,611 --> 00:04:28,893
+Primeiro, uma bomba atômica explode lá
+
+114
+00:04:28,933 --> 00:04:31,011
+dentro, como a usada em Hiroshima.
+
+115
+00:04:31,691 --> 00:04:34,197
+O calor e a radiação dela acendem o segundo
+
+116
+00:04:34,237 --> 00:04:35,037
+estágio.
+
+117
+00:04:35,171 --> 00:04:36,981
+Sem primeiro estágio, não há bomba de
+
+118
+00:04:37,021 --> 00:04:37,821
+hidrogênio.
+
+119
+00:04:38,691 --> 00:04:40,964
+A cápsula é o coração desse primeiro
+
+120
+00:04:41,004 --> 00:04:42,931
+estágio: o núcleo de plutônio.
+
+121
+00:04:43,511 --> 00:04:45,557
+Sem ela, uma bomba como essa não consegue
+
+122
+00:04:45,597 --> 00:04:46,971
+fazer uma explosão nuclear.
+
+123
+00:04:47,551 --> 00:04:49,657
+Com ela, você tem uma bomba de hidrogênio de
+
+124
+00:04:49,697 --> 00:04:51,891
+verdade, parada perto de uma cidade de praia.
+
+125
+00:04:53,511 --> 00:04:55,731
+Howard disse depois que a carta dele estava errada.
+
+126
+00:04:56,211 --> 00:04:58,223
+A Força Aérea sempre disse que a cápsula
+
+127
+00:04:58,263 --> 00:04:59,391
+nunca esteve na bomba.
+
+128
+00:04:59,991 --> 00:05:01,691
+Richardson sempre disse o mesmo.
+
+129
+00:05:03,071 --> 00:05:04,331
+Então, em quem você acredita?
+
+130
+00:05:04,851 --> 00:05:06,751
+Numa carta ao Congresso, vinda do Pentágono?
+
+131
+00:05:06,791 --> 00:05:09,651
+Ou na Força Aérea, e no homem que soltou a bomba?
+
+132
+00:05:10,151 --> 00:05:10,991
+Me conta nos comentários.
+
+133
+00:05:11,511 --> 00:05:12,471
+Eu leio todos.
+
+134
+00:05:14,508 --> 00:05:16,900
+Em 2000, um oficial aposentado da Força
+
+135
+00:05:16,940 --> 00:05:19,808
+Aérea chamado Derek Duke encontrou essa carta.
+
+136
+00:05:20,448 --> 00:05:22,351
+Ele a entregou ao deputado de Savannah,
+
+137
+00:05:22,391 --> 00:05:23,191
+Jack Kingston.
+
+138
+00:05:23,708 --> 00:05:25,802
+E Kingston pediu à Força Aérea que olhasse
+
+139
+00:05:25,842 --> 00:05:26,642
+de novo.
+
+140
+00:05:27,508 --> 00:05:29,828
+A Força Aérea respondeu em 2001.
+
+141
+00:05:30,468 --> 00:05:32,297
+A avaliação diz que a bomba provavelmente
+
+142
+00:05:32,337 --> 00:05:34,257
+está enterrada sob um metro e meio a quatro
+
+143
+00:05:34,297 --> 00:05:35,528
+metros e meio de sedimento.
+
+144
+00:05:35,988 --> 00:05:38,282
+Ela contém cerca de 180 quilos de explosivo
+
+145
+00:05:38,322 --> 00:05:39,122
+convencional.
+
+146
+00:05:39,608 --> 00:05:42,051
+E tentar desenterrá-la poderia detonar esse
+
+147
+00:05:42,091 --> 00:05:42,891
+explosivo.
+
+148
+00:05:43,788 --> 00:05:46,205
+A mesma avaliação dizia que uma recuperação
+
+149
+00:05:46,245 --> 00:05:48,719
+custaria milhões, com uma chance muito baixa
+
+150
+00:05:48,759 --> 00:05:50,188
+até de encontrar a bomba.
+
+151
+00:05:50,708 --> 00:05:52,997
+A conclusão, nas palavras dela:
+
+152
+00:05:53,037 --> 00:05:56,152
+deixar a bomba onde está é "o melhor curso
+
+153
+00:05:56,192 --> 00:05:56,992
+de ação".
+
+154
+00:05:58,808 --> 00:05:59,788
+Duke não parou.
+
+155
+00:06:00,388 --> 00:06:03,108
+Em 2004, a equipe dele relatou leituras
+
+156
+00:06:03,148 --> 00:06:04,988
+altas de radiação na baía.
+
+157
+00:06:05,508 --> 00:06:07,252
+O governo mandou uma equipe de vinte
+
+158
+00:06:07,292 --> 00:06:08,092
+pessoas.
+
+159
+00:06:08,168 --> 00:06:09,968
+Eles coletaram amostras de água e de solo.
+
+160
+00:06:10,588 --> 00:06:12,448
+O veredito: minerais naturais.
+
+161
+00:06:13,008 --> 00:06:13,808
+Não uma bomba.
+
+162
+00:06:15,308 --> 00:06:16,868
+Aqui vem a parte incômoda.
+
+163
+00:06:17,508 --> 00:06:19,124
+Os dois lados podem acreditar que estão
+
+164
+00:06:19,164 --> 00:06:19,964
+dizendo a verdade.
+
+165
+00:06:20,728 --> 00:06:22,868
+A carta de Howard era uma lista montada anos
+
+166
+00:06:22,908 --> 00:06:23,948
+depois daquela noite.
+
+167
+00:06:24,668 --> 00:06:26,708
+A palavra de Richardson é sobre aquela noite.
+
+168
+00:06:27,208 --> 00:06:30,088
+O único jeito de saber com certeza é achar a bomba.
+
+169
+00:06:30,628 --> 00:06:32,008
+E ninguém está procurando.
+
+170
+00:06:34,028 --> 00:06:36,384
+Então, eis o que ainda está lá embaixo,
+
+171
+00:06:36,424 --> 00:06:37,468
+até onde se sabe.
+
+172
+00:06:38,128 --> 00:06:40,375
+Três toneladas e meia de invólucro,
+
+173
+00:06:40,415 --> 00:06:42,728
+explosivo de alta potência e urânio.
+
+174
+00:06:42,768 --> 00:06:46,108
+Em algum lugar sob a lama de Wassaw Sound.
+
+175
+00:06:46,488 --> 00:06:49,030
+A poucos quilômetros de praias onde famílias
+
+176
+00:06:49,070 --> 00:06:50,068
+nadam todo verão.
+
+177
+00:06:52,048 --> 00:06:53,934
+Hoje, a ilha Tybee é uma cidade de praia com
+
+178
+00:06:53,974 --> 00:06:55,288
+alguns milhares de habitantes.
+
+179
+00:06:55,908 --> 00:06:57,668
+Todo verão, as multidões chegam.
+
+180
+00:06:58,268 --> 00:07:00,844
+A maioria não faz ideia do que está a poucos
+
+181
+00:07:00,884 --> 00:07:02,608
+quilômetros, debaixo da lama.
+
+182
+00:07:04,248 --> 00:07:06,108
+E Tybee não é a única.
+
+183
+00:07:06,568 --> 00:07:08,511
+Os Estados Unidos admitiram ter perdido
+
+184
+00:07:08,551 --> 00:07:10,788
+armas nucleares que nunca foram recuperadas.
+
+185
+00:07:11,288 --> 00:07:13,188
+Uma delas está na costa da Geórgia.
+
+186
+00:07:14,608 --> 00:07:16,295
+A lógica da Força Aérea é simples:
+
+187
+00:07:16,335 --> 00:07:18,480
+uma bomba que ninguém consegue achar é mais
+
+188
+00:07:18,520 --> 00:07:20,258
+segura que uma bomba que você tenta
+
+189
+00:07:20,298 --> 00:07:21,098
+desenterrar.
+
+190
+00:07:21,408 --> 00:07:22,208
+Talvez esteja certa.
+
+191
+00:07:22,488 --> 00:07:24,371
+Mas isso significa que uma bomba de
+
+192
+00:07:24,411 --> 00:07:26,734
+hidrogênio está em águas americanas há mais
+
+193
+00:07:26,774 --> 00:07:28,148
+de sessenta e cinco anos.
+
+194
+00:07:28,568 --> 00:07:31,008
+E o plano oficial é deixá-la lá.
+
+195
+00:07:32,818 --> 00:07:35,346
+Então, mais uma vez: se esta fosse a sua
+
+196
+00:07:35,386 --> 00:07:37,978
+praia, você ia querer que desenterrassem?
+
+197
+00:07:38,018 --> 00:07:40,018
+Ou que deixassem onde está?
+
+198
+00:07:42,281 --> 00:07:43,541
+A Guerra Fria acabou.
+
+199
+00:07:44,121 --> 00:07:45,441
+A bomba, não.
+
+200
+00:07:47,941 --> 00:07:49,836
+Oito anos depois, sobre a Espanha,
+
+201
+00:07:49,876 --> 00:07:50,901
+aconteceu de novo.
+
+202
+00:07:51,341 --> 00:07:52,141
+Uma colisão.
+
+203
+00:07:52,541 --> 00:07:54,821
+Quatro bombas de hidrogênio caindo ao mesmo tempo.
+
+204
+00:07:55,181 --> 00:07:56,741
+E duas delas se romperam.
+
+205
+00:07:57,301 --> 00:07:58,521
+Esse arquivo é o próximo.
+
+206
+00:07:59,921 --> 00:08:00,961
+Nós lemos o arquivo.
+
+207
+00:08:01,481 --> 00:08:03,061
+Aqui é a Footnote America.

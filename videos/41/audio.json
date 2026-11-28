@@ -37,40 +37,40 @@
    "public/audio/music/ambient/cave-2.mp3",
    "S:12",
    1.0,
-   "E:12+0.6",
+   "E:13+0.6",
    1.2
   ],
   [
    "public/audio/music/ambient/cave-4.mp3",
-   "S:13-0.3",
+   "S:14-0.3",
    1.4,
-   "E:16+0.6",
+   "E:19+0.6",
    1.6
   ],
   [
    "public/audio/music/horror/nocturnal.mp3",
-   "S:17-0.3",
+   "S:20-0.3",
    1.2,
-   "E:22+0.6",
+   "E:25+0.6",
    1.4
   ],
   [
    "public/audio/music/ambient/cave-5.mp3",
-   "S:23-0.3",
+   "S:26-0.3",
    1.4,
-   "E:27+0.5",
+   "E:30+0.5",
    1.2
   ],
   [
    "public/audio/music/horror/between-life-and-death.mp3",
-   "S:28-0.3",
+   "S:31-0.3",
    1.2,
-   "E:31+0.4",
+   "E:36+0.4",
    1.4
   ],
   [
    "public/audio/music/intro/beginning-6.mp3",
-   "S:33-0.3",
+   "S:38-0.3",
    1.2,
    "end",
    2.0
@@ -91,8 +91,8 @@
   ],
   [
    "public/audio/sfx/ambience/wind.wav",
-   "S:29",
-   "E:31",
+   "S:32",
+   "E:35",
    0.22
   ]
  ],
@@ -207,169 +207,181 @@
   ],
   [
    "public/audio/sfx/impact/subdrop-short.wav",
-   "W:12:Whether",
+   "W:13:Whether",
    0.7,
    0.002
   ],
   [
    "public/audio/sfx/impact/classic-stamp.wav",
-   "W:13:Broken",
+   "W:14:Broken",
    0.65,
    0.012
   ],
   [
+   "public/audio/sfx/impact/classic-stamp.wav",
+   "W:15:thirty-two",
+   0.6,
+   0.012
+  ],
+  [
    "public/audio/sfx/water/bubble-02.wav",
-   "W:14:sonar.",
+   "W:16:sonar.",
    0.4,
    0.02
   ],
   [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:14:For",
+   "W:16:For",
    0.45,
    0.01
   ],
   [
+   "public/audio/sfx/transition/whoosh-hit-1.wav",
+   "S:17-0.2",
+   0.35,
+   0.2
+  ],
+  [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:16:April",
+   "W:19:April",
    0.45,
    0.01
   ],
   [
    "public/audio/sfx/impact/classic-stamp.wav",
-   "W:16:irretrievably",
+   "W:19:irretrievably",
    0.65,
    0.012
   ],
   [
    "public/audio/sfx/riser/tension-4s.wav",
-   "W:17:declassified.",
+   "W:20:declassified.",
    0.4,
    3.9
   ],
   [
    "public/audio/sfx/paper/slide.wav",
-   "W:17:declassified.",
+   "W:20:declassified.",
    0.5,
    0.05
   ],
   [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:17:April,",
+   "W:20:April,",
    0.45,
    0.01
   ],
   [
    "public/audio/sfx/impact/subdrop-punch.wav",
-   "W:18:complete",
+   "W:21:complete",
    0.6,
    0.002
   ],
   [
    "public/audio/sfx/impact/cinematic-heavy.wav",
-   "W:18:With",
+   "W:21:With",
    0.6,
    0.146
   ],
   [
    "public/audio/sfx/ui/click-tonal.wav",
-   "W:19:atomic",
+   "W:22:atomic",
    0.4,
    0.01
   ],
   [
    "public/audio/sfx/transition/swell-bell.wav",
-   "W:19:second",
+   "W:22:second",
    0.35,
    0.3
   ],
   [
    "public/audio/sfx/impact/soft-thump.wav",
-   "W:20:plutonium",
+   "W:23:plutonium",
    0.5,
    0.01
   ],
   [
    "public/audio/sfx/impact/punchy-short.wav",
-   "W:22:So",
+   "W:25:So",
    0.5,
    0.01
   ],
   [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:23:In",
+   "W:26:In",
    0.45,
    0.01
   ],
   [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:24:The",
+   "W:27:The",
    0.45,
    0.01
   ],
   [
    "public/audio/sfx/impact/classic-stamp.wav",
-   "W:24:four",
+   "W:27:four",
    0.6,
    0.012
   ],
   [
    "public/audio/sfx/impact/distant-boom.wav",
-   "W:24:off.",
+   "W:27:off.",
    0.6,
    0.388
   ],
   [
    "public/audio/sfx/foley-v09/type-burst.wav",
-   "W:26:leaving",
+   "W:29:leaving",
    0.5,
    0.01
   ],
   [
    "public/audio/sfx/data/typing-terminal.wav",
-   "W:27:two",
+   "W:30:two",
    0.45,
    0.01
   ],
   [
    "public/audio/sfx/data/beeps-fast.wav",
-   "W:27:radiation",
+   "W:30:radiation",
    0.35,
    0.01
   ],
   [
    "public/audio/sfx/impact/classic-stamp.wav",
-   "W:27:natural",
+   "W:30:natural",
    0.55,
    0.012
   ],
   [
    "public/audio/sfx/transition/whoosh-hit-1.wav",
-   "S:29-0.2",
+   "S:32-0.2",
    0.35,
    0.2
   ],
   [
    "public/audio/sfx/impact/classic-stamp.wav",
-   "W:30:never",
+   "W:34:never",
    0.6,
    0.012
   ],
   [
    "public/audio/sfx/impact/subdrop-short.wav",
-   "W:32:bomb",
+   "W:37:bomb",
    0.75,
    0.002
   ],
   [
    "public/audio/sfx/impact/cinematic-heavy.wav",
-   "W:33:That",
+   "W:38:That",
    0.55,
    0.146
   ],
   [
    "public/audio/sfx/impact/punchy-short.wav",
-   "W:34:This",
+   "W:39:This",
    0.55,
    0.01
   ]

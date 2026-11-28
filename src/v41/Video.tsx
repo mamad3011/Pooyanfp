@@ -469,7 +469,9 @@ const mapXY = (m: MapK, lat: number, lon: number): [number, number] => {
 type Pin = { lat: number; lon: number; at: number; label: string; ring?: number; red?: boolean };
 const MapPan: React.FC<{ T: number; m: MapK; a: number; b: number; from: [number, number, number]; to: [number, number, number]; pins: Pin[] }> = ({ T, m, a, b, from, to, pins }) => {
   const p = easeIO(clamp01((T - a) / Math.max(0.5, b - a)));
-  const [fx, fy, fz] = [lerp(from[0], to[0], p), lerp(from[1], to[1], p), lerp(from[2], to[2], p)];
+  const fz = Math.max(1, lerp(from[2], to[2], p)), h = 0.5 / fz;
+  // keep the image edge-to-edge: never pan past the map (no empty band)
+  const fx = Math.min(1 - h, Math.max(h, lerp(from[0], to[0], p))), fy = Math.min(1 - h, Math.max(h, lerp(from[1], to[1], p)));
   const tf = `translate(${960 - fx * 1920 * fz}px, ${540 - fy * 1080 * fz}px) scale(${fz})`;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#0b1a22" }}>
@@ -482,7 +484,7 @@ const MapPan: React.FC<{ T: number; m: MapK; a: number; b: number; from: [number
           return (
             <div key={i} style={{ position: "absolute", left: x, top: y, opacity: k }}>
               {q.ring ? <div style={{ position: "absolute", left: -q.ring / fz, top: -q.ring / fz, width: (2 * q.ring) / fz, height: (2 * q.ring) / fz, borderRadius: "50%", border: `${5 / fz}px solid ${col}`, transform: `scale(${lerp(1.4, 1, k)})`, boxShadow: "0 0 30px rgba(0,0,0,0.6)" }} /> : <div style={{ position: "absolute", left: -9 / fz, top: -9 / fz, width: 18 / fz, height: 18 / fz, borderRadius: "50%", background: col, boxShadow: "0 0 0 4px rgba(0,0,0,0.5)" }} />}
-              <div style={{ position: "absolute", left: (q.ring ? q.ring + 14 : 22) / fz, top: -22 / fz, whiteSpace: "nowrap", fontFamily: COND, fontWeight: 700, fontSize: 40 / fz, letterSpacing: "0.08em", color: col, textShadow: "0 2px 12px #000, 0 0 4px #000" }}>{q.label}</div>
+              <div style={{ position: "absolute", ...(960 + (x - fx * 1920) * fz + (q.ring ? q.ring + 14 : 22) + q.label.length * 27 > 1890 ? { right: (q.ring ? q.ring + 14 : 22) / fz, textAlign: "right" as const } : { left: (q.ring ? q.ring + 14 : 22) / fz }), top: (540 + (y - fy * 1080) * fz < 70 ? 14 : 540 + (y - fy * 1080) * fz > 1030 ? -60 : -22) / fz, whiteSpace: "nowrap", fontFamily: COND, fontWeight: 700, fontSize: 40 / fz, letterSpacing: "0.08em", color: col, textShadow: "0 2px 12px #000, 0 0 4px #000" }}>{q.label}</div>
             </div>
           );
         })}
@@ -720,9 +722,10 @@ sc("And Tybee was not a one-off", (T) => {
   const k = "And Tybee was not a one-off";
   return (<>
     <Montage T={T} end={SK("Navy divers and ships")} shots={[
-      { id: "cg_dc", t: SK(k) - 0.2, from: 1, tag: NEWS51 },
+      { id: "cg_dc", t: SK(k) - 0.2, from: 4.5, tag: NEWS51 },
       { id: "rw_shelves", t: wk(k, "thirty-two") - 0.1, from: 0.5, tag: RR },
-      { id: "th_archive", t: wk(k, "Broken") - 0.1, from: 1, tag: THUN },
+      { id: "cg_house", t: wk(k, "involving") - 0.1, from: 1, tag: NEWS51 },
+      { id: "ca_atoll", t: wk(k, "Broken") - 0.1, from: 3, dim: 0.3, tag: CAST },
     ]} />
     <Term T={T} at={wk(k, "thirty-two")} until={1e9} kick="By the Pentagon's own count, 1950–1980" text="32 BROKEN ARROWS" />
   </>);
@@ -799,7 +802,7 @@ sc("It listed nuclear weapons", (T) => {
   const k = "It listed nuclear weapons";
   return (<>
     <Montage T={T} end={SK("To see why that matters")} shots={[
-      { id: "th_archive", t: SK(k) - 0.2, from: 3, tag: THUN },
+      { id: "tg_ticker", t: SK(k) - 0.2, from: 3.5, tag: TGM },
       { id: "cg_members", t: wk(k, "complete") - 0.1, from: 3, tag: NEWS51 },
       { id: "ca_dome", t: wk(k, "With") - 0.1, from: 2, dim: 0.35, tag: CAST },
     ]} />
@@ -864,7 +867,8 @@ sc("In two thousand, a retired", (T) => {
   const k = "In two thousand, a retired";
   return (<>
     <Montage T={T} end={SK("The Air Force answered")} shots={[
-      { id: "th_archive", t: SK(k) - 0.2, from: 5, tag: THUN },
+      { id: "b47_chute", t: SK(k) - 0.2, from: 3, tag: B47 },
+      { id: "th_archive", t: wk(k, "found") - 0.1, from: 4, tag: THUN },
       { id: "cg_capitol", t: wk(k, "congressman,") - 0.2, from: 1, tag: NEWS51 },
       { id: "cg_members", t: wk(k, "Kingston.") - 0.2, from: 1, tag: NEWS51 },
       { id: "th_phone", t: wk(k, "asked") - 0.1, from: 1, tag: THUN },
@@ -907,7 +911,7 @@ sc("Its conclusion", (T) => {
   const k = "Its conclusion";
   return (<>
     <Montage T={T} end={SK("Duke didn't stop")} shots={[{ id: "ty_sea", t: SK(k) - 0.2, from: 1, dim: 0.2, tag: TYB }]} />
-    {T > wk(k, "leaving") - 0.3 ? <TypeQuote T={T} at={wk(k, "leaving") - 0.2} text="Leaving the bomb in place: “the best course of action.”" src="USAF Search & Recovery Assessment of the 1958 Savannah, GA B-47 Accident (2001)" head="U.S. AIR FORCE · 2001" overFilm size={46} rate={30} /> : null}
+    {T > wk(k, "leaving") - 0.3 ? <TypeQuote T={T} at={wk(k, "leaving") - 0.2} text="Leaving the bomb in place: “the best course of action.”" src="USAF Search & Recovery Assessment of the 1958 Savannah, GA B-47 Accident (2001)" head="U.S. AIR FORCE · 2001" overFilm size={64} rate={30} /> : null}
   </>);
 });
 // 27 · 2004 radiation
@@ -968,7 +972,7 @@ sc("And Tybee is not the only", (T) => {
   const k = "And Tybee is not the only";
   return (<>
     <Montage T={T} end={SK("The Air Force's logic")} shots={[
-      { id: "cg_dc", t: SK(k) - 0.2, from: 3, tag: NEWS51 },
+      { id: "cg_dc", t: SK(k) - 0.2, from: 5, tag: NEWS51 },
       { id: "rw_shelves", t: wk(k, "admitted") - 0.1, from: 4, tag: RR },
       { id: "ty_sea", t: wk(k, "Georgia.") - 0.5, from: 2, tag: TYB },
     ]} />
