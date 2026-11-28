@@ -11,7 +11,8 @@ export const B06Cover: React.FC = () => (
     <div style={{ position: "absolute", top: 270, width: W, display: "flex", justifyContent: "center" }}>
       <div style={{ padding: "8px 28px", borderRadius: 999, background: "rgba(5,7,12,0.8)", border: `2px solid ${GOLD}`, font: `800 36px ${F.black}`, color: GOLD }}>باگ ۰۶ · دریچه</div>
     </div>
-    <div style={{ position: "absolute", top: 1260, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+    <div style={{ position: "absolute", top: 1150, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+      <div style={{ font: `900 62px ${F.black}`, color: "#fff", textShadow: "0 4px 20px #000" }}>اگه فکرِ <span style={{ color: GOLD }}>خودکشی</span> به سرت زده</div>
       <div style={{ position: "relative", font: `900 112px ${F.black}`, color: "#fff", textShadow: "0 6px 30px #000" }}>«هیچ راهی نیست»
         <div style={{ position: "absolute", left: -14, right: -14, top: "50%", height: 14, background: RED, transform: "rotate(-3deg)", boxShadow: "0 0 22px rgba(255,59,48,0.8)" }} />
       </div>

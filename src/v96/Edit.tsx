@@ -64,7 +64,7 @@ const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
 };
 
 // ───────── زیرنویس پایین (کادر سبک باگ ۰۱) + کلمه‌به‌کلمه موجی + اکوالایزر طلایی ─────────
-const NOCAP = [2, 3, 10];
+const NOCAP = [2, 10];
 const clean = (w: string) => w.replace(/[.،؟:…«»]/g, "");
 const chunks = (() => {
   const out: { ws: Word[]; s: number; e: number }[] = [];
@@ -392,6 +392,15 @@ export const B06Frame: React.FC<{ t: number }> = ({ t }) => {
   over.push(<Leak key="lk" t={t} at={s.at} />);
   over.push(<CutSweep key="sw" t={t} at={s.at} />);
   if (s.ring) over.push(<TargetRing key="rg" t={t} at={s.at} cx={s.ring[0]} cy={s.ring[1]} r={s.ring[2]} label={s.ring[3]} />);
+  // هوک مستقیم از فریم ۰: موضوع همون اول معلوم باشه
+  if (t < L(3).end + 0.3) {
+    const k = ease(ramp(t, 0, 0.25)), out = 1 - ramp(t, L(3).end, L(3).end + 0.3);
+    over.push(<div key="hook" style={{ position: "absolute", top: 300, width: W, textAlign: "center", direction: "rtl", opacity: k * out, transform: `translateY(${(1 - k) * 20}px)` }}>
+      <div style={{ display: "inline-block", padding: "16px 36px 22px", borderRadius: 22, background: "rgba(5,7,12,0.85)", border: `2px solid ${GOLD}`, font: `900 76px/1.35 ${F.black}`, color: "#fff", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>
+        اگه فکرِ <span style={{ color: GOLD }}>خودکشی</span><br />به سرت زده…
+      </div>
+    </div>);
+  }
   const HELP_AT = L(12).start;
   switch (s.id) {
     case "lie":
