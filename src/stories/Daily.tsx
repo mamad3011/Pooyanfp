@@ -471,3 +471,17 @@ export const StoryD31: React.FC = () => {
     <Card T={T} at={2.8} y={640} q={<>باد لاستیک رو کِی<br />باید <span style={{ color: "#FFD21F" }}>چک</span> کنی؟ 🛞</>} chips={["صبح، قبل رانندگی 🌅", "بعد رانندگی 🚗", "فرقی نمی‌کنه 🤷"]} foot="جوابش امشب ساعت ۲۰:۳۰ 👀" />
   </AbsoluteFill>);
 };
+
+// D32 — 20:30 answer to d31: check tyre pressure cold (morning, before driving). Source: NHTSA Tire Safety.
+export const D32_DUR = 10;
+export const StoryD32: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r41b.mp4")} style={{ filter: `blur(${12 * p(T, 2.4, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.4, 0.4)})` }} />
+    {T >= 2.5 ? <div style={{ position: "absolute", top: 440, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 2.5, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 92, color: "#0b0c0e", background: "#3DDC84", padding: "0 40px 24px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 2.5, 0.35)))})` }}>جواب: صبح ✅</div>
+    </div> : null}
+    <Card T={T} at={3.1} y={760} q={<>با لاستیکِ <span style={{ color: "#FFD21F" }}>سرد</span> چک کن؛<br />گرم که بشه، باد بیشتر نشون می‌ده 🌡️</>} chips={["عدد درست: برچسب درِ راننده 🚪"]} foot="منبع: NHTSA · بفرستش برای رفیقت 🛞" />
+  </AbsoluteFill>);
+};
