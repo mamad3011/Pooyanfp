@@ -75,3 +75,13 @@ Real stats (Nov 28): 13 Shorts, most land ~1,200 views; the 4 long videos 7–77
 - **Max 3 Shorts per long video**, the best angle first; when a Short drops below 50% of the channel's Short median, stop that episode and move to the next one.
 - **Titles: curiosity + search term, not encyclopedia.** Personal or contrarian angle ("I Read…", "Wasn't Aliens"), the proven hook number (600 nukes, 7,600 lb). Fact lock wins over any suggested title (e.g. "without telling Denmark" is false for Camp Century; Denmark was not told about Iceworm's missiles).
 - **One upload per format:** never post a horizontal cut-down; long = 16:9 full episode, Short = 9:16 built for Shorts.
+
+## 6. Pre-render gate (owner lock, 2026-11-28: "lock it, 100 times") — before the FIRST full render, every video
+Re-renders cost the owner's tokens, so these are checked in code and contact sheets before rendering, logged in gate.md; any fail = no render:
+1. No clip id twice in the whole edit (count across the file; a new offset in the same clip is the same shot).
+2. Every clip seen on a full contact sheet before use: no finger/hand in front of the lens, no watermark, no readable unrelated headline, no blank white/black frames, no shaky amateur moments.
+3. Signature title card ≤ 2.5 s; ≤ 3 s from the last spoken word to the end.
+4. Soft vignette (half of V41's oval), never a hard oval.
+5. Every small text (red kicker, subtitle, source line) on a dark translucent box or strong shadow; read it at phone size.
+6. When the narration quotes a document, show the document card with the line highlighted or circled in red (≤ 2 s pop-in over film).
+7. At least 2–3 clean explainer graphics (like V41's two-stage diagram) instead of repeated B-roll.
