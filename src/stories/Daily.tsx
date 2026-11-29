@@ -485,3 +485,14 @@ export const StoryD32: React.FC = () => {
     <Card T={T} at={3.1} y={760} q={<>با لاستیکِ <span style={{ color: "#FFD21F" }}>سرد</span> چک کن؛<br />گرم که بشه، باد بیشتر نشون می‌ده 🌡️</>} chips={["عدد درست: برچسب درِ راننده 🚪"]} foot="منبع: NHTSA · بفرستش برای رفیقت 🛞" />
   </AbsoluteFill>);
 };
+
+// D33 — 14:00 question: does the car A/C really burn more fuel? (answer at 20:30)
+export const D33_DUR = 10;
+export const StoryD33: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r42a.mp4")} style={{ filter: `blur(${12 * p(T, 2.6, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.6, 0.4)})` }} />
+    <Card T={T} at={2.8} y={640} q={<>کولر ماشین واقعاً<br /><span style={{ color: "#FFD21F" }}>بنزین</span> بیشتری می‌خوره؟ ❄️⛽</>} chips={["آره، خیلی 😱", "یه کم 🤏", "نه اصلاً 🙅"]} foot="جوابش امشب ساعت ۲۰:۳۰ 👀" />
+  </AbsoluteFill>);
+};
