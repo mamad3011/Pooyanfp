@@ -19,6 +19,8 @@ import { LineTest, LINE_FRAMES } from "./v39/Line";
 import { LineFull, LF_FRAMES } from "./v39/LineFull";
 import { B05Full, B05Look, B05Silent, B05_FRAMES, B05_LOOK } from "./v95/Edit";
 import { B05Cover } from "./v95/Cover";
+import { B06Cover } from "./v96/Cover";
+import { B06Full, B06Look, B06Silent, B06_FRAMES, B06_LOOK } from "./v96/Edit";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
 import { V36EditLook, V36Full, V36Silent, V36_FPS, V36_FRAMES, V36_LOOK } from "./v36/Edit";
 import { LAUNCH_DEMO_FRAMES, LaunchReelDemo } from "./styles/launch-reel/Demo";
@@ -97,6 +99,7 @@ import { V22Look, V22Silent, V22Video, V22_FPS, V22_FRAMES, V22_LOOK } from "./v
 import { V09ShortA, V09ShortB, shortFrames as v09ShortFrames } from "./v09/Shorts";
 import { V20ShortA, V20ShortB, V20ShortC, shortFrames as v20ShortFrames } from "./v20/Shorts";
 import { V41Video, V41Silent, V41Look, V41_FRAMES, V41_LOOK } from "./v41/Video";
+import { V41ShortA, v41ShortFrames } from "./v41/Shorts";
 import { V22ShortA, V22ShortB, V22ShortC, V22ShortD, V22ShortE, V22ShortF, shortFrames as v22ShortFrames } from "./v22/Shorts";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
 import { V05Look, V05Silent, V05Video, V05_FPS, V05_FRAMES, V05_LOOK } from "./v05/Video";
@@ -165,6 +168,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V20-ShortA" component={V20ShortA} durationInFrames={v20ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V20-ShortB" component={V20ShortB} durationInFrames={v20ShortFrames("b")} fps={30} width={1080} height={1920} />
       <Composition id="V20-ShortC" component={V20ShortC} durationInFrames={v20ShortFrames("c")} fps={30} width={1080} height={1920} />
+      <Composition id="V41-ShortA" component={V41ShortA} durationInFrames={v41ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortA" component={V22ShortA} durationInFrames={v22ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortB" component={V22ShortB} durationInFrames={v22ShortFrames("b")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortC" component={V22ShortC} durationInFrames={v22ShortFrames("c")} fps={30} width={1080} height={1920} />
@@ -208,6 +212,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Bug03N-Silent" component={NeuroSilent} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N" component={NeuroFull} durationInFrames={N_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug03N-Look" component={NeuroLook} durationInFrames={NEURO_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="Bug06-Silent" component={B06Silent} durationInFrames={B06_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Bug06" component={B06Full} durationInFrames={B06_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Bug06-Look" component={B06Look} durationInFrames={B06_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="Bug06-Cover" component={B06Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Bug05-Cover" component={B05Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Bug05-Silent" component={B05Silent} durationInFrames={B05_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug05" component={B05Full} durationInFrames={B05_FRAMES} fps={30} width={1080} height={1920} />
