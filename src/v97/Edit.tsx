@@ -33,11 +33,17 @@ const NOMAX: React.CSSProperties = { maxWidth: "none" };
 
 // ── speaker: full frame ↔ corner PiP (1) ──────────────────────────────────────────────────────────────
 const PIPK: [number, number][] = [
-  [0, 0], [2.62, 0], [2.96, 1], [11.3, 1], [11.62, 0], [14.5, 0], [14.84, 1], [19.62, 1], [19.96, 0], [23.0, 0], [23.32, 1],
-  [26.1, 1], [26.42, 0], [28.42, 0], [28.74, 1], [31.5, 1], [31.82, 0], [34.7, 0], [35.02, 1], [41.46, 1], [41.78, 0],
-  [44.5, 0], [44.82, 1], [50.0, 1], [50.3, 0], [52.7, 0], [53.02, 1], [63.3, 1], [63.62, 0], [67.2, 0], [67.52, 1],
-  [70.8, 1], [71.12, 0], [73.4, 0], [73.72, 1], [99, 1],
+  [0, 0], [2.62, 0], [2.96, 1], [11.3, 1], [11.62, 0], [14.5, 0], [14.84, 1], [17.3, 1], [17.62, 0],
+  [37.8, 0], [38.12, 1], [41.46, 1], [41.78, 0], [46.8, 0], [47.12, 1], [50.0, 1], [50.3, 0],
+  [67.2, 0], [67.52, 1], [70.8, 1], [71.12, 0], [99, 0],
 ];
+// full-screen cutaways (images / footage): the speaker steps out completely, then comes back full
+const HIDE: [number, number][] = [[17.42, 19.96], [23.32, 26.42], [28.74, 31.82], [35.0, 38.12], [44.82, 47.12], [53.02, 63.62], [73.72, 99]];
+const shownAt = (t: number) => {
+  let v = 1;
+  for (const [a, b] of HIDE) { if (t > a - 0.02 && t < b + 0.2) v = Math.min(v, clamp((a + 0.16 - t) / 0.16) + clamp((t - b) / 0.16)); }
+  return clamp(v);
+};
 const pipAt = (t: number) => {
   for (let i = 0; i < PIPK.length - 1; i++) {
     const [t0, v0] = PIPK[i], [t1, v1] = PIPK[i + 1];
@@ -62,9 +68,11 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
   const fx = 500, fy = 640;
   const vx = lerp(fx - fx * push, -REG.x * s1, p), vy = lerp(fy - fy * push, -REG.y * s1, p);
   const g = clamp(p * 1.4);
+  const vis = shownAt(t);
+  if (vis <= 0) return null;
   return (
     <div style={{
-      position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden",
+      position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden", opacity: vis,
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
       <OffthreadVideo src={staticFile(fg ? "v97/fg3q.webm" : "v97/base3q.mp4")} muted transparent={fg} playbackRate={SPEED}
@@ -87,7 +95,7 @@ const LAYERS: Layer[] = [
   { a: 38.05, b: 41.95, kind: "cream" },
   { a: 44.6, b: 47.25, kind: "img", src: "v97/ai/ai05_fist_screen.jpg", z0: 1.22, z1: 1.06, fx: 0.55, fy: 0.42, shake: true },
   { a: 47.05, b: 50.3, kind: "cream" },
-  { a: 52.85, b: 57.5, kind: "clip", src: "v97/footage/s04a.mp4", filter: "brightness(0.85) contrast(1.12) saturate(0.85)", z0: 1.05, z1: 1.18, fx: 0.56, fy: 0.45 },
+  { a: 52.85, b: 57.5, kind: "clip", src: "v97/footage/s04a.mp4", filter: "brightness(1.08) contrast(1.1) saturate(0.85)", z0: 1.05, z1: 1.14, fx: 0.40, fy: 0.42 },
   { a: 57.3, b: 60.45, kind: "img", src: "v97/ai/ai06_white_flag.jpg", z0: 1.05, z1: 1.22, fx: 0.5, fy: 0.5, rot: 0.8, beat: [59.48] },
   { a: 60.28, b: 63.8, kind: "img", src: "v97/ai/ai07_kneeling.jpg", z0: 1.22, z1: 1.04, fx: 0.5, fy: 0.5, beat: [62.38] },
   { a: 67.3, b: 71.3, kind: "img", src: "v97/ai/ai08_crowd.jpg", z0: 1.12, z1: 1.2, fx: 0.5, fy: 0.4, fy1: 0.56 },
