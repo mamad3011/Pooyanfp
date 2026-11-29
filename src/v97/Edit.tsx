@@ -76,7 +76,7 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
       {/* full screen = the natural room; corner box = the clean cream version; they cross-fade while the box moves */}
-      {(fg || p < 0.999) && <OffthreadVideo src={staticFile(fg ? "v97/fg5q.webm" : "v97/base5q.mp4")} muted transparent={fg} playbackRate={SPEED}
+      {(fg || p < 0.999) && <OffthreadVideo src={staticFile(fg ? "v97/fg6q.webm" : "v97/base6q.mp4")} muted transparent={fg} playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />}
       {!fg && p > 0.001 && <OffthreadVideo src={staticFile("v97/base3q.mp4")} muted playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s, opacity: clamp((p - 0.15) / 0.6) }} />}
@@ -154,7 +154,7 @@ const CreamCard: React.FC = () => <Img src={staticFile("v97/cream_card.png")} st
 
 // ── big words behind the head (placed high so they stay readable) ─────────────────────────────────────
 const BEHIND: { a: number; b: number; top: number; node: (k: number) => React.ReactNode }[] = [
-  { a: 0.1, b: 2.6, top: 196, node: () => <div style={{ fontFamily: SERIF, fontSize: 200, lineHeight: 1, color: "#2A2620", letterSpacing: -3 }}>Over<span style={{ color: RED }}>trading</span></div> },
+  { a: 0.1, b: 2.6, top: 196, node: () => <div style={{ fontFamily: SERIF, fontSize: 200, lineHeight: 1, color: "#F4F1EC", letterSpacing: -3, textShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>Over<span style={{ color: RED }}>trading</span></div> },
   { a: 11.94, b: 14.45, top: 92, node: () => <div style={{ fontFamily: FA_B, fontSize: 250, lineHeight: 1.1, color: RED, direction: "rtl" }}>چرا؟</div> },
   { a: 27.88, b: 28.4, top: 150, node: () => <div style={{ fontFamily: SERIF, fontSize: 250, lineHeight: 1, color: RED, letterSpacing: -4 }}>you.</div> },
   { a: 71.16, b: 73.38, top: 96, node: () => <div style={{ fontFamily: FA_B, fontSize: 250, lineHeight: 1.1, color: RED, direction: "rtl" }}>۹۰٪</div> },
