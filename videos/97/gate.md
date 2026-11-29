@@ -41,3 +41,9 @@ Source: one 78 s vertical take (afshin.mov). Output 71.0 s at 1.1× (voice atemp
 - English keywords letter by letter with 3D tilt; behind-head words enter with a 3D tilt.
 - Chrome artefacts found and removed: stale layer copy (zero blur filters), tile seams (SVG feTurbulence → baked PNG textures, CSS-rotated SVG → internal rotate).
 - QC: 1080×1920, 30 fps, 70.9 s, −14.3 LUFS, −1.4 dBTP, no black stretches. Delivered in chat (GitHub blocked on the owner's phone). Master 105.8 MB kept in the session (over GitHub's 95 MB limit).
+
+## v4 (2026-11-29)
+- Background: owner's AI trading-wall photo (uploads/afshin/room_wall_1.jpg) behind the speaker, lens-blurred (σ5), slow drift; ceiling tube light gone with the room.
+- Speaker: skin retouch (bilateral on skin mask, eyes/brows/moustache kept sharp), natural warm grade, sweater muted, edge decontamination, light wrap from the monitor glow; corner box keeps the cream version (cross-fade).
+- «Over» switched to white for the dark wall.
+- QC: 1080×1920, 70.9 s, −14.3 LUFS, −1.4 dBTP. Single encode CRF 15, JPEG 100. Delivered in chat (98 MB).
