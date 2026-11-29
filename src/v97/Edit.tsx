@@ -46,9 +46,9 @@ const pipAt = (t: number) => {
   return 1;
 };
 // punch-ins while full (variety: push, punch on a word)
-const PUNCH: [number, number, number][] = [[11.94, 14.5, 0.075], [21.1, 23.0, 0.05], [27.9, 28.42, 0.09], [33.52, 34.7, 0.06], [42.94, 44.5, 0.06], [51.6, 52.7, 0.05], [65.44, 67.2, 0.06], [71.16, 73.4, 0.08]];
+const PUNCH: [number, number, number][] = [[11.94, 14.5, 0.045], [21.1, 23.0, 0.035], [27.9, 28.42, 0.05], [33.52, 34.7, 0.04], [42.94, 44.5, 0.04], [51.6, 52.7, 0.035], [65.44, 67.2, 0.04], [71.16, 73.4, 0.05]];
 const pushAt = (t: number) => {
-  let z = 1.03 + 0.03 * Math.sin(t * 0.35);
+  let z = 1.015 + 0.015 * Math.sin(t * 0.35);
   for (const [a, b, k] of PUNCH) if (t > a - 0.05 && t < b) z += k * easeOut((t - a) / 0.25);
   return z;
 };
@@ -67,7 +67,7 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
       position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden",
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
-      <OffthreadVideo src={staticFile(fg ? "v97/fg2.webm" : "v97/base2.mp4")} muted transparent={fg} playbackRate={SPEED}
+      <OffthreadVideo src={staticFile(fg ? "v97/fg3q.webm" : "v97/base3q.mp4")} muted transparent={fg} playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />
     </div>
   );
