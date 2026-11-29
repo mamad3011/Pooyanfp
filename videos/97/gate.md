@@ -32,3 +32,12 @@ Source: one 78 s vertical take (afshin.mov). Output 71.0 s at 1.1× (voice atemp
 ## Director questions
 - Every 3–5 s a new visual: yes (PiP shrink/grow, clip, still, card, punch-in).
 - Each image tied to its sentence: mirror = «به خودت», red line = «استاپ‌ها… خودتونی», cracked head = «دردناک‌ترین», cloth over mirror = «فرار… انکار», fist = «ترید انتقامی», blame board = «مقصر ندونه», walk away = «دست از ترید برداره», white flag = «شکست خورده», kneeling = «سخت‌ترین», crowd + ۹۰٪, walking back = «فردا برگردن».
+
+## v3 (2026-11-29, owner review of v2 / 17 s test)
+- Blend v3: edge colour decontamination, 1 px erode, light wrap 0.18 (was 0.55), natural skin (no CLAHE), moving camera grain on the backdrop, softer contact shadow.
+- Face quality: CLAHE removed (it caused the freckle-like blotches), hqdn3d + light unsharp on speaker layers, punch-ins ≤ 5%, frames at JPEG 100, single x264 encode at CRF 15, audio muxed with -c:v copy.
+- Corner box only on explainer cards (losses, loop, denial, blame, ۹۰٪); AI images and footage are full-screen cutaways → 10 box moves instead of 17.
+- Loop: glass panel, glass node cards with icons, drawn arrows, flowing light, comet trails, accelerating spin. Blame cards with icons; mirror with gradient silhouette and floor shadow.
+- English keywords letter by letter with 3D tilt; behind-head words enter with a 3D tilt.
+- Chrome artefacts found and removed: stale layer copy (zero blur filters), tile seams (SVG feTurbulence → baked PNG textures, CSS-rotated SVG → internal rotate).
+- QC: 1080×1920, 30 fps, 70.9 s, −14.3 LUFS, −1.4 dBTP, no black stretches. Delivered in chat (GitHub blocked on the owner's phone). Master 105.8 MB kept in the session (over GitHub's 95 MB limit).

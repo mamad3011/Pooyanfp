@@ -165,7 +165,7 @@ const BehindHead: React.FC = () => {
         const k = easeOut((t - b.a) / 0.35) * clamp((b.b + 0.2 - t) / 0.2);
         if (k <= 0) return null;
         return (
-          <div key={i} style={{ position: "absolute", left: 0, width: W, top: b.top, textAlign: "center", opacity: k, filter: (((1 - k) * 14) > 0.05 ? `blur(${(1 - k) * 14}px)` : undefined), transform: `translateY(${(1 - k) * 36}px) scale(${lerp(1.12, 1, k) + 0.012 * (t - b.a)})` }}>
+          <div key={i} style={{ position: "absolute", left: 0, width: W, top: b.top, textAlign: "center", opacity: k, perspective: 1200, filter: (((1 - k) * 14) > 0.05 ? `blur(${(1 - k) * 14}px)` : undefined), transform: `translateY(${(1 - k) * 36}px) scale(${lerp(1.12, 1, k) + 0.012 * (t - b.a)}) rotateX(${(1 - k) * 55}deg)`, transformOrigin: "50% 100%" }}>
             {b.node(k)}
           </div>
         );
@@ -484,10 +484,27 @@ const Captions: React.FC = () => {
   return (
     <>
       {en && (() => {
-        const k = easeOut((t - en[0]) / 0.35) * clamp((en[1] + 0.1 - t) / 0.12);
+        // English keyword: letters arrive one by one (blur + rise + slight 3D tilt), then a soft breathing glow
+        const out = clamp((en[1] + 0.1 - t) / 0.14);
+        const letters = [...(en[2] + en[3])];
+        const split = [...en[2]].length;
+        const settle = easeOut((t - en[0] - 0.05 * letters.length) / 0.4);
         return (
-          <div style={{ position: "absolute", left: 0, width: W, top: 1098, textAlign: "center", opacity: k, filter: (((1 - k) * 10) > 0.05 ? `blur(${(1 - k) * 10}px)` : undefined), transform: `translateY(${(1 - k) * 16}px)` }}>
-            <span style={{ fontFamily: SERIF, fontSize: 104, color: "#FFFFFF", textShadow: "0 6px 30px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)" }}>{en[2]}<span style={{ color: "#FF4A57" }}>{en[3]}</span></span>
+          <div style={{ position: "absolute", left: 0, width: W, top: 1098, textAlign: "center", opacity: out, perspective: 900 }}>
+            <div style={{ display: "inline-block", fontFamily: SERIF, fontSize: 104, whiteSpace: "pre", transform: `scale(${1 + 0.015 * Math.sin((t - en[0]) * 2.2) * settle})` }}>
+              {letters.map((ch, i) => {
+                const k = easeOut((t - en[0] - 0.035 * i) / 0.32);
+                const red = i >= split;
+                return (
+                  <span key={i} style={{
+                    display: "inline-block", opacity: k, color: red ? "#FF4A57" : "#FFFFFF",
+                    transform: `translateY(${(1 - k) * 26}px) rotateX(${(1 - k) * 70}deg)`, transformOrigin: "50% 100%",
+                    filter: (1 - k) * 9 > 0.05 ? `blur(${(1 - k) * 9}px)` : undefined,
+                    textShadow: red ? `0 6px 30px rgba(0,0,0,0.75), 0 0 ${18 * settle}px rgba(255,74,87,0.45)` : "0 6px 30px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)",
+                  }}>{ch}</span>
+                );
+              })}
+            </div>
           </div>
         );
       })()}
