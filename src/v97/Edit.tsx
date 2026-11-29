@@ -75,11 +75,8 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
       position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden", opacity: vis,
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
-      {/* full screen = the natural room; corner box = the clean cream version; they cross-fade while the box moves */}
-      {(fg || p < 0.999) && <OffthreadVideo src={staticFile(fg ? "v97/fg7.webm" : "v97/base7.mp4")} muted transparent={fg} playbackRate={SPEED}
-        style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />}
-      {!fg && p > 0.001 && <OffthreadVideo src={staticFile("v97/base3q.mp4")} muted playbackRate={SPEED}
-        style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s, opacity: clamp((p - 0.15) / 0.6) }} />}
+      <OffthreadVideo src={staticFile(fg ? "v97/fg7.webm" : "v97/base7.mp4")} muted transparent={fg} playbackRate={SPEED}
+        style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />
     </div>
   );
 };
