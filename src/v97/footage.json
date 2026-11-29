@@ -1,0 +1,97 @@
+{
+ "clips": {
+  "s01a": {
+   "file": "v97/footage/s01a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 4.004,
+   "fps": 23.976,
+   "in": 3,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-broker-working-with-a-candlestick-chart-7524",
+   "title": "A broker working with a candlestick chart",
+   "page": "https://coverr.co/videos/a-broker-working-with-a-candlestick-chart-mpc4m0fmdr",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A broker working with a candlestick chart · Coverr · Coverr License",
+   "shot": "s01"
+  },
+  "s02a": {
+   "file": "v97/footage/s02a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.005,
+   "fps": 23.976,
+   "in": 1,
+   "out": 6,
+   "audio": false,
+   "focus": [
+    0.844,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-screen-showing-financial-analysis-of-a-cryptocurrency-3490",
+   "title": "A screen showing financial analysis of a cryptocurrency",
+   "page": "https://coverr.co/videos/a-screen-showing-financial-analysis-of-a-cryptocurrency-9fto6dpno2",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A screen showing financial analysis of a cryptocurrency · Coverr · Coverr License",
+   "shot": "s02"
+  },
+  "s03a": {
+   "file": "v97/footage/s03a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 4.28,
+   "fps": 25,
+   "in": 9.3,
+   "out": 13.6,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "9055",
+   "title": "Stressed man working on laptop tries to solve problem",
+   "page": "https://mixkit.co/free-stock-video/stressed-man-working-on-laptop-tries-to-solve-problem-9055/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Stressed man working on laptop tries to solve problem · Mixkit · Mixkit Free License",
+   "shot": "s03"
+  }
+ }
+}
