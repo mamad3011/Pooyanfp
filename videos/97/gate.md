@@ -47,3 +47,9 @@ Source: one 78 s vertical take (afshin.mov). Output 71.0 s at 1.1× (voice atemp
 - Speaker: skin retouch (bilateral on skin mask, eyes/brows/moustache kept sharp), natural warm grade, sweater muted, edge decontamination, light wrap from the monitor glow; corner box keeps the cream version (cross-fade).
 - «Over» switched to white for the dark wall.
 - QC: 1080×1920, 70.9 s, −14.3 LUFS, −1.4 dBTP. Single encode CRF 15, JPEG 100. Delivered in chat (98 MB).
+
+## v5 (2026-11-29)
+- Speaker detail: lighter skin smoothing (keeps 60% texture) + luminance detail boost on the speaker only (hair, ears, lashes, features); no second denoise pass.
+- Blend: exposure matched to the room (×0.94), cool fill in the shadows, warm lamp rim (left) and monitor-blue rim (right) on head and hair only.
+- Pace 1.15× (owner ok'd «یکم سرعت»), 67.8 s. Two SFX removed (3.58 C1, 23.62 B4) → 43 cues.
+- QC: 1080×1920, −14.3 LUFS, −1.4 dBTP, no black stretches. Single encode CRF 15, JPEG 100. Delivered in chat (112 MB).
