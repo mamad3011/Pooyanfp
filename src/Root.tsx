@@ -2,6 +2,7 @@ import "./index.css";
 import "./fonts";
 import { Composition } from "remotion";
 import { V97Edit, V97_FRAMES } from "./v97/Edit";
+import { TradingRoom, ROOM_FRAMES } from "./v97/TradingRoom";
 import { V97Showcase, V97_SHOW_FRAMES } from "./v97/Showcase";
 import { V97Hook, V97HookSilent, V97_FPS, V97_HOOK_FRAMES } from "./v97/Hook";
 import { V33Edit, V33_FPS, V33_FRAMES } from "./v33/Edit";
@@ -119,6 +120,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="V97-Showcase" component={V97Showcase} durationInFrames={V97_SHOW_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="V97-Room" component={TradingRoom} durationInFrames={ROOM_FRAMES} fps={30} width={540} height={960} />
       <Composition id="V97-Edit" component={V97Edit} durationInFrames={V97_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V97-Hook" component={V97Hook} durationInFrames={V97_HOOK_FRAMES} fps={V97_FPS} width={1080} height={1920} />
       <Composition id="V97-Hook-Silent" component={V97HookSilent} durationInFrames={V97_HOOK_FRAMES} fps={V97_FPS} width={1080} height={1920} />
