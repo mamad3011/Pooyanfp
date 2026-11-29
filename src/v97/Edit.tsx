@@ -6,7 +6,7 @@ import React from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import envJson from "./env.json";
 
-const FPS = 30, W = 1080, H = 1920, SPEED = 1.1;
+const FPS = 30, W = 1080, H = 1920, SPEED = 1.15;
 const END_SRC = 78.0;
 export const V97_FPS = FPS;
 export const V97_FRAMES = Math.round((END_SRC / SPEED) * FPS);
@@ -76,7 +76,7 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
       {/* full screen = the natural room; corner box = the clean cream version; they cross-fade while the box moves */}
-      {(fg || p < 0.999) && <OffthreadVideo src={staticFile(fg ? "v97/fg6q.webm" : "v97/base6q.mp4")} muted transparent={fg} playbackRate={SPEED}
+      {(fg || p < 0.999) && <OffthreadVideo src={staticFile(fg ? "v97/fg7.webm" : "v97/base7.mp4")} muted transparent={fg} playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />}
       {!fg && p > 0.001 && <OffthreadVideo src={staticFile("v97/base3q.mp4")} muted playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s, opacity: clamp((p - 0.15) / 0.6) }} />}
