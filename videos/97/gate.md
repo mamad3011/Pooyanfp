@@ -1,0 +1,34 @@
+# V97 · Afshin overtrading reel · gate (full edit v2)
+
+Source: one 78 s vertical take (afshin.mov). Output 71.0 s at 1.1× (voice atempo, pitch kept). Code: `src/v97/Edit.tsx` (V97-Edit).
+
+## Owner notes 2026-11-29, one by one
+1. Cream backdrop like ref 7, uniform: colour sampled from ref 7 cream cards (RGB ≈ 241,233,222 centre → 207,192,176 edge) → DONE
+2. Person blends, not cut-out: light wrap on edges, soft cast shadow on the wall, skin warmed toward cream, green sweater muted with a smooth mask → DONE
+3. Owner SFX used: 3 group files + drone split on silence into 16 sounds; 45 cues on visual peaks; ducked under speech; FX peak 0.41 vs voice 0.79 → DONE
+4. Captions = Daricheh box style one size smaller (70–86 px instead of 88–108) → DONE
+5. English keyword line kept (serif italic, red accent) → DONE
+6. Behind-head words placed high so they read (Overtrading, چرا؟, you., ۹۰٪) → DONE (checked on stills)
+7. LIVE badge removed → DONE
+8. Loop (loss → revenge trade → bigger loss) in motion: arcs draw, flowing dashes, 3 comets, nodes pop + glow, spin accelerates → DONE
+9. Mic kept, no pixel blotches: mic zone never matted; old hue mask replaced by a blurred mask → DONE
+10. PiP tone left as is (owner: fix in later videos) → AS ASKED
+11. Speed a bit faster: 1.1× → DONE
+12. Person centred in the PiP: head centre measured from the matte (x≈484), PiP window centred on it → DONE
+13. Owner's 9 AI images used, one per sentence, each moving → DONE
+
+## Pre-render checklist (CLAUDE.md + lock-2026-11-28)
+1. No clip twice: s01a, s02a, s03a, s04a ×1 each; ai01–ai09 ×1 each (counted in Edit.tsx) → PASS
+2. Contact sheets seen for all 4 clips: no hand, watermark or unrelated headline → PASS
+3. No title card; last word ends ≈ 70.5 s, file ends 71.0 s → PASS
+4. Vignette soft (0.16) → PASS
+5. Small text: captions in a dark box; UI cards on glass; graphic text dark on cream → PASS
+6. Document quote: none → n/a
+7. Explainer graphics: losses stack, loop, denial mirror, blame board, ۹۰٪ ring → PASS (5)
+- Film share: live moving video on screen 100% of the time (speaker full or PiP over every still/graphic); full-frame moving film (speaker + clips) ≈ 58%; AI stills are the owner's explicit choice (ref 7 style) and always carry the live PiP. Noted for the owner.
+- Overlap check on 16 + 4 stills: Denial and Blame cards were under the PiP → re-laid out and re-checked → PASS
+- AI label: Instagram "AI label" recommended (realistic AI stills).
+
+## Director questions
+- Every 3–5 s a new visual: yes (PiP shrink/grow, clip, still, card, punch-in).
+- Each image tied to its sentence: mirror = «به خودت», red line = «استاپ‌ها… خودتونی», cracked head = «دردناک‌ترین», cloth over mirror = «فرار… انکار», fist = «ترید انتقامی», blame board = «مقصر ندونه», walk away = «دست از ترید برداره», white flag = «شکست خورده», kneeling = «سخت‌ترین», crowd + ۹۰٪, walking back = «فردا برگردن».

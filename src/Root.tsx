@@ -1,6 +1,8 @@
 import "./index.css";
 import "./fonts";
 import { Composition } from "remotion";
+import { V97Edit, V97_FRAMES } from "./v97/Edit";
+import { V97Hook, V97HookSilent, V97_FPS, V97_HOOK_FRAMES } from "./v97/Hook";
 import { V33Edit, V33_FPS, V33_FRAMES } from "./v33/Edit";
 import { V34Edit, V34_FPS, V34_FRAMES } from "./v34/Edit";
 import { V35Edit, V35_FPS, V35_FRAMES } from "./v35/Edit";
@@ -115,6 +117,9 @@ import { LOOK as V01_LOOK, V01Look, V01Silent, V01Video, V01_FPS, V01_FRAMES } f
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="V97-Edit" component={V97Edit} durationInFrames={V97_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="V97-Hook" component={V97Hook} durationInFrames={V97_HOOK_FRAMES} fps={V97_FPS} width={1080} height={1920} />
+      <Composition id="V97-Hook-Silent" component={V97HookSilent} durationInFrames={V97_HOOK_FRAMES} fps={V97_FPS} width={1080} height={1920} />
       {/* vertical narrated styles — demo = the reference film itself (silent) */}
       <Composition id="Style-HologramHUD" component={HoloVideo} durationInFrames={HOLO_FRAMES} fps={HOLO_FPS} width={1080} height={1920} />
       <Composition id="Style-HologramHUD-Look" component={HoloVideo} durationInFrames={HOLO_LOOK.length} fps={HOLO_FPS} width={1080} height={1920} defaultProps={{ times: HOLO_LOOK }} />
