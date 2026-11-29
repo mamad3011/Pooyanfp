@@ -92,6 +92,37 @@
    },
    "credit": "Stressed man working on laptop tries to solve problem · Mixkit · Mixkit Free License",
    "shot": "s03"
+  },
+  "s04a": {
+   "file": "v97/footage/s04a.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 5.005,
+   "fps": 23.976,
+   "in": 5.2,
+   "out": 10.2,
+   "audio": false,
+   "focus": [
+    0.229,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-man-shutting-down-his-pc-after-working-on-it-1076",
+   "title": "A man shutting down his PC after working on it",
+   "page": "https://coverr.co/videos/a-man-shutting-down-his-pc-after-working-on-it-8vdp7ncvqz",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A man shutting down his PC after working on it · Coverr · Coverr License",
+   "shot": "s04"
   }
  }
 }

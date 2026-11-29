@@ -1,33 +1,34 @@
-# V97 · Afshin overtrading reel · gate (hook sample, 0–17.4 s)
+# V97 · Afshin overtrading reel · gate (full edit v2)
 
-Source: one 78 s vertical take (afshin.mov, 1080×1920 HEVC 30 fps). Refs: 7 editor showcase reels (PiP + footage + bilingual keyword, dark grade).
-Owner choices: background option 2 (real room, darkened + blurred), mic stays visible, footage/actions follow the speech, owner supplies the SFX pack.
+Source: one 78 s vertical take (afshin.mov). Output 71.0 s at 1.1× (voice atempo, pitch kept). Code: `src/v97/Edit.tsx` (V97-Edit).
 
-## Look (done before the first render)
-- Matte: Robust Video Matting (ONNX, CPU), 2350/2350 frames. Hair and glasses clean; small noise on the lower sweater edge.
-- Speaker grade: green sweater muted (sat ×0.30, value ×0.55), CLAHE, simulated key light from the left, soft rim, room blurred to 30% brightness.
-- Cut-out layer (text behind the head) limited to the top half of the frame; removed the edge specks seen in the first test.
+## Owner notes 2026-11-29, one by one
+1. Cream backdrop like ref 7, uniform: colour sampled from ref 7 cream cards (RGB ≈ 241,233,222 centre → 207,192,176 edge) → DONE
+2. Person blends, not cut-out: light wrap on edges, soft cast shadow on the wall, skin warmed toward cream, green sweater muted with a smooth mask → DONE
+3. Owner SFX used: 3 group files + drone split on silence into 16 sounds; 45 cues on visual peaks; ducked under speech; FX peak 0.41 vs voice 0.79 → DONE
+4. Captions = Daricheh box style one size smaller (70–86 px instead of 88–108) → DONE
+5. English keyword line kept (serif italic, red accent) → DONE
+6. Behind-head words placed high so they read (Overtrading, چرا؟, you., ۹۰٪) → DONE (checked on stills)
+7. LIVE badge removed → DONE
+8. Loop (loss → revenge trade → bigger loss) in motion: arcs draw, flowing dashes, 3 comets, nodes pop + glow, spin accelerates → DONE
+9. Mic kept, no pixel blotches: mic zone never matted; old hue mask replaced by a blurred mask → DONE
+10. PiP tone left as is (owner: fix in later videos) → AS ASKED
+11. Speed a bit faster: 1.1× → DONE
+12. Person centred in the PiP: head centre measured from the matte (x≈484), PiP window centred on it → DONE
+13. Owner's 9 AI images used, one per sentence, each moving → DONE
 
-## Pre-render checklist (CLAUDE.md, 7 items + lock-2026-11-28)
-1. No clip twice: counted in Hook.tsx, s01a ×1, s02a ×1, s03a ×1 → PASS
-2. Contact sheet for every clip: s01 (broker at night, 0–20 s), s02 (ticker close-up), s03 (stressed man): no hand, watermark or readable unrelated headline → PASS
-3. Signature title card: none in the sample. Last word ~16.9 s, end 17.4 s (≤ 3 s) → PASS
-4. Vignette soft (0.38 elliptical, no hard oval) → PASS
-5. Small text on dark boxes: kicker on a glass pill, notifications on glass cards, captions with a strong double shadow → PASS (checked at 0.5 scale)
-6. Document quote: none in the hook → n/a
-7. Explainer graphics: (a) stacked stop-loss notifications + falling balance, (b) loss → revenge trade → bigger loss loop → PASS (2 in 17 s)
-- Film share: ~84% of the runtime shows moving film full-frame (speaker or footage); the loop section has the live speaker in the PiP → PASS (≥ 70%)
-- Captions white, keyword red (#FF3B4E) → PASS
-- First frame not dark, first word at 0.00 s → PASS
+## Pre-render checklist (CLAUDE.md + lock-2026-11-28)
+1. No clip twice: s01a, s02a, s03a, s04a ×1 each; ai01–ai09 ×1 each (counted in Edit.tsx) → PASS
+2. Contact sheets seen for all 4 clips: no hand, watermark or unrelated headline → PASS
+3. No title card; last word ends ≈ 70.5 s, file ends 71.0 s → PASS
+4. Vignette soft (0.16) → PASS
+5. Small text: captions in a dark box; UI cards on glass; graphic text dark on cream → PASS
+6. Document quote: none → n/a
+7. Explainer graphics: losses stack, loop, denial mirror, blame board, ۹۰٪ ring → PASS (5)
+- Film share: live moving video on screen 100% of the time (speaker full or PiP over every still/graphic); full-frame moving film (speaker + clips) ≈ 58%; AI stills are the owner's explicit choice (ref 7 style) and always carry the live PiP. Noted for the owner.
+- Overlap check on 16 + 4 stills: Denial and Blame cards were under the PiP → re-laid out and re-checked → PASS
+- AI label: Instagram "AI label" recommended (realistic AI stills).
 
 ## Director questions
-- Does each effect make it better? Text behind the head on «Overtrading» and «چرا؟» = the two wow moments; the PiP gives the footage room.
-- Tied to the sentence? s01 = trader at a screen (overtrading), losses UI = «ضررهایی», B&W stressed face = «درد و رنج», loop = «رها نکنه».
-- Simpler? The LIVE badge on the PiP is decoration; keep it only if the owner likes it.
-
-## Open
-- SFX: waiting for the owner's pack (cue points below).
-- Credits: `node tools/footage.mjs credits 97`.
-
-## SFX cue sheet (seconds)
-0.12 riser→hit on «Overtrading» behind head · 2.62 whoosh (PiP shrink) · 3.58 soft hit on «Overtrading.» · 4.85 UI swipe (balance card) · 5.62 / 6.72 / 7.40 UI notification ticks + low thud · 8.40 whoosh to B&W · 8.60 deep hit on «pain.» · 11.28 reverse whoosh (PiP expands) · 11.94 big bass hit on «چرا؟» · 14.50 whoosh (PiP shrink) · 14.90 / 15.38 / 16.14 three soft clicks on the loop nodes · 16.28 shimmer on «go.»
+- Every 3–5 s a new visual: yes (PiP shrink/grow, clip, still, card, punch-in).
+- Each image tied to its sentence: mirror = «به خودت», red line = «استاپ‌ها… خودتونی», cracked head = «دردناک‌ترین», cloth over mirror = «فرار… انکار», fist = «ترید انتقامی», blame board = «مقصر ندونه», walk away = «دست از ترید برداره», white flag = «شکست خورده», kneeling = «سخت‌ترین», crowd + ۹۰٪, walking back = «فردا برگردن».
