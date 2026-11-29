@@ -496,3 +496,17 @@ export const StoryD33: React.FC = () => {
     <Card T={T} at={2.8} y={640} q={<>کولر ماشین واقعاً<br /><span style={{ color: "#FFD21F" }}>بنزین</span> بیشتری می‌خوره؟ ❄️⛽</>} chips={["آره، خیلی 😱", "یه کم 🤏", "نه اصلاً 🙅"]} foot="جوابش امشب ساعت ۲۰:۳۰ 👀" />
   </AbsoluteFill>);
 };
+
+// D34 — 20:30 answer to d33: yes, A/C costs fuel (fueleconomy.gov: >25% in very hot weather, short trips); highway → windows add drag.
+export const D34_DUR = 10;
+export const StoryD34: React.FC = () => {
+  const T = useCurrentFrame() / D_FPS;
+  return (<AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("stories/r42b.mp4")} style={{ filter: `blur(${12 * p(T, 2.4, 0.4)}px)` }} />
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * p(T, 2.4, 0.4)})` }} />
+    {T >= 2.5 ? <div style={{ position: "absolute", top: 440, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(T, 2.5, 0.1) }}>
+      <div style={{ direction: "rtl", fontFamily: FA, fontSize: 92, color: "#0b0c0e", background: "#3DDC84", padding: "0 40px 24px", borderRadius: 30, transform: `rotate(-3deg) scale(${lerpS(1.8, 1, outB(p(T, 2.5, 0.35)))})` }}>جواب: آره ✅</div>
+    </div> : null}
+    <Card T={T} at={3.1} y={760} q={<>تو گرمای شدید و مسیر کوتاه<br />تا <span style={{ color: "#FFD21F" }}>بیشتر از ۲۵٪</span> مصرف بالا می‌ره 🌡️</>} chips={["تو اتوبان: کولر بهتر از شیشه‌ی باز 🪟"]} foot="منبع: fueleconomy.gov · بفرستش برای رفیقت ❄️" />
+  </AbsoluteFill>);
+};
