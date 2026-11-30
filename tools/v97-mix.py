@@ -36,7 +36,7 @@ fx=fx*np.minimum(_g,_g2)[:,None]
 sf.write('out/afshin/fx_stem.wav',fx,SR)
 mix=out+fx
 if cfg.get("music"):
-    M=cfg["music"]; mu=load(M["file"])[:len(out)]
+    M=cfg["music"]; mu=load(M["file"]); mu=mu[int(M.get("start",0)*SR):][:len(out)]
     mu=np.pad(mu,((0,len(out)-len(mu)),(0,0)))
     mu/=np.sqrt(np.mean(mu**2))+1e-9; mu*=10**(M["db"]/20)*0.1
     L=len(mu); i=np.arange(L)
