@@ -5,10 +5,10 @@ import { C, FA, FAB, LAT, Red } from "../v15/Video";
 
 export const D_FPS = 30;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const p = (T: number, a: number, d: number) => clamp((T - a) / d);
-const outB = (x: number) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+export const p = (T: number, a: number, d: number) => clamp((T - a) / d);
+export const outB = (x: number) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
 
-const Card: React.FC<{ T: number; at: number; q: React.ReactNode; chips: string[]; foot: string; y?: number }> = ({ T, at, q, chips, foot, y = 1080 }) => (
+export const Card: React.FC<{ T: number; at: number; q: React.ReactNode; chips: string[]; foot: string; y?: number }> = ({ T, at, q, chips, foot, y = 1080 }) => (
   <div style={{ position: "absolute", left: 70, right: 70, top: y, opacity: p(T, at, 0.15), transform: `translateY(${(1 - outB(p(T, at, 0.4))) * 120}px)` }}>
     <div style={{ background: "rgba(11,11,12,0.86)", borderRadius: 44, padding: "40px 36px 44px", border: "3px solid rgba(244,241,234,0.15)", boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
       <div style={{ fontFamily: FA, fontSize: 70, color: C.ink, textAlign: "center", direction: "rtl", lineHeight: 1.25 }}>{q}</div>
@@ -227,7 +227,7 @@ export const StoryD15: React.FC = () => {
     <Card T={T} at={3.2} y={1100} q={<>بعد چرا <span style={{ color: "#FFD21F" }}>ماشین‌ساز</span> شد؟</>} chips={["یه توهین از انزو فراری 😤"]} foot="قصه‌ش تو ناگفته‌ها #۳ · به‌زودی 👀" />
   </AbsoluteFill>);
 };
-const lerpS = (a: number, b: number, t: number) => a + (b - a) * t;
+export const lerpS = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // d16 · ناگفته‌ها #۴ question (09:00): a real engine bay in the dark, a warm light sweep — «تو موتورخونه‌ی یه ابرماشین چی هست؟»
 export const D16_DUR = 11;

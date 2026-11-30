@@ -160,10 +160,12 @@
 ],
 "drone": [],
 "music": {
-"file": "public/v97/music/music/intro/beginning-6.mp3",
-"db": -11,
+"file": "public/v97/music/music/chill/dreams.mp3",
+"db": -8,
 "duck": 0.5,
 "fade_in": 0.8,
-"fade_out": 2.5
+"fade_out": 2.5,
+"start": 20.0,
+"min_gap_db": 11
 }
 }
