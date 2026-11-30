@@ -490,6 +490,37 @@
    },
    "credit": "A family portrait in a photographic studio. · Fallaize, Edwin Nichol, 1877-1957 · Wellcome Collection · Public domain",
    "shot": "s73a"
+  },
+  "s74aa": {
+   "file": "v98/footage/s74aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "3759",
+   "title": "Burning flames on a black background",
+   "page": "https://mixkit.co/free-stock-video/burning-flames-on-a-black-background-3759/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Burning flames on a black background · Mixkit · Mixkit Free License",
+   "shot": "s74a"
   }
  }
 }

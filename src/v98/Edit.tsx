@@ -29,7 +29,7 @@ const c = (k: string) => man.clips[k];
 const c39 = (k: string) => man39.clips[k];
 void c39;
 const S: Shot[] = [
-  { at: 0, id: "memory", clip: c("s60aa"), from: 2.9, focus: [0.5, 0.32], zoom: 1.15, dim: 0.05 },
+  { at: 0, id: "memory", clip: c("s74aa"), focus: [0.5, 0.75], zoom: 1.0, dim: 0, filter: "contrast(1.1) saturate(1.15)" },
   { at: wd(1, "آخرین") - 0.05, id: "photo", clip: c("s62aa"), focus: [0.45, 0.5], zoom: 1.12, dim: 0.1 },
   { at: wd(1, "که") - 0.05, id: "recall", clip: c("s63aa"), zoom: 1.15, dim: 0.1 },
   { at: L(2).start - 0.05, id: "term", clip: c("s65aa"), zoom: 1.2, dim: 0.25, filter: "contrast(1.1) saturate(1.05)" },
@@ -463,6 +463,22 @@ const Cycle: React.FC<{ t: number; a1: number; a2: number; a3: number }> = ({ t,
     </AbsoluteFill>
   );
 };
+
+/** عکس خانوادگی که از گوشه آتیش می‌گیره و می‌سوزه (هوک) */
+const BurnPhoto: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) => {
+  const p = ramp(t, a, b), R = 128 * Math.pow(p, 1.7), w = 860, h = w * 0.72;
+  const mask = `radial-gradient(circle at 88% 100%, transparent ${R}%, #000 ${R + 4}%)`;
+  return (
+    <div style={{ position: "absolute", left: (W - w) / 2, top: 650, width: w, height: h, transform: `rotate(-3deg) scale(${1 + p * 0.04})`, WebkitMaskImage: mask, maskImage: mask }}>
+      <div style={{ position: "absolute", inset: 0, background: "#efe6d4", padding: w * 0.035, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
+          <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: "grayscale(1) sepia(0.45) contrast(1.1)" }} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 88% 100%, rgba(0,0,0,0) ${R}%, rgba(255,190,60,1) ${R + 1}%, rgba(255,90,0,0.9) ${R + 3}%, rgba(60,20,0,0.85) ${R + 7}%, rgba(60,20,0,0) ${R + 16}%)`, mixBlendMode: "normal" }} />
+    </div>
+  );
+};
 /** ذره‌های طلایی که از تصویر بلند می‌شن (محو شدن خاطره) */
 const Dust: React.FC<{ t: number; at: number; n?: number }> = ({ t, at, n = 70 }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -485,7 +501,9 @@ export const B07Frame: React.FC<{ t: number }> = ({ t }) => {
   if (s.ring) over.push(<TargetRing key="rg" t={t} at={s.at} cx={s.ring[0]} cy={s.ring[1]} r={s.ring[2]} label={s.ring[3]} />);
   const A = wd(1, "آخرین");
   if (s.id === "memory") {
-    over.push(<AbsoluteFill key="warm" style={{ background: "rgba(255,186,100,0.22)", mixBlendMode: "overlay", opacity: 0.85 + 0.15 * Math.sin(t * 47) }} />);
+    over.push(<BurnPhoto key="burn" t={t} a={0.1} b={A} />);
+    over.push(<Dust key="emb" t={t} at={0.2} n={50} />);
+    over.push(<AbsoluteFill key="warm" style={{ background: "radial-gradient(ellipse at 50% 90%, rgba(255,120,20,0.25), rgba(0,0,0,0) 60%)", opacity: 0.85 + 0.15 * Math.sin(t * 37) }} />);
   }
   if (t < L(2).start) {
     const k = ease(ramp(t, 0, 0.18)), g = t >= A - 0.12 && t < A + 0.2, pre = t < A;
