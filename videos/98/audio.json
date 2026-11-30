@@ -1,0 +1,16 @@
+{
+ "vo": "public/v98/voicep.wav",
+ "voJson": "src/v98/vo.json",
+ "music": [
+  ["public/audio/music/chill/childhood.mp3", "0", 0.2, "end", 1.6]
+ ],
+ "musicKeys": [[0, 0.12], ["E:1", 0.12], ["S:2", 0.14], ["end-1.4", 0.2], ["end", 0.0]],
+ "beds": [],
+ "sfx": [
+  ["public/v98/sfx/sfx2.wav", "0.03", 0.85, 0.22],
+  ["public/audio/sfx/mechanical/classic-ticks.wav", "0.0", 0.18, 0.2],
+  ["public/audio/sfx/glitch/short-2.wav", "W:1:آخرین-0.12", 0.55, 0.3],
+  ["public/audio/sfx/whoosh/cinematic.wav", "W:1:آخرین-0.1", 0.5, 0.3]
+ ],
+ "sfxGain": 0.55, "voGain": 1.1
+}

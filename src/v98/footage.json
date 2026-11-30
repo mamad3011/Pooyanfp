@@ -1,0 +1,190 @@
+{
+ "clips": {
+  "s61aa": {
+   "file": "v98/footage/s61aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.156,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-an-upset-girl-lost-in-thought-2410",
+   "title": "An upset girl lost in thought",
+   "page": "https://coverr.co/videos/an-upset-girl-lost-in-thought-idmsq3udf2",
+   "author": "",
+   "year": 2021,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "An upset girl lost in thought · Coverr · Coverr License",
+   "shot": "s61a"
+  },
+  "s62aa": {
+   "file": "v98/footage/s62aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "21447",
+   "title": "Couple showing an old photograph of them",
+   "page": "https://mixkit.co/free-stock-video/couple-showing-an-old-photograph-of-them-21447/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Couple showing an old photograph of them · Mixkit · Mixkit Free License",
+   "shot": "s62a"
+  },
+  "s60aa": {
+   "file": "v98/footage/s60aa.mp4",
+   "kind": "video",
+   "w": 1440,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 40,
+   "out": 47,
+   "audio": false,
+   "focus": [
+    0.422,
+    0.542
+   ],
+   "source": "archive",
+   "id": "colachi_home_movies_2",
+   "title": "Colaci Home Movies: Family 1952-1956 (Part II)",
+   "page": "https://archive.org/details/colachi_home_movies_2",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "prelinger",
+    "name": "Public domain (Prelinger Archives)",
+    "url": "http://creativecommons.org/licenses/publicdomain/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Colaci Home Movies: Family 1952-1956 (Part II) · Internet Archive · Public domain (Prelinger Archives)",
+   "shot": "s60a"
+  },
+  "s60ab": {
+   "file": "v98/footage/s60ab.mp4",
+   "kind": "video",
+   "w": 1440,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 200,
+   "out": 207,
+   "audio": false,
+   "focus": [
+    0.549,
+    0.397
+   ],
+   "source": "archive",
+   "id": "colachi_home_movies_2",
+   "title": "Colaci Home Movies: Family 1952-1956 (Part II)",
+   "page": "https://archive.org/details/colachi_home_movies_2",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "prelinger",
+    "name": "Public domain (Prelinger Archives)",
+    "url": "http://creativecommons.org/licenses/publicdomain/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Colaci Home Movies: Family 1952-1956 (Part II) · Internet Archive · Public domain (Prelinger Archives)",
+   "shot": "s60a"
+  },
+  "s60ac": {
+   "file": "v98/footage/s60ac.mp4",
+   "kind": "video",
+   "w": 1440,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 420,
+   "out": 427,
+   "audio": false,
+   "focus": [
+    0.505,
+    0.375
+   ],
+   "source": "archive",
+   "id": "colachi_home_movies_2",
+   "title": "Colaci Home Movies: Family 1952-1956 (Part II)",
+   "page": "https://archive.org/details/colachi_home_movies_2",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "prelinger",
+    "name": "Public domain (Prelinger Archives)",
+    "url": "http://creativecommons.org/licenses/publicdomain/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Colaci Home Movies: Family 1952-1956 (Part II) · Internet Archive · Public domain (Prelinger Archives)",
+   "shot": "s60a"
+  },
+  "s63aa": {
+   "file": "v98/footage/s63aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 2,
+   "out": 9,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "206173",
+   "title": "brain, mind, knowledge, think, thinking, creativity, anatomy, memory, head, mental",
+   "page": "https://pixabay.com/videos/id-206173/",
+   "author": "TiagoLevi351",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "brain, mind, knowledge, think, thinking, creativity, anatomy, memory, head, mental · TiagoLevi351 · Pixabay · Pixabay Content License",
+   "shot": "s63a"
+  }
+ }
+}
