@@ -26,3 +26,5 @@ Status: ✓ = in 2+ sources · ~ = phrased cautiously because sources differ
 | 21 | Since 1953 (Pact of Madrid) Spain let the US use its air bases, in return for aid and a way back into the West | Wikipedia "Pact of Madrid" | ✓ |
 | 22 | Simó Orts nicknamed "Paco de la Bomba" | Wikipedia; WHOI | ✓ |
 | 23 | After Palomares, Spain barred US flights carrying nuclear weapons over its territory | Wikipedia; Brookings | ✓ |
+| 24 | Apr 8, 1966: reporters photographed the recovered bomb aboard USS Petrel; first time the U.S. military displayed a nuclear weapon to the public | TIME (2016) citing NYT; Wikipedia; Brookings | ✓ (said "something it had never done before") |
+| 25 | Project Indalo: joint US–Spain program monitoring residents (yearly medical exams, compulsory at first, voluntary from 2004); US paid until 2009, Spain since | Euro Weekly News 2015; CSN "Palomares" report; Dynamis (UGR) "Proyecto Indalo (1966–2009)" | ✓ |

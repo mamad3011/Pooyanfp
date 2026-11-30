@@ -751,8 +751,8 @@ sc("Each one was a B28", (T) => {
   return (<>
     <Montage T={T} end={SK("The first one floated")} shots={[
       { id: "kc_b52take", t: SK(k) - 0.2, from: 0.5, tag: KC },
-      { id: "v41:im_fire", t: wk(k, "weapon") - 0.1, from: 0.5, tag: IVY },
-      { id: "v41:ca_cloud2", t: wk(k, "Hiroshima.") - 0.4, from: 0.5, tag: CAST },
+      { id: "x41_im_fire", t: wk(k, "weapon") - 0.1, from: 0.5, tag: IVY },
+      { id: "x41_ca_cloud2", t: wk(k, "Hiroshima.") - 0.4, from: 0.5, tag: CAST },
     ]} />
     <Chapter T={T} at={SK(k)} n="II" title="The plutonium" />
     <Term T={T} at={wk(k, "B28.")} until={wk(k, "weapon") - 0.1} kick="Thermonuclear bomb" text="B28" y={400} />
@@ -907,7 +907,7 @@ sc("And why not just leave it", (T) => {
   const k = "And why not just leave it";
   return (<>
     <Montage T={T} end={SK("In March, one of those")} shots={[
-      { id: "v41:ty_sea", t: SK(k) - 0.2, from: 0.5, tag: TYB },
+      { id: "x41_ty_sea", t: SK(k) - 0.2, from: 0.5, tag: TYB },
       { id: "fr_divers2", t: wk(k, "Because") - 0.1, from: 0.5, tag: FR },
       { id: "cu_heaqui", t: wk(k, "whole") - 0.1, from: 1, tag: CURV },
     ]} />
@@ -1028,7 +1028,7 @@ sc("The soil was a different", (T) => {
 sc("Savannah. If you", (T) => {
   const k = "Savannah. If you";
   return (<>
-    <Montage T={T} end={SK("But the cleanup had a limit")} shots={[{ id: "v41:ty_ship", t: SK(k) - 0.2, from: 0.5, tag: "Savannah District, 2014 · U.S. Army Corps of Engineers · CC BY 2.0" }]} />
+    <Montage T={T} end={SK("But the cleanup had a limit")} shots={[{ id: "x41_ty_ship", t: SK(k) - 0.2, from: 0.5, tag: "Savannah District, 2014 · U.S. Army Corps of Engineers · CC BY 2.0" }]} />
     <Term T={T} at={SK(k)} until={1e9} kick="Episode 4 · The Tybee Bomb" text="SAVANNAH" y={420} />
   </>);
 });
@@ -1118,22 +1118,37 @@ sc("The Cold War ended", (T) => {
   </>);
 });
 // 45 · next file: Thule, Greenland (1968)
+/** the "next file" card: a moving folder-stamp beat between the tease and the signature (≤ 4 s) */
+const NextCard: React.FC<{ T: number; at: number }> = ({ T, at }) => (
+  <Navy T={T}>
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${lerp(1.0, 1.06, clamp01((T - at) / 4))})` }}>
+      <Lbl T={T} at={at} y={330} color={C.red} size={26}>Next file · Still Out There, Episode 6</Lbl>
+      <Big T={T} at={at + 0.1} size={110} y={400}>Thule, Greenland · 1968</Big>
+      <Stamp T={T} at={at + 0.7} text="BROKEN ARROW" x={960} y={700} size={64} />
+    </div>
+  </Navy>
+);
 sc("Two years later", (T) => {
   const k = "Two years later";
-  return (<>
-    <Montage T={T} end={SK("We read the file.")} shots={[
-      { id: "v20:b52_overhead", t: SK(k) - 0.2, from: 0.5, tag: "USAF film, B-52 · NARA" },
-      { id: "v20:cu_aerial", t: wk(k, "Greenland,") - 0.1, from: 0.5, tag: ICE },
+  const card = wk(k, "That") - 0.1;
+  return T >= card ? <NextCard T={T} at={card} /> : (<>
+    <Montage T={T} end={card} shots={[
+      { id: "x20_b52_overhead", t: SK(k) - 0.2, from: 0.5, tag: "USAF film, B-52 · NARA" },
+      { id: "x20_cu_aerial", t: wk(k, "Greenland,") - 0.1, from: 0.5, tag: ICE },
     ]} />
-    <Term T={T} at={wk(k, "file")} until={1e9} kick="Next file" text="THULE, GREENLAND · 1968" y={420} />
+    <Term T={T} at={wk(k, "Greenland,")} until={1e9} kick="Next file" text="THULE, GREENLAND · 1968" y={420} />
   </>);
 });
-sc("We read the file.", (T) => <Signature T={T} at={SK("We read the file.")} kick="Still Out There · Next: Thule" title="Palomares, 1966" />);
+// 46 · signature: lock ≤ 2.5 s, ≤ 3 s after the last word
+const SIG_AT = wk("We read the file.", "This") - 0.1;
+sc("We read the file.", (T) => T < SIG_AT
+  ? <NextCard T={T} at={wk("Two years later", "That") - 0.1} />
+  : <Signature T={T} at={SIG_AT} kick="Still Out There · Next: Thule" title="Palomares, 1966" />);
 
 // order by start time; each scene lasts until the next one starts
 const LIVE = SC.filter((s) => has(s.k)).sort((a, b) => SK(a.k) - SK(b.k));
 const LAST_END = EK("We read the file.");
-export const V42_TOTAL_SEC = LAST_END + 2.6; // lock: ≤ 3 s after the last word
+export const V42_TOTAL_SEC = Math.max(LAST_END + 1.0, SIG_AT + 2.5); // lock: signature ≤ 2.5 s, ≤ 3 s after the last word
 export const V42_FRAMES = Math.ceil(V42_TOTAL_SEC * FPS);
 LIVE.forEach((s, i) => {
   const a = Math.max(0, SK(s.k) - 0.2);
