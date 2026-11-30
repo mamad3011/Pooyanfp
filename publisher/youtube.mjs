@@ -15,6 +15,8 @@
 //   thumb <videoId> <image.png|jpg>          custom thumbnail (channel must be phone-verified)
 //   caption <videoId> <lang> <file.srt> [name]
 //   playlist <videoId> <playlistId>
+//   comments [n]                             viewer comment threads (needsAnswer = channel has not replied)
+//   reply <threadId> <file.txt>             answer a comment as the channel
 //   privacy <videoId> <private|unlisted|public> [--at 2026-11-20T17:30:00Z]   (--at = scheduled publish, needs private)
 //
 // meta.json: { "title", "description", "tags": [], "categoryId": "27", "defaultLanguage": "en",
@@ -328,10 +330,33 @@ async function diag() {
   console.log(lines.join("\n")); summary(lines.map((l) => "- " + l).join("\n"));
 }
 
+// ── comments: viewer threads on the whole channel, flagged when the channel has not answered yet
+async function comments(n = 30) {
+  const { j: ch } = await call("GET", `${API}/channels?part=id&mine=true`);
+  const me = ch.items[0].id;
+  const { j } = await call("GET", `${API}/commentThreads?part=snippet,replies&allThreadsRelatedToChannelId=${me}&maxResults=${Math.min(100, n)}&order=time`);
+  const rows = (j.items || []).map((t) => {
+    const c = t.snippet.topLevelComment.snippet;
+    const reps = (t.replies?.comments || []).map((r) => ({ by: r.snippet.authorChannelId?.value === me ? "CHANNEL" : r.snippet.authorDisplayName, text: r.snippet.textOriginal, at: r.snippet.publishedAt.slice(0, 16) }));
+    const mine = c.authorChannelId?.value === me;
+    const last = reps.length ? reps[reps.length - 1].by : (mine ? "CHANNEL" : c.authorDisplayName);
+    return { thread: t.id, video: t.snippet.videoId, at: c.publishedAt.slice(0, 16), by: mine ? "CHANNEL" : c.authorDisplayName, text: c.textOriginal, replies: reps, needsAnswer: last !== "CHANNEL" };
+  });
+  out(rows);
+  summary(rows.filter((r) => r.needsAnswer).map((r) => `- **${r.by}** on ${r.video}: ${r.text}`).join("\n") || "no unanswered comments");
+}
+// reply <threadId> <file.txt>: answer a viewer comment as the channel (text from a committed file)
+async function reply(parentId, file) {
+  const text = fs.readFileSync(need(file), "utf8").trim();
+  const { j } = await call("POST", `${API}/comments?part=snippet`, { snippet: { parentId, textOriginal: text } });
+  console.log(`✓ replied ${j.id}`); summary(`✓ replied to ${parentId}`);
+}
+
 const run = {
   whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
+  comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]),
 }[cmd];
-if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect studio stats analytics reach channel channelset upload update updates thumb caption playlist privacy"}`);
+if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect studio stats analytics reach comments reply channel channelset upload update updates thumb caption playlist privacy"}`);
 await run();
