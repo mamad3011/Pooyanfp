@@ -72,6 +72,7 @@ import { V38Video, V38Look, V38_FPS, V38_FRAMES, V38_LOOK } from "./v38/Video";
 import { V38Cover } from "./v38/Cover";
 import { V40Video, V40Look, V40_FPS, V40_FRAMES, V40_LOOK } from "./v40/Video";
 import { V40Cover } from "./v40/Cover";
+import { StoryBatch, BATCH_DUR } from "./stories/Batch";
 import { V40AHook, V40AHookLook, V40A_FPS, V40A_HOOK_LOOK, HOOK_DUR } from "./v40a/Video";
 import { V40AHook2, V40AHook2Look, HOOK2_LOOK, HOOK2_DUR } from "./v40a/Hook2";
 import { V40BHook, V40BHookLook, V40B_HOOK_LOOK, V40B_HOOK_DUR } from "./v40b/Hook";
@@ -287,6 +288,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Daily-Story32" component={StoryD32} durationInFrames={Math.round(D32_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story33" component={StoryD33} durationInFrames={Math.round(D33_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="Daily-Story34" component={StoryD34} durationInFrames={Math.round(D34_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
+      <Composition id="Story-Batch" component={StoryBatch} durationInFrames={BATCH_DUR * 30} fps={30} width={1080} height={1920} defaultProps={{ clip: "stories/r42b.mp4", q: "سؤال *نمونه*؟", chips: ["الف", "ب"], foot: "پاورقی" }} />
       <Composition id="Daily-Story4" component={StoryD4} durationInFrames={Math.round(D4_DUR * D_FPS)} fps={D_FPS} width={1080} height={1920} />
       <Composition id="V15-Cover" component={V15Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="V15-CoverB" component={V15CoverB} durationInFrames={1} fps={30} width={1080} height={1920} />
