@@ -223,10 +223,21 @@ async function channelset(file) {
   await call("PUT", `${API}/channels?part=brandingSettings`, { id: c.id, brandingSettings: { ...c.brandingSettings, channel: ch } });
   console.log("✓ channel branding updated: " + Object.keys(m).join(", ")); summary("✓ channel updated");
 }
+/** a video over GitHub's 100 MB file limit is committed as <file>.part00, .part01, …: join them here */
+function readVideo(f) {
+  need(f);
+  if (fs.existsSync(f)) return fs.readFileSync(f);
+  const dir = path.dirname(f), base = path.basename(f) + ".part";
+  need(dir);
+  const ps = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.startsWith(base)).sort() : [];
+  if (!ps.length) die(`missing ${f} (and no ${base}NN parts)`);
+  console.log(`joining ${ps.length} parts of ${f}`);
+  return Buffer.concat(ps.map((n) => fs.readFileSync(path.join(dir, n))));
+}
 async function upload(file) {
   const m = readMeta();
   if (!m.title) die("meta needs a title");
-  const buf = fs.readFileSync(need(file));
+  const buf = readVideo(file);
   const body = { snippet: snippetFrom(m), status: statusFrom({ privacy: "private", ...m }) };
   const t = await token();
   const init = await fetch(`${UP}/videos?uploadType=resumable&part=snippet,status`, {
