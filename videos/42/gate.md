@@ -68,4 +68,5 @@ Status: pre-render checks PASSED on 2026-11-30, before the one full render. Fina
 - Video is encoded once; audio is muxed with `-c:v copy`.
 
 ## Final file (after QC)
-- Pending.
+- Master 8:13.5 (493.53 s), crf 14, audio −14.4 LUFS. Tail 1.24 s after the last word. Spot frames at 0:05, 2:05, 4:05, 5:10, 6:50 and 8:12 are clean.
+- The chat limit is 400 MiB, so the YouTube copy `V42-Palomares-YT.mp4` (crf 16, max 6.4 Mbps, 370 MiB) is a second encode. The crf 14 master stays in out/v42 and was not overwritten.
