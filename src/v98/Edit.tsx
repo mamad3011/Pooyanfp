@@ -1,9 +1,10 @@
 // باگ ۰۷ «بازنویسیِ خاطره» · سیاق قفل‌شده‌ی پیج (موشن مغز + فیلم واقعی، کپشن موجی پایین، لوگو بالا چپ). صدا: Gemini Pro TTS (Algieba).
 // زیرنویس بالای قاب با موج صدا (کلمه‌به‌کلمه) + یک لحظه‌ی علم (برچسب منبع) + ابزار آخر. مشکی و طلایی.
 import React from "react";
-import { AbsoluteFill, Html5Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Html5Audio, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FootageClip, FootageTime, Manifest, Media } from "../footage/footage";
 import { C, Chip, F, Hud } from "../v36/Look";
+import { Draw, Light, BRAIN, GYRI, glow } from "../v39/Line";
 import manJson from "./footage.json";
 import man39Json from "../v39/footage.json";
 import voJson from "./vo.json";
@@ -23,7 +24,7 @@ const wd = (line: number, w: string) => (vo.words.find((x) => x.line === line &&
 const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 const V36 = (n: string) => ({ file: `v36/footage/${n}.mp4`, kind: "video", ...(["s01a", "s03a"].includes(n) ? { w: 1080, h: 1920 } : { w: 1920, h: 1080 }) }) as FootageClip;
 
-type Shot = { at: number; id: string; clip: FootageClip; focus?: [number, number]; zoom?: number; from?: number; dim?: number; ring?: [number, number, number, string] };
+type Shot = { at: number; id: string; clip?: FootageClip; filter?: string; focus?: [number, number]; zoom?: number; from?: number; dim?: number; ring?: [number, number, number, string] };
 const c = (k: string) => man.clips[k];
 const c39 = (k: string) => man39.clips[k];
 void c39;
@@ -31,7 +32,20 @@ const S: Shot[] = [
   { at: 0, id: "memory", clip: c("s60aa"), from: 2.9, focus: [0.5, 0.32], zoom: 1.15, dim: 0.05 },
   { at: wd(1, "آخرین") - 0.05, id: "photo", clip: c("s62aa"), focus: [0.45, 0.5], zoom: 1.12, dim: 0.1 },
   { at: wd(1, "که") - 0.05, id: "recall", clip: c("s63aa"), zoom: 1.15, dim: 0.1 },
-  { at: L(2).start - 0.05, id: "rest", clip: c("s61aa"), zoom: 1.08, dim: 0.2 },
+  { at: L(2).start - 0.05, id: "term", clip: c("s65aa"), zoom: 1.2, dim: 0.25, filter: "contrast(1.1) saturate(1.05)" },
+  { at: L(3).start - 0.05, id: "film" },
+  { at: wd(3, "وقتی") - 0.05, id: "cycle", clip: c("s66aa"), zoom: 1.1, dim: 0.55, filter: "hue-rotate(110deg) saturate(0.7) contrast(1.05)" },
+  { at: wd(3, "مثل") - 0.3, id: "wax", clip: c("s67aa"), from: 2.5, zoom: 1.05, dim: 0.05, filter: "contrast(1.08) saturate(1.05)" },
+  { at: L(4).start - 0.08, id: "scary", clip: c("s72aa"), zoom: 1.2, dim: 0.55, filter: "grayscale(1) contrast(1.3)" },
+  { at: L(5).start - 0.08, id: "mix" },
+  { at: wd(5, "مثل") - 0.08, id: "copies" },
+  { at: L(6).start - 0.1, id: "miss", clip: c("s68aa"), zoom: 1.1, dim: 0, filter: "brightness(1.35) contrast(1.05) saturate(0.85)" },
+  { at: wd(6, "یا") - 0.05, id: "regret", clip: c("s69aa"), focus: [0.45, 0.4], zoom: 1.12, dim: 0.25, filter: "contrast(1.1) saturate(0.6)" },
+  { at: wd(6, "شاید") - 0.05, id: "notsame" },
+  { at: L(7).start - 0.08, id: "rain", clip: c("s70aa"), zoom: 1.1, dim: 0.2 },
+  { at: wd(7, "نسخه‌ایه") - 0.08, id: "hundred" },
+  { at: L(8).start - 0.08, id: "ask", clip: c("s61aa"), zoom: 1.08, dim: 0.25 },
+  { at: L(9).start - 0.08, id: "send", clip: c("s71aa"), from: 1, zoom: 1.08, dim: 0.2 },
 ];
 const shotIndex = (t: number) => S.reduce((k, s, i) => (t >= s.at ? i : k), 0);
 
@@ -43,9 +57,13 @@ const Bed: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   return (
     <AbsoluteFill style={{ background: "#080808", transform: `scale(${1 + (1 - kk) * 0.16})`, filter: kk < 1 ? `blur(${(1 - kk) * 10}px)` : undefined, opacity: 0.4 + 0.6 * k }}>
       {/* گرید سینمایی: کنتراست، اشباع کم، گرم در روشن‌ها */}
-      <AbsoluteFill style={{ filter: s.clip.file.startsWith("v36") ? "contrast(1.08) saturate(1.1)" : "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
-        <Media clip={s.clip} t0={s.at} len={until - s.at} w={W} h={H} from={s.from ?? 0} focus={s.focus ?? s.clip.focus} zoom={s.zoom ?? 1.06} push={0.06} grade="clean" />
-      </AbsoluteFill>
+      {s.clip ? (
+        <AbsoluteFill style={{ filter: s.filter ?? "contrast(1.12) saturate(0.78) sepia(0.12)" }}>
+          <Media clip={s.clip} t0={s.at} len={until - s.at} w={W} h={H} from={s.from ?? 0} focus={s.focus ?? s.clip.focus} zoom={s.zoom ?? 1.06} push={0.06} grade="clean" />
+        </AbsoluteFill>
+      ) : (
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, #14213a 0%, #0a0f1c 45%, #05070c 100%)" }} />
+      )}
       <AbsoluteFill style={{ background: `rgba(8,8,8,${s.dim ?? 0.2})` }} />
     </AbsoluteFill>
   );
@@ -372,6 +390,91 @@ const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+
+// ———— گرافیک‌های توضیحی باگ ۰۷ ————
+const PHOTO = "v98/footage/s73aa.jpg";
+/** عکس قدیمی؛ gen = نسل کپی (۰ = اصل). هر نسل: تارتر، کنتراست بیشتر، کج‌تر، رنگ‌پریده‌تر. */
+const PhotoCard: React.FC<{ x: number; y: number; w: number; gen?: number; rot?: number; tint?: number; erase?: number; mag?: number; label?: string; lc?: string; op?: number }> = ({ x, y, w, gen = 0, rot = 0, tint = 0, erase = 0, mag = 0, label, lc = GOLD, op = 1 }) => {
+  const h = w * 0.72;
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: op, transform: `rotate(${rot}deg)`, background: "#efe6d4", padding: w * 0.035, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#222" }}>
+        <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: `grayscale(1) sepia(${0.35 + gen * 0.08}) blur(${gen * 0.9}px) contrast(${1 + gen * 0.22}) brightness(${1 + gen * 0.06})`, transform: `skewX(${gen * 1.6}deg) scaleX(${1 + gen * 0.03})` }} />
+        {tint > 0 && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(60,120,255,0.55), rgba(255,80,140,0.45))", mixBlendMode: "color", opacity: tint }} />}
+        {erase > 0 && <div style={{ position: "absolute", left: "4%", top: "38%", width: "26%", height: "62%", background: "radial-gradient(ellipse, #efe6d4 55%, rgba(239,230,212,0) 75%)", opacity: erase * 0.92, filter: "blur(10px)" }} />}
+        {gen > 0 && <div style={{ position: "absolute", inset: 0, opacity: Math.min(0.5, gen * 0.1), background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, rgba(255,255,255,0.06) 2px 4px)" }} />}
+        {mag > 0 && (() => { const iw = w * 0.93, ih = h * 0.93, cl = iw * 0.44, ct = ih * 0.12, cw = iw * 0.34, chh = ih * 0.56; return (
+          <div style={{ position: "absolute", left: cl, top: ct, width: cw, height: chh, borderRadius: "50%", border: `5px solid ${GOLD}`, overflow: "hidden", transform: `scale(${0.6 + 0.4 * mag})`, opacity: mag, boxShadow: `0 0 30px ${GOLD}`, background: "#222" }}>
+            <div style={{ position: "absolute", left: -cl, top: -ct, width: iw, height: ih, transform: "scale(2.1)", transformOrigin: `${cl + cw / 2}px ${ct + chh / 2}px` }}>
+              <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: "grayscale(1) sepia(0.4) contrast(1.15)" }} />
+            </div>
+          </div>
+        ); })()}
+      </div>
+      {label && <div style={{ position: "absolute", left: 0, right: 0, bottom: -64, textAlign: "center", font: `800 40px ${F.black}`, color: lc, direction: "rtl", textShadow: "0 3px 12px #000" }}>{label}</div>}
+    </div>
+  );
+};
+const Pill: React.FC<{ y: number; text: string; color: string; k: number }> = ({ y, text, color, k }) => (
+  <div style={{ position: "absolute", top: y, width: W, display: "flex", justifyContent: "center", opacity: k, transform: `scale(${0.8 + 0.2 * k})` }}>
+    <div style={{ direction: "rtl", padding: "10px 30px", borderRadius: 999, background: "rgba(5,7,12,0.88)", border: `2px solid ${color}`, font: `900 50px ${F.black}`, color }}>{text}</div>
+  </div>
+);
+/** نوار فیلم: «حافظه فیلمِ ضبط‌شده نیست» */
+const FilmStrip: React.FC<{ t: number; at: number; strikeAt: number }> = ({ t, at, strikeAt }) => {
+  const k = ease(ramp(t, at, at + 0.4)), x = -((t - at) * 140) % 260, st = ease(ramp(t, strikeAt, strikeAt + 0.35));
+  return (
+    <AbsoluteFill style={{ opacity: k }}>
+      <div style={{ position: "absolute", top: 640, left: -260, width: W + 520, height: 330, background: "#0b0b0b", borderTop: "3px solid #2a2a2a", borderBottom: "3px solid #2a2a2a", transform: `translateX(${x}px) rotate(-4deg)` }}>
+        {Array.from({ length: 7 }).map((_, i) => (
+          <React.Fragment key={i}>
+            <div style={{ position: "absolute", left: 20 + i * 260, top: 52, width: 220, height: 226, overflow: "hidden", background: "#222" }}>
+              <Img src={staticFile(PHOTO)} style={{ width: "100%", filter: `grayscale(1) sepia(0.3) brightness(${0.9 + (i % 3) * 0.05})` }} />
+            </div>
+            {Array.from({ length: 4 }).map((__, j) => <div key={j} style={{ position: "absolute", left: 14 + i * 260 + j * 62, top: 12, width: 34, height: 24, borderRadius: 5, background: "#e9e4d8" }} />)}
+            {Array.from({ length: 4 }).map((__, j) => <div key={"b" + j} style={{ position: "absolute", left: 14 + i * 260 + j * 62, bottom: 12, width: 34, height: 24, borderRadius: 5, background: "#e9e4d8" }} />)}
+          </React.Fragment>
+        ))}
+      </div>
+      <div style={{ position: "absolute", top: 1030, width: W, display: "flex", justifyContent: "center" }}>
+        <div style={{ position: "relative", direction: "rtl", padding: "12px 34px", borderRadius: 18, background: "rgba(5,7,12,0.9)", border: "2px solid rgba(242,239,232,0.5)", font: `900 72px ${F.black}`, color: "#fff" }}>
+          فیلمِ ضبط‌شده
+          <div style={{ position: "absolute", left: 16, right: 16, top: "50%", height: 11, background: "#ff3b30", transform: `scaleX(${st}) rotate(-3deg)`, transformOrigin: "right", boxShadow: "0 0 18px rgba(255,59,48,0.8)" }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+/** چرخه‌ی بازتثبیت: یادآوری ← ناپایدار ← ذخیره‌ی دوباره */
+const Cycle: React.FC<{ t: number; a1: number; a2: number; a3: number }> = ({ t, a1, a2, a3 }) => {
+  const nodes: [string, string, number][] = [["یادآوری", "RECALL", a1], ["ناپایدار", "UNSTABLE", a2], ["ذخیره‌ی دوباره", "RE-SAVE", a3]];
+  const pos = [[540, 640], [800, 1010], [280, 1010]];
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        {[0, 1, 2].map((i) => { const [x1, y1] = pos[i], [x2, y2] = pos[(i + 1) % 3]; const on = t >= nodes[(i + 1) % 3][2]; return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? GOLD : "rgba(242,239,232,0.25)"} strokeWidth={5} strokeDasharray="14 12" strokeDashoffset={-t * 60} style={{ filter: on ? glow(GOLD, 6) : undefined }} />; })}
+      </svg>
+      {nodes.map(([fa_, en, at], i) => { const on = ease(ramp(t, at, at + 0.3)); const [x, y] = pos[i]; return (
+        <div key={i} style={{ position: "absolute", left: x - 150, top: y - 90, width: 300, height: 180, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 26, background: "rgba(5,7,12,0.88)", border: `3px solid ${on > 0.5 ? GOLD : "rgba(242,239,232,0.3)"}`, boxShadow: on > 0.5 ? `0 0 ${30 * on}px rgba(245,166,35,0.6)` : "none", transform: `scale(${0.9 + 0.12 * on})` }}>
+          <div style={{ font: `900 48px ${F.black}`, color: on > 0.5 ? GOLD : C.bone, direction: "rtl" }}>{fa_}</div>
+          <div style={{ font: `500 24px ${F.hud}`, color: C.ice, letterSpacing: 3 }}>{en}</div>
+        </div>
+      ); })}
+    </AbsoluteFill>
+  );
+};
+/** ذره‌های طلایی که از تصویر بلند می‌شن (محو شدن خاطره) */
+const Dust: React.FC<{ t: number; at: number; n?: number }> = ({ t, at, n = 70 }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {Array.from({ length: n }).map((_, i) => {
+      const r = (i * 9301 + 49297) % 233280 / 233280, r2 = (i * 4271 + 1237) % 1000 / 1000;
+      const life = (t - at) * (0.35 + r2 * 0.4) + r;
+      const y = H * (0.85 - (life % 1) * 0.8), x = W * (0.15 + 0.7 * r) + Math.sin(t * 1.5 + i) * 30;
+      const o = Math.sin((life % 1) * Math.PI) * ease(ramp(t, at, at + 0.8));
+      return <div key={i} style={{ position: "absolute", left: x, top: y, width: 4 + r2 * 6, height: 4 + r2 * 6, borderRadius: 6, background: GOLD, opacity: o * 0.85, boxShadow: `0 0 10px ${GOLD}` }} />;
+    })}
+  </AbsoluteFill>
+);
 void CrackFlash; void Synapse;
 export const B07Frame: React.FC<{ t: number }> = ({ t }) => {
   const i = shotIndex(t);
@@ -399,6 +502,91 @@ export const B07Frame: React.FC<{ t: number }> = ({ t }) => {
       </div>);
     }
     if (g) over.push(<AbsoluteFill key="fl" style={{ background: "rgba(255,255,255,0.4)", mixBlendMode: "screen" }} />);
+  }
+
+  switch (s.id) {
+    case "term": {
+      const k = backOut(ramp(t, wd(2, "«بازتثبیتِ") - 0.1, wd(2, "«بازتثبیتِ") + 0.4));
+      over.push(<TargetRing key="tr" t={t} at={s.at} cx={540} cy={560} r={210} label="MEMORY TRACE" />);
+      over.push(<div key="term" style={{ position: "absolute", top: 860, left: 80, width: W - 160, padding: "26px 30px", borderRadius: 26, background: "rgba(5,7,12,0.86)", border: `3px solid ${GOLD}`, textAlign: "center", opacity: clamp(k * 1.3), transform: `scale(${0.85 + 0.15 * k})`, boxShadow: "0 0 50px rgba(245,166,35,0.3)" }}>
+        <div style={{ font: `900 88px ${F.black}`, color: GOLD, direction: "rtl" }}>بازتثبیتِ حافظه</div>
+        <div style={{ font: `500 34px ${F.hud}`, color: C.ice, letterSpacing: 4 }}>MEMORY RECONSOLIDATION</div>
+      </div>);
+      over.push(<Tag key="src" y={1130} text="Nader, Schafe & LeDoux · Nature · 2000" t={t} at={wd(2, "حافظه»") - 0.2} />);
+      break;
+    }
+    case "film":
+      over.push(<FilmStrip key="fs" t={t} at={s.at} strikeAt={wd(3, "نیست.")} />);
+      break;
+    case "cycle":
+      over.push(<Cycle key="cy" t={t} a1={wd(3, "بیرون") - 0.1} a2={wd(3, "می‌تونه")} a3={99} />);
+      break;
+    case "wax":
+      over.push(<Big key="w" t={t} at={wd(3, "موم") - 0.1} y={560} size={110} color={GOLD}>مثل موم، نرم</Big>);
+      break;
+    case "scary":
+      over.push(<CrackFlash key="cf" t={t} at={s.at + 0.05} />);
+      over.push(<Big key="v" t={t} at={s.at + 0.05} y={720} size={150}>ولی…</Big>);
+      break;
+    case "mix": {
+      const kin = ease(ramp(t, s.at, s.at + 0.5));
+      const tint = ease(ramp(t, wd(5, "امروزت") - 0.1, wd(5, "امروزت") + 0.5));
+      const er = ease(ramp(t, wd(5, "پاک") - 0.05, wd(5, "پاک") + 0.4));
+      const mg = ease(ramp(t, wd(5, "بزرگ...") - 0.1, wd(5, "بزرگ...") + 0.4));
+      const sv = backOut(ramp(t, wd(5, "ذخیره‌ش") - 0.05, wd(5, "ذخیره‌ش") + 0.35));
+      over.push(<NeuralPulses key="np" t={t} cx={540} cy={820} r={520} n={8} color={C.ice} />);
+      over.push(<PhotoCard key="pc" x={540} y={820 + (1 - kin) * 60} w={820} rot={-2} tint={tint * 0.8} erase={er} mag={mg} op={kin} />);
+      const step = t >= wd(5, "ذخیره‌ش") - 0.05 ? null : t >= wd(5, "بزرگ...") - 0.1 ? ["× بزرگ‌نمایی", GOLD] : t >= wd(5, "پاک") - 0.05 ? ["− پاک شد", "#ff6b5e"] : t >= wd(5, "امروزت") - 0.1 ? ["+ حسِ امروزت", "#7fb2ff"] : null;
+      if (step) over.push(<Pill key={"p" + step[0]} y={430} text={step[0]} color={step[1]} k={1} />);
+      if (sv > 0) over.push(<div key="sv" style={{ position: "absolute", top: 700, width: W, display: "flex", justifyContent: "center", opacity: clamp(sv * 1.4), transform: `rotate(-12deg) scale(${1.6 - 0.6 * sv})` }}><div style={{ padding: "10px 34px", border: "7px solid #ff3b30", borderRadius: 14, font: `900 84px ${F.black}`, color: "#ff3b30", direction: "rtl", background: "rgba(5,7,12,0.35)" }}>ذخیره شد ✓</div></div>);
+      break;
+    }
+    case "copies": {
+      const gens = [0, 1, 2, 3, 4];
+      gens.forEach((g) => {
+        const at = s.at + g * 0.28, k = ease(ramp(t, at, at + 0.35));
+        over.push(<PhotoCard key={"g" + g} x={540 + (g - 2) * 26} y={560 + g * 150} w={600 - g * 20} gen={g * 1.6} rot={-6 + g * 3} op={k} label={g === 4 ? "کپیِ کپیِ کپی…" : undefined} lc="#ff6b5e" />);
+      });
+      const fade = 1 - ramp(t, L(5).end + 0.3, L(6).start - 0.1);
+      if (fade < 1) over.push(<AbsoluteFill key="blk" style={{ background: "#05070c", opacity: 1 - fade }} />);
+      break;
+    }
+    case "miss":
+      over.push(<Dust key="d" t={t} at={s.at + 0.6} />);
+      break;
+    case "notsame": {
+      const k1 = ease(ramp(t, s.at, s.at + 0.4)), k2 = ease(ramp(t, wd(6, "همونی") - 0.1, wd(6, "همونی") + 0.4)), ne = backOut(ramp(t, wd(6, "نیست") - 0.05, wd(6, "نیست") + 0.3));
+      over.push(<PhotoCard key="a" x={300} y={760} w={440} rot={-4} op={k1} label="اون روز" lc={C.bone} />);
+      over.push(<PhotoCard key="b" x={790} y={800} w={440} gen={6} rot={5} op={k2} label="نسخه‌ی امروز" lc="#ff6b5e" />);
+      over.push(<div key="ne" style={{ position: "absolute", top: 690, left: 470, width: 140, textAlign: "center", font: `900 150px ${F.num}`, color: "#ff3b30", opacity: clamp(ne), transform: `scale(${ne})`, textShadow: "0 0 30px rgba(255,59,48,0.7)" }}>≠</div>);
+      break;
+    }
+    case "hundred": {
+      const a = s.at, n = Math.min(100, Math.floor(47 + 53 * ease(ramp(t, wd(7, "صد") - 0.6, wd(7, "بار") + 0.3))));
+      over.push(<AbsoluteFill key="br" style={{ transform: "translate(-52px, -10px) scale(1.3)" }}>
+        <svg width={W} height={H} style={{ position: "absolute", inset: 0, filter: glow(C.ice, 10) }}>
+          <Draw d={BRAIN} t={t} a={a} dur={1.1} w={5} c={C.ice} />
+          {GYRI.map((d, i) => <Draw key={i} d={d} t={t} a={a + 0.4 + i * 0.12} dur={0.6} w={3} c={GOLD} />)}
+        </svg>
+        {[[420, 650], [620, 600], [760, 720], [520, 820], [680, 860]].map(([x, y], i) => <Light key={i} x={x} y={y} t={t - a - 0.8 - i * 0.25} s={1.1} />)}
+      </AbsoluteFill>);
+      over.push(<div key="rp" style={{ position: "absolute", top: 1010, width: W, display: "flex", justifyContent: "center" }}>
+        <div style={{ direction: "ltr", padding: "10px 28px", borderRadius: 12, background: "rgba(5,7,12,0.85)", border: "2px solid rgba(255,59,48,0.85)", font: `600 46px ${F.hud}`, color: "#fff", letterSpacing: 3 }}><span style={{ color: "#ff3b30", opacity: Math.sin(t * 9) > 0 ? 1 : 0.3 }}>● </span>REWRITE #{String(n).padStart(3, "0")}</div>
+      </div>);
+      break;
+    }
+    case "ask": {
+      const k1 = backOut(ramp(t, wd(8, "این") - 0.1, wd(8, "این") + 0.3)), k2 = backOut(ramp(t, wd(8, "یا") - 0.1, wd(8, "یا") + 0.3));
+      over.push(<div key="q1" style={{ position: "absolute", top: 520, width: W, display: "flex", justifyContent: "center", opacity: clamp(k1), transform: `scale(${0.85 + 0.15 * k1})` }}><div style={{ direction: "rtl", padding: "16px 38px", borderRadius: 22, background: "rgba(5,7,12,0.88)", border: `2px solid ${C.bone}`, font: `900 72px ${F.black}`, color: "#fff" }}>خودِ اتفاقه؟</div></div>);
+      over.push(<div key="q2" style={{ position: "absolute", top: 700, width: W, display: "flex", justifyContent: "center", opacity: clamp(k2), transform: `scale(${0.85 + 0.15 * k2})` }}><div style={{ direction: "rtl", padding: "16px 38px", borderRadius: 22, background: "rgba(5,7,12,0.88)", border: `3px solid ${GOLD}`, font: `900 72px ${F.black}`, color: GOLD, boxShadow: "0 0 40px rgba(245,166,35,0.35)" }}>یا آخرین نسخه‌ش؟</div></div>);
+      break;
+    }
+    case "send": {
+      over.push(<SendPlane key="sp" t={t} at={wd(9, "بفرستش") - 0.1} />);
+      const k = ease(ramp(t, wd(9, "گذشته"), wd(9, "گذشته") + 0.4));
+      over.push(<div key="b3" style={{ position: "absolute", top: 1130, width: W, display: "flex", justifyContent: "center", opacity: k }}><div style={{ direction: "rtl", padding: "10px 26px", borderRadius: 14, background: "rgba(5,7,12,0.88)", border: "1.5px solid rgba(245,166,35,0.7)", font: `800 38px ${F.black}`, color: C.bone }}>دلت هنوز گیره؟ <span style={{ color: GOLD }}>باگ ۰۳</span> تو پیجه 👆</div></div>);
+      break;
+    }
   }
 
   const endAt = vo.total - 0.7;

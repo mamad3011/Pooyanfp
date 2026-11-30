@@ -185,6 +185,311 @@
    },
    "credit": "brain, mind, knowledge, think, thinking, creativity, anatomy, memory, head, mental · TiagoLevi351 · Pixabay · Pixabay Content License",
    "shot": "s63a"
+  },
+  "s64aa": {
+   "file": "v98/footage/s64aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 2,
+   "out": 9,
+   "audio": false,
+   "focus": [
+    0.219,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "4050",
+   "title": "movie projector, animation, reel, film, retro, nostalgia, theater, wheel, roll, motion, vintage, classic, entertainment, video, old-fashioned, 35mm",
+   "page": "https://pixabay.com/videos/id-4050/",
+   "author": "AzamKamolov",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "movie projector, animation, reel, film, retro, nostalgia, theater, wheel, roll, motion, vintage, classic, entertainment, video, old-fashioned, 35mm · AzamKamolov · Pixabay · Pixabay Content License",
+   "shot": "s64a"
+  },
+  "s65aa": {
+   "file": "v98/footage/s65aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 60,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.49,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "382554",
+   "title": "neuron, brain, cell, neuroscience, biology, nervous system, synapse, medical, science, neural network, human brain, electrical impulse, blue, microscopic, anatomy, biotechnology, health, glowing, 3d, abstract, intelligence, dendrite, connection, research",
+   "page": "https://pixabay.com/videos/id-382554/",
+   "author": "WhiteHatDesigner",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "neuron, brain, cell, neuroscience, biology, nervous system, synapse, medical, science, neural network, human brain, electrical impulse, blue, microscopic, anatomy, biotechnology, health, glowing, 3d, abstract, intelligence, dendrite, connection, research · WhiteHatDesigner · Pixabay · Pixabay Content License",
+   "shot": "s65a"
+  },
+  "s66aa": {
+   "file": "v98/footage/s66aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 24,
+   "in": 5,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "257739",
+   "title": "annoy, brain, nervous system, neurons, synapse, pulse, colour, art, light, loop",
+   "page": "https://pixabay.com/videos/id-257739/",
+   "author": "AdisResic",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "annoy, brain, nervous system, neurons, synapse, pulse, colour, art, light, loop · AdisResic · Pixabay · Pixabay Content License",
+   "shot": "s66a"
+  },
+  "s67aa": {
+   "file": "v98/footage/s67aa.mp4",
+   "kind": "video",
+   "w": 1080,
+   "h": 1920,
+   "dur": 7,
+   "fps": 30,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.5,
+    0.368
+   ],
+   "source": "pixabay",
+   "id": "359758",
+   "title": "candle timelapse, burning candle, melting wax, passage of time, video footage, cinematic b roll, warm glow, spiritual reflection, memory mourning, mindfulness meditation, solemn mood, hope light, religious ceremony, dark ambience, vigil prayer, cozy atmosphere, remembrance day, no people, close up, vertical video, studio shot, macro lens, dim lighting, yellow, black, ai generated",
+   "page": "https://pixabay.com/videos/id-359758/",
+   "author": "MrWashingt0n",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "candle timelapse, burning candle, melting wax, passage of time, video footage, cinematic b roll, warm glow, spiritual reflection, memory mourning, mindfulness meditation, solemn mood, hope light, religious ceremony, dark ambience, vigil prayer, cozy atmosphere, remembrance day, no people, close up, vertical video, studio shot, macro lens, dim lighting, yellow, black, ai generated · MrWashingt0n · Pixabay · Pixabay Content License",
+   "shot": "s67a"
+  },
+  "s68aa": {
+   "file": "v98/footage/s68aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 25,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.531,
+    0.5
+   ],
+   "source": "mixkit",
+   "id": "45984",
+   "title": "Woman lying in bed looking at her phone in the dark",
+   "page": "https://mixkit.co/free-stock-video/woman-lying-in-bed-looking-at-her-phone-in-the-45984/",
+   "author": "",
+   "year": null,
+   "licence": {
+    "code": "mixkit",
+    "name": "Mixkit Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Woman lying in bed looking at her phone in the dark · Mixkit · Mixkit Free License",
+   "shot": "s68a"
+  },
+  "s69aa": {
+   "file": "v98/footage/s69aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7,
+   "fps": 24,
+   "in": 0,
+   "out": 7,
+   "audio": false,
+   "focus": [
+    0.51,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-a-focused-man-on-a-stormy-day",
+   "title": "A Focused Man on a Stormy Day",
+   "page": "https://coverr.co/videos/a-focused-man-on-a-stormy-day",
+   "author": "",
+   "year": 2024,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A Focused Man on a Stormy Day · Coverr · Coverr License",
+   "shot": "s69a"
+  },
+  "s70aa": {
+   "file": "v98/footage/s70aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 29.97,
+   "in": 2,
+   "out": 9,
+   "audio": false,
+   "focus": [
+    0.823,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "74388",
+   "title": "rain, raindrops, window, relaxing, night, rain on window, cozy, ambience",
+   "page": "https://pixabay.com/videos/id-74388/",
+   "author": "quocvo_net",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "rain, raindrops, window, relaxing, night, rain on window, cozy, ambience · quocvo_net · Pixabay · Pixabay Content License",
+   "shot": "s70a"
+  },
+  "s71aa": {
+   "file": "v98/footage/s71aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 3,
+   "out": 10,
+   "audio": false,
+   "focus": [
+    0.469,
+    0.5
+   ],
+   "source": "coverr",
+   "id": "coverr-friends-embrace-each-other-when-they-meet-5518",
+   "title": "Friends embrace each other when they meet",
+   "page": "https://coverr.co/videos/friends-embrace-each-other-when-they-meet-pj46mf4ktg",
+   "author": "",
+   "year": 2022,
+   "licence": {
+    "code": "coverr",
+    "name": "Coverr License",
+    "url": "https://coverr.co/license",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "Friends embrace each other when they meet · Coverr · Coverr License",
+   "shot": "s71a"
+  },
+  "s72aa": {
+   "file": "v98/footage/s72aa.mp4",
+   "kind": "video",
+   "w": 1920,
+   "h": 1080,
+   "dur": 7.007,
+   "fps": 23.976,
+   "in": 5,
+   "out": 12,
+   "audio": false,
+   "focus": [
+    0.281,
+    0.5
+   ],
+   "source": "pixabay",
+   "id": "248245",
+   "title": "distortion, mold, damage, film, projector, super8, reel, vintage, 8mm, 16mm",
+   "page": "https://pixabay.com/videos/id-248245/",
+   "author": "thenorthbaybay",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "distortion, mold, damage, film, projector, super8, reel, vintage, 8mm, 16mm · thenorthbaybay · Pixabay · Pixabay Content License",
+   "shot": "s72a"
+  },
+  "s73aa": {
+   "file": "v98/footage/s73aa.jpg",
+   "kind": "image",
+   "w": 1521,
+   "h": 2118,
+   "focus": [
+    0.554,
+    0.411
+   ],
+   "source": "wellcome",
+   "id": "cwpukem9",
+   "title": "A family portrait in a photographic studio.",
+   "page": "https://wellcomecollection.org/works/j84n95wg",
+   "author": "Fallaize, Edwin Nichol, 1877-1957",
+   "year": null,
+   "licence": {
+    "code": "pd",
+    "name": "Public domain",
+    "url": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "A family portrait in a photographic studio. · Fallaize, Edwin Nichol, 1877-1957 · Wellcome Collection · Public domain",
+   "shot": "s73a"
   }
  }
 }
