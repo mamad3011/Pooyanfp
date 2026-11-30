@@ -24,6 +24,7 @@ import { LineFull, LF_FRAMES } from "./v39/LineFull";
 import { B05Full, B05Look, B05Silent, B05_FRAMES, B05_LOOK } from "./v95/Edit";
 import { B05Cover } from "./v95/Cover";
 import { B06Cover } from "./v96/Cover";
+import { B07Cover } from "./v98/Cover";
 import { B07Full, B07Look, B07Silent, B07_FRAMES, B07_LOOK } from "./v98/Edit";
 import { B06Full, B06Look, B06Silent, B06_FRAMES, B06_LOOK } from "./v96/Edit";
 import { V37Full, V37Look, V37Silent, V37_FPS, V37_FRAMES, V37_LOOK } from "./v37/Edit";
@@ -228,6 +229,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Bug07-Silent" component={B07Silent} durationInFrames={B07_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug07" component={B07Full} durationInFrames={B07_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Bug07-Look" component={B07Look} durationInFrames={B07_LOOK.length} fps={30} width={1080} height={1920} />
+      <Composition id="Bug07-Cover" component={B07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Bug06-Cover" component={B06Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Bug05-Cover" component={B05Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Bug05-Silent" component={B05Silent} durationInFrames={B05_FRAMES} fps={30} width={1080} height={1920} />

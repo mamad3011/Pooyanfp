@@ -394,7 +394,7 @@ const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
 // ———— گرافیک‌های توضیحی باگ ۰۷ ————
 const PHOTO = "v98/footage/s73aa.jpg";
 /** عکس قدیمی؛ gen = نسل کپی (۰ = اصل). هر نسل: تارتر، کنتراست بیشتر، کج‌تر، رنگ‌پریده‌تر. */
-const PhotoCard: React.FC<{ x: number; y: number; w: number; gen?: number; rot?: number; tint?: number; erase?: number; mag?: number; label?: string; lc?: string; op?: number }> = ({ x, y, w, gen = 0, rot = 0, tint = 0, erase = 0, mag = 0, label, lc = GOLD, op = 1 }) => {
+export const PhotoCard: React.FC<{ x: number; y: number; w: number; gen?: number; rot?: number; tint?: number; erase?: number; mag?: number; label?: string; lc?: string; op?: number }> = ({ x, y, w, gen = 0, rot = 0, tint = 0, erase = 0, mag = 0, label, lc = GOLD, op = 1 }) => {
   const h = w * 0.72;
   return (
     <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: op, transform: `rotate(${rot}deg)`, background: "#efe6d4", padding: w * 0.035, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
