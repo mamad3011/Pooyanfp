@@ -6,7 +6,7 @@ import React from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import envJson from "./env.json";
 
-const FPS = 30, W = 1080, H = 1920, SPEED = 1.1;
+const FPS = 30, W = 1080, H = 1920, SPEED = 1.15;
 const END_SRC = 78.0;
 export const V97_FPS = FPS;
 export const V97_FRAMES = Math.round((END_SRC / SPEED) * FPS);
@@ -33,11 +33,17 @@ const NOMAX: React.CSSProperties = { maxWidth: "none" };
 
 // ── speaker: full frame ↔ corner PiP (1) ──────────────────────────────────────────────────────────────
 const PIPK: [number, number][] = [
-  [0, 0], [2.62, 0], [2.96, 1], [11.3, 1], [11.62, 0], [14.5, 0], [14.84, 1], [19.62, 1], [19.96, 0], [23.0, 0], [23.32, 1],
-  [26.1, 1], [26.42, 0], [28.42, 0], [28.74, 1], [31.5, 1], [31.82, 0], [34.7, 0], [35.02, 1], [41.46, 1], [41.78, 0],
-  [44.5, 0], [44.82, 1], [50.0, 1], [50.3, 0], [52.7, 0], [53.02, 1], [63.3, 1], [63.62, 0], [67.2, 0], [67.52, 1],
-  [70.8, 1], [71.12, 0], [73.4, 0], [73.72, 1], [99, 1],
+  [0, 0], [2.62, 0], [2.96, 1], [11.3, 1], [11.62, 0], [14.5, 0], [14.84, 1], [17.3, 1], [17.62, 0],
+  [37.8, 0], [38.12, 1], [41.46, 1], [41.78, 0], [46.8, 0], [47.12, 1], [50.0, 1], [50.3, 0],
+  [67.2, 0], [67.52, 1], [70.8, 1], [71.12, 0], [99, 0],
 ];
+// full-screen cutaways (images / footage): the speaker steps out completely, then comes back full
+const HIDE: [number, number][] = [[17.42, 19.96], [23.32, 26.42], [28.74, 31.82], [35.0, 38.12], [44.82, 47.12], [53.02, 63.62], [73.72, 99]];
+const shownAt = (t: number) => {
+  let v = 1;
+  for (const [a, b] of HIDE) { if (t > a - 0.02 && t < b + 0.2) v = Math.min(v, clamp((a + 0.16 - t) / 0.16) + clamp((t - b) / 0.16)); }
+  return clamp(v);
+};
 const pipAt = (t: number) => {
   for (let i = 0; i < PIPK.length - 1; i++) {
     const [t0, v0] = PIPK[i], [t1, v1] = PIPK[i + 1];
@@ -46,9 +52,9 @@ const pipAt = (t: number) => {
   return 1;
 };
 // punch-ins while full (variety: push, punch on a word)
-const PUNCH: [number, number, number][] = [[11.94, 14.5, 0.075], [21.1, 23.0, 0.05], [27.9, 28.42, 0.09], [33.52, 34.7, 0.06], [42.94, 44.5, 0.06], [51.6, 52.7, 0.05], [65.44, 67.2, 0.06], [71.16, 73.4, 0.08]];
+const PUNCH: [number, number, number][] = [[11.94, 14.5, 0.045], [21.1, 23.0, 0.035], [27.9, 28.42, 0.05], [33.52, 34.7, 0.04], [42.94, 44.5, 0.04], [51.6, 52.7, 0.035], [65.44, 67.2, 0.04], [71.16, 73.4, 0.05]];
 const pushAt = (t: number) => {
-  let z = 1.03 + 0.03 * Math.sin(t * 0.35);
+  let z = 1.015 + 0.015 * Math.sin(t * 0.35);
   for (const [a, b, k] of PUNCH) if (t > a - 0.05 && t < b) z += k * easeOut((t - a) / 0.25);
   return z;
 };
@@ -62,12 +68,14 @@ const Speaker: React.FC<{ fg?: boolean }> = ({ fg }) => {
   const fx = 500, fy = 640;
   const vx = lerp(fx - fx * push, -REG.x * s1, p), vy = lerp(fy - fy * push, -REG.y * s1, p);
   const g = clamp(p * 1.4);
+  const vis = shownAt(t);
+  if (vis <= 0) return null;
   return (
     <div style={{
-      position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden",
+      position: "absolute", left: bx, top: by, width: bw, height: bh, borderRadius: br, overflow: "hidden", opacity: vis,
       boxShadow: fg ? undefined : `0 0 0 ${2 * g}px rgba(255,248,235,${0.55 * g}), 0 24px 60px rgba(0,0,0,${0.5 * g})`,
     }}>
-      <OffthreadVideo src={staticFile(fg ? "v97/fg2.webm" : "v97/base2.mp4")} muted transparent={fg} playbackRate={SPEED}
+      <OffthreadVideo src={staticFile(fg ? "v97/fg7.webm" : "v97/base7.mp4")} muted transparent={fg} playbackRate={SPEED}
         style={{ ...NOMAX, position: "absolute", left: vx, top: vy, width: W * s, height: H * s }} />
     </div>
   );
@@ -87,7 +95,7 @@ const LAYERS: Layer[] = [
   { a: 38.05, b: 41.95, kind: "cream" },
   { a: 44.6, b: 47.25, kind: "img", src: "v97/ai/ai05_fist_screen.jpg", z0: 1.22, z1: 1.06, fx: 0.55, fy: 0.42, shake: true },
   { a: 47.05, b: 50.3, kind: "cream" },
-  { a: 52.85, b: 57.5, kind: "clip", src: "v97/footage/s04a.mp4", filter: "brightness(0.85) contrast(1.12) saturate(0.85)", z0: 1.05, z1: 1.18, fx: 0.56, fy: 0.45 },
+  { a: 52.85, b: 57.5, kind: "clip", src: "v97/footage/s04a.mp4", filter: "brightness(1.08) contrast(1.1) saturate(0.85)", z0: 1.05, z1: 1.14, fx: 0.40, fy: 0.42 },
   { a: 57.3, b: 60.45, kind: "img", src: "v97/ai/ai06_white_flag.jpg", z0: 1.05, z1: 1.22, fx: 0.5, fy: 0.5, rot: 0.8, beat: [59.48] },
   { a: 60.28, b: 63.8, kind: "img", src: "v97/ai/ai07_kneeling.jpg", z0: 1.22, z1: 1.04, fx: 0.5, fy: 0.5, beat: [62.38] },
   { a: 67.3, b: 71.3, kind: "img", src: "v97/ai/ai08_crowd.jpg", z0: 1.12, z1: 1.2, fx: 0.5, fy: 0.4, fy1: 0.56 },
@@ -116,7 +124,7 @@ const Backgrounds: React.FC = () => {
           const left = clamp(W / 2 - cw * (L.fx ?? 0.5), W - cw, 0), top = clamp(H / 2 - ch * fy, H - ch, 0);
           return (
             <Sequence key={i} from={Math.round((L.a / SPEED) * FPS) - 2} layout="none">
-              <div style={{ position: "absolute", inset: 0, overflow: "hidden", opacity: op, filter: `blur(${blur}px)` }}>
+              <div style={{ position: "absolute", inset: 0, overflow: "hidden", opacity: op, filter: ((blur) > 0.05 ? `blur(${blur}px)` : undefined) }}>
                 <OffthreadVideo src={staticFile(L.src!)} muted style={{ ...NOMAX, position: "absolute", left: left + sx, top: top + sy, width: cw, height: ch, filter: L.filter }} />
                 <Shade />
               </div>
@@ -128,7 +136,7 @@ const Backgrounds: React.FC = () => {
         const left = clamp(W / 2 - iw * (L.fx ?? 0.5), W - iw, 0), top = clamp(H / 2 - ih * fy, H - ih, 0);
         const sweep = ramp(t, L.a, L.a + 0.9);
         return (
-          <div key={i} style={{ position: "absolute", inset: 0, overflow: "hidden", opacity: op, filter: `blur(${blur}px)` }}>
+          <div key={i} style={{ position: "absolute", inset: 0, overflow: "hidden", opacity: op, filter: ((blur) > 0.05 ? `blur(${blur}px)` : undefined) }}>
             <Img src={staticFile(L.src!)} style={{ ...NOMAX, position: "absolute", left: left + sx, top: top + sy, width: iw, height: ih, transform: `rotate(${(L.rot ?? 0) * prog}deg)`, filter: `brightness(${1 + 0.18 * beat}) contrast(1.04)` }} />
             {sweep < 1 && <div style={{ position: "absolute", top: -200, left: `${lerp(-60, 140, sweep)}%`, width: 360, height: H + 400, transform: "rotate(16deg)", background: "linear-gradient(90deg, rgba(255,230,190,0), rgba(255,230,190,0.16), rgba(255,230,190,0))" }} />}
             <Shade />
@@ -139,18 +147,11 @@ const Backgrounds: React.FC = () => {
   );
 };
 const Shade: React.FC = () => <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,6,10,0.35) 0%, rgba(5,6,10,0) 26%, rgba(5,6,10,0.05) 52%, rgba(5,6,10,0.72) 100%)" }} />;
-const CreamCard: React.FC = () => (
-  <div style={{ position: "absolute", inset: 0, background: `radial-gradient(85% 60% at 50% 38%, #F3ECDF 0%, ${CREAM} 55%, #D9CDB9 100%)` }}>
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.35, mixBlendMode: "multiply" }}>
-      <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves={3} seed={4} /><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.5  0 0 0 0 0.42  0 0 0 0.22 0" /></filter>
-      <rect width={W} height={H} filter="url(#paper)" />
-    </svg>
-  </div>
-);
+const CreamCard: React.FC = () => <Img src={staticFile("v97/cream_card.png")} style={{ ...NOMAX, position: "absolute", left: 0, top: 0, width: W, height: H }} />;
 
 // ── big words behind the head (placed high so they stay readable) ─────────────────────────────────────
 const BEHIND: { a: number; b: number; top: number; node: (k: number) => React.ReactNode }[] = [
-  { a: 0.1, b: 2.6, top: 196, node: () => <div style={{ fontFamily: SERIF, fontSize: 200, lineHeight: 1, color: "#2A2620", letterSpacing: -3 }}>Over<span style={{ color: RED }}>trading</span></div> },
+  { a: 0.1, b: 2.6, top: 196, node: () => <div style={{ fontFamily: SERIF, fontSize: 200, lineHeight: 1, color: "#F4F1EC", letterSpacing: -3, textShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>Over<span style={{ color: RED }}>trading</span></div> },
   { a: 11.94, b: 14.45, top: 92, node: () => <div style={{ fontFamily: FA_B, fontSize: 250, lineHeight: 1.1, color: RED, direction: "rtl" }}>چرا؟</div> },
   { a: 27.88, b: 28.4, top: 150, node: () => <div style={{ fontFamily: SERIF, fontSize: 250, lineHeight: 1, color: RED, letterSpacing: -4 }}>you.</div> },
   { a: 71.16, b: 73.38, top: 96, node: () => <div style={{ fontFamily: FA_B, fontSize: 250, lineHeight: 1.1, color: RED, direction: "rtl" }}>۹۰٪</div> },
@@ -164,7 +165,7 @@ const BehindHead: React.FC = () => {
         const k = easeOut((t - b.a) / 0.35) * clamp((b.b + 0.2 - t) / 0.2);
         if (k <= 0) return null;
         return (
-          <div key={i} style={{ position: "absolute", left: 0, width: W, top: b.top, textAlign: "center", opacity: k, filter: `blur(${(1 - k) * 14}px)`, transform: `translateY(${(1 - k) * 36}px) scale(${lerp(1.12, 1, k) + 0.012 * (t - b.a)})` }}>
+          <div key={i} style={{ position: "absolute", left: 0, width: W, top: b.top, textAlign: "center", opacity: k, perspective: 1200, filter: (((1 - k) * 14) > 0.05 ? `blur(${(1 - k) * 14}px)` : undefined), transform: `translateY(${(1 - k) * 36}px) scale(${lerp(1.12, 1, k) + 0.012 * (t - b.a)}) rotateX(${(1 - k) * 55}deg)`, transformOrigin: "50% 100%" }}>
             {b.node(k)}
           </div>
         );
@@ -196,7 +197,7 @@ const Losses: React.FC = () => {
         const k = easeOut((t - n.t) / 0.32);
         if (k <= 0) return null;
         return (
-          <div key={i} style={{ opacity: k, transform: `translateY(${(1 - k) * -40}px) scale(${lerp(0.94, 1, k)})`, filter: `blur(${(1 - k) * 8}px)`, display: "flex", alignItems: "center", gap: 24, padding: "22px 28px", marginBottom: 16, borderRadius: 28, background: "rgba(22,24,32,0.74)", border: "1px solid rgba(255,255,255,0.14)", boxShadow: "0 20px 50px rgba(0,0,0,0.45)" }}>
+          <div key={i} style={{ opacity: k, transform: `translateY(${(1 - k) * -40}px) scale(${lerp(0.94, 1, k)})`, filter: (((1 - k) * 8) > 0.05 ? `blur(${(1 - k) * 8}px)` : undefined), display: "flex", alignItems: "center", gap: 24, padding: "22px 28px", marginBottom: 16, borderRadius: 28, background: "rgba(22,24,32,0.74)", border: "1px solid rgba(255,255,255,0.14)", boxShadow: "0 20px 50px rgba(0,0,0,0.45)" }}>
             <div style={{ width: 62, height: 62, borderRadius: 18, background: "rgba(232,50,63,0.18)", border: `1px solid #FF5A66`, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 8 L13 17 L18 12 L26 21" stroke="#FF5A66" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M19 21 H26 V14" stroke="#FF5A66" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
@@ -212,65 +213,106 @@ const Losses: React.FC = () => {
   );
 };
 
-// loss → revenge trade → bigger loss: a living loop (arcs draw, comets run round, ring spins up)
+// loss → revenge trade → bigger loss: glass panel (ref 7 style), glass node cards with icons, drawn arrows,
+// flowing light along the path, comets with trails, spin that speeds up with motion blur
+const LoopIcon: React.FC<{ kind: number; color: string }> = ({ kind, color }) => (
+  <svg width="34" height="34" viewBox="0 0 34 34">
+    {kind === 0 && <><path d="M4 9 L14 19 L19 14 L30 25" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M22 25 H30 V17" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></>}
+    {kind === 1 && <><path d="M27 17 A10 10 0 1 1 22 8.3" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" /><path d="M21 3 L23 9 L17 11" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></>}
+    {kind === 2 && <><path d="M8 7 L17 16 L26 7" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M8 17 L17 26 L26 17" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></>}
+  </svg>
+);
 const Loop: React.FC = () => {
   const t = useT();
-  const o = clamp((t - 14.62) / 0.3) * clamp((17.55 - t) / 0.2);
+  const o = clamp((t - 14.6) / 0.3) * clamp((17.55 - t) / 0.2);
   if (o <= 0) return null;
-  const cx = 520, cy = 870, R = 210;
+  const panel = { x: 80, y: 650, w: 880, h: 598 };
+  const cx = 520, cy = 992, R = 208;
   const nodes = [
-    { a: -90, fa: "ضرر", en: "Loss", t: 14.92, red: true },
-    { a: 30, fa: "ترید انتقامی", en: "Revenge trade", t: 15.38 },
-    { a: 150, fa: "ضرر بیشتر", en: "Bigger loss", t: 16.14, red: true },
+    { a: -90, fa: "ضرر", en: "LOSS", t: 14.92, red: true, icon: 0 },
+    { a: 30, fa: "ترید انتقامی", en: "REVENGE TRADE", t: 15.38, red: false, icon: 1 },
+    { a: 150, fa: "ضرر بیشتر", en: "BIGGER LOSS", t: 16.14, red: true, icon: 2 },
   ];
-  // rotation speeds up as the loop "won't let go"
-  const tt = Math.max(0, t - 14.6);
-  const rot = 10 * tt + 14 * Math.pow(Math.max(0, t - 16.1), 2);
-  const L = (2 * Math.PI * R * (120 - 56)) / 360;
-  const arc = (i: number) => {
-    const a0 = ((nodes[i].a + 28) * Math.PI) / 180, a1 = ((nodes[i].a + 92) * Math.PI) / 180;
+  const tt = Math.max(0, t - 14.6), late = Math.max(0, t - 16.25);
+  const rot = 9 * tt + 60 * late * late;
+  const pin = backOut((t - 14.62) / 0.5);
+  const arcPath = (i: number) => {
+    const a0 = ((nodes[i].a + 34) * Math.PI) / 180, a1 = ((nodes[i].a + 86) * Math.PI) / 180;
     return `M ${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}`;
   };
-  const allIn = ramp(t, 16.3, 16.8);
+  const L = (2 * Math.PI * R * 52) / 360;
+  const allIn = ramp(t, 16.3, 16.7);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: o }}>
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0, transform: `rotate(${rot}deg)`, transformOrigin: `${cx}px ${cy}px` }}>
-        <defs><filter id="glow"><feGaussianBlur stdDeviation="6" /></filter></defs>
-        <circle cx={cx} cy={cy} r={R} stroke="rgba(30,26,20,0.12)" strokeWidth={2} fill="none" strokeDasharray="4 10" strokeDashoffset={-t * 40} />
+      {/* glass panel */}
+      <div style={{ position: "absolute", left: panel.x, top: panel.y, width: panel.w, height: panel.h, borderRadius: 46, background: "linear-gradient(160deg, rgba(255,255,255,0.72), rgba(255,250,240,0.42))", border: "1.5px solid rgba(255,255,255,0.9)", boxShadow: "0 40px 90px rgba(80,60,30,0.22), inset 0 1px 0 rgba(255,255,255,0.9)", transform: `translateY(${(1 - clamp(pin)) * 40}px) scale(${lerp(0.94, 1, clamp(pin))})`, opacity: clamp(pin * 1.4) }}>
+        <div style={{ position: "absolute", left: 34, right: 34, top: 26, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontFamily: UI, fontWeight: 600, fontSize: 19, letterSpacing: 5, color: "rgba(30,26,20,0.5)" }}>THE OVERTRADING LOOP</span>
+          <span style={{ fontFamily: FA, fontSize: 28, color: INK, direction: "rtl" }}>چرخه‌ی معیوب</span>
+        </div>
+        <div style={{ position: "absolute", left: 34, right: 34, top: 76, height: 1, background: "linear-gradient(90deg, transparent, rgba(30,26,20,0.18), transparent)" }} />
+      </div>
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <g transform={`rotate(${rot} ${cx} ${cy})`}>
+        <defs>
+          <linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2B2722" /><stop offset="1" stopColor={RED} /></linearGradient>
+          <radialGradient id="cglow"><stop offset="0" stopColor={RED} stopOpacity="0.85" /><stop offset="1" stopColor={RED} stopOpacity="0" /></radialGradient>
+        </defs>
+        <circle cx={cx} cy={cy} r={R} stroke="rgba(30,26,20,0.10)" strokeWidth={2} fill="none" strokeDasharray="3 9" strokeDashoffset={-t * 50} />
         {nodes.map((n, i) => {
-          const d = easeOut((t - n.t - 0.12) / 0.45);
-          const a1 = ((n.a + 92) * Math.PI) / 180;
-          const hx = cx + R * Math.cos(a1), hy = cy + R * Math.sin(a1), ang = n.a + 92 + 90;
-          const col = i === 2 ? RED : "#2B2722";
+          const d = easeOut((t - n.t - 0.1) / 0.45);
+          const a1 = ((n.a + 86) * Math.PI) / 180;
+          const hx = cx + R * Math.cos(a1), hy = cy + R * Math.sin(a1), ang = n.a + 86 + 90;
+          const col = i === 2 ? RED : "url(#lg0)";
           return (
             <g key={i}>
-              <path d={arc(i)} stroke={col} strokeWidth={6} fill="none" strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - d)} />
-              {d > 0.9 && <path d={arc(i)} stroke={i === 2 ? RED : "#B08A4A"} strokeWidth={6} fill="none" strokeLinecap="round" strokeDasharray="22 40" strokeDashoffset={-t * 160} opacity={0.55} />}
-              {d > 0.95 && <path d="M -15 -12 L 5 0 L -15 12" transform={`translate(${hx} ${hy}) rotate(${ang})`} stroke={col} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+              <path d={arcPath(i)} stroke={col} strokeWidth={7} fill="none" strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - d)} />
+              {d > 0.9 && <path d={arcPath(i)} stroke="#FFFFFF" strokeWidth={3} fill="none" strokeLinecap="round" strokeDasharray="10 44" strokeDashoffset={-t * 180 - i * 20} opacity={0.85} />}
+              {d > 0.97 && <path d="M -16 -13 L 6 0 L -16 13" transform={`translate(${hx} ${hy}) rotate(${ang})`} stroke={i === 2 ? RED : "#2B2722"} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
             </g>
           );
         })}
-        {allIn > 0 && [0, 1, 2].map((k) => {
-          const a = ((t * 260 + k * 120) * Math.PI) / 180;
-          return <g key={k} opacity={allIn}><circle cx={cx + R * Math.cos(a)} cy={cy + R * Math.sin(a)} r={16} fill={RED} filter="url(#glow)" /><circle cx={cx + R * Math.cos(a)} cy={cy + R * Math.sin(a)} r={8} fill="#fff" /></g>;
-        })}
+        {allIn > 0 && [0, 1, 2].map((k) => (
+          <g key={k} opacity={allIn}>
+            {[0, 1, 2, 3, 4, 5].map((j) => {
+              const a = ((t * 300 + k * 120 - j * 7) * Math.PI) / 180;
+              return <circle key={j} cx={cx + R * Math.cos(a)} cy={cy + R * Math.sin(a)} r={j === 0 ? 9 : 9 - j * 1.3} fill={j === 0 ? "#fff" : RED} opacity={j === 0 ? 1 : 0.6 - j * 0.09} />;
+            })}
+            <circle cx={cx + R * Math.cos(((t * 300 + k * 120) * Math.PI) / 180)} cy={cy + R * Math.sin(((t * 300 + k * 120) * Math.PI) / 180)} r={20} fill="url(#cglow)" />
+          </g>
+        ))}
+        </g>
       </svg>
       {nodes.map((n, i) => {
-        const k = backOut((t - n.t) / 0.35);
         if (t < n.t) return null;
-        const pulse = Math.exp(-Math.pow((t - n.t - 0.1) / 0.18, 2));
+        const k = backOut((t - n.t) / 0.4);
+        const ripple = clamp((t - n.t) / 0.6);
+        const pulse = Math.exp(-Math.pow((t - n.t - 0.12) / 0.18, 2));
         const ang = ((n.a + rot) * Math.PI) / 180;
-        const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+        const rr = R * clamp(k);
+        const x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang);
         return (
-          <div key={i} style={{ position: "absolute", left: x - 170, top: y - 60, width: 340, textAlign: "center", opacity: clamp(k), transform: `scale(${lerp(0.6, 1, k) + 0.08 * pulse})` }}>
-            <div style={{ display: "inline-block", padding: "14px 30px", borderRadius: 26, background: n.red ? RED : "#FFFDF8", border: `1.5px solid ${n.red ? RED : "rgba(30,26,20,0.18)"}`, boxShadow: `0 16px 36px rgba(60,40,20,0.22), 0 0 ${40 * pulse}px rgba(232,50,63,${0.6 * pulse})` }}>
-              <div style={{ fontFamily: FA, fontSize: 42, color: n.red ? "#fff" : INK, direction: "rtl", lineHeight: 1.25 }}>{n.fa}</div>
-              <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 18, letterSpacing: 3, color: n.red ? "rgba(255,255,255,0.85)" : "rgba(30,26,20,0.55)", textTransform: "uppercase" }}>{n.en}</div>
+          <React.Fragment key={i}>
+            <div style={{ position: "absolute", left: x - 70, top: y - 70, width: 140, height: 140, borderRadius: 70, border: `2px solid ${n.red ? RED : "#2B2722"}`, opacity: (1 - ripple) * 0.6, transform: `scale(${lerp(0.4, 2.2, ripple)})` }} />
+            <div style={{ position: "absolute", left: x - 135, top: y - 46, width: 270, height: 92, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 14, padding: "0 18px", direction: "rtl", borderRadius: 26,
+              background: n.red ? "linear-gradient(160deg, #F2434F, #C9202D)" : "linear-gradient(160deg, rgba(255,255,255,0.96), rgba(250,245,236,0.9))",
+              border: `1.5px solid ${n.red ? "rgba(255,190,190,0.7)" : "rgba(255,255,255,1)"}`,
+              boxShadow: `0 18px 40px rgba(60,40,20,0.25), 0 0 ${50 * pulse}px rgba(232,50,63,${0.65 * pulse})`,
+              opacity: clamp(k * 1.3), transform: `scale(${lerp(0.5, 1, k) + 0.07 * pulse})`, filter: (((1 - clamp(k)) * 8) > 0.05 ? `blur(${(1 - clamp(k)) * 8}px)` : undefined) }}>
+              <div style={{ width: 56, height: 56, flex: "0 0 56px", borderRadius: 18, display: "flex", alignItems: "center", justifyContent: "center", background: n.red ? "rgba(255,255,255,0.18)" : "rgba(232,50,63,0.10)" }}>
+                <LoopIcon kind={n.icon} color={n.red ? "#FFFFFF" : RED} />
+              </div>
+              <div style={{ flex: 1, textAlign: "right" }}>
+                <div style={{ fontFamily: FA_B, fontSize: 30, lineHeight: 1.2, color: n.red ? "#fff" : INK }}>{n.fa}</div>
+                <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 14, letterSpacing: 3, color: n.red ? "rgba(255,255,255,0.8)" : "rgba(30,26,20,0.5)", direction: "ltr", textAlign: "right" }}>{n.en}</div>
+              </div>
             </div>
-          </div>
+          </React.Fragment>
         );
       })}
-      <div style={{ position: "absolute", left: cx - 140, top: cy - 78, width: 280, textAlign: "center", fontFamily: SERIF, fontSize: 130, color: INK, opacity: easeOut((t - 16.3) / 0.4), transform: `scale(${1 + 0.04 * Math.sin(t * 6)})` }}>loop</div>
+      <div style={{ position: "absolute", left: cx - 110, top: cy - 62, width: 220, textAlign: "center", fontFamily: SERIF, fontSize: 104, lineHeight: 1, color: INK, opacity: easeOut((t - 16.3) / 0.4), transform: `scale(${lerp(0.7, 1, easeOut((t - 16.3) / 0.4)) + 0.03 * Math.sin(t * 7)})`, filter: (((1 - easeOut((t - 16.3) / 0.4)) * 10) > 0.05 ? `blur(${(1 - easeOut((t - 16.3) / 0.4)) * 10}px)` : undefined) }}>
+        loop<span style={{ color: RED }}>.</span>
+      </div>
     </div>
   );
 };
@@ -288,20 +330,23 @@ const Denial: React.FC = () => {
   const word = easeOut((t - 41.05) / 0.35);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: o }}>
+      <div style={{ position: "absolute", left: mx - 20, top: my + mh - 10, width: mw + 40, height: 40, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(60,40,20,0.35), rgba(60,40,20,0))", opacity: clamp(inK) }} />
       <div style={{ position: "absolute", left: mx, top: my, width: mw, height: mh, transform: `scale(${lerp(0.85, 1, inK)}) rotate(${-1.5 + sway * 0.1}deg)`, transformOrigin: "50% 100%" }}>
         <div style={{ position: "absolute", inset: 0, borderRadius: 240, border: "14px solid #8C6B3E", boxShadow: "inset 0 0 0 4px #C9A56A, 0 30px 60px rgba(60,40,20,0.35)", background: "linear-gradient(160deg, #F7F3EC 0%, #CFC6B8 55%, #B8AE9F 100%)", overflow: "hidden" }}>
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.0) 30%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0) 52%)", transform: `translateX(${lerp(-60, 60, ramp(t, 38.1, 41))}%)` }} />
           {/* reflection: head + shoulders silhouette */}
           <svg width={mw - 28} height={mh - 28} style={{ position: "absolute", left: 0, top: 0 }}>
-            <ellipse cx={(mw - 28) / 2} cy={215} rx={88} ry={108} fill="#3A332B" opacity={0.85} />
-            <path d={`M ${(mw - 28) / 2 - 190} ${mh} Q ${(mw - 28) / 2 - 170} 345 ${(mw - 28) / 2} 335 Q ${(mw - 28) / 2 + 170} 345 ${(mw - 28) / 2 + 190} ${mh} Z`} fill="#3A332B" opacity={0.85} />
+            <defs><radialGradient id="sil" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stopColor="#5A4F43" /><stop offset="1" stopColor="#2A241E" /></radialGradient></defs>
+            <ellipse cx={(mw - 28) / 2} cy={215} rx={88} ry={108} fill="url(#sil)" opacity={0.9} />
+            <path d={`M ${(mw - 28) / 2 - 190} ${mh} Q ${(mw - 28) / 2 - 170} 345 ${(mw - 28) / 2} 335 Q ${(mw - 28) / 2 + 170} 345 ${(mw - 28) / 2 + 190} ${mh} Z`} fill="url(#sil)" opacity={0.9} />
           </svg>
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 50% at 50% 40%, rgba(255,255,255,0) 40%, rgba(60,45,30,0.25) 100%)" }} />
           <div style={{ position: "absolute", left: 0, right: 0, top: 400, textAlign: "center", direction: "rtl", fontFamily: FA_B, fontSize: 60, color: "#FFF8EE", opacity: me, transform: `scale(${lerp(0.8, 1, me)})` }}>خودم؟</div>
           {/* the black cloth */}
           <div style={{ position: "absolute", left: -20, right: -20, top: lerp(-mh - 60, -10, drop), height: mh + 60, background: "linear-gradient(180deg, #121214 0%, #1E1E22 70%, #0C0C0E 100%)", borderRadius: "0 0 40% 30% / 0 0 60px 90px", transform: `skewX(${sway * 0.5}deg)`, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }} />
         </div>
       </div>
-      <div style={{ position: "absolute", left: 40, width: 620, top: 270, textAlign: "center", opacity: word, transform: `translateY(${(1 - word) * 20}px)`, filter: `blur(${(1 - word) * 10}px)` }}>
+      <div style={{ position: "absolute", left: 40, width: 620, top: 270, textAlign: "center", opacity: word, transform: `translateY(${(1 - word) * 20}px)`, filter: (((1 - word) * 10) > 0.05 ? `blur(${(1 - word) * 10}px)` : undefined) }}>
         <span style={{ fontFamily: SERIF, fontSize: 170, color: RED }}>Denial.</span><div style={{ fontFamily: FA_B, fontSize: 52, color: INK, direction: "rtl", marginTop: -6 }}>انکار</div>
       </div>
     </div>
@@ -309,6 +354,17 @@ const Denial: React.FC = () => {
 };
 
 // «ولی خودش رو مقصر ندونه»: everyone gets blamed — except me
+const BlameIcon: React.FC<{ kind: number }> = ({ kind }) => {
+  const c = "#2B2722";
+  return (
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke={c} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      {kind === 0 && <><path d="M9 6 V28" /><rect x="6" y="11" width="6" height="10" rx="1.5" fill={RED} stroke={RED} /><path d="M24 4 V26" /><rect x="21" y="9" width="6" height="12" rx="1.5" /></>}
+      {kind === 1 && <><path d="M5 29 H29" /><path d="M8 29 V13 H26 V29" /><path d="M4 13 L17 5 L30 13" /><path d="M13 18 V25 M17 18 V25 M21 18 V25" /></>}
+      {kind === 2 && <><rect x="6" y="6" width="22" height="22" rx="5" /><circle cx="12" cy="12" r="1.8" fill={c} /><circle cx="22" cy="22" r="1.8" fill={c} /><circle cx="17" cy="17" r="1.8" fill={c} /></>}
+      {kind === 3 && <><rect x="5" y="7" width="20" height="21" rx="3" /><path d="M25 12 H29 V25 A3 3 0 0 1 26 28 H8" /><path d="M9 12 H21 M9 17 H21 M9 22 H16" /></>}
+    </svg>
+  );
+};
 const BLAME = [{ fa: "بازار", t: 47.2 }, { fa: "بروکر", t: 47.5 }, { fa: "شانس", t: 47.8 }, { fa: "اخبار", t: 48.1 }];
 const Blame: React.FC = () => {
   const t = useT();
@@ -328,9 +384,10 @@ const Blame: React.FC = () => {
           const k = backOut((t - b.t) / 0.35);
           if (t < b.t) return null;
           return (
-            <div key={i} style={{ width: 360, padding: "18px 0", borderRadius: 28, background: "#FFFDF8", border: "1.5px solid rgba(30,26,20,0.14)", boxShadow: "0 18px 40px rgba(60,40,20,0.18)", textAlign: "center", opacity: clamp(k), transform: `translateY(${(1 - clamp(k)) * 30}px) scale(${lerp(0.7, 1, k)})`, position: "relative" }}>
-              <span style={{ fontFamily: FA_B, fontSize: 52, color: INK }}>{b.fa}</span>
-              <span style={{ position: "absolute", left: 26, top: 26, width: 46, height: 46, borderRadius: 23, background: RED, color: "#fff", fontFamily: UI, fontWeight: 700, fontSize: 30, lineHeight: "46px" }}>!</span>
+            <div key={i} style={{ width: 360, height: 104, display: "flex", alignItems: "center", gap: 16, padding: "0 22px", borderRadius: 28, background: "linear-gradient(160deg, rgba(255,255,255,0.97), rgba(250,245,236,0.9))", border: "1.5px solid #fff", boxShadow: "0 18px 40px rgba(60,40,20,0.2)", opacity: clamp(k), transform: `translateY(${(1 - clamp(k)) * 30}px) scale(${lerp(0.7, 1, k)})`, filter: (((1 - clamp(k)) * 8) > 0.05 ? `blur(${(1 - clamp(k)) * 8}px)` : undefined), position: "relative" }}>
+              <div style={{ width: 60, height: 60, flex: "0 0 60px", borderRadius: 18, background: "rgba(30,26,20,0.06)", display: "flex", alignItems: "center", justifyContent: "center" }}><BlameIcon kind={i} /></div>
+              <span style={{ flex: 1, textAlign: "right", fontFamily: FA_B, fontSize: 48, color: INK }}>{b.fa}</span>
+              <span style={{ position: "absolute", left: -12, top: -12, width: 40, height: 40, borderRadius: 20, background: RED, color: "#fff", fontFamily: UI, fontWeight: 800, fontSize: 24, lineHeight: "40px", textAlign: "center", boxShadow: "0 6px 16px rgba(232,50,63,0.45)", transform: `scale(${backOut((t - b.t - 0.15) / 0.3)})` }}>!</span>
             </div>
           );
         })}
@@ -427,10 +484,27 @@ const Captions: React.FC = () => {
   return (
     <>
       {en && (() => {
-        const k = easeOut((t - en[0]) / 0.35) * clamp((en[1] + 0.1 - t) / 0.12);
+        // English keyword: letters arrive one by one (blur + rise + slight 3D tilt), then a soft breathing glow
+        const out = clamp((en[1] + 0.1 - t) / 0.14);
+        const letters = [...(en[2] + en[3])];
+        const split = [...en[2]].length;
+        const settle = easeOut((t - en[0] - 0.05 * letters.length) / 0.4);
         return (
-          <div style={{ position: "absolute", left: 0, width: W, top: 1098, textAlign: "center", opacity: k, filter: `blur(${(1 - k) * 10}px)`, transform: `translateY(${(1 - k) * 16}px)` }}>
-            <span style={{ fontFamily: SERIF, fontSize: 104, color: "#FFFFFF", textShadow: "0 6px 30px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)" }}>{en[2]}<span style={{ color: "#FF4A57" }}>{en[3]}</span></span>
+          <div style={{ position: "absolute", left: 0, width: W, top: 1098, textAlign: "center", opacity: out, perspective: 900 }}>
+            <div style={{ display: "inline-block", fontFamily: SERIF, fontSize: 104, whiteSpace: "pre", transform: `scale(${1 + 0.015 * Math.sin((t - en[0]) * 2.2) * settle})` }}>
+              {letters.map((ch, i) => {
+                const k = easeOut((t - en[0] - 0.035 * i) / 0.32);
+                const red = i >= split;
+                return (
+                  <span key={i} style={{
+                    display: "inline-block", opacity: k, color: red ? "#FF4A57" : "#FFFFFF",
+                    transform: `translateY(${(1 - k) * 26}px) rotateX(${(1 - k) * 70}deg)`, transformOrigin: "50% 100%",
+                    filter: (1 - k) * 9 > 0.05 ? `blur(${(1 - k) * 9}px)` : undefined,
+                    textShadow: red ? `0 6px 30px rgba(0,0,0,0.75), 0 0 ${18 * settle}px rgba(255,74,87,0.45)` : "0 6px 30px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.6)",
+                  }}>{ch}</span>
+                );
+              })}
+            </div>
           </div>
         );
       })()}
@@ -478,12 +552,7 @@ const Captions: React.FC = () => {
 
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
-  return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.06, mixBlendMode: "overlay", pointerEvents: "none" }}>
-      <filter id="g97e"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 8} /></filter>
-      <rect width={W} height={H} filter="url(#g97e)" />
-    </svg>
-  );
+  return <Img src={staticFile(`v97/grain${f % 8}.png`)} style={{ ...NOMAX, position: "absolute", left: 0, top: 0, width: W, height: H, opacity: 0.05, mixBlendMode: "overlay", pointerEvents: "none" }} />;
 };
 
 export const V97Edit: React.FC = () => {
