@@ -49,7 +49,7 @@ if cfg.get("music"):
     w=int(0.3*SR)
     def rms(a): return np.sqrt(np.convolve((a.mean(1) if a.ndim>1 else a)**2,np.ones(w)/w,"same"))
     vr=np.zeros(L); vr[:n]=rms(voice); mr=rms(mu)+1e-9
-    g=np.where(vr>0.03,np.minimum(1,vr*10**(-14/20)/mr),1.0)
+    g=np.where(vr>0.03,np.minimum(1,vr*10**(-M.get('min_gap_db',14)/20)/mr),1.0)
     # look-ahead: take the lowest gain within ±0.25 s (music dips before a word starts), then smooth
     B=int(0.01*SR); nb=L//B; gb=g[:nb*B].reshape(nb,B).min(1)
     r=25; gp=np.pad(gb,(r,r),mode="edge"); gm=np.min(np.stack([gp[i:i+nb] for i in range(2*r+1)]),axis=0)

@@ -35,6 +35,6 @@ Scripts: `tools/speaker/` (matte, look, composite) and `tools/v97-mix.py` (audio
 
 ## 5. Audio
 - Music: CC0 from the Alvana library, chosen by measurement when nobody can listen: low share of energy in the voice band (300–3000 Hz ≲ 25%) and a build that follows the story; reject tracks with ≳ 40% in the voice band.
-- While the speaker talks: music ≥ 14 dB under the voice, effects ≥ 6 dB under the voice, with look-ahead gain (music dips before each word). Measure both stems separately and write the numbers in `gate.md`.
+- While the speaker talks: music ≥ 14 dB under the voice by default (owner chose ≥ 11 dB and +3 dB louder on V97 v12), effects ≥ 6 dB under the voice, with look-ahead gain (music dips before each word). Measure both stems separately and write the numbers in `gate.md`.
 - About 20 effects per 70 s, only on real visual hits (big words, punches, notifications, counters, key image entries); every effect cut 0.32 s after its peak with a 90 ms fade; no drone under music.
 - Final loudness: two-pass linear `loudnorm` to −14.3 LUFS, true peak ≤ −2.5 dBTP after AAC.

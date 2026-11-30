@@ -161,10 +161,11 @@
 "drone": [],
 "music": {
 "file": "public/v97/music/music/chill/dreams.mp3",
-"db": -11,
+"db": -8,
 "duck": 0.5,
 "fade_in": 0.8,
 "fade_out": 2.5,
-"start": 20.0
+"start": 20.0,
+"min_gap_db": 11
 }
 }
