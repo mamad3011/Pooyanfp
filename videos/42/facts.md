@@ -23,3 +23,6 @@ Status: ✓ = in 2+ sources · ~ = phrased cautiously because sources differ
 | 18 | Oct 2015: Kerry and García-Margallo signed a statement of intent to remove remaining soil; not done as of 2025 | Wikipedia; movetospain.es 2025 | ✓ |
 | 19 | US nuclear bombs reported at bases in five European countries | FAS / public reporting (Belgium, Germany, Italy, Netherlands, Turkey) | ✓ ("reports put") |
 | 20 | Teaser: Jan 1968, B-52 crash near Thule Air Base, Greenland | DoD 1981 | ✓ |
+| 21 | Since 1953 (Pact of Madrid) Spain let the US use its air bases, in return for aid and a way back into the West | Wikipedia "Pact of Madrid" | ✓ |
+| 22 | Simó Orts nicknamed "Paco de la Bomba" | Wikipedia; WHOI | ✓ |
+| 23 | After Palomares, Spain barred US flights carrying nuclear weapons over its territory | Wikipedia; Brookings | ✓ |
