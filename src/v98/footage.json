@@ -521,6 +521,32 @@
    },
    "credit": "Burning flames on a black background · Mixkit · Mixkit Free License",
    "shot": "s74a"
+  },
+  "s75aa": {
+   "file": "v98/footage/s75aa.jpg",
+   "kind": "image",
+   "w": 1280,
+   "h": 854,
+   "focus": [
+    0.609,
+    0.421
+   ],
+   "source": "pixabay",
+   "id": "2587456",
+   "title": "love, couple, romance, kiss, intimate, care, romantic, together, relationship, affection, man, male, boy, woman, female, girl, marriage, love, love, couple, couple, couple, couple, couple",
+   "page": "https://pixabay.com/photos/love-couple-romance-kiss-intimate-2587456/",
+   "author": "StockSnap",
+   "year": null,
+   "licence": {
+    "code": "pixabay",
+    "name": "Pixabay Content License",
+    "url": "https://pixabay.com/service/license-summary/",
+    "verdict": "free",
+    "attr": false,
+    "sa": false
+   },
+   "credit": "love, couple, romance, kiss, intimate, care, romantic, together, relationship, affection, man, male, boy, woman, female, girl, marriage, love, love, couple, couple, couple, couple, couple · StockSnap · Pixabay · Pixabay Content License",
+   "shot": "s75a"
   }
  }
 }

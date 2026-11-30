@@ -392,21 +392,21 @@ const SignalMeter: React.FC<{ t: number }> = ({ t }) => {
 
 
 // ———— گرافیک‌های توضیحی باگ ۰۷ ————
-const PHOTO = "v98/footage/s73aa.jpg";
+const PHOTO = "v98/footage/s75aa.jpg";
 /** عکس قدیمی؛ gen = نسل کپی (۰ = اصل). هر نسل: تارتر، کنتراست بیشتر، کج‌تر، رنگ‌پریده‌تر. */
 export const PhotoCard: React.FC<{ x: number; y: number; w: number; gen?: number; rot?: number; tint?: number; erase?: number; mag?: number; label?: string; lc?: string; op?: number }> = ({ x, y, w, gen = 0, rot = 0, tint = 0, erase = 0, mag = 0, label, lc = GOLD, op = 1 }) => {
   const h = w * 0.72;
   return (
     <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: op, transform: `rotate(${rot}deg)`, background: "#efe6d4", padding: w * 0.035, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
       <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: "#222" }}>
-        <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: `grayscale(1) sepia(${0.35 + gen * 0.08}) blur(${gen * 0.9}px) contrast(${1 + gen * 0.22}) brightness(${1 + gen * 0.06})`, transform: `skewX(${gen * 1.6}deg) scaleX(${1 + gen * 0.03})` }} />
+        <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", top: 0, filter: `grayscale(1) sepia(${0.35 + gen * 0.08}) blur(${gen * 0.75}px) contrast(${1 + gen * 0.12}) brightness(${1 + gen * 0.06})`, transform: `skewX(${gen * 1.6}deg) scaleX(${1 + gen * 0.03})` }} />
         {tint > 0 && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(60,120,255,0.55), rgba(255,80,140,0.45))", mixBlendMode: "color", opacity: tint }} />}
-        {erase > 0 && <div style={{ position: "absolute", left: "4%", top: "38%", width: "26%", height: "62%", background: "radial-gradient(ellipse, #efe6d4 55%, rgba(239,230,212,0) 75%)", opacity: erase * 0.92, filter: "blur(10px)" }} />}
+        {erase > 0 && <div style={{ position: "absolute", left: "62%", top: "8%", width: "34%", height: "80%", background: "radial-gradient(ellipse, #efe6d4 55%, rgba(239,230,212,0) 75%)", opacity: erase * 0.92, filter: "blur(10px)" }} />}
         {gen > 0 && <div style={{ position: "absolute", inset: 0, opacity: Math.min(0.5, gen * 0.1), background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, rgba(255,255,255,0.06) 2px 4px)" }} />}
-        {mag > 0 && (() => { const iw = w * 0.93, ih = h * 0.93, cl = iw * 0.44, ct = ih * 0.12, cw = iw * 0.34, chh = ih * 0.56; return (
+        {mag > 0 && (() => { const iw = w * 0.93, ih = h * 0.93, cl = iw * 0.24, ct = ih * 0.12, cw = iw * 0.34, chh = ih * 0.6; return (
           <div style={{ position: "absolute", left: cl, top: ct, width: cw, height: chh, borderRadius: "50%", border: `5px solid ${GOLD}`, overflow: "hidden", transform: `scale(${0.6 + 0.4 * mag})`, opacity: mag, boxShadow: `0 0 30px ${GOLD}`, background: "#222" }}>
             <div style={{ position: "absolute", left: -cl, top: -ct, width: iw, height: ih, transform: "scale(2.1)", transformOrigin: `${cl + cw / 2}px ${ct + chh / 2}px` }}>
-              <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: "grayscale(1) sepia(0.4) contrast(1.15)" }} />
+              <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", top: 0, filter: "grayscale(1) sepia(0.4) contrast(1.15)" }} />
             </div>
           </div>
         ); })()}
@@ -429,7 +429,7 @@ const FilmStrip: React.FC<{ t: number; at: number; strikeAt: number }> = ({ t, a
         {Array.from({ length: 7 }).map((_, i) => (
           <React.Fragment key={i}>
             <div style={{ position: "absolute", left: 20 + i * 260, top: 52, width: 220, height: 226, overflow: "hidden", background: "#222" }}>
-              <Img src={staticFile(PHOTO)} style={{ width: "100%", filter: `grayscale(1) sepia(0.3) brightness(${0.9 + (i % 3) * 0.05})` }} />
+              <Img src={staticFile(PHOTO)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `grayscale(1) sepia(0.3) brightness(${0.9 + (i % 3) * 0.05})` }} />
             </div>
             {Array.from({ length: 4 }).map((__, j) => <div key={j} style={{ position: "absolute", left: 14 + i * 260 + j * 62, top: 12, width: 34, height: 24, borderRadius: 5, background: "#e9e4d8" }} />)}
             {Array.from({ length: 4 }).map((__, j) => <div key={"b" + j} style={{ position: "absolute", left: 14 + i * 260 + j * 62, bottom: 12, width: 34, height: 24, borderRadius: 5, background: "#e9e4d8" }} />)}
@@ -472,7 +472,7 @@ const BurnPhoto: React.FC<{ t: number; a: number; b: number }> = ({ t, a, b }) =
     <div style={{ position: "absolute", left: (W - w) / 2, top: 650, width: w, height: h, transform: `rotate(-3deg) scale(${1 + p * 0.04})`, WebkitMaskImage: mask, maskImage: mask }}>
       <div style={{ position: "absolute", inset: 0, background: "#efe6d4", padding: w * 0.035, boxShadow: "0 24px 60px rgba(0,0,0,0.7)" }}>
         <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
-          <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "auto", top: "-15%", filter: "grayscale(1) sepia(0.45) contrast(1.1)" }} />
+          <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", top: 0, filter: "grayscale(1) sepia(0.45) contrast(1.1)" }} />
         </div>
       </div>
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 88% 100%, rgba(0,0,0,0) ${R}%, rgba(255,190,60,1) ${R + 1}%, rgba(255,90,0,0.9) ${R + 3}%, rgba(60,20,0,0.85) ${R + 7}%, rgba(60,20,0,0) ${R + 16}%)`, mixBlendMode: "normal" }} />
