@@ -129,10 +129,12 @@ sp_crowd SPAIN 386 n
 sp_crowd2 SPAIN 394 n
 sp_mass SPAIN 521 n
 sp_dusk SPAIN 157 n
-fr_petrel FR375 454.5 n
+fr_petrel FR375 454.0 n
 sp_man SPAIN 190 n
 sp_mother SPAIN 202 n
 sp_doctor SPAIN 346 n
+sp_watch SPAIN 159.8 n
+fr_beach FR375 382.0 n
 """.strip().split('\n')]
 want = set(sys.argv[1:])
 url = {k: f"https://archive.org/download/{i}/{urllib.parse.quote(f)}" for k, (i, f) in FILES.items()}
@@ -149,3 +151,4 @@ def cut(c):
     print('ok' if r.returncode == 0 else 'FAIL', name, r.stderr[-160:] if r.returncode else '', flush=True)
 with ThreadPoolExecutor(4) as ex: list(ex.map(cut, CUTS))
 print('CUTDONE')
+# fr_swim: FR375 460.5-465.2 slowed 1.5x (manual cut, see build notes)

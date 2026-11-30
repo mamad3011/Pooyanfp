@@ -437,12 +437,12 @@ const EK = (k: string) => E(N(k));
 const wk = (k: string, word: string, i = 0) => W(N(k), word, i);
 
 /** a hard-hitting term card (kicker + big condensed word) over the film, on a soft dark band so it reads on any frame */
-const Term: React.FC<{ T: number; at: number; until?: number; kick?: string; text: string; sub?: string; y?: number; color?: string }> = ({ T, at, until = 1e9, kick, text, sub, y = 380, color = C.cream }) => {
+const Term: React.FC<{ T: number; at: number; until?: number; kick?: string; text: string; sub?: string; y?: number; x?: number; color?: string }> = ({ T, at, until = 1e9, kick, text, sub, y = 380, x = 960, color = C.cream }) => {
   const k = inOut(T, at, until, 0.25, 0.4);
   if (k <= 0) return null;
   const s = lerp(1.12, 1, ease(clamp01((T - at) / 0.35)));
   return (
-    <div style={{ position: "absolute", left: 0, top: y, width: 1920, textAlign: "center", opacity: k, transform: `scale(${s})` }}>
+    <div style={{ position: "absolute", left: x - 960, top: y, width: 1920, textAlign: "center", opacity: k, transform: `scale(${s})` }}>
       <div style={{ display: "inline-block", padding: "14px 44px 18px", background: "rgba(5,8,15,0.55)", borderRadius: 6 }}>
         {kick ? <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: "0.2em", color: "#FF4A3D", textTransform: "uppercase", textShadow: "0 2px 10px #000" }}>{kick}</div> : null}
         <div style={{ fontFamily: COND, fontWeight: 700, fontSize: 150, lineHeight: 1.0, color, letterSpacing: "0.03em", textShadow: "0 6px 30px rgba(0,0,0,0.95)" }}>{text}</div>
@@ -474,7 +474,7 @@ const mapXY = (m: MapK, lat: number, lon: number): [number, number] => {
   const M = MAPS[m];
   return [((lon - M.lon[0]) / (M.lon[1] - M.lon[0])) * 1920, ((M.lat[0] - lat) / (M.lat[0] - M.lat[1])) * 1080];
 };
-type Pin = { lat: number; lon: number; at: number; label: string; ring?: number; red?: boolean };
+type Pin = { lat: number; lon: number; at: number; label: string; ring?: number; red?: boolean; left?: boolean; dy?: number };
 type Route = { pts: [number, number][]; at: number; dur?: number; red?: boolean };
 const MapPan: React.FC<{ T: number; m: MapK; a: number; b: number; from: [number, number, number]; to: [number, number, number]; pins: Pin[]; routes?: Route[]; note?: string }> = ({ T, m, a, b, from, to, pins, routes = [], note }) => {
   const p = easeIO(clamp01((T - a) / Math.max(0.5, b - a)));
@@ -500,11 +500,11 @@ const MapPan: React.FC<{ T: number; m: MapK; a: number; b: number; from: [number
           const col = q.red ? "#FF4A3D" : "#F2ECE0";
           const sx = 960 + (x - fx * 1920) * fz, sy = 540 + (y - fy * 1080) * fz;
           const off = (q.ring ? q.ring + 14 : 22);
-          const side = sx + off + q.label.length * 27 > 1890 ? { right: off / fz, textAlign: "right" as const } : { left: off / fz };
+          const side = q.left || sx + off + q.label.length * 27 > 1890 ? { right: off / fz, textAlign: "right" as const } : { left: off / fz };
           return (
             <div key={i} style={{ position: "absolute", left: x, top: y, opacity: k }}>
               {q.ring ? <div style={{ position: "absolute", left: -q.ring / fz, top: -q.ring / fz, width: (2 * q.ring) / fz, height: (2 * q.ring) / fz, borderRadius: "50%", border: `${5 / fz}px solid ${col}`, transform: `scale(${lerp(1.4, 1, k)})`, boxShadow: "0 0 30px rgba(0,0,0,0.6)" }} /> : <div style={{ position: "absolute", left: -9 / fz, top: -9 / fz, width: 18 / fz, height: 18 / fz, borderRadius: "50%", background: col, boxShadow: "0 0 0 4px rgba(0,0,0,0.5)" }} />}
-              <div style={{ position: "absolute", ...side, top: (sy < 70 ? 14 : sy > 1030 ? -60 : -22) / fz, whiteSpace: "nowrap", fontFamily: COND, fontWeight: 700, fontSize: 40 / fz, letterSpacing: "0.08em", color: col, background: "rgba(5,8,15,0.6)", padding: `${2 / fz}px ${10 / fz}px`, borderRadius: 4 / fz }}>{q.label}</div>
+              <div style={{ position: "absolute", ...side, top: ((sy < 70 ? 14 : sy > 1030 ? -60 : -22) + (q.dy ?? 0)) / fz, whiteSpace: "nowrap", fontFamily: COND, fontWeight: 700, fontSize: 40 / fz, letterSpacing: "0.08em", color: col, background: "rgba(5,8,15,0.6)", padding: `${2 / fz}px ${10 / fz}px`, borderRadius: 4 / fz }}>{q.label}</div>
             </div>
           );
         })}
@@ -636,7 +636,7 @@ sc("How do you lose", (T) => {
   return (<>
     <Montage T={T} end={SK("Today, we read the file")} shots={[
       { id: "fr_wreck1", t: SK(k) - 0.2, from: 0.5, tag: FR },
-      { id: "al_under", t: wk(k, "eighty") - 0.1, from: 0.5, tag: ALV },
+      { id: "al_cat", t: wk(k, "eighty") - 0.1, from: 1.5, tag: ALV },
       { id: "fr_dig", t: wk(k, "cleanup") - 0.1, from: 0.5, tag: FR },
     ]} />
     <Big T={T} at={SK(k)} until={wk(k, "Why") - 0.1} size={76} y={440}>How do you lose four H-bombs?</Big>
@@ -647,7 +647,7 @@ sc("How do you lose", (T) => {
 // 5 · signature (≤ 2.5 s)
 sc("Today, we read the file", (T) => {
   const a = SK("Today, we read the file");
-  return T < a + 2.4 ? <Signature T={T} at={a} kick="Still Out There · Episode 5" title="Palomares, 1966" /> : <Montage T={T} end={SK("To understand Palomares")} shots={[{ id: "f6_secret", t: a + 2.4, from: 2.2, tag: FR2 }]} />;
+  return T < a + 2.4 ? <Signature T={T} at={a} kick="Still Out There · Episode 5" title="Palomares, 1966" /> : <Montage T={T} end={SK("To understand Palomares")} shots={[{ id: "f6_secret", t: a + 2.4, from: 2.2, z: [1.14, 1.18], tag: FR2 }]} />;
 });
 // 6 · Chrome Dome
 sc("To understand Palomares", (T) => {
@@ -682,13 +682,13 @@ sc("Why over Spain", (T) => {
   return (<>
     {T < wk(k, "In") - 0.1
       ? <MapPan T={T} m="spain" a={SK(k) - 0.2} b={wk(k, "In")} from={[0.5, 0.5, 1.0]} to={[0.55, 0.62, 1.18]} pins={[
-          { lat: 40.497, lon: -3.446, at: wk(k, "air") - 0.2, label: "TORREJÓN" },
-          { lat: 41.666, lon: -1.042, at: wk(k, "air") + 0.1, label: "ZARAGOZA" },
-          { lat: 37.175, lon: -5.616, at: wk(k, "air") + 0.4, label: "MORÓN" },
-          { lat: 37.247, lon: -1.796, at: wk(k, "air") + 0.9, label: "PALOMARES", red: true },
+          { lat: 40.497, lon: -3.446, at: wk(k, "Since") + 0.0, label: "TORREJÓN" },
+          { lat: 41.666, lon: -1.042, at: wk(k, "Since") + 0.1, label: "ZARAGOZA", left: true },
+          { lat: 37.175, lon: -5.616, at: wk(k, "Since") + 0.4, label: "MORÓN" },
+          { lat: 37.247, lon: -1.796, at: wk(k, "Since") + 0.9, label: "PALOMARES", red: true },
         ]} note="U.S. air bases in Spain, 1960s" />
       : <Montage T={T} end={SK("But a B-52")} shots={[{ id: "sp_town", t: wk(k, "In") - 0.1, from: 1.0, tag: SPN }]} />}
-    <Term T={T} at={wk(k, "nineteen")} until={wk(k, "In") - 0.1} kick="Pact of Madrid" text="1953" y={300} />
+    <Term T={T} at={wk(k, "nineteen")} until={wk(k, "In") - 0.1} kick="Pact of Madrid" text="1953" y={540} x={1560} />
   </>);
 });
 // 9 · the tanker
@@ -739,8 +739,8 @@ sc("And out of the wreckage", (T) => {
   const a = SK(k) - 0.2;
   return (<>
     <MapPan T={T} m="coast" a={a} b={SK("Each one was a B28")} from={[0.5, 0.5, 1.0]} to={[0.54, 0.5, 1.35]} pins={[
-      { lat: 37.2385, lon: -1.7782, at: a + 0.8, label: "BOMB 1 · RIVERBED" },
-      { ...PAL, at: a + 1.4, label: "BOMBS 2 & 3 · FIELDS", red: true },
+      { lat: 37.2385, lon: -1.7782, at: a + 0.8, label: "BOMB 1 · RIVERBED", dy: 34 },
+      { ...PAL, at: a + 1.4, label: "BOMBS 2 & 3 · FIELDS", red: true, left: true, dy: -26 },
       { lat: 37.19, lon: -1.70, at: a + 2.0, label: "BOMB 4 · THE SEA", ring: 60, red: true },
     ]} note="Positions approximate" />
   </>);
@@ -751,7 +751,7 @@ sc("Each one was a B28", (T) => {
   return (<>
     <Montage T={T} end={SK("The first one floated")} shots={[
       { id: "kc_b52take", t: SK(k) - 0.2, from: 0.5, tag: KC },
-      { id: "x41_im_fire", t: wk(k, "weapon") - 0.1, from: 0.5, tag: IVY },
+      { id: "x41_im_fire", t: wk(k, "weapon") - 0.1, from: 0.5, z: [1.12, 1.16], tag: IVY },
       { id: "x41_ca_cloud2", t: wk(k, "Hiroshima.") - 0.4, from: 0.5, tag: CAST },
     ]} />
     <Chapter T={T} at={SK(k)} n="II" title="The plutonium" />
@@ -764,8 +764,8 @@ sc("The first one floated", (T) => {
   const k = "The first one floated";
   return (<>
     <Montage T={T} end={SK("The second and the third")} shots={[
-      { id: "fr_chute2", t: SK(k) - 0.2, from: 0.5, tag: DROP },
-      { id: "fr_land", t: wk(k, "dry") - 0.1, from: 0.5, tag: FR },
+      { id: "fr_chute2", t: SK(k) - 0.2, from: 3.3, tag: DROP },
+      { id: "fr_land", t: wk(k, "near") - 0.1, from: 0.5, tag: FR },
       { id: "fr_meter", t: wk(k, "almost") - 0.1, from: 0.5, tag: FR },
     ]} />
     <Cap T={T} at={wk(k, "dry")} until={1e9}>Bomb 1 · near the Almanzora riverbed · almost intact</Cap>
@@ -856,7 +856,7 @@ sc("Three bombs were found", (T) => {
   return (<>
     <Montage T={T} end={SK("But someone had seen it")} shots={[
       { id: "fr_heli", t: SK(k) - 0.2, from: 0.5, tag: FR },
-      { id: "fr_coast2", t: wk(k, "fourth") - 0.1, from: 0.5, tag: FR },
+      { id: "fr_coast2", t: wk(k, "fourth") - 0.1, from: 1.5, tag: FR },
       { id: "cu_news", t: wk(k, "weeks,") - 0.1, from: 1, tag: CURV },
     ]} />
     <Chapter T={T} at={SK(k)} n="III" title="The fourth bomb" />
@@ -869,7 +869,8 @@ sc("But someone had seen it", (T) => {
   return (<>
     <Montage T={T} end={SK("In the village, they")} shots={[
       { id: "sp_sunset", t: SK(k) - 0.2, from: 0.5, tag: SPN },
-      { id: "cu_ship", t: wk(k, "parachute") - 0.1, from: 1.0, tag: CURV },
+      { id: "sp_watch", t: wk(k, "Francisco") - 0.1, from: 0.95, tag: SPN },
+      { id: "cu_ship", t: wk(k, "He") - 0.3, from: 1.0, tag: CURV },
     ]} />
     <Cap T={T} at={wk(k, "Francisco")} until={wk(k, "parachute") - 0.1} y={880}>Francisco Simó Orts · fisherman</Cap>
   </>);
@@ -909,7 +910,7 @@ sc("And why not just leave it", (T) => {
     <Montage T={T} end={SK("In March, one of those")} shots={[
       { id: "x41_ty_sea", t: SK(k) - 0.2, from: 0.5, tag: TYB },
       { id: "fr_divers2", t: wk(k, "Because") - 0.1, from: 0.5, tag: FR },
-      { id: "cu_heaqui", t: wk(k, "whole") - 0.1, from: 1, tag: CURV },
+      { id: "sp_mass", t: wk(k, "whole") - 0.1, from: 0.3, tag: SPN },
     ]} />
     <Cap T={T} at={wk(k, "Tybee")} until={wk(k, "Because") - 0.1}>Tybee Island, 1958 · still lost · Episode 4</Cap>
   </>);
@@ -943,16 +944,29 @@ sc("They tried to lift it", (T) => {
 sc("On April seventh", (T) => {
   const k = "On April seventh";
   return (<>
-    <Montage T={T} end={SK("If you had been in charge")} shots={[
+    <Montage T={T} end={SK("The next day, the Navy")} shots={[
       { id: "cu_curv", t: SK(k) - 0.2, from: 0.5, tag: CURV },
       { id: "cu_bomb", t: wk(k, "last") - 0.1, from: 0.5, tag: CURV },
-      { id: "cu_tv", t: wk(k, "came") - 0.1, from: 1.0, tag: CURV },
       { id: "cu_ops", t: wk(k, "Near") - 0.1, from: 0.5, tag: CURV },
     ]} />
     <DateCard T={T} at={SK(k)} until={wk(k, "last") - 0.1} text="APRIL 7, 1966" sub="80 days after the crash" x={120} y={720} />
   </>);
 });
 // 31 · comment prompt
+// 31b · the next day: the first H-bomb ever shown to the press
+sc("The next day, the Navy", (T) => {
+  const k = "The next day, the Navy";
+  return (<>
+    <Montage T={T} end={SK("If you had been in charge")} shots={[
+      { id: "cu_heaqui", t: SK(k) - 0.2, from: 1.0, tag: CURV },
+      { id: "cu_deck", t: wk(k, "had") - 0.1, from: 0.0, tag: CURV },
+      { id: "fr_petrel", t: wk(k, "Proof,") - 0.1, from: 0.05, tag: FR },
+      { id: "al_surface", t: wk(k, "out") - 0.1, from: 3.0, tag: ALV },
+    ]} />
+    <Term T={T} at={wk(k, "never")} until={wk(k, "It") - 0.1} kick="April 8, 1966" text="NEVER DONE BEFORE" y={400} />
+    <Cap T={T} at={wk(k, "reporters")} until={wk(k, "Proof,") - 0.1}>Reporters photograph the recovered bomb · USS Petrel</Cap>
+  </>);
+});
 sc("If you had been in charge", (T) => {
   const k = "If you had been in charge";
   return (<>
@@ -968,8 +982,9 @@ sc("Now the United States had", (T) => {
   const k = "Now the United States had";
   return (<>
     <Montage T={T} end={SK("So in March, while")} shots={[
-      { id: "cu_foto", t: SK(k) - 0.2, from: 0.6, tag: CURV },
-      { id: "al_swim", t: wk(k, "Not") - 0.1, from: 3.0, tag: ALV },
+      { id: "sp_dusk", t: SK(k) - 0.2, from: 1.1, tag: SPN },
+      { id: "fr_beach", t: wk(k, "problem.") - 0.1, from: 0.0, tag: FR },
+      { id: "al_swim", t: wk(k, "asking") + 0.45, from: 2.4, tag: ALV },
     ]} />
     <Chapter T={T} at={SK(k)} n="IV" title="Still there" />
     <Big T={T} at={wk(k, "is")} until={1e9} size={84} y={440}>Is the sea safe?</Big>
@@ -980,8 +995,9 @@ sc("So in March, while", (T) => {
   const k = "So in March, while";
   return (<>
     <Montage T={T} end={SK("It was a performance")} shots={[
-      { id: "fr_shore", t: SK(k) - 0.2, from: 0.5, tag: FR },
-      { id: "fr_divers3", t: wk(k, "swimming.") - 0.3, from: 0.5, tag: FR },
+      { id: "fr_divers3", t: SK(k) - 0.2, from: 0.5, tag: FR },
+      { id: "fr_shore", t: wk(k, "the", 1) - 0.6, from: 1.5, tag: FR },
+      { id: "fr_swim", t: wk(k, "Duke,") - 0.1, from: 0.0, z: [1.0, 1.12], tag: FR },
     ]} />
     <DateCard T={T} at={SK(k)} until={wk(k, "went") - 0.1} text="MARCH 8, 1966" sub="Palomares beach" x={120} y={720} />
     <Cap T={T} at={wk(k, "Angier")} until={1e9} y={880}>Ambassador Angier Biddle Duke · Minister Manuel Fraga</Cap>
@@ -991,7 +1007,7 @@ sc("So in March, while", (T) => {
 sc("It was a performance", (T) => {
   const k = "It was a performance";
   return (<>
-    <Montage T={T} end={SK("Spain had its own answer")} shots={[{ id: "cu_deck", t: SK(k) - 0.2, from: 1.0, tag: CURV }]} />
+    <Montage T={T} end={SK("Spain had its own answer")} shots={[{ id: "cu_foto", t: SK(k) - 0.2, from: 0.6, tag: CURV }]} />
   </>);
 });
 // 35 · Spain's answer
@@ -1048,10 +1064,44 @@ sc("But the cleanup had a limit", (T) => {
 sc("Spain kept measuring", (T) => {
   const k = "Spain kept measuring";
   return (<>
-    <MapPan T={T} m="village" a={SK(k) - 0.2} b={SK("In twenty fifteen")} from={[0.52, 0.6, 1.25]} to={[0.45, 0.45, 1.6]} pins={[{ ...PAL, at: SK(k) + 0.3, label: "PALOMARES" }]} note="Contaminated plots fenced off · CIEMAT" />
+    <MapPan T={T} m="village" a={SK(k) - 0.2} b={SK("And the people of Palomares")} from={[0.52, 0.6, 1.25]} to={[0.45, 0.45, 1.6]} pins={[{ ...PAL, at: SK(k) + 0.3, label: "PALOMARES" }]} note="Contaminated plots fenced off · CIEMAT" />
+    <Term T={T} at={wk(k, "more")} until={wk(k, "Part") - 0.1} kick="Spanish surveys · 2000s" text="MORE THAN EXPECTED" y={130} />
   </>);
 });
 // 40 · the 2015 promise (document card over film)
+// 41b · Project Indalo: the people became part of the file
+/** explainer 3 · who paid for the checks: a two-colour timeline, U.S. 1966–2009, Spain alone since */
+const Indalo: React.FC<{ T: number; at: number; checks: number; us: number; spain: number }> = ({ T, at, checks, us, spain }) => {
+  const k = ramp(T, at, 0.5), kc = ramp(T, checks, 0.5), ku = ramp(T, us, 1.6, easeIO), ks = ramp(T, spain, 1.2, easeIO);
+  const x0 = 260, x1 = 1660, yr = (y: number) => x0 + ((y - 1966) / (2026 - 1966)) * (x1 - x0);
+  const push = lerp(1.0, 1.05, clamp01((T - at) / 14));
+  return (
+    <Navy T={T}>
+      <div style={{ position: "absolute", inset: 0, opacity: k, transform: `scale(${push})` }}>
+        <Lbl T={T} at={at} y={250} color={C.red} size={26}>Palomares residents · 1966 – today</Lbl>
+        <Big T={T} at={at + 0.1} size={104} y={300}>Project Indalo</Big>
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 470, textAlign: "center", opacity: kc, fontFamily: SANS, fontSize: 40, color: C.cream, textShadow: "0 2px 12px #000" }}>Regular medical checks for plutonium in their bodies</div>
+        <div style={{ position: "absolute", left: x0, top: 640, width: x1 - x0, height: 26, background: "rgba(242,236,224,0.12)", borderRadius: 13 }} />
+        <div style={{ position: "absolute", left: x0, top: 640, width: (yr(2009) - x0) * ku, height: 26, background: C.cream, borderRadius: "13px 0 0 13px" }} />
+        <div style={{ position: "absolute", left: yr(2009), top: 640, width: (x1 - yr(2009)) * ks, height: 26, background: C.red, borderRadius: "0 13px 13px 0" }} />
+        <div style={{ position: "absolute", left: x0, top: 690, opacity: ku > 0 ? 1 : 0, fontFamily: COND, fontWeight: 700, fontSize: 46, letterSpacing: "0.06em", color: C.cream }}>U.S. PAID · 1966–2009</div>
+        <div style={{ position: "absolute", left: yr(2009) - 300, width: x1 - yr(2009) + 300, textAlign: "right", top: 690, opacity: ks, fontFamily: COND, fontWeight: 700, fontSize: 46, letterSpacing: "0.06em", color: C.red }}>SPAIN, ALONE · SINCE 2009</div>
+        <div style={{ position: "absolute", left: x0 - 40, top: 580, fontFamily: SANS, fontSize: 28, color: C.cream2, opacity: kc }}>1966</div>
+        <div style={{ position: "absolute", left: x1 - 30, top: 580, fontFamily: SANS, fontSize: 28, color: C.cream2, opacity: kc }}>today</div>
+      </div>
+    </Navy>
+  );
+};
+sc("And the people of Palomares", (T) => {
+  const k = "And the people of Palomares";
+  const g = wk(k, "Project") - 0.1;
+  return T >= g ? <Indalo T={T} at={g} checks={wk(k, "residents")} us={wk(k, "America")} spain={wk(k, "Since")} /> : (<>
+    <Montage T={T} end={g} shots={[
+      { id: "sp_man", t: SK(k) - 0.2, from: 0.2, tag: SPN },
+      { id: "sp_mother", t: wk(k, "file.") + 0.35, from: 2.0, tag: SPN },
+    ]} />
+  </>);
+});
 sc("In twenty fifteen", (T) => {
   const k = "In twenty fifteen";
   return (<>
@@ -1085,8 +1135,8 @@ sc("Why does it matter today", (T) => {
   return (<>
     {T < mapEnd - 0.1
       ? <MapPan T={T} m="europe" a={SK(k) - 0.2} b={mapEnd} from={[0.5, 0.55, 1.0]} to={[0.45, 0.6, 1.15]} pins={[
-          { lat: 51.168, lon: 5.47, at: wk(k, "reports"), label: "BELGIUM" },
-          { lat: 51.656, lon: 5.708, at: wk(k, "reports") + 0.3, label: "NETHERLANDS" },
+          { lat: 51.168, lon: 5.47, at: wk(k, "reports"), label: "BELGIUM", left: true, dy: 26 },
+          { lat: 51.656, lon: 5.708, at: wk(k, "reports") + 0.3, label: "NETHERLANDS", dy: -26 },
           { lat: 50.174, lon: 7.063, at: wk(k, "reports") + 0.6, label: "GERMANY" },
           { lat: 46.03, lon: 12.596, at: wk(k, "reports") + 0.9, label: "ITALY" },
           { lat: 37.0, lon: 35.425, at: wk(k, "reports") + 1.2, label: "TÜRKIYE" },
@@ -1106,7 +1156,7 @@ sc("So, one question", (T) => {
       ? <Montage T={T} end={wk(k, "Or")} shots={[{ id: "sp_crowd", t: SK(k) - 0.2, from: 0.0, tag: SPN }]} />
       : <MapPan T={T} m="coast" a={wk(k, "Or") - 0.2} b={SK("The Cold War ended")} from={[0.55, 0.5, 1.0]} to={[0.54, 0.45, 1.3]} pins={[{ ...PAL, at: wk(k, "Or") + 0.3, label: "PALOMARES" }]} />}
     <Big T={T} at={wk(k, "should")} until={wk(k, "Or") - 0.1} size={76} y={420}>Take the soil home?</Big>
-    <Big T={T} at={wk(k, "Or")} until={1e9} size={76} y={420}>Or call it safe?</Big>
+    <Big T={T} at={wk(k, "Or")} until={1e9} size={76} y={780}>Or call it safe?</Big>
   </>);
 });
 // 44 · hard ending
@@ -1114,7 +1164,7 @@ sc("The Cold War ended", (T) => {
   const k = "The Cold War ended";
   return (<>
     <MapPan T={T} m="village" a={SK(k) - 0.2} b={SK("Two years later")} from={[0.45, 0.42, 1.6]} to={[0.5, 0.5, 1.0]} pins={[]} />
-    <Big T={T} at={wk(k, "In")} until={1e9} size={84} y={440} color={C.red}>The fence is still up.</Big>
+    <Big T={T} at={wk(k, "In")} until={1e9} size={92} y={440}>The fence is still up.</Big>
   </>);
 });
 // 45 · next file: Thule, Greenland (1968)
