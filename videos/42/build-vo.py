@@ -3,7 +3,7 @@
 import json, re, difflib, subprocess, os
 R = '/home/user/Pooyanfp'
 LEAD = 0.45
-TXT = {1: 'part1.txt', 2: 'part2.txt', 3: 'part3.txt', 4: 'part4.txt'}
+TXT = {1: 'part1.txt', 2: 'part2.txt', 3: 'part3.txt', 4: 'part4.txt', 5: 'part5.txt'}
 BEAT = {"disappears into the sea.": 1.0, "still out there.": 0.8, "still not finished?": 0.6, "This is Footnote America.": 0.6, "Chrome Dome.": 0.6,
         "strike back.": 0.4, "the Western world.": 0.5, "Morón Air Base.": 0.4, "broke apart in the sky.": 1.2, "under their parachutes.": 1.0,
         "to fall on Palomares.": 1.6, "destroyed Hiroshima.": 0.5, "almost intact.": 0.6, "inside them went off.": 0.9, "no nuclear explosion.": 0.8,
@@ -12,14 +12,14 @@ BEAT = {"disappears into the sea.": 1.0, "still out there.": 0.8, "still not fin
         "world was watching.": 0.6, "was the bomb.": 0.9, "all over again.": 0.6, "from the start.": 0.8, "I read every one.": 1.5,
         "is the sea safe?": 0.6, "Manuel Fraga.": 0.5, "around the world.": 0.6, "over Spanish soil.": 0.6, "in South Carolina.": 0.8,
         "know that name.": 1.0, "stayed in the ground.": 0.6, "was fenced off.": 0.6, "The soil is still there.": 1.0, "The cleanup.": 0.8,
-        "soil nobody wants.": 0.8, "to call it safe?": 1.4, "the fence is still up.": 2.0, "That file is next.": 0.8}
+        "soil nobody wants.": 0.8, "to call it safe?": 1.4, "the fence is still up.": 2.0, "That file is next.": 0.8, "really out of the sea.": 0.8, "has paid alone.": 1.0}
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 clean = lambda p: re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', '', p)).strip()
 lines, words, segs, pieces = [], [], [], []
 ITEMS = {}
 t_out = LEAD
 pieces.append(('sil', LEAD))
-parts = [p for p in (1, 2, 3, 4) if os.path.exists(f'{R}/out/v42/stt/p{p}.json') and os.path.exists(f'{R}/uploads/v42/vo-part{p}.wav')]
+parts = [p for p in (1, 2, 3, 4, 5) if os.path.exists(f'{R}/out/v42/stt/p{p}.json') and os.path.exists(f'{R}/uploads/v42/vo-part{p}.wav')]
 for part in parts:
     paras = [clean(p) for p in open(f'{R}/videos/42/vo-text/{TXT[part]}').read().split('\n') if p.strip()]
     stt = [w for w in json.load(open(f'{R}/out/v42/stt/p{part}.json'))['words'] if w.get('type', 'word') == 'word']
@@ -42,7 +42,7 @@ for part in parts:
     cuts = [max(0.0, first[0] - 0.15)] + [(last[L] + first[L + 1]) / 2 for L in range(len(paras) - 1)] + [min(dur, last[-1] + 0.6)]
     for L, p in enumerate(paras):
         ITEMS[(part, L)] = (p, cuts[L], cuts[L + 1], first[L], last[L], [(w, times[i]) for i, (li, w) in enumerate(toks) if li == L], L == len(paras) - 1)
-ORDER = []
+ORDER = [(1, i) for i in range(12)] + [(2, i) for i in range(9)] + [(3, i) for i in range(9)] + [(5, 0), (3, 9)] + [(4, i) for i in range(8)] + [(5, 1)] + [(4, i) for i in range(8, 15)]
 ORDER = [o for o in ORDER if o in ITEMS] + [o for o in ITEMS if o not in ORDER]
 for part, L in ORDER:
     if True:
@@ -55,7 +55,7 @@ for part, L in ORDER:
         pieces.append(('cut', part, a, b))
         t_out += b - a
         extra = next((v for k, v in BEAT.items() if p.endswith(k)), 0)
-        if lastp and part != 4: extra = max(extra, 0.8)
+        if lastp and part not in (4, 5): extra = max(extra, 0.8)
         if extra: pieces.append(('sil', extra)); t_out += extra
 TAIL = 2.0
 pieces.append(('sil', TAIL)); t_out += TAIL

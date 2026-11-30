@@ -127,6 +127,12 @@ sp_farmer2 SPAIN 276 n
 sp_farmer3 SPAIN 285 n
 sp_crowd SPAIN 386 n
 sp_crowd2 SPAIN 394 n
+sp_mass SPAIN 521 n
+sp_dusk SPAIN 157 n
+fr_petrel FR375 454.5 n
+sp_man SPAIN 190 n
+sp_mother SPAIN 202 n
+sp_doctor SPAIN 346 n
 """.strip().split('\n')]
 want = set(sys.argv[1:])
 url = {k: f"https://archive.org/download/{i}/{urllib.parse.quote(f)}" for k, (i, f) in FILES.items()}
