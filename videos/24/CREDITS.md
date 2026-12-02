@@ -1,2 +1,0 @@
-- «Two Porsche 911 Targa driving as viewed from FPV drone» — SE FPV, Wikimedia Commons, CC BY 3.0 (1080p transcode). On screen + caption.
-- Music: «Hard Mode» — HoliznaCC0 (CC0). SFX: Alvana Audio (CC0).
