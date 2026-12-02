@@ -1,4 +1,4 @@
-// Footnote America · Video 42 (Still Out There · Palomares, 1966) — brand kit: timing from vo.json, fonts, colours and the shared on-screen parts.
+// Omitted (@OmittedHQ) · Video 42 (Still Out There · Palomares, 1966) — brand kit: timing from vo.json, fonts, colours and the shared on-screen parts.
 // Every time on screen comes from the narration (S = line start, E = line end, W = word onset), never a guess.
 import React from "react";
 import { AbsoluteFill, Img, continueRender, delayRender, interpolate, Easing, staticFile, random, useCurrentFrame } from "remotion";

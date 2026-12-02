@@ -49,7 +49,7 @@ Data: 3,800 Short viewers → ~5 views on the main video. From now on every Shor
 
 ## Production upgrades to top-level (LOCKED by the owner, 2026-11-11) — every video from now on
 Benchmark (Nov 11 audit vs Johnny Harris / Vox / Fern / Historigraph): research ~90%, editing & picture ~80%, personality & brand ~50% of top level. These close the gap:
-1. **Channel signature.** Fixed spoken opener/closer line in every long video (e.g. "This is Footnote America. We read the file."), a 2–3 s signature sting (same musical motif every episode, under the voice), one thumbnail template (DECLASSIFIED stamp, crimson + navy, Oswald, real document or photo), same lower-thirds and source-tag style.
+1. **Channel signature.** Fixed spoken opener/closer line in every long video (e.g. "The official record ends here. This is Omitted."), a 2–3 s signature sting (same musical motif every episode, under the voice), one thumbnail template (DECLASSIFIED / Omitted crimson `*` + navy, condensed sans, real document or cutaway), same lower-thirds and source-tag style.
 2. **Pace: a visual change every 3–5 s** across the whole video (not only the cold open): cut, cutaway, pop-out, camera move, map move, text card. The fx-cues / static audit must find no stretch > 5 s without change.
 3. **Real maps.** NASA/USGS satellite imagery (public domain) as the map base with 3D tilt/pan, hand-drawn style lines and arrows; flat vector maps only for diagrams.
 4. **Footage depth via the NFP footage add-on.** A new shot for every sentence where possible; never reuse the same clip twice in one video unless it is a deliberate callback; every source credited.

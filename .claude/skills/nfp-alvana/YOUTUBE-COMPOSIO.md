@@ -9,7 +9,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ```
 - اگر گفت `NOT LOGGED IN`: لینک `dashboard.composio.dev/?cliKey=…` را به کاربر بده (فقط وارد شود، چیزی کپی نکند) و هم‌زمان در پس‌زمینه بزن: `composio login --poll --yes --no-skill-install`.
 - **کلید `uak_…` را هرگز در چت نخواه.** صفحه‌ی کامپوزیو آن را نشان می‌دهد؛ لازم نیست، poll خودش تمام می‌شود.
-- اتصال یوتیوب در اکانت کامپوزیوی کاربر می‌ماند (کانال: Footnote America، @footnote_america، از ۲۰۲۶-۱۱-۰۶). اگر قطع بود: `composio link youtube --no-wait --no-browser` و `redirect_url` را به کاربر بده.
+- اتصال یوتیوب در اکانت کامپوزیوی کاربر می‌ماند (کانال: Omitted / `@OmittedHQ`، قبلاً Footnote America). اگر قطع بود: `composio link youtube --no-wait --no-browser` و `redirect_url` را به کاربر بده.
 
 ## ابزارها (`composio execute <SLUG> -d '{…}'`، طرح ورودی: `--get-schema`)
 | کار | ابزار |

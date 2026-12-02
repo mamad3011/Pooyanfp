@@ -2,7 +2,7 @@
 //   • the picture zoomed to fill most of the 9:16 frame (centre crop, --zoom), over a blurred dark copy of itself
 //   • a hook title on top for the whole clip (kicker line in serif italic + big uppercase hook, *word* = accent colour)
 //   • word-by-word captions under the picture, the spoken word in the accent colour (from vo.json / captions.json)
-// The first frame is never dark (feed preview). Brand defaults = Footnote America (CHANNEL.md); change with flags.
+// The first frame is never dark (feed preview). Brand defaults = Omitted / @OmittedHQ (CHANNEL.md); change with flags.
 // Usage:
 //   node tools/shortify.mjs <in.mp4> <out.mp4> --from 222 --to 265 --words src/v05/vo.json \
 //        --kicker "Goldsboro, 1961" --hook "It's on *arm*" [--offset 0] [--zoom 1.6] [--x 0.5]

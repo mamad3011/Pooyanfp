@@ -1,4 +1,4 @@
-// Footnote America · Video 42 · Still Out There, Ep. 5 · "Palomares, 1966" (Jan 17, 1966; DoD 1981; SAC film report Feb–Jul 1966; WHOI; 2015 statement of intent)
+// Omitted (@OmittedHQ) · Video 42 · Still Out There, Ep. 5 · "Palomares, 1966" (Jan 17, 1966; DoD 1981; SAC film report Feb–Jul 1966; WHOI; 2015 statement of intent)
 // V42 (with narration), V42-Silent (picture only, for the chunked render + mix), V42-Look (review stills).
 // Video first (owner lock 2026-11-15): every line on real moving film (NARA SAC film reports 1966, U.S. Navy CURV and Alvin films, USIA "Many Faces of Spain");
 // documents/graphics only as short pop-ins; real IGN PNOA aerial and Sentinel-2 maps. Cues come from the narration, found by line text (N), never by guess.
@@ -584,7 +584,7 @@ const Signature: React.FC<{ T: number; at: number; title: string; kick: string }
     <div style={{ position: "absolute", left: 0, top: 260, width: 1920, textAlign: "center", opacity: ramp(T, at, 0.4) }}><Star size={64} /></div>
     <Lbl T={T} at={at + 0.05} y={380} color={C.cream2}>{kick}</Lbl>
     <Big T={T} at={at + 0.1} size={120} y={430}>{title}</Big>
-    <Lbl T={T} at={at + 0.35} y={640} color={C.red}>Footnote America · We read the file</Lbl>
+    <Lbl T={T} at={at + 0.35} y={640} color={C.red}>Omitted · The official record ends here</Lbl>
   </Navy>
 );
 

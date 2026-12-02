@@ -1,4 +1,4 @@
-# Footnote America · road to 10/10 in every category (LOCKED by the owner, 2026-11-11)
+# Omitted (@OmittedHQ) · road to 10/10 in every category (LOCKED by the owner, 2026-11-11)
 Baseline = the Nov 11 audit. Each row: score now → what "10" means (measurable) → the actions that get there. Re-scored every week (Monday report) with real Analytics numbers; a category only moves up when its number moves.
 
 | # | Category | Now | 10 = | Actions (owner = O, Claude = C) |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Footnote America · automatic foley cues from a Remotion film (quality-10 rule: audible foley on every visual event).
+"""Omitted (@OmittedHQ) · automatic foley cues from a Remotion film (quality-10 rule: audible foley on every visual event).
 Reads the scene code, finds the visual events and turns them into sound effects on the same seconds:
   highlight ink on a page (hl: [{ r: …, at: … }])  → marker stroke
   a <Big>/<Lbl> card that shows a year or number     → typewriter burst
