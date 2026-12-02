@@ -302,6 +302,44 @@ async function updates(file) {
   const list = JSON.parse(fs.readFileSync(need(file), "utf8"));
   for (const { id, ...m } of list) await update(id, m);
 }
+async function rebrand() {
+  const { j: ch } = await call("GET", `${API}/channels?part=contentDetails&mine=true`);
+  const up = ch.items[0].contentDetails.relatedPlaylists.uploads;
+  const { j: pl } = await call("GET", `${API}/playlistItems?part=snippet&maxResults=50&playlistId=${up}`);
+  const ids = pl.items.map((x) => x.snippet.resourceId.videoId);
+  const { j } = await call("GET", `${API}/videos?part=snippet,status&id=${ids.join(",")}`);
+  const cleanText = (s) => (s || "")
+    .replace(/@FootnoteAmericaTruth|@footnote_america/gi, "@OmittedHQ")
+    .replace(/History has an official story\.\s*We read the footnotes\./gi, "The official record ends here.")
+    .replace(/This is Footnote America\./gi, "This is Omitted.")
+    .replace(/Subscribe to Footnote America/gi, "Subscribe to Omitted (@OmittedHQ)")
+    .replace(/Footnote\s*America/gi, "Omitted");
+  const cleanTags = (tags = []) => {
+    const seen = new Set();
+    const outTags = [];
+    for (const raw of tags) {
+      const t = /^@?footnote\s*america(truth)?$/i.test(raw.trim()) ? "Omitted" : cleanText(raw);
+      const key = t.toLowerCase();
+      if (t && !seen.has(key)) { seen.add(key); outTags.push(t); }
+    }
+    return outTags;
+  };
+  const changed = [];
+  for (const v of j.items || []) {
+    const title = cleanText(v.snippet.title);
+    const description = cleanText(v.snippet.description);
+    const tags = cleanTags(v.snippet.tags || []);
+    const sameTags = JSON.stringify(tags) === JSON.stringify(v.snippet.tags || []);
+    if (title === v.snippet.title && description === v.snippet.description && sameTags) continue;
+    const snippet = { title, description, tags, categoryId: v.snippet.categoryId || "27", ...(v.snippet.defaultLanguage ? { defaultLanguage: v.snippet.defaultLanguage } : {}), ...(v.snippet.defaultAudioLanguage ? { defaultAudioLanguage: v.snippet.defaultAudioLanguage } : {}) };
+    const status = { privacyStatus: v.status.privacyStatus, ...(v.status.publishAt ? { publishAt: v.status.publishAt } : {}), selfDeclaredMadeForKids: v.status.selfDeclaredMadeForKids, embeddable: v.status.embeddable ?? true, publicStatsViewable: v.status.publicStatsViewable ?? true, license: v.status.license || "youtube" };
+    await call("PUT", `${API}/videos?part=snippet,status`, { id: v.id, snippet, status });
+    changed.push({ id: v.id, title });
+    console.log(`✓ rebranded ${v.id} · ${title}`);
+  }
+  out({ checked: (j.items || []).length, updated: changed.length, videos: changed });
+  summary(changed.length ? changed.map((c) => `- ✓ ${c.id} · ${c.title}`).join("\n") : "no videos needed rebranding");
+}
 async function privacy(videoId, p) {
   const { j } = await call("GET", `${API}/videos?part=status&id=${videoId}`);
   const cur = j.items?.[0]; if (!cur) die(`video ${videoId} not found`);
@@ -364,7 +402,7 @@ async function reply(parentId, file) {
 }
 
 const run = {
-  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), channel, channelset: () => channelset(rest[0]),
+  whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), rebrand, channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
   comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]),
