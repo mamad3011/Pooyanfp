@@ -1,6 +1,5 @@
 
-          read -ra A <<< "$ARGS"
-          node publisher/youtube.mjs "${A[@]}"
+      
 name: YouTube publisher
 on:
   workflow_dispatch:
