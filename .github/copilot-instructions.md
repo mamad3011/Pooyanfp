@@ -2,7 +2,7 @@
 
 This repository is the **Pooyanfp YouTube & Instagram Video Studio** (`@OmittedHQ` + `NFP-Alvana`).
 
-Before generating scripts, Remotion/`@neon/motion` compositions, thumbnails, or edits:
+Before generating scripts, Remotion compositions, thumbnails, or edits:
 1. Read [`CLAUDE.md`](../CLAUDE.md) and [`GEMINI.md`](../GEMINI.md) for all owner-locked channel standards.
 2. Load the relevant skill files under `.claude/skills/`:
    - Documentary QA & Gate: `.claude/skills/footnote-showrunner/SKILL.md`
@@ -13,5 +13,4 @@ Before generating scripts, Remotion/`@neon/motion` compositions, thumbnails, or 
      - `.claude/skills/video-shotcraft/SKILL.md`
    - Audio & Mixing: `.claude/skills/alvana-audio/SKILL.md`
    - Persian Kit: `.claude/skills/nfp-alvana/SKILL.md`
-   - Neon Video Studio CLI Bridge: `.claude/skills/neon-video/SKILL.md`
 3. Always respond to the owner in **Iranian colloquial Persian**, keep heavy `.mp4`/`.wav` assets out of Git (check `.gitignore`), and never publish to YouTube without passing `videos/NN/gate.md` (`10/10`).

@@ -9,12 +9,11 @@ Whenever working in this repository using **Gemini 4 Neon** (`gemini-4-neon`, Go
 - `.claude/skills/nfp-alvana/SKILL.md` — Persian / Farsi motion-graphics & documentary kit
 - `.claude/skills/alvana-audio/SKILL.md` — Free CC0/CC BY music & SFX library placement + `-14 LUFS` mastering (`tools/doc-mix.mjs`)
 
-## Top Motion-Graphics Skills (Remotion & `@neon/motion`)
+## Top Motion-Graphics Skills (Remotion)
 - `.claude/skills/remotion-best-practices/SKILL.md` — Official Remotion architecture, layouts, maps, captions, rendering rules
 - `.claude/skills/remotion-motion-graphics/SKILL.md` — `spring()` / `interpolate()` craft laws, layering & polish (`references/design-rules.md`, `references/motion-patterns.md`)
 - `.claude/skills/video-talkcraft/SKILL.md` — Voiceover-synced explainer directing + 109 motion recipe cards (`references/cards/`)
 - `.claude/skills/video-shotcraft/SKILL.md` — 124 cinematic shot recipe cards (`references/cards/`), beat sync & SFX alignment
-- `.claude/skills/neon-video/SKILL.md` — Neon Video Studio (`neon-cli`, `omitted-alvana` FX Pack, `tools/neon-bridge.mjs`)
 
 ## Owner-Locked Rules (Summary — Full Text in `CLAUDE.md`)
 1. **Language:** Reply to the owner strictly in **Iranian colloquial Persian** (فارسی محاوره‌ای ایرانی/تهرانی). Keep video narration/captions in each channel's language (`en` for `@OmittedHQ`, `fa` for NFP-Alvana/Daricheh).

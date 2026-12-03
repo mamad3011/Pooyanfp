@@ -1,6 +1,6 @@
 ---
 name: pooyanfp-studio
-description: Master router for Pooyanfp YouTube & Instagram video studio when running Gemini 4 Neon (gemini-4-neon), Gemini CLI, Google AI Studio, or GitHub Copilot Mobile. Loads owner locks, Omitted 10/10 gate, NFP-Alvana Persian kit, Alvana audio, Remotion & @neon/motion skills, and Neon CLI bridge.
+description: Master router for Pooyanfp YouTube & Instagram video studio when running Gemini 4 Neon (gemini-4-neon), Gemini CLI, Google AI Studio, or GitHub Copilot Mobile. Loads owner locks, Omitted 10/10 gate, NFP-Alvana Persian kit, Alvana audio, and Remotion motion skills.
 ---
 
 # Pooyanfp Video Studio (Gemini 4 Neon Router)
@@ -16,4 +16,3 @@ When running on **Gemini 4 Neon** (`gemini-4-neon`) in this repo:
    - `.claude/skills/remotion-motion-graphics/SKILL.md` — Spring/interpolate motion craft rules
    - `.claude/skills/video-talkcraft/SKILL.md` — Voiceover-synced explainer directing & 109 motion recipe cards
    - `.claude/skills/video-shotcraft/SKILL.md` — 124 cinematic shot recipe cards & beat-sync
-   - `.claude/skills/neon-video/SKILL.md` — Local Neon Video Studio (`neon-cli` + `omitted-alvana` FX pack)
