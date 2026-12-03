@@ -1,7 +1,6 @@
-# NFP Publisher · YouTube — our own YouTube connection (own Google Cloud project and quota, no Composio).
-# Started by Claude from the cloud session (GitHub API: workflow_dispatch) or by hand: Actions → YouTube publisher → Run workflow.
-# Secrets (Settings → Secrets and variables → Actions): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
-# Setup guide: publisher/SETUP-FA.md · commands: publisher/youtube.mjs
+
+          read -ra A <<< "$ARGS"
+          node publisher/youtube.mjs "${A[@]}"
 name: YouTube publisher
 on:
   workflow_dispatch:
@@ -10,6 +9,10 @@ on:
         description: "Command, e.g.  whoami  ·  upload videos/v05-goldsboro/V05-Goldsboro-1080p-YouTube.mp4 --meta videos/05/youtube.json"
         required: true
         default: whoami
+  push:
+    branches: [main]
+    paths:
+      - 'docs/repack/*.json'
 permissions:
   contents: read
 concurrency:
@@ -22,8 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 1
-          sparse-checkout: publisher
+          fetch-depth: 2
+          sparse-checkout: |
+            publisher
+            docs/repack
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v5
         with:
@@ -33,7 +38,14 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          EVENT: ${{ github.event_name }}
           ARGS: ${{ inputs.args }}
         run: |
-          read -ra A <<< "$ARGS"
-          node publisher/youtube.mjs "${A[@]}"
+          if [ "$EVENT" = "push" ]; then
+            git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'docs/repack/*.json' | while IFS= read -r f; do
+              [ -n "$f" ] && echo "Auto-applying $f" && node publisher/youtube.mjs updates "$f"
+            done
+          else
+            read -ra A <<< "$ARGS"
+            node publisher/youtube.mjs "${A[@]}"
+          fi
