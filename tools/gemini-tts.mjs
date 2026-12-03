@@ -21,8 +21,9 @@ if (!apiKey) {
 const client = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
 
 if (hasFlag("--check")) {
+  const model = flag("--model", "gemini-3.8-flash-tts");
   const res = await client.interactions.create({
-    model: "gemini-3.8-flash-tts",
+    model,
     input: [{ type: "user_input", content: [{ type: "text", text: "Connection check.", annotations: [{ type: "speech_metadata", style: "neutral and clear" }] }] }],
     response_format: { type: "audio" },
     generation_config: { speech_config: [{ voice: flag("--voice", "Charon") }] },

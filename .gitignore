@@ -80,3 +80,9 @@ public/v41/vo.wav
 public/v96/mix*.wav
 __pycache__/
 public/v42/clips/
+# v43 heavy/regenerable media
+public/v43/footage/
+public/v43/mix.wav
+public/v43/vo.wav
+videos/43/vo/
+videos/43/*.mp4

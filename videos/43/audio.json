@@ -1,0 +1,52 @@
+{
+  "vo": "public/v43/vo.wav",
+  "voJson": "src/v43/vo.json",
+  "musicBase": 0.12,
+  "musicLift": 0.13,
+  "sfxGain": 0.42,
+  "music": [
+    ["public/audio/music/horror/tension-in-the-air.mp3", "0", 1.2, "S:8-0.2", 1.8],
+    ["public/audio/music/ambient/cave-3.mp3", "S:8", 2.0, "E:17+0.4", 2.0],
+    ["public/audio/music/ambient/cave-2.mp3", "S:18", 2.0, "E:30+0.4", 2.2],
+    ["public/audio/music/horror/nocturnal.mp3", "S:31+0.4", 2.0, "E:44+0.4", 2.0],
+    ["public/audio/music/horror/tragedy-waiting-to-happen.mp3", "S:45", 1.8, "E:55+0.2", 1.8],
+    ["public/audio/music/horror/between-life-and-death.mp3", "S:56", 1.5, "E:61+0.4", 2.0],
+    ["public/audio/music/sad/all-the-way-sad.mp3", "S:62+0.4", 2.0, "E:68+0.5", 2.5],
+    ["public/audio/music/ambient/cave-4.mp3", "S:69+0.4", 2.2, "end", 2.5]
+  ],
+  "beds": [
+    ["public/audio/sfx/ambience/room-tone.wav", "0", "end", 0.22],
+    ["public/audio/sfx/ambience/wind.wav", "S:31", "E:65", 0.14]
+  ],
+  "sfx": [
+    ["public/audio/sfx/impact/classic-boom.wav", "S:1", 0.75, 0.05],
+    ["public/audio/sfx/whoosh/deep.wav", "S:2", 0.55, 0.25],
+    ["public/audio/sfx/riser/downlifter-dark.wav", "S:4", 0.55, 0.05],
+    ["public/audio/sfx/impact/distant-boom.wav", "W:7:Omitted", 0.65, 0.05],
+    ["public/audio/sfx/foley-v09/type-burst.wav", "S:8", 0.5, 0.05],
+    ["public/audio/sfx/paper/slide.wav", "S:12", 0.55, 0.1],
+    ["public/audio/sfx/impact/classic-stamp.wav", "W:15:Iron", 0.65, 0.05],
+    ["public/audio/sfx/whoosh/soft-medium.wav", "S:18", 0.45, 0.2],
+    ["public/audio/sfx/foley-v09/marker.wav", "W:25:five", 0.6, 0.05],
+    ["public/audio/sfx/paper/page-flip.wav", "S:27", 0.55, 0.08],
+    ["public/audio/sfx/impact/classic-stamp.wav", "W:29:rightist", 0.65, 0.05],
+    ["public/audio/sfx/riser/tension-4s.wav", "S:31", 0.45, 0.2],
+    ["public/audio/sfx/whoosh/soft-medium.wav", "S:36", 0.5, 0.2],
+    ["public/audio/sfx/foley-v09/type-burst.wav", "S:40", 0.5, 0.05],
+    ["public/audio/sfx/foley-v09/marker.wav", "W:41:sixty", 0.6, 0.05],
+    ["public/audio/sfx/whoosh/deep.wav", "S:45", 0.5, 0.25],
+    ["public/audio/sfx/data/typing-terminal.wav", "W:51:Morse", 0.55, 0.1],
+    ["public/audio/sfx/impact/distant-boom.wav", "S:54", 0.75, 0.05],
+    ["public/audio/sfx/impact/classic-boom.wav", "W:55:melted", 0.8, 0.05],
+    ["public/audio/sfx/impact/cinematic-heavy.wav", "S:56", 0.7, 0.08],
+    ["public/audio/sfx/whoosh/deep.wav", "S:59", 0.55, 0.25],
+    ["public/audio/sfx/riser/downlifter-dark.wav", "S:62", 0.55, 0.05],
+    ["public/audio/sfx/foley-v09/type-burst.wav", "S:66", 0.5, 0.05],
+    ["public/audio/sfx/foley-v09/marker.wav", "W:68:eighty-five", 0.6, 0.05],
+    ["public/audio/sfx/impact/classic-stamp.wav", "W:70:seventy-five", 0.65, 0.05],
+    ["public/audio/sfx/paper/slide.wav", "S:74", 0.55, 0.1],
+    ["public/audio/sfx/whoosh/soft-medium.wav", "S:75", 0.45, 0.2],
+    ["public/audio/sfx/riser/downlifter-short.wav", "S:79", 0.5, 0.05],
+    ["public/audio/sfx/impact/distant-boom.wav", "W:80:Omitted.", 0.65, 0.05]
+  ]
+}

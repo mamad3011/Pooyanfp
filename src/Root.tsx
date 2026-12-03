@@ -105,6 +105,8 @@ import { V09ShortA, V09ShortB, shortFrames as v09ShortFrames } from "./v09/Short
 import { V20ShortA, V20ShortB, V20ShortC, shortFrames as v20ShortFrames } from "./v20/Shorts";
 import { V41Video, V41Silent, V41Look, V41_FRAMES, V41_LOOK } from "./v41/Video";
 import { V42Video, V42Silent, V42Look, V42_FRAMES, V42_LOOK } from "./v42/Video";
+import { V43Video, V43Silent, V43Look, V43_FRAMES, V43_LOOK } from "./v43/Video";
+import { V43Thumb1, V43Thumb2, V43Thumb3 } from "./v43/Thumb";
 import { V41ShortA, v41ShortFrames } from "./v41/Shorts";
 import { V22ShortA, V22ShortB, V22ShortC, V22ShortD, V22ShortE, V22ShortF, shortFrames as v22ShortFrames } from "./v22/Shorts";
 import { V09Look, V09Silent, V09Video, V09_FPS, V09_FRAMES, V09_LOOK } from "./v09/Video";
@@ -182,6 +184,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V42" component={V42Video} durationInFrames={V42_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="V42-Silent" component={V42Silent} durationInFrames={V42_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="V42-Look" component={V42Look} durationInFrames={V42_LOOK.length} fps={30} width={1920} height={1080} />
+      <Composition id="V43" component={V43Video} durationInFrames={V43_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="V43-Silent" component={V43Silent} durationInFrames={V43_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="V43-Look" component={V43Look} durationInFrames={V43_LOOK.length} fps={30} width={1920} height={1080} />
+      <Composition id="V43-Thumb1" component={V43Thumb1} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="V43-Thumb2" component={V43Thumb2} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="V43-Thumb3" component={V43Thumb3} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="V41-ShortA" component={V41ShortA} durationInFrames={v41ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortA" component={V22ShortA} durationInFrames={v22ShortFrames("a")} fps={30} width={1080} height={1920} />
       <Composition id="V22-ShortB" component={V22ShortB} durationInFrames={v22ShortFrames("b")} fps={30} width={1080} height={1920} />

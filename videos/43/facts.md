@@ -1,0 +1,15 @@
+# Fact-Check & Primary Sources — V43: The 1975 Banqiao Dam Collapse ("75·8")
+
+| # | Claim in Script | Primary / Authoritative Source | Confidence | Decision |
+|---|---|---|---|---|
+| 1 | August 8, 1975, ~1:00 AM: Banqiao Dam overtopped by ~1 foot and collapsed on the Ru River in Zhumadian, Henan (`32.9763° N, 113.6207° E`). | Encyclopaedia Britannica; U.S. Bureau of Reclamation / ASDSO DamFailures.org; Zhumadian emergency archives | ✓ Confirmed | Keep |
+| 2 | 12:30 AM (30 min earlier): upstream Shimantan Dam overtopped by ~40 cm and collapsed, releasing ~120 million m³. | ASDSO DamFailures.org; U.S. Bureau of Reclamation case notes | ✓ Confirmed | Keep |
+| 3 | Banqiao completed June 1952 with Soviet assistance; raised 3 m in mid-1950s to 24.5 m high; 492 million m³ total capacity (375 million m³ flood storage); built for "1,000-year" flood (~300 mm/day). | China Ministry of Water Resources review; Britannica; DamFailures.org | ✓ Confirmed | Keep |
+| 4 | "Melons on a vine" basin-wide storage push prioritized water retention over drainage across flat Henan plains. | World Bank / Chinese hydraulic engineering records; *The River Dragon Has Come!* | ✓ Confirmed | Keep |
+| 5 | Hydrologist Chen Xing recommended 12 sluice gates; reduced to 5; labeled conservative/rightist and removed; briefly recalled 1961–1962, sidelined again, reinstated after 1975. | *The River Dragon Has Come!* (Dai Qing, 1998); DamFailures.org; *The Economic Observer* (2005) | ✓ Confirmed | Keep |
+| 6 | Typhoon Nina formed July 29, 1975, crossed Taiwan, collided with a cold front and stalled over Henan (Aug 5–7, 1975). | NOAA meteorological studies on Typhoon Nina; Britannica | ✓ Confirmed | Keep |
+| 7 | Linzhuang rain gauge recorded 830 mm in 6 hours, 1,060 mm in 24 hours (~entire ~1,000 mm annual average in one day), and 1,605–1,631 mm multi-day total (Aug 5–8). | Henan Meteorological Bureau logs; NOAA; Britannica | ✓ Confirmed | Keep |
+| 8 | Communication lines snapped, approvals delayed, and military dynamite/spillway-blasting options came too late before overtopping. | Ministry of Water Resources post-mortem; DamFailures.org | ✓ Confirmed | Keep |
+| 9 | ~600 million m³ surged out; 62 dams failed in a chain reaction; ~10 m (33 ft) wall at ~50 km/h (~30 mph); ~12,000 km² flooded; Daowencheng (~9,600 residents) wiped out; 10+ million affected. | Britannica; DamFailures.org; Henan Provincial archives | ✓ Confirmed | Keep |
+| 10 | Initial official count ~26,000 direct drownings; post-flood disease & famine estimates range from 85,000 to ~171,000–230,000+. | Britannica; DamFailures.org; Human Rights Watch (1995); *The Economic Observer* (2005) | ✓ Confirmed | State exact range honestly |
+| 11 | Classified state secret ("75·8") for ~30 years; surfaced internationally via Dai Qing (1998), domestic restrictions loosened ~2005 (*The Economic Observer*); rebuilt Banqiao completed in 1993. | *The Economic Observer* (2005); *The River Dragon Has Come!* (1998); DamFailures.org | ✓ Confirmed | Keep |

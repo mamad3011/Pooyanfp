@@ -44,7 +44,14 @@ for (let a = 0, i = 0; a < total; a += chunk, i++) {
   const gl = process.platform === "linux" ? "--gl=swangle" : "--gl=angle";
   const defs = [gl, "--concurrency=1", "--timeout=180000", "--crf=14", "--log=error"].filter((d) => !extra.some((e) => e.split("=")[0] === d.split("=")[0]));
   const tmp = f.replace(/\.mp4$/, ".part.mp4");
-  const r = spawnSync(process.platform === "win32" ? "npx.cmd" : "npx", ["remotion", "render", "src/index.ts", comp, tmp, `--frames=${a}-${b}`, ...defs, ...extra], { stdio: "inherit", shell: true });
+  const entry = process.env.REMOTION_ENTRY || "src/index.ts";
+  let r = { status: 1 };
+  for (let tryN = 0; tryN < 3; tryN++) {
+    fs.rmSync(tmp, { force: true });
+    r = spawnSync(process.platform === "win32" ? "npx.cmd" : "npx", ["remotion", "render", entry, comp, tmp, `--frames=${a}-${b}`, ...defs, ...extra], { stdio: "inherit", shell: true });
+    if (r.status === 0 && fs.existsSync(tmp)) break;
+    console.warn(`chunk ${a}-${b} retry ${tryN + 1}/3...`);
+  }
   if (r.status !== 0 || !fs.existsSync(tmp)) { console.error("chunk failed", a, b); process.exit(1); }
   fs.renameSync(tmp, f); // only a finished chunk gets the final name, so an interrupted one is redone
   console.log(`chunk ${i + 1}/${n} frames ${a}-${b} done in ${Math.round((Date.now() - t0) / 1000)}s`);
