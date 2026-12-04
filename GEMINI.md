@@ -14,6 +14,7 @@ Whenever working in this repository using **Gemini 4 Neon** (`gemini-4-neon`, Go
 - `.claude/skills/remotion-motion-graphics/SKILL.md` — `spring()` / `interpolate()` craft laws, layering & polish (`references/design-rules.md`, `references/motion-patterns.md`)
 - `.claude/skills/video-talkcraft/SKILL.md` — Voiceover-synced explainer directing + 109 motion recipe cards (`references/cards/`)
 - `.claude/skills/video-shotcraft/SKILL.md` — 124 cinematic shot recipe cards (`references/cards/`), beat sync & SFX alignment
+- `.claude/skills/viral-motion-styles/SKILL.md` — 6 curated viral Reels/documentary style presets & Remotion playbooks (`HUD-120`, `SWISS-CRIMSON`, `AGENCY-VIOLET`, `SAAS-BENTO`, `GLASS-STUDIO`, `MUSEUM-25D`) in `references/presets.ts` & `references/style-playbooks.md`
 
 ## Owner-Locked Rules (Summary — Full Text in `CLAUDE.md`)
 1. **Language:** Reply to the owner strictly in **Iranian colloquial Persian** (فارسی محاوره‌ای ایرانی/تهرانی). Keep video narration/captions in each channel's language (`en` for `@OmittedHQ`, `fa` for NFP-Alvana/Daricheh).

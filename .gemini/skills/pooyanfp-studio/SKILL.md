@@ -16,3 +16,4 @@ When running on **Gemini 4 Neon** (`gemini-4-neon`) in this repo:
    - `.claude/skills/remotion-motion-graphics/SKILL.md` — Spring/interpolate motion craft rules
    - `.claude/skills/video-talkcraft/SKILL.md` — Voiceover-synced explainer directing & 109 motion recipe cards
    - `.claude/skills/video-shotcraft/SKILL.md` — 124 cinematic shot recipe cards & beat-sync
+   - `.claude/skills/viral-motion-styles/SKILL.md` — 6 viral Reels/documentary style presets (`HUD-120`, `SWISS-CRIMSON`, `AGENCY-VIOLET`, `SAAS-BENTO`, `GLASS-STUDIO`, `MUSEUM-25D`)

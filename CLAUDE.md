@@ -175,8 +175,9 @@
 - اگر کاربر گفت «صفحه‌ی آرشیو فوتیج رو باز کن»: در ابر کاربرد ندارد؛ نتیجه‌ی جستجو را با کانتکت‌شیت و deliver نشانش بده.
 
 ## مهارت‌های موشن و Gemini 4 Neon (اضافه‌شده)
-- علاوه بر کیت اصلی، چهار مهارت تخصصی موشن‌گرافیک در `.claude/skills/` نصب است:
+- علاوه بر کیت اصلی، پنج مهارت تخصصی موشن‌گرافیک در `.claude/skills/` نصب است:
   - `remotion-best-practices`: استانداردهای رسمی Remotion (نقشه، کپشن، کامپوننت، رندر).
   - `remotion-motion-graphics`: قوانین تایمینگ، `spring`/`interpolate`، لایه‌بندی و پالیش حرکتی.
   - `video-talkcraft`: کارگردانی ویدیوی توضیحی نریشن‌محور با ۱۰۹ کارت دستورالعمل حرکتی (`references/`).
   - `video-shotcraft`: ۱۲۴ کارت شات سینمایی و سینک ضرب‌آهنگ (`references/`) برای تیزر و پرومو.
+  - `viral-motion-styles`: ۶ سبک موشن وایرال استخراج‌شده از پینترست (`HUD-120`، `SWISS-CRIMSON`، `AGENCY-VIOLET`، `SAAS-BENTO`، `GLASS-STUDIO`، `MUSEUM-25D`) همراه با توکن‌های تایپ‌اسکریپت Remotion و پلی‌بوک اجرا (`references/presets.ts`, `references/style-playbooks.md`).
