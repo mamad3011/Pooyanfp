@@ -1,0 +1,43 @@
+name: Gemini TTS
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (تست کلید) یا speak (ساخت صدا)"
+        required: true
+        default: check
+      text:
+        description: "متن برای ساخت صدا (وقتی mode=speak باشه)"
+        required: false
+        default: "The official record ends here. This is Omitted."
+      voice:
+        description: "نام صدا (مثلاً Charon)"
+        required: false
+        default: Charon
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools/gemini-tts.mjs
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-save @google/genai
+      - name: Run Gemini TTS
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.mode }}" = "check" ]; then
+            node tools/gemini-tts.mjs --check
+          else
+            printf '%s\n' "${{ inputs.text }}" > input.txt
+            node tools/gemini-tts.mjs input.txt output.wav --voice "${{ inputs.voice }}"
+          fi
+      - if: inputs.mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: voiceover-wav
+          path: output.wav
