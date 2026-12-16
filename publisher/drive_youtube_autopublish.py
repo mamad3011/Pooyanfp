@@ -220,6 +220,42 @@ class DriveHelper:
         flist.sort(key=lambda f: f.get("modifiedTime", ""))
         self.files = {f["name"]: f for f in flist if f.get("name") and f.get("id")}
 
+    def find_parts_by_prefix(self, prefix: str) -> List[Dict[str, Any]]:
+        """Find all chunk files matching prefix (e.g. 'video.mp4.part') in folder or anywhere in Drive."""
+        matches = [f for f in self.files.values() if f["name"].startswith(prefix)]
+        if not matches:
+            safe = prefix.replace("'", "\\'")
+            resp = self._exec(
+                "GOOGLEDRIVE_FIND_FILE",
+                {
+                    "q": f"name contains '{safe}' and trashed = false",
+                    "fields": "files(id, name, mimeType, size, modifiedTime)",
+                    "pageSize": 200,
+                },
+                "SEARCH_VIDEO_PARTS",
+            )
+            matches = [f for f in ((resp.get("data") or {}).get("files") or []) if f.get("name", "").startswith(prefix)]
+        # Deduplicate by name keeping latest modifiedTime, then sort by name (.part000, .part001, ...)
+        by_name: Dict[str, Dict[str, Any]] = {}
+        for f in sorted(matches, key=lambda x: x.get("modifiedTime", "")):
+            by_name[f["name"]] = f
+        return [by_name[k] for k in sorted(by_name.keys())]
+
+    def download_and_join_parts(self, parts: List[Dict[str, Any]], dest: Path) -> Path:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        total = 0
+        with tempfile.TemporaryDirectory() as ptd, dest.open("wb") as out:
+            pdir = Path(ptd)
+            for idx, part in enumerate(parts, 1):
+                ppath = pdir / part["name"]
+                self.download_to_path(part["id"], ppath)
+                data = ppath.read_bytes()
+                out.write(data)
+                total += len(data)
+                ppath.unlink(missing_ok=True)
+                print(f"  [parts] joined {idx}/{len(parts)}: {part['name']} ({total / 1048576:.1f} MB total)", flush=True)
+        return dest
+
     def find_by_name_anywhere(self, filename: str) -> Optional[Dict[str, Any]]:
         if filename in self.files:
             return self.files[filename]
@@ -548,20 +584,49 @@ def main() -> None:
         print("[drive-yt] No pending YouTube upload jobs in OmittedHQ-AutoPublish.", flush=True)
         return
 
-    # Resolve video_file_id and bundle_file_id by name if needed
+    # Resolve single video_file_id OR multi-part chunk prefix (bypasses 20 MB Drive upload 413 limit!)
     vid_id = (job.get("video_file_id") or "").strip()
     if not vid_id and job.get("video_file_name"):
         found = drive.find_by_name_anywhere(job["video_file_name"])
         if found:
             vid_id = found["id"]
+
+    video_parts: List[Dict[str, Any]] = []
+    parts_prefix = (job.get("video_parts_prefix") or "").strip()
+    expected_parts = int(job.get("video_parts_count") or 0)
+    if not vid_id:
+        if not parts_prefix and job.get("video_file_name"):
+            parts_prefix = f"{job['video_file_name']}.part"
+        if parts_prefix:
+            found_parts = drive.find_parts_by_prefix(parts_prefix)
+            if found_parts and (expected_parts <= 0 or len(found_parts) >= expected_parts):
+                video_parts = found_parts
+            elif found_parts:
+                msg = f"Waiting for remaining video chunks ({len(found_parts)}/{expected_parts} uploaded for '{parts_prefix}')."
+                print(f"[drive-yt] {msg}", flush=True)
+                drive.write_text(
+                    "upload_status.json",
+                    json.dumps(
+                        {
+                            "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            "state": "waiting_for_chunks",
+                            "message": msg,
+                            "job_id": job.get("job_id"),
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    ) + "\n",
+                )
+                return
+
     bnd_id = (job.get("bundle_file_id") or "").strip()
     if not bnd_id and job.get("bundle_file_name"):
         found = drive.find_by_name_anywhere(job["bundle_file_name"])
         if found:
             bnd_id = found["id"]
 
-    if not vid_id or not bnd_id:
-        msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, bundle_id={bool(bnd_id)})."
+    if (not vid_id and not video_parts) or not bnd_id:
+        msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, video_parts={len(video_parts)}, bundle_id={bool(bnd_id)})."
         print(f"[drive-yt] {msg}", flush=True)
         drive.write_text(
             "upload_status.json",
@@ -578,7 +643,8 @@ def main() -> None:
         )
         return
 
-    dedupe_key = f"{vid_id}:{bnd_id}"
+    video_key = vid_id if vid_id else f"parts:{parts_prefix}:{len(video_parts)}"
+    dedupe_key = f"{video_key}:{bnd_id}"
     if dedupe_key in done_keys and not args.video_drive_id:
         print(f"[drive-yt] Already uploaded ({dedupe_key}) — skipping duplicate.", flush=True)
         return
@@ -587,7 +653,10 @@ def main() -> None:
     try:
         with tempfile.TemporaryDirectory() as td:
             work = Path(td)
-            vpath = drive.download_to_path(vid_id, work / "video.mp4")
+            if vid_id:
+                vpath = drive.download_to_path(vid_id, work / "video.mp4")
+            else:
+                vpath = drive.download_and_join_parts(video_parts, work / "video.mp4")
             bpath = drive.download_to_path(bnd_id, work / "bundle.zip")
             mpath = prepare_bundle(bpath, work, job)
             if args.dry_run:
@@ -598,7 +667,7 @@ def main() -> None:
         record = {
             "dedupe_key": dedupe_key,
             "job_id": job.get("job_id"),
-            "video_file_id": vid_id,
+            "video_file_id": vid_id or video_key,
             "bundle_file_id": bnd_id,
             "youtube_video_id": res.get("video_id"),
             "youtube_url": res.get("url"),
