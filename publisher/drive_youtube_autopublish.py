@@ -1,0 +1,649 @@
+#!/usr/bin/env python3
+"""Google Drive -> @OmittedHQ YouTube Private Auto-Publisher (for mamad3011/Pooyanfp).
+
+Watches Google Drive folder `OmittedHQ-AutoPublish` (ID: 1iRE_U6ruq6CgVw_RKMIV-KxcOpug8ojY)
+via Composio Connect MCP (using COMPOSIO_API_KEY) OR accepts direct workflow_dispatch inputs.
+Downloads MP4 + UPLOAD_BUNDLE zip, auto-compresses >2MB thumbnails, prepares meta.json with
+all .srt captions, enforces privacy='private' (owner lock), and invokes `node publisher/youtube.mjs upload`
+using the owner's personal 10,000-unit YouTube quota (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+UPLOADED_LOG_PATH = BASE_DIR / "publisher" / "drive_uploaded.json"
+YOUTUBE_MJS = BASE_DIR / "publisher" / "youtube.mjs"
+
+DEFAULT_DRIVE_FOLDER_ID = "1iRE_U6ruq6CgVw_RKMIV-KxcOpug8ojY"
+DEFAULT_DRIVE_FOLDER_NAME = "OmittedHQ-AutoPublish"
+MAX_THUMB_BYTES = 1_950_000  # YouTube API hard limit is 2,097,152 bytes (2 MB)
+
+LANG_NAMES = {
+    "en": "English",
+    "fa": "Persian",
+    "ar": "Arabic",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "pt": "Portuguese",
+    "ru": "Russian",
+    "tr": "Turkish",
+    "he": "Hebrew",
+    "hi": "Hindi",
+    "zh-Hans": "Chinese (Simplified)",
+    "zh-Hant": "Chinese (Traditional)",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "sv": "Swedish",
+    "id": "Indonesian",
+}
+
+
+class ComposioMCPClient:
+    def __init__(self, consumer_api_key: str, url: str = "https://connect.composio.dev/mcp"):
+        self.url = url
+        self.consumer_api_key = consumer_api_key
+        self.mcp_session_id: Optional[str] = None
+        self._req_id = 0
+
+    def _rpc(self, method: str, params: Optional[Dict[str, Any]] = None, is_notification: bool = False) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {"jsonrpc": "2.0", "method": method}
+        if not is_notification:
+            self._req_id += 1
+            payload["id"] = self._req_id
+        if params is not None:
+            payload["params"] = params
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+            "User-Agent": "pooyanfp-drive-youtube/1.0",
+            "x-consumer-api-key": self.consumer_api_key,
+        }
+        if self.mcp_session_id:
+            headers["Mcp-Session-Id"] = self.mcp_session_id
+        req = urllib.request.Request(self.url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            sid = resp.headers.get("Mcp-Session-Id") or resp.headers.get("mcp-session-id")
+            if sid:
+                self.mcp_session_id = sid
+            raw = resp.read().decode("utf-8", errors="replace").strip()
+            if not raw or is_notification:
+                return {}
+            ctype = resp.headers.get("Content-Type", "")
+            if "text/event-stream" in ctype or raw.startswith("event:") or raw.startswith("data:"):
+                last_json: Dict[str, Any] = {}
+                for line in raw.splitlines():
+                    if line.startswith("data:"):
+                        chunk = line[5:].strip()
+                        if chunk and chunk != "[DONE]":
+                            try:
+                                last_json = json.loads(chunk)
+                            except json.JSONDecodeError:
+                                pass
+                return last_json
+            return json.loads(raw)
+
+    def connect(self) -> None:
+        self._rpc(
+            "initialize",
+            {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "pooyanfp-drive-youtube", "version": "1.0.0"},
+            },
+        )
+        self._rpc("notifications/initialized", {}, is_notification=True)
+
+    def call_tool(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+        resp = self._rpc("tools/call", {"name": name, "arguments": arguments})
+        if "error" in resp:
+            raise RuntimeError(f"MCP error calling {name}: {str(resp['error'])[:240]}")
+        result = resp.get("result", {})
+        parsed: Optional[Dict[str, Any]] = None
+        for item in result.get("content", []):
+            if item.get("type") == "text":
+                try:
+                    parsed = json.loads(item["text"])
+                except json.JSONDecodeError:
+                    parsed = {"text": item["text"]}
+                break
+        if result.get("isError"):
+            if isinstance(parsed, dict) and isinstance((parsed.get("data") or {}).get("results"), list):
+                return parsed
+            err_summary = (parsed.get("error") if isinstance(parsed, dict) else None) or str(result)[:240]
+            raise RuntimeError(f"Tool error in {name}: {str(err_summary)[:240]}")
+        return parsed if parsed is not None else result
+
+
+class DriveHelper:
+    def __init__(self, mcp: ComposioMCPClient, folder_id: str = DEFAULT_DRIVE_FOLDER_ID) -> None:
+        self.mcp = mcp
+        self.folder_id = folder_id
+        self.session_id: Optional[str] = None
+        self.account_id: Optional[str] = None
+        self.connected = False
+        self.files: Dict[str, Dict[str, Any]] = {}
+
+    def connect(self) -> bool:
+        res = self.mcp.call_tool(
+            "COMPOSIO_SEARCH_TOOLS",
+            {
+                "queries": [{"use_case": "find files in google drive, download file, create text file, edit file in google drive"}],
+                "session": {"generate_id": True},
+            },
+        )
+        data = res.get("data", res)
+        self.session_id = (data.get("session") or {}).get("id")
+        for st in data.get("toolkit_connection_statuses") or []:
+            if (st.get("toolkit") or "").lower() == "googledrive" and st.get("has_active_connection"):
+                accts = st.get("accounts") or []
+                active = next((a for a in accts if str(a.get("status") or "").upper() == "ACTIVE"), None)
+                if active:
+                    self.account_id = active.get("id")
+                self.connected = True
+                break
+        if not self.connected:
+            print("[drive-yt] Google Drive not active in Composio.", flush=True)
+            return False
+        self.refresh_folder()
+        print(f"[drive-yt] Connected to Drive folder {self.folder_id} ({len(self.files)} files).", flush=True)
+        return True
+
+    def _exec(self, slug: str, args: Dict[str, Any], step: str) -> Dict[str, Any]:
+        tool: Dict[str, Any] = {"tool_slug": slug, "arguments": args}
+        if self.account_id:
+            tool["account"] = self.account_id
+        res = self.mcp.call_tool(
+            "COMPOSIO_MULTI_EXECUTE_TOOL",
+            {
+                "session_id": self.session_id,
+                "sync_response_to_workbench": False,
+                "current_step": step,
+                "current_step_metric": "0/1",
+                "thought": f"Pooyanfp Drive YouTube auto-publisher: {step}",
+                "tools": [tool],
+            },
+        )
+        return res["data"]["results"][0]["response"]
+
+    def refresh_folder(self) -> None:
+        resp = self._exec(
+            "GOOGLEDRIVE_FIND_FILE",
+            {
+                "q": f"'{self.folder_id}' in parents and trashed = false",
+                "fields": "files(id, name, mimeType, size, modifiedTime)",
+                "pageSize": 100,
+            },
+            "LIST_AUTOPUBLISH_FOLDER",
+        )
+        if not resp.get("successful"):
+            f_resp = self._exec(
+                "GOOGLEDRIVE_FIND_FILE",
+                {
+                    "q": f"name = '{DEFAULT_DRIVE_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false",
+                    "fields": "files(id, name)",
+                    "pageSize": 5,
+                },
+                "FIND_AUTOPUBLISH_FOLDER",
+            )
+            folders = (f_resp.get("data") or {}).get("files") or []
+            if not folders:
+                return
+            self.folder_id = folders[0]["id"]
+            resp = self._exec(
+                "GOOGLEDRIVE_FIND_FILE",
+                {
+                    "q": f"'{self.folder_id}' in parents and trashed = false",
+                    "fields": "files(id, name, mimeType, size, modifiedTime)",
+                    "pageSize": 100,
+                },
+                "LIST_AUTOPUBLISH_FOLDER",
+            )
+        flist = (resp.get("data") or {}).get("files") or []
+        flist.sort(key=lambda f: f.get("modifiedTime", ""))
+        self.files = {f["name"]: f for f in flist if f.get("name") and f.get("id")}
+
+    def find_by_name_anywhere(self, filename: str) -> Optional[Dict[str, Any]]:
+        if filename in self.files:
+            return self.files[filename]
+        safe = filename.replace("'", "\\'")
+        resp = self._exec(
+            "GOOGLEDRIVE_FIND_FILE",
+            {
+                "q": f"name = '{safe}' and trashed = false",
+                "fields": "files(id, name, mimeType, size, modifiedTime)",
+                "orderBy": "modifiedTime desc",
+                "pageSize": 5,
+            },
+            "SEARCH_FILE_BY_NAME",
+        )
+        flist = (resp.get("data") or {}).get("files") or []
+        return flist[0] if flist else None
+
+    def download_to_path(self, file_id: str, dest: Path, is_google_doc: bool = False) -> Path:
+        args: Dict[str, Any] = {"fileId": file_id}
+        if is_google_doc:
+            args["mime_type"] = "text/plain"
+        resp = self._exec("GOOGLEDRIVE_DOWNLOAD_FILE", args, f"DOWNLOAD_{dest.name}")
+        if not resp.get("successful"):
+            raise RuntimeError(f"Drive download failed for {file_id}: {str(resp)[:260]}")
+        data = resp.get("data") or {}
+        dfc = data.get("downloaded_file_content")
+        if isinstance(dfc, dict):
+            s3url = dfc.get("s3url") or dfc.get("download_url") or dfc.get("url")
+            if s3url:
+                stream_download(s3url, dest)
+                return dest
+        if isinstance(dfc, str):
+            dest.write_text(dfc, encoding="utf-8")
+            return dest
+        for k in ("content", "text", "file_content"):
+            if isinstance(data.get(k), str):
+                dest.write_text(data[k], encoding="utf-8")
+                return dest
+        raise RuntimeError(f"Unexpected download response for {file_id}: {list(data.keys())}")
+
+    def read_json(self, filename: str) -> Optional[Dict[str, Any]]:
+        meta = self.files.get(filename)
+        if not meta:
+            return None
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / filename
+            self.download_to_path(meta["id"], p, is_google_doc=(meta.get("mimeType") == "application/vnd.google-apps.document"))
+            raw = p.read_text(encoding="utf-8", errors="replace").strip().lstrip("\ufeff")
+            if raw.startswith("```"):
+                lines = raw.splitlines()
+                if lines and lines[0].startswith("```"):
+                    lines = lines[1:]
+                if lines and lines[-1].strip() == "```":
+                    lines = lines[:-1]
+                raw = "\n".join(lines).strip()
+            return json.loads(raw)
+
+    def write_text(self, filename: str, content: str, mime_type: str = "application/json") -> bool:
+        meta = self.files.get(filename)
+        if meta and meta.get("mimeType") != "application/vnd.google-apps.document":
+            resp = self._exec(
+                "GOOGLEDRIVE_EDIT_FILE",
+                {"file_id": meta["id"], "content": content, "mime_type": mime_type},
+                f"UPDATE_{filename}",
+            )
+            return bool(resp.get("successful"))
+        cr = self._exec(
+            "GOOGLEDRIVE_CREATE_FILE",
+            {"name": filename, "parents": [self.folder_id], "mimeType": mime_type, "fields": "id, name, mimeType"},
+            f"CREATE_{filename}",
+        )
+        if not cr.get("successful"):
+            return False
+        nid = (cr.get("data") or {}).get("id")
+        if not nid:
+            return False
+        self.files[filename] = {"id": nid, "name": filename, "mimeType": mime_type}
+        ed = self._exec(
+            "GOOGLEDRIVE_EDIT_FILE",
+            {"file_id": nid, "content": content, "mime_type": mime_type},
+            f"WRITE_{filename}",
+        )
+        return bool(ed.get("successful"))
+
+
+def stream_download(url: str, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": "pooyanfp-drive-youtube/1.0"})
+    with urllib.request.urlopen(req, timeout=600) as resp, dest.open("wb") as out:
+        total = 0
+        while True:
+            chunk = resp.read(1024 * 1024)
+            if not chunk:
+                break
+            out.write(chunk)
+            total += len(chunk)
+    print(f"  [dl] {dest.name} ({total / 1048576:.1f} MB)", flush=True)
+
+
+def ensure_thumbnail_under_2mb(thumb_path: Path, out_path: Path) -> Path:
+    size = thumb_path.stat().st_size
+    if size <= MAX_THUMB_BYTES:
+        return thumb_path
+    print(f"  [thumb] {thumb_path.name} is {size / 1048576:.2f} MB (>2 MB limit) — auto-compressing...", flush=True)
+    from PIL import Image
+
+    with Image.open(thumb_path) as im:
+        rgb = im.convert("RGB")
+        if rgb.width > 1280 or rgb.height > 720:
+            rgb.thumbnail((1280, 720), Image.LANCZOS)
+        for q in (92, 88, 84, 78, 72):
+            rgb.save(out_path, format="JPEG", quality=q, optimize=True, progressive=True)
+            if out_path.stat().st_size <= MAX_THUMB_BYTES:
+                print(f"  [thumb] Compressed to {out_path.stat().st_size / 1048576:.2f} MB (q={q})", flush=True)
+                return out_path
+    return out_path
+
+
+def prepare_bundle(bundle_zip: Path, work_dir: Path, job: Dict[str, Any]) -> Path:
+    extract_dir = work_dir / "bundle"
+    extract_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(bundle_zip) as zf:
+        zf.extractall(extract_dir)
+
+    meta_candidates = list(extract_dir.rglob("meta.json")) + list(extract_dir.rglob("youtube.json"))
+    if not meta_candidates:
+        raise RuntimeError("Bundle zip missing meta.json / youtube.json")
+    raw_meta = json.loads(meta_candidates[0].read_text(encoding="utf-8"))
+
+    # Select thumbnail (A/B/C choice or first jpg/png in thumbnails/)
+    thumb_choice = str(job.get("thumbnail_choice") or "A").strip().upper()
+    thumb_file: Optional[Path] = None
+    thumbs_abc = raw_meta.get("thumbnails_abc") or {}
+    if thumb_choice in thumbs_abc:
+        cand = extract_dir / thumbs_abc[thumb_choice]
+        if cand.exists():
+            thumb_file = cand
+    if thumb_file is None:
+        for pat in (f"*thumb_{thumb_choice}*", "*thumb*", "*.jpg", "*.png"):
+            found = sorted(extract_dir.rglob(pat))
+            imgs = [p for p in found if p.suffix.lower() in (".jpg", ".jpeg", ".png")]
+            if imgs:
+                thumb_file = imgs[0]
+                break
+    if thumb_file is not None:
+        thumb_file = ensure_thumbnail_under_2mb(thumb_file, work_dir / "thumbnail_yt_ready.jpg")
+
+    # Collect all .srt captions (supporting subtitles/subtitles_<lang>.srt or <lang>.srt)
+    captions: List[Dict[str, str]] = []
+    seen_langs = set()
+    for srt in sorted(extract_dir.rglob("*.srt")):
+        stem = srt.stem
+        m = re.search(r"subtitles[_-]([A-Za-z-]+)$", stem)
+        lang = m.group(1) if m else stem
+        if lang in seen_langs:
+            continue
+        seen_langs.add(lang)
+        captions.append({"lang": lang, "name": LANG_NAMES.get(lang, lang), "file": str(srt.resolve())})
+
+    # Enforce owner lock: ALWAYS private! Only attach publishAt when explicitly requested via allow_schedule=True
+    allow_schedule = bool(job.get("allow_schedule", False))
+    prepared: Dict[str, Any] = {
+        "title": job.get("title_override") or raw_meta.get("title"),
+        "description": raw_meta.get("description", ""),
+        "tags": raw_meta.get("tags", []),
+        "categoryId": str(raw_meta.get("categoryId") or "27"),
+        "defaultLanguage": raw_meta.get("defaultLanguage", "en"),
+        "defaultAudioLanguage": raw_meta.get("defaultAudioLanguage", "en"),
+        "privacy": "private",
+        "madeForKids": bool(raw_meta.get("madeForKids", False)),
+    }
+    if allow_schedule and raw_meta.get("publishAt"):
+        prepared["publishAt"] = raw_meta["publishAt"]
+    if thumb_file is not None:
+        prepared["thumbnail"] = str(thumb_file.resolve())
+    if captions:
+        prepared["captions"] = captions
+    playlist_id = job.get("playlist_id") or raw_meta.get("playlistId")
+    if playlist_id:
+        prepared["playlistId"] = playlist_id
+
+    prepared_path = work_dir / "prepared_meta.json"
+    prepared_path.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"  [bundle] title='{prepared['title'][:60]}' | thumb={bool(thumb_file)} | "
+        f"captions={len(captions)} | privacy=private | publishAt={prepared.get('publishAt')}",
+        flush=True,
+    )
+    return prepared_path
+
+
+def run_youtube_upload(video_path: Path, meta_path: Path) -> Dict[str, Any]:
+    cmd = ["node", str(YOUTUBE_MJS), "upload", str(video_path), "--meta", str(meta_path)]
+    print(f"  [yt] Running: {' '.join(cmd)}", flush=True)
+    proc = subprocess.run(cmd, cwd=BASE_DIR, capture_output=True, text=True)
+    if proc.stdout:
+        print(proc.stdout, flush=True)
+    if proc.stderr:
+        print(proc.stderr, file=sys.stderr, flush=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"youtube.mjs upload exited with {proc.returncode}")
+
+    # Parse final JSON object printed by youtube.mjs ({id, url, privacy})
+    m = re.search(r"\{\s*\"id\"\s*:\s*\"([^\"]+)\".*?\"url\"\s*:\s*\"([^\"]+)\".*?\}", proc.stdout, re.S)
+    if m:
+        return {"video_id": m.group(1), "url": m.group(2), "privacy": "private"}
+    m2 = re.search(r"https://youtu\.be/([A-Za-z0-9_-]+)", proc.stdout)
+    if m2:
+        return {"video_id": m2.group(1), "url": f"https://youtu.be/{m2.group(1)}", "privacy": "private"}
+    return {"video_id": "", "url": "", "privacy": "private"}
+
+
+def load_uploaded_log() -> Dict[str, Any]:
+    if UPLOADED_LOG_PATH.exists():
+        try:
+            return json.loads(UPLOADED_LOG_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"uploaded": []}
+
+
+def save_uploaded_log(log: Dict[str, Any]) -> None:
+    UPLOADED_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    UPLOADED_LOG_PATH.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def git_commit_log(message: str) -> None:
+    subprocess.run(["git", "add", str(UPLOADED_LOG_PATH)], cwd=BASE_DIR, check=True)
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
+    if staged.returncode == 0:
+        return
+    subprocess.run(["git", "commit", "-m", message], cwd=BASE_DIR, check=True)
+    subprocess.run(["git", "push", "origin", "HEAD"], cwd=BASE_DIR, check=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--video-drive-id", default="")
+    parser.add_argument("--bundle-drive-id", default="")
+    parser.add_argument("--video-url", default="")
+    parser.add_argument("--bundle-url", default="")
+    parser.add_argument("--thumbnail-choice", default="A")
+    parser.add_argument("--playlist-id", default="")
+    parser.add_argument("--allow-schedule", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    composio_key = (os.environ.get("COMPOSIO_API_KEY") or "").strip()
+    uploaded_log = load_uploaded_log()
+    done_keys = {u.get("dedupe_key") for u in uploaded_log.get("uploaded", []) if u.get("dedupe_key")}
+
+    # Case 1: Direct URL workflow_dispatch (works even without COMPOSIO_API_KEY)
+    if args.video_url and args.bundle_url:
+        job = {
+            "job_id": f"dispatch-{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d_%H%M%S')}",
+            "thumbnail_choice": args.thumbnail_choice,
+            "playlist_id": args.playlist_id,
+            "allow_schedule": args.allow_schedule,
+        }
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            vpath = work / "video.mp4"
+            bpath = work / "bundle.zip"
+            stream_download(args.video_url, vpath)
+            stream_download(args.bundle_url, bpath)
+            mpath = prepare_bundle(bpath, work, job)
+            if args.dry_run:
+                print("DRY RUN OK", flush=True)
+                return
+            res = run_youtube_upload(vpath, mpath)
+            print("UPLOAD COMPLETE:", json.dumps(res), flush=True)
+        return
+
+    # Case 2: Google Drive mode via Composio
+    if not composio_key:
+        print(
+            "[drive-yt] COMPOSIO_API_KEY secret is not configured in mamad3011/Pooyanfp yet — "
+            "add COMPOSIO_API_KEY in repo Settings -> Secrets -> Actions to enable automatic Google Drive uploads.",
+            flush=True,
+        )
+        return
+
+    mcp = ComposioMCPClient(composio_key)
+    mcp.connect()
+    drive = DriveHelper(mcp, folder_id=os.environ.get("OMITTED_DRIVE_FOLDER_ID") or DEFAULT_DRIVE_FOLDER_ID)
+    if not drive.connect():
+        return
+
+    job: Optional[Dict[str, Any]] = None
+    job_from_file = False
+
+    if args.video_drive_id and args.bundle_drive_id:
+        job = {
+            "status": "pending",
+            "job_id": f"manual-{args.video_drive_id[:10]}",
+            "video_file_id": args.video_drive_id,
+            "bundle_file_id": args.bundle_drive_id,
+            "thumbnail_choice": args.thumbnail_choice,
+            "playlist_id": args.playlist_id,
+            "allow_schedule": args.allow_schedule,
+        }
+    else:
+        file_job = drive.read_json("upload_job.json")
+        if file_job and str(file_job.get("status") or "").lower() == "pending":
+            job = file_job
+            job_from_file = True
+        else:
+            # Auto-detect new .mp4 + .zip pair dropped straight into OmittedHQ-AutoPublish/
+            mp4s = [f for f in drive.files.values() if f["name"].lower().endswith(".mp4") and f["id"] not in done_keys]
+            zips = [f for f in drive.files.values() if f["name"].lower().endswith(".zip")]
+            if mp4s and zips:
+                mp4s.sort(key=lambda f: f.get("modifiedTime", ""), reverse=True)
+                zips.sort(key=lambda f: f.get("modifiedTime", ""), reverse=True)
+                job = {
+                    "status": "pending",
+                    "job_id": f"auto-{mp4s[0]['id'][:12]}",
+                    "video_file_id": mp4s[0]["id"],
+                    "video_file_name": mp4s[0]["name"],
+                    "bundle_file_id": zips[0]["id"],
+                    "bundle_file_name": zips[0]["name"],
+                    "thumbnail_choice": "A",
+                    "allow_schedule": False,
+                }
+
+    if not job:
+        print("[drive-yt] No pending YouTube upload jobs in OmittedHQ-AutoPublish.", flush=True)
+        return
+
+    # Resolve video_file_id and bundle_file_id by name if needed
+    vid_id = (job.get("video_file_id") or "").strip()
+    if not vid_id and job.get("video_file_name"):
+        found = drive.find_by_name_anywhere(job["video_file_name"])
+        if found:
+            vid_id = found["id"]
+    bnd_id = (job.get("bundle_file_id") or "").strip()
+    if not bnd_id and job.get("bundle_file_name"):
+        found = drive.find_by_name_anywhere(job["bundle_file_name"])
+        if found:
+            bnd_id = found["id"]
+
+    if not vid_id or not bnd_id:
+        msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, bundle_id={bool(bnd_id)})."
+        print(f"[drive-yt] {msg}", flush=True)
+        drive.write_text(
+            "upload_status.json",
+            json.dumps(
+                {
+                    "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "state": "waiting_for_files",
+                    "message": msg,
+                    "job_id": job.get("job_id"),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+        )
+        return
+
+    dedupe_key = f"{vid_id}:{bnd_id}"
+    if dedupe_key in done_keys and not args.video_drive_id:
+        print(f"[drive-yt] Already uploaded ({dedupe_key}) — skipping duplicate.", flush=True)
+        return
+
+    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            vpath = drive.download_to_path(vid_id, work / "video.mp4")
+            bpath = drive.download_to_path(bnd_id, work / "bundle.zip")
+            mpath = prepare_bundle(bpath, work, job)
+            if args.dry_run:
+                print("[drive-yt] DRY RUN complete.", flush=True)
+                return
+            res = run_youtube_upload(vpath, mpath)
+
+        record = {
+            "dedupe_key": dedupe_key,
+            "job_id": job.get("job_id"),
+            "video_file_id": vid_id,
+            "bundle_file_id": bnd_id,
+            "youtube_video_id": res.get("video_id"),
+            "youtube_url": res.get("url"),
+            "privacy": "private",
+            "uploaded_utc": now_utc,
+        }
+        uploaded_log.setdefault("uploaded", []).append(record)
+        uploaded_log["uploaded"] = uploaded_log["uploaded"][-100:]
+        save_uploaded_log(uploaded_log)
+        git_commit_log(f"chore: record auto-uploaded @OmittedHQ video {res.get('video_id') or job.get('job_id')}")
+
+        if job_from_file:
+            job["status"] = "done"
+            job["youtube_video_id"] = res.get("video_id")
+            job["youtube_url"] = res.get("url")
+            job["uploaded_utc"] = now_utc
+            drive.write_text("upload_job.json", json.dumps(job, ensure_ascii=False, indent=2) + "\n")
+
+        drive.write_text(
+            "upload_status.json",
+            json.dumps(
+                {
+                    "updated_utc": now_utc,
+                    "state": "uploaded_private",
+                    "last_upload": record,
+                    "total_auto_uploads": len(uploaded_log["uploaded"]),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+        )
+        print(f"[drive-yt] SUCCESS -> {res.get('url')} (private)", flush=True)
+    except Exception as exc:
+        err_msg = f"{type(exc).__name__}: {str(exc)[:300]}"
+        print(f"[drive-yt] ERROR: {err_msg}", file=sys.stderr, flush=True)
+        drive.write_text(
+            "upload_status.json",
+            json.dumps(
+                {"updated_utc": now_utc, "state": "error", "job_id": job.get("job_id"), "error": err_msg},
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+        )
+        raise
+
+
+if __name__ == "__main__":
+    main()
