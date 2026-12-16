@@ -1,0 +1,93 @@
+name: YouTube Auto-Publish from Google Drive (Neon Bridge · Personal 10k Quota)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      video_drive_id:
+        description: 'Optional Google Drive File ID of the .mp4 video'
+        required: false
+        default: ''
+      bundle_drive_id:
+        description: 'Optional Google Drive File ID of the UPLOAD_BUNDLE .zip'
+        required: false
+        default: ''
+      video_url:
+        description: 'Optional direct download URL of the .mp4 video (works without COMPOSIO_API_KEY)'
+        required: false
+        default: ''
+      bundle_url:
+        description: 'Optional direct download URL of the UPLOAD_BUNDLE .zip'
+        required: false
+        default: ''
+      thumbnail_choice:
+        description: 'Thumbnail variant from bundle (A, B, or C)'
+        required: false
+        default: 'A'
+        type: choice
+        options:
+          - A
+          - B
+          - C
+      allow_schedule:
+        description: 'Keep publishAt schedule from meta.json (still stays private until scheduled time)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-drive-autopublish
+  cancel-in-progress: false
+
+jobs:
+  autopublish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout publisher files
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            publisher
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow (auto-compress thumbnails > 2MB)
+        run: pip install --quiet pillow
+
+      - name: Configure Git bot identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Check Google Drive & Auto-Upload Private to @OmittedHQ
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.video_drive_id }}" ] && ARGS="$ARGS --video-drive-id ${{ inputs.video_drive_id }}"
+          [ -n "${{ inputs.bundle_drive_id }}" ] && ARGS="$ARGS --bundle-drive-id ${{ inputs.bundle_drive_id }}"
+          [ -n "${{ inputs.video_url }}" ] && ARGS="$ARGS --video-url ${{ inputs.video_url }}"
+          [ -n "${{ inputs.bundle_url }}" ] && ARGS="$ARGS --bundle-url ${{ inputs.bundle_url }}"
+          [ -n "${{ inputs.thumbnail_choice }}" ] && ARGS="$ARGS --thumbnail-choice ${{ inputs.thumbnail_choice }}"
+          if [ "${{ inputs.allow_schedule }}" = "true" ]; then
+            ARGS="$ARGS --allow-schedule"
+          fi
+          python -u publisher/drive_youtube_autopublish.py $ARGS
