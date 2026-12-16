@@ -1,3 +1,14 @@
 {
-  "uploaded": []
+  "uploaded": [
+    {
+      "dedupe_key": "parts:OmittedHQ_Feb28_MASTER_LOCKED.mp4.part:63:1tES0gHLHJPUSSZ99TwWEaJ906zgY_u36",
+      "job_id": "feb28-epic-fury",
+      "video_file_id": "parts:OmittedHQ_Feb28_MASTER_LOCKED.mp4.part:63",
+      "bundle_file_id": "1tES0gHLHJPUSSZ99TwWEaJ906zgY_u36",
+      "youtube_video_id": "N6jyztXJTLM",
+      "youtube_url": "https://youtu.be/N6jyztXJTLM",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-16T17:51:34Z"
+    }
+  ]
 }
