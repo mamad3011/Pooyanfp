@@ -823,6 +823,42 @@ def main() -> None:
                     mpath = prepare_bundle(bpath, work, job)
                 else:
                     mpath = prepare_inline_meta(inline_meta, work, job, drive=drive)
+
+                # Omitted 2.0 Hard Production Gate (Federal-Reserve Vault Enforcer)
+                if not job.get("owner_override_gate"):
+                    import omitted_gate  # local module in publisher/
+                    manifest_path = None
+                    for cand in ("shotlist.json", "edit_manifest.json", "manifest.json"):
+                        hits = list(work.rglob(cand))
+                        if hits:
+                            manifest_path = hits[0]
+                            break
+                    gate_report = omitted_gate.run_gate(vpath, mpath, manifest_path=manifest_path)
+                    gate_report["job_id"] = job.get("job_id")
+                    gate_report["checked_utc"] = now_utc
+                    drive.write_text("gate_report.json", json.dumps(gate_report, ensure_ascii=False, indent=2) + "\n")
+                    if not gate_report.get("passed"):
+                        reasons = "; ".join(gate_report.get("failures") or ["Failed Omitted 2.0 hard gate"])
+                        print(f"[drive-yt] GATE REJECTED {job.get('job_id')}: {reasons}", file=sys.stderr, flush=True)
+                        job["status"] = "gate_rejected"
+                        job["gate_failures"] = gate_report.get("failures")
+                        drive.write_text(
+                            "upload_status.json",
+                            json.dumps(
+                                {
+                                    "updated_utc": now_utc,
+                                    "state": "gate_rejected",
+                                    "job_id": job.get("job_id"),
+                                    "failures": gate_report.get("failures"),
+                                    "message": "Blocked by Omitted 2.0 Federal-Reserve Hard Gate (see gate_report.json).",
+                                },
+                                ensure_ascii=False,
+                                indent=2,
+                            ) + "\n",
+                        )
+                        continue
+                    print(f"[drive-yt] GATE PASSED for {job.get('job_id')} ({gate_report.get('duration_sec')}s).", flush=True)
+
                 if args.dry_run:
                     print(f"[drive-yt] DRY RUN complete for {job.get('job_id')}.", flush=True)
                     continue
