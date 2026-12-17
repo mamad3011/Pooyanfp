@@ -447,6 +447,127 @@ def prepare_bundle(bundle_zip: Path, work_dir: Path, job: Dict[str, Any]) -> Pat
     return prepared_path
 
 
+def prepare_inline_meta(raw_meta: Dict[str, Any], work_dir: Path, job: Dict[str, Any], drive: Optional[DriveHelper] = None) -> Path:
+    allow_schedule = bool(job.get("allow_schedule", False))
+    prepared: Dict[str, Any] = {
+        "title": job.get("title_override") or raw_meta.get("title"),
+        "description": raw_meta.get("description", ""),
+        "tags": raw_meta.get("tags", []),
+        "categoryId": str(raw_meta.get("categoryId") or "25"),
+        "defaultLanguage": raw_meta.get("defaultLanguage", "en"),
+        "defaultAudioLanguage": raw_meta.get("defaultAudioLanguage", "en"),
+        "privacy": "private",
+        "madeForKids": bool(raw_meta.get("madeForKids", False)),
+    }
+    publish_at = job.get("publishAt") or raw_meta.get("publishAt")
+    if allow_schedule and publish_at:
+        prepared["publishAt"] = publish_at
+
+    # Optional separate thumbnail file in Drive
+    thumb_id = (job.get("thumbnail_file_id") or "").strip()
+    if not thumb_id and job.get("thumbnail_file_name") and drive is not None:
+        found = drive.find_by_name_anywhere(job["thumbnail_file_name"])
+        if found:
+            thumb_id = found["id"]
+    if thumb_id and drive is not None:
+        raw_t = drive.download_to_path(thumb_id, work_dir / "thumb_raw.jpg")
+        ready_t = ensure_thumbnail_under_2mb(raw_t, work_dir / "thumbnail_yt_ready.jpg")
+        prepared["thumbnail"] = str(ready_t.resolve())
+
+    playlist_id = job.get("playlist_id") or raw_meta.get("playlistId")
+    if playlist_id:
+        prepared["playlistId"] = playlist_id
+
+    prepared_path = work_dir / "prepared_meta.json"
+    prepared_path.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"  [inline-meta] title='{str(prepared['title'])[:60]}' | privacy=private | publishAt={prepared.get('publishAt')}", flush=True)
+    return prepared_path
+
+
+def run_youtube_cmd(args_list: List[str]) -> str:
+    cmd = ["node", str(YOUTUBE_MJS), *args_list]
+    print(f"  [yt] Running: {' '.join(cmd)}", flush=True)
+    proc = subprocess.run(cmd, cwd=BASE_DIR, capture_output=True, text=True)
+    if proc.stdout:
+        print(proc.stdout, flush=True)
+    if proc.stderr:
+        print(proc.stderr, file=sys.stderr, flush=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"youtube.mjs {args_list[0]} exited with {proc.returncode}")
+    return proc.stdout
+
+
+def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
+    """Process studio_actions.json from OmittedHQ-AutoPublish (update_video, post_comment, add_to_playlist)."""
+    doc = drive.read_json("studio_actions.json")
+    if not doc or str(doc.get("status") or "").lower() != "pending":
+        return False
+    actions = doc.get("actions") or []
+    if not actions:
+        return False
+
+    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    results: List[Dict[str, Any]] = []
+    any_error = False
+
+    with tempfile.TemporaryDirectory() as td:
+        work = Path(td)
+        for idx, act in enumerate(actions):
+            atype = str(act.get("action") or "").strip().lower()
+            vid = str(act.get("video_id") or "").strip()
+            try:
+                if atype == "update_video":
+                    meta_obj = {}
+                    for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage", "privacy", "publishAt", "madeForKids", "playlistId"):
+                        if act.get(k) is not None:
+                            meta_obj[k] = act[k]
+                    if act.get("playlist_id") and "playlistId" not in meta_obj:
+                        meta_obj["playlistId"] = act["playlist_id"]
+                    thumb_id = (act.get("thumbnail_file_id") or "").strip()
+                    if not thumb_id and act.get("thumbnail_file_name"):
+                        found = drive.find_by_name_anywhere(act["thumbnail_file_name"])
+                        if found:
+                            thumb_id = found["id"]
+                    if thumb_id:
+                        raw_t = drive.download_to_path(thumb_id, work / f"act_{idx}_thumb.jpg")
+                        ready_t = ensure_thumbnail_under_2mb(raw_t, work / f"act_{idx}_thumb_ready.jpg")
+                        meta_obj["thumbnail"] = str(ready_t.resolve())
+                    mpath = work / f"act_{idx}_meta.json"
+                    mpath.write_text(json.dumps(meta_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    if not dry_run:
+                        run_youtube_cmd(["update", vid, "--meta", str(mpath)])
+                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": True})
+                elif atype == "post_comment":
+                    cpath = work / f"act_{idx}_comment.txt"
+                    cpath.write_text(str(act.get("text") or "").strip(), encoding="utf-8")
+                    if not dry_run:
+                        run_youtube_cmd(["comment", vid, str(cpath)])
+                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": True})
+                elif atype == "add_to_playlist":
+                    pl_id = str(act.get("playlist_id") or "").strip()
+                    if not dry_run:
+                        run_youtube_cmd(["playlist", vid, pl_id])
+                    results.append({"index": idx, "action": atype, "video_id": vid, "playlist_id": pl_id, "ok": True})
+                else:
+                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": False, "error": f"Unknown action: {atype}"})
+                    any_error = True
+            except Exception as exc:
+                any_error = True
+                err_s = f"{type(exc).__name__}: {str(exc)[:260]}"
+                print(f"[drive-yt] studio_action #{idx} FAILED: {err_s}", file=sys.stderr, flush=True)
+                results.append({"index": idx, "action": atype, "video_id": vid, "ok": False, "error": err_s})
+
+    doc["status"] = "partial_error" if any_error else "done"
+    doc["processed_utc"] = now_utc
+    drive.write_text("studio_actions.json", json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    drive.write_text(
+        "studio_actions_status.json",
+        json.dumps({"updated_utc": now_utc, "status": doc["status"], "results": results}, ensure_ascii=False, indent=2) + "\n",
+    )
+    print(f"[drive-yt] Processed {len(results)} studio_actions (status={doc['status']}).", flush=True)
+    return True
+
+
 def run_youtube_upload(video_path: Path, meta_path: Path) -> Dict[str, Any]:
     cmd = ["node", str(YOUTUBE_MJS), "upload", str(video_path), "--meta", str(meta_path)]
     print(f"  [yt] Running: {' '.join(cmd)}", flush=True)
@@ -544,11 +665,16 @@ def main() -> None:
     if not drive.connect():
         return
 
-    job: Optional[Dict[str, Any]] = None
-    job_from_file = False
+    # 1. Process studio_actions.json (update existing videos, post comments, add to playlists)
+    process_studio_actions(drive, dry_run=args.dry_run)
+
+    # 2. Collect pending upload job(s) (supports single job OR {"jobs": [...]} queue, with zip bundle OR inline meta!)
+    jobs_to_run: List[Dict[str, Any]] = []
+    file_job_root: Optional[Dict[str, Any]] = None
+    is_batch_doc = False
 
     if args.video_drive_id and args.bundle_drive_id:
-        job = {
+        jobs_to_run.append({
             "status": "pending",
             "job_id": f"manual-{args.video_drive_id[:10]}",
             "video_file_id": args.video_drive_id,
@@ -556,12 +682,14 @@ def main() -> None:
             "thumbnail_choice": args.thumbnail_choice,
             "playlist_id": args.playlist_id,
             "allow_schedule": args.allow_schedule,
-        }
+        })
     else:
-        file_job = drive.read_json("upload_job.json")
-        if file_job and str(file_job.get("status") or "").lower() == "pending":
-            job = file_job
-            job_from_file = True
+        file_job_root = drive.read_json("upload_job.json")
+        if file_job_root and isinstance(file_job_root.get("jobs"), list):
+            is_batch_doc = True
+            jobs_to_run = [j for j in file_job_root["jobs"] if isinstance(j, dict) and str(j.get("status") or "").lower() == "pending"]
+        elif file_job_root and str(file_job_root.get("status") or "").lower() == "pending":
+            jobs_to_run = [file_job_root]
         else:
             # Auto-detect new .mp4 + .zip pair dropped straight into OmittedHQ-AutoPublish/
             mp4s = [f for f in drive.files.values() if f["name"].lower().endswith(".mp4") and f["id"] not in done_keys]
@@ -569,7 +697,7 @@ def main() -> None:
             if mp4s and zips:
                 mp4s.sort(key=lambda f: f.get("modifiedTime", ""), reverse=True)
                 zips.sort(key=lambda f: f.get("modifiedTime", ""), reverse=True)
-                job = {
+                jobs_to_run = [{
                     "status": "pending",
                     "job_id": f"auto-{mp4s[0]['id'][:12]}",
                     "video_file_id": mp4s[0]["id"],
@@ -578,140 +706,155 @@ def main() -> None:
                     "bundle_file_name": zips[0]["name"],
                     "thumbnail_choice": "A",
                     "allow_schedule": False,
-                }
+                }]
 
-    if not job:
+    if not jobs_to_run:
         print("[drive-yt] No pending YouTube upload jobs in OmittedHQ-AutoPublish.", flush=True)
         return
 
-    # Resolve single video_file_id OR multi-part chunk prefix (bypasses 20 MB Drive upload 413 limit!)
-    vid_id = (job.get("video_file_id") or "").strip()
-    if not vid_id and job.get("video_file_name"):
-        found = drive.find_by_name_anywhere(job["video_file_name"])
-        if found:
-            vid_id = found["id"]
+    any_uploaded = False
+    last_record: Optional[Dict[str, Any]] = None
 
-    video_parts: List[Dict[str, Any]] = []
-    parts_prefix = (job.get("video_parts_prefix") or "").strip()
-    expected_parts = int(job.get("video_parts_count") or 0)
-    if not vid_id:
-        if not parts_prefix and job.get("video_file_name"):
-            parts_prefix = f"{job['video_file_name']}.part"
-        if parts_prefix:
-            found_parts = drive.find_parts_by_prefix(parts_prefix)
-            if found_parts and (expected_parts <= 0 or len(found_parts) >= expected_parts):
-                video_parts = found_parts
-            elif found_parts:
-                msg = f"Waiting for remaining video chunks ({len(found_parts)}/{expected_parts} uploaded for '{parts_prefix}')."
-                print(f"[drive-yt] {msg}", flush=True)
-                drive.write_text(
-                    "upload_status.json",
-                    json.dumps(
-                        {
-                            "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                            "state": "waiting_for_chunks",
-                            "message": msg,
-                            "job_id": job.get("job_id"),
-                        },
-                        ensure_ascii=False,
-                        indent=2,
-                    ) + "\n",
-                )
-                return
+    for job in jobs_to_run:
+        vid_id = (job.get("video_file_id") or "").strip()
+        if not vid_id and job.get("video_file_name"):
+            found = drive.find_by_name_anywhere(job["video_file_name"])
+            if found:
+                vid_id = found["id"]
 
-    bnd_id = (job.get("bundle_file_id") or "").strip()
-    if not bnd_id and job.get("bundle_file_name"):
-        found = drive.find_by_name_anywhere(job["bundle_file_name"])
-        if found:
-            bnd_id = found["id"]
+        video_parts: List[Dict[str, Any]] = []
+        parts_prefix = (job.get("video_parts_prefix") or "").strip()
+        expected_parts = int(job.get("video_parts_count") or 0)
+        if not vid_id:
+            if not parts_prefix and job.get("video_file_name"):
+                parts_prefix = f"{job['video_file_name']}.part"
+            if parts_prefix:
+                found_parts = drive.find_parts_by_prefix(parts_prefix)
+                if found_parts and (expected_parts <= 0 or len(found_parts) >= expected_parts):
+                    video_parts = found_parts
+                elif found_parts:
+                    msg = f"Waiting for remaining video chunks ({len(found_parts)}/{expected_parts} uploaded for '{parts_prefix}')."
+                    print(f"[drive-yt] {msg}", flush=True)
+                    drive.write_text(
+                        "upload_status.json",
+                        json.dumps(
+                            {
+                                "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                "state": "waiting_for_chunks",
+                                "message": msg,
+                                "job_id": job.get("job_id"),
+                            },
+                            ensure_ascii=False,
+                            indent=2,
+                        ) + "\n",
+                    )
+                    continue
 
-    if (not vid_id and not video_parts) or not bnd_id:
-        msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, video_parts={len(video_parts)}, bundle_id={bool(bnd_id)})."
-        print(f"[drive-yt] {msg}", flush=True)
+        inline_meta = job.get("meta") if isinstance(job.get("meta"), dict) else None
+        bnd_id = (job.get("bundle_file_id") or "").strip()
+        if not bnd_id and job.get("bundle_file_name"):
+            found = drive.find_by_name_anywhere(job["bundle_file_name"])
+            if found:
+                bnd_id = found["id"]
+
+        if (not vid_id and not video_parts) or (not bnd_id and not inline_meta):
+            msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, video_parts={len(video_parts)}, bundle_id={bool(bnd_id)}, inline_meta={bool(inline_meta)})."
+            print(f"[drive-yt] {msg}", flush=True)
+            drive.write_text(
+                "upload_status.json",
+                json.dumps(
+                    {
+                        "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "state": "waiting_for_files",
+                        "message": msg,
+                        "job_id": job.get("job_id"),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ) + "\n",
+            )
+            continue
+
+        video_key = vid_id if vid_id else f"parts:{parts_prefix}:{len(video_parts)}"
+        meta_key = bnd_id if bnd_id else f"inline:{job.get('job_id', 'short')}"
+        dedupe_key = f"{video_key}:{meta_key}"
+        if dedupe_key in done_keys and not args.video_drive_id:
+            print(f"[drive-yt] Already uploaded ({dedupe_key}) — skipping duplicate.", flush=True)
+            continue
+
+        now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                work = Path(td)
+                if vid_id:
+                    vpath = drive.download_to_path(vid_id, work / "video.mp4")
+                else:
+                    vpath = drive.download_and_join_parts(video_parts, work / "video.mp4")
+                if bnd_id:
+                    bpath = drive.download_to_path(bnd_id, work / "bundle.zip")
+                    mpath = prepare_bundle(bpath, work, job)
+                else:
+                    mpath = prepare_inline_meta(inline_meta, work, job, drive=drive)
+                if args.dry_run:
+                    print(f"[drive-yt] DRY RUN complete for {job.get('job_id')}.", flush=True)
+                    continue
+                res = run_youtube_upload(vpath, mpath)
+
+            record = {
+                "dedupe_key": dedupe_key,
+                "job_id": job.get("job_id"),
+                "video_file_id": vid_id or video_key,
+                "bundle_file_id": bnd_id or "inline_meta",
+                "youtube_video_id": res.get("video_id"),
+                "youtube_url": res.get("url"),
+                "privacy": "private",
+                "uploaded_utc": now_utc,
+            }
+            uploaded_log.setdefault("uploaded", []).append(record)
+            uploaded_log["uploaded"] = uploaded_log["uploaded"][-100:]
+            done_keys.add(dedupe_key)
+            save_uploaded_log(uploaded_log)
+            any_uploaded = True
+            last_record = record
+
+            job["status"] = "done"
+            job["youtube_video_id"] = res.get("video_id")
+            job["youtube_url"] = res.get("url")
+            job["uploaded_utc"] = now_utc
+            print(f"[drive-yt] SUCCESS -> {res.get('url')} (private)", flush=True)
+        except Exception as exc:
+            err_msg = f"{type(exc).__name__}: {str(exc)[:300]}"
+            print(f"[drive-yt] ERROR on {job.get('job_id')}: {err_msg}", file=sys.stderr, flush=True)
+            job["status"] = "error"
+            job["error"] = err_msg
+            drive.write_text(
+                "upload_status.json",
+                json.dumps(
+                    {"updated_utc": now_utc, "state": "error", "job_id": job.get("job_id"), "error": err_msg},
+                    ensure_ascii=False,
+                    indent=2,
+                ) + "\n",
+            )
+
+    if any_uploaded:
+        git_commit_log(f"chore: record auto-uploaded @OmittedHQ video(s) ({last_record.get('youtube_video_id') if last_record else 'batch'})")
+    if file_job_root is not None:
+        drive.write_text("upload_job.json", json.dumps(file_job_root, ensure_ascii=False, indent=2) + "\n")
+    if last_record is not None:
         drive.write_text(
             "upload_status.json",
             json.dumps(
                 {
                     "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "state": "waiting_for_files",
-                    "message": msg,
-                    "job_id": job.get("job_id"),
-                },
-                ensure_ascii=False,
-                indent=2,
-            ) + "\n",
-        )
-        return
-
-    video_key = vid_id if vid_id else f"parts:{parts_prefix}:{len(video_parts)}"
-    dedupe_key = f"{video_key}:{bnd_id}"
-    if dedupe_key in done_keys and not args.video_drive_id:
-        print(f"[drive-yt] Already uploaded ({dedupe_key}) — skipping duplicate.", flush=True)
-        return
-
-    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    try:
-        with tempfile.TemporaryDirectory() as td:
-            work = Path(td)
-            if vid_id:
-                vpath = drive.download_to_path(vid_id, work / "video.mp4")
-            else:
-                vpath = drive.download_and_join_parts(video_parts, work / "video.mp4")
-            bpath = drive.download_to_path(bnd_id, work / "bundle.zip")
-            mpath = prepare_bundle(bpath, work, job)
-            if args.dry_run:
-                print("[drive-yt] DRY RUN complete.", flush=True)
-                return
-            res = run_youtube_upload(vpath, mpath)
-
-        record = {
-            "dedupe_key": dedupe_key,
-            "job_id": job.get("job_id"),
-            "video_file_id": vid_id or video_key,
-            "bundle_file_id": bnd_id,
-            "youtube_video_id": res.get("video_id"),
-            "youtube_url": res.get("url"),
-            "privacy": "private",
-            "uploaded_utc": now_utc,
-        }
-        uploaded_log.setdefault("uploaded", []).append(record)
-        uploaded_log["uploaded"] = uploaded_log["uploaded"][-100:]
-        save_uploaded_log(uploaded_log)
-        git_commit_log(f"chore: record auto-uploaded @OmittedHQ video {res.get('video_id') or job.get('job_id')}")
-
-        if job_from_file:
-            job["status"] = "done"
-            job["youtube_video_id"] = res.get("video_id")
-            job["youtube_url"] = res.get("url")
-            job["uploaded_utc"] = now_utc
-            drive.write_text("upload_job.json", json.dumps(job, ensure_ascii=False, indent=2) + "\n")
-
-        drive.write_text(
-            "upload_status.json",
-            json.dumps(
-                {
-                    "updated_utc": now_utc,
                     "state": "uploaded_private",
-                    "last_upload": record,
-                    "total_auto_uploads": len(uploaded_log["uploaded"]),
+                    "last_upload": last_record,
+                    "recent_uploads": uploaded_log.get("uploaded", [])[-5:],
+                    "total_auto_uploads": len(uploaded_log.get("uploaded", [])),
                 },
                 ensure_ascii=False,
                 indent=2,
             ) + "\n",
         )
-        print(f"[drive-yt] SUCCESS -> {res.get('url')} (private)", flush=True)
-    except Exception as exc:
-        err_msg = f"{type(exc).__name__}: {str(exc)[:300]}"
-        print(f"[drive-yt] ERROR: {err_msg}", file=sys.stderr, flush=True)
-        drive.write_text(
-            "upload_status.json",
-            json.dumps(
-                {"updated_utc": now_utc, "state": "error", "job_id": job.get("job_id"), "error": err_msg},
-                ensure_ascii=False,
-                indent=2,
-            ) + "\n",
-        )
-        raise
 
 
 if __name__ == "__main__":
