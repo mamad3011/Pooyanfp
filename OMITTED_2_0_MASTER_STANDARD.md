@@ -39,3 +39,10 @@
 - **Niche Lock:** 100% **Evergreen Military / Intelligence / Nuclear / Cold War / Declassified Cover-Ups & Engineering Disasters** (NO breaking geopolitical news, NO 1776/general history).
 - **Mandatory Full Bundle:** 15-lang `.srt` + A/B/C compressed thumbnails + Pinned Comment + `▶ WATCH NEXT` backlinks via `channel_ops.json` + **3 Native 9:16 Shorts** (24h apart at `22:30 Tehran` = `19:00 UTC`, `#FFFFFF` + `#FF3B30` safe-area captions, Related Video linked in YouTube Studio).
 - **Brand & Quota Lock:** Brand is strictly **`Omitted` (`@OmittedHQ`)** (never `OmittedFiles` or `Footnote America`). Uploads use `mamad3011/Pooyanfp` (`privacy: "private"` default).
+
+## LAW 7 — ODYSSEY-GRADE ASSET SCALE, HUMAN IMMERSION & COMPILATION FLYWHEEL
+1. **Multi-Source Zero-Repeat Asset Pool:** Pull unique moving clips from **Pixabay + Mixkit + Coverr + NARA + Wikimedia Commons** (**100–150+ unique visual assets** per 15–20 min episode; **250–350+** per 60-min compilation) + **Natural Earth custom maps** + explicitly labeled **`RECONSTRUCTION`** dark cinematic scenes. Enforced automatically by `publisher/omitted_gate.py`.
+2. **Second-Person Human Stakes ("YOU" Immersion):** Open every episode with a concrete human protagonist and second-person immersion (*"Imagine..."* / *"You are..."*) instead of dry third-person textbook intros.
+3. **55/45 Clean Thumbnail Composition:** Keep Omitted's `#0A1120` / `#FFFFFF` / `#E62117` palette with **55% one massive iconic focal scene on the LEFT + 45% massive 2-line bold text over clean dark negative space on the RIGHT** (zero clutter, dark bottom-right timestamp corner).
+4. **Original Scene-Matched Score:** Distinct custom per-act musical stems (ElevenLabs / Gemini Music) — never one repetitive free loop.
+5. **15-Min Episodes -> 60-Min Mega-Compilation Flywheel:** Ship **1 ultra-polished 15–20 min episode/week** + 3 native Shorts; after every 3–4 related episodes, compile them into one seamless **60-minute TV/Binge mega-documentary** with a unifying narrative bridge for Watch Hours & Session Time.
