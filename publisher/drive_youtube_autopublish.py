@@ -497,13 +497,13 @@ def run_youtube_cmd(args_list: List[str]) -> str:
     return proc.stdout
 
 
-def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
-    """Process studio_actions.json from OmittedHQ-AutoPublish (update_video, post_comment, add_to_playlist)."""
-    doc = drive.read_json("studio_actions.json")
+def _process_ops_doc(drive: DriveHelper, filename: str, status_filename: str, dry_run: bool = False) -> bool:
+    """Process channel_ops.json or studio_actions.json from OmittedHQ-AutoPublish."""
+    doc = drive.read_json(filename)
     if not doc or str(doc.get("status") or "").lower() != "pending":
         return False
-    actions = doc.get("actions") or []
-    if not actions:
+    items = doc.get("operations") or doc.get("actions") or []
+    if not items:
         return False
 
     now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -512,20 +512,23 @@ def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
 
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
-        for idx, act in enumerate(actions):
-            atype = str(act.get("action") or "").strip().lower()
-            vid = str(act.get("video_id") or "").strip()
+        for idx, act in enumerate(items):
+            atype = str(act.get("op") or act.get("action") or "").strip().lower()
+            vid = str(act.get("video_id") or act.get("videoId") or "").strip()
             try:
                 if atype == "update_video":
-                    meta_obj = {}
+                    meta_obj: Dict[str, Any] = {}
                     for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage", "privacy", "publishAt", "madeForKids", "playlistId"):
                         if act.get(k) is not None:
                             meta_obj[k] = act[k]
+                    if act.get("privacyStatus") is not None and "privacy" not in meta_obj:
+                        meta_obj["privacy"] = act["privacyStatus"]
                     if act.get("playlist_id") and "playlistId" not in meta_obj:
                         meta_obj["playlistId"] = act["playlist_id"]
-                    thumb_id = (act.get("thumbnail_file_id") or "").strip()
-                    if not thumb_id and act.get("thumbnail_file_name"):
-                        found = drive.find_by_name_anywhere(act["thumbnail_file_name"])
+                    thumb_id = (act.get("thumbnail_file_id") or act.get("file_id") or "").strip()
+                    thumb_name = (act.get("thumbnail_file_name") or act.get("file_name") or "").strip()
+                    if not thumb_id and thumb_name:
+                        found = drive.find_by_name_anywhere(thumb_name)
                         if found:
                             thumb_id = found["id"]
                     if thumb_id:
@@ -536,36 +539,61 @@ def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
                     mpath.write_text(json.dumps(meta_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     if not dry_run:
                         run_youtube_cmd(["update", vid, "--meta", str(mpath)])
-                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": True})
-                elif atype == "post_comment":
+                    results.append({"index": idx, "op": atype, "video_id": vid, "ok": True})
+                elif atype == "set_thumbnail":
+                    thumb_id = (act.get("file_id") or act.get("thumbnail_file_id") or act.get("drive_file_id") or "").strip()
+                    thumb_name = (act.get("file_name") or act.get("thumbnail_file_name") or act.get("filename") or "").strip()
+                    if not thumb_id and thumb_name:
+                        found = drive.find_by_name_anywhere(thumb_name)
+                        if found:
+                            thumb_id = found["id"]
+                    if not thumb_id:
+                        raise RuntimeError(f"Thumbnail file not found in Drive (file_id/file_name={thumb_name or 'empty'})")
+                    raw_t = drive.download_to_path(thumb_id, work / f"thumb_{idx}_raw.jpg")
+                    ready_t = ensure_thumbnail_under_2mb(raw_t, work / f"thumb_{idx}_ready.jpg")
+                    if not dry_run:
+                        run_youtube_cmd(["thumb", vid, str(ready_t.resolve())])
+                    results.append({"index": idx, "op": atype, "video_id": vid, "ok": True})
+                elif atype in ("add_comment", "post_comment"):
                     cpath = work / f"act_{idx}_comment.txt"
-                    cpath.write_text(str(act.get("text") or "").strip(), encoding="utf-8")
+                    comment_text = str(act.get("text") or act.get("comment") or act.get("comment_text") or "").strip()
+                    if not comment_text:
+                        raise RuntimeError("Empty comment text")
+                    cpath.write_text(comment_text, encoding="utf-8")
                     if not dry_run:
                         run_youtube_cmd(["comment", vid, str(cpath)])
-                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": True})
+                    results.append({"index": idx, "op": atype, "video_id": vid, "ok": True})
                 elif atype == "add_to_playlist":
-                    pl_id = str(act.get("playlist_id") or "").strip()
+                    pl_id = str(act.get("playlist_id") or act.get("playlistId") or "").strip()
                     if not dry_run:
                         run_youtube_cmd(["playlist", vid, pl_id])
-                    results.append({"index": idx, "action": atype, "video_id": vid, "playlist_id": pl_id, "ok": True})
+                    results.append({"index": idx, "op": atype, "video_id": vid, "playlist_id": pl_id, "ok": True})
                 else:
-                    results.append({"index": idx, "action": atype, "video_id": vid, "ok": False, "error": f"Unknown action: {atype}"})
+                    results.append({"index": idx, "op": atype, "video_id": vid, "ok": False, "error": f"Unknown op: {atype}"})
                     any_error = True
             except Exception as exc:
                 any_error = True
                 err_s = f"{type(exc).__name__}: {str(exc)[:260]}"
-                print(f"[drive-yt] studio_action #{idx} FAILED: {err_s}", file=sys.stderr, flush=True)
-                results.append({"index": idx, "action": atype, "video_id": vid, "ok": False, "error": err_s})
+                print(f"[drive-yt] {filename} #{idx} FAILED: {err_s}", file=sys.stderr, flush=True)
+                results.append({"index": idx, "op": atype, "video_id": vid, "ok": False, "error": err_s})
 
     doc["status"] = "partial_error" if any_error else "done"
     doc["processed_utc"] = now_utc
-    drive.write_text("studio_actions.json", json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    doc["results"] = results
+    drive.write_text(filename, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
     drive.write_text(
-        "studio_actions_status.json",
-        json.dumps({"updated_utc": now_utc, "status": doc["status"], "results": results}, ensure_ascii=False, indent=2) + "\n",
+        status_filename,
+        json.dumps({"updated_utc": now_utc, "source": filename, "status": doc["status"], "results": results}, ensure_ascii=False, indent=2) + "\n",
     )
-    print(f"[drive-yt] Processed {len(results)} studio_actions (status={doc['status']}).", flush=True)
+    print(f"[drive-yt] Processed {len(results)} ops from {filename} (status={doc['status']}).", flush=True)
     return True
+
+
+def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
+    """Process both channel_ops.json (Neon standard) and studio_actions.json from OmittedHQ-AutoPublish."""
+    did_ops = _process_ops_doc(drive, "channel_ops.json", "channel_ops_status.json", dry_run=dry_run)
+    did_act = _process_ops_doc(drive, "studio_actions.json", "studio_actions_status.json", dry_run=dry_run)
+    return did_ops or did_act
 
 
 def run_youtube_upload(video_path: Path, meta_path: Path) -> Dict[str, Any]:
