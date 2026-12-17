@@ -19,6 +19,26 @@
       "youtube_url": "https://youtu.be/PrlBnNA72Jg",
       "privacy": "private",
       "uploaded_utc": "2026-12-17T14:15:02Z"
+    },
+    {
+      "dedupe_key": "1CTeJm9PFhychPcf5_oCZ1chOuI_No4iD:inline:omitted-feb28-short2",
+      "job_id": "omitted-feb28-short2",
+      "video_file_id": "1CTeJm9PFhychPcf5_oCZ1chOuI_No4iD",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "0laqdnzoJM0",
+      "youtube_url": "https://youtu.be/0laqdnzoJM0",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-17T14:17:07Z"
+    },
+    {
+      "dedupe_key": "1sgMICREs9PqzjZTLXMcuuhzwEYkZBmrK:inline:omitted-feb28-short3",
+      "job_id": "omitted-feb28-short3",
+      "video_file_id": "1sgMICREs9PqzjZTLXMcuuhzwEYkZBmrK",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "FcewQJNUSFs",
+      "youtube_url": "https://youtu.be/FcewQJNUSFs",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-17T14:17:10Z"
     }
   ]
 }
