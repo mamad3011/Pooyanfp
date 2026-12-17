@@ -400,12 +400,18 @@ async function reply(parentId, file) {
   const { j } = await call("POST", `${API}/comments?part=snippet`, { snippet: { parentId, textOriginal: text } });
   console.log(`✓ replied ${j.id}`); summary(`✓ replied to ${parentId}`);
 }
+// comment <videoId> <file.txt>: post a top-level comment on a video as the channel
+async function comment(videoId, file) {
+  const text = fs.readFileSync(need(file), "utf8").trim();
+  const { j } = await call("POST", `${API}/commentThreads?part=snippet`, { snippet: { videoId, topLevelComment: { snippet: { textOriginal: text } } } });
+  console.log(`✓ commented ${j.id} on ${videoId}`); summary(`✓ commented on https://youtu.be/${videoId}`);
+}
 
 const run = {
   whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), rebrand, channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
-  comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]),
+  comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]), comment: () => comment(rest[0], rest[1]),
 }[cmd];
 if (!run) die(`unknown command "${cmd || ""}". Commands: ${"whoami videos inspect studio stats analytics reach comments reply channel channelset upload update updates thumb caption playlist privacy"}`);
 await run();
