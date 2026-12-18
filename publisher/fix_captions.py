@@ -45,7 +45,37 @@ def parse_srt(raw: str) -> List[Tuple[str, str, str]]:
     return cues
 
 
+def resolve_model(api_key: str) -> str:
+    preferred = ("gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash")
+    try:
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            models = json.loads(resp.read().decode("utf-8")).get("models") or []
+        avail = {
+            m["name"].replace("models/", "")
+            for m in models
+            if "generateContent" in (m.get("supportedGenerationMethods") or [])
+        }
+        for p in preferred:
+            if p in avail:
+                print(f"[gemini] Selected model: {p}", flush=True)
+                return p
+        for m in sorted(avail, reverse=True):
+            if "flash" in m and "live" not in m and "image" not in m and "tts" not in m and "omni" not in m:
+                print(f"[gemini] Auto-discovered model: {m}", flush=True)
+                return m
+    except Exception as exc:
+        print(f"[gemini] Model list fallback ({str(exc)[:100]})", flush=True)
+    return "gemini-3.6-flash"
+
+
+_MODEL_ID: str | None = None
+
+
 def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> List[str]:
+    global _MODEL_ID
+    if not _MODEL_ID:
+        _MODEL_ID = resolve_model(api_key)
     lang_name, style = LANG_LABELS.get(lang_code, (lang_code, f"natural documentary {lang_code}"))
     numbered = {str(i): t for i, t in enumerate(texts)}
     prompt = (
@@ -56,11 +86,10 @@ def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> Li
         f"No markdown fences, no commentary.\n\n"
         + json.dumps(numbered, ensure_ascii=False)
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{_MODEL_ID}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
             "responseMimeType": "application/json",
         },
     }
