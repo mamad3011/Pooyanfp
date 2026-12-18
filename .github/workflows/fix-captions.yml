@@ -1,0 +1,52 @@
+name: Fix & Translate YouTube Captions (Gemini)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'YouTube Video ID'
+        required: true
+      en_srt:
+        description: 'Repo path to English .srt'
+        required: true
+      translate_langs:
+        description: 'Comma-separated languages to translate & upload (e.g. fa or de,ar,es)'
+        required: true
+        default: 'fa'
+      delete_fake_langs:
+        description: 'Optional comma-separated fake tracks to delete first'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  fix-captions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            publisher
+            videos/azorian
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Translate & Update YouTube Captions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 publisher/fix_captions.py \
+            --video-id "${{ inputs.video_id }}" \
+            --en-srt "${{ inputs.en_srt }}" \
+            --translate-langs "${{ inputs.translate_langs }}" \
+            --delete-fake-langs "${{ inputs.delete_fake_langs }}"
