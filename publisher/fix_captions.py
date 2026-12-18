@@ -46,7 +46,7 @@ def parse_srt(raw: str) -> List[Tuple[str, str, str]]:
 
 
 def resolve_model(api_key: str) -> str:
-    preferred = ("gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash")
+    preferred = ("gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash")
     try:
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}")
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -72,10 +72,15 @@ def resolve_model(api_key: str) -> str:
 _MODEL_ID: str | None = None
 
 
-def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> List[str]:
+def resolve_and_cache(api_key: str) -> str:
     global _MODEL_ID
     if not _MODEL_ID:
         _MODEL_ID = resolve_model(api_key)
+    return _MODEL_ID
+
+
+def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> List[str]:
+    model_id = resolve_and_cache(api_key)
     lang_name, style = LANG_LABELS.get(lang_code, (lang_code, f"natural documentary {lang_code}"))
     numbered = {str(i): t for i, t in enumerate(texts)}
     prompt = (
@@ -86,7 +91,7 @@ def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> Li
         f"No markdown fences, no commentary.\n\n"
         + json.dumps(numbered, ensure_ascii=False)
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{_MODEL_ID}:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -116,15 +121,26 @@ def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> Li
 
 
 def translate_srt(en_path: Path, lang_code: str, out_path: Path, api_key: str) -> Path:
+    from concurrent.futures import ThreadPoolExecutor
+
     cues = parse_srt(en_path.read_text(encoding="utf-8-sig"))
-    print(f"[translate] {lang_code}: {len(cues)} cues...", flush=True)
-    batch_size = 65
-    translated_all: List[str] = []
-    for i in range(0, len(cues), batch_size):
-        chunk = [c[2] for c in cues[i : i + batch_size]]
-        tr = gemini_translate_batch(chunk, lang_code, api_key)
-        translated_all.extend(tr)
-        print(f"  [{lang_code}] translated {min(i + batch_size, len(cues))}/{len(cues)}", flush=True)
+    print(f"[translate] {lang_code}: {len(cues)} cues (parallel)...", flush=True)
+    # Prime model once before spawning threads
+    resolve_and_cache(api_key)
+    batch_size = 55
+    chunks = [[c[2] for c in cues[i : i + batch_size]] for i in range(0, len(cues), batch_size)]
+
+    def _job(idx_chunk):
+        bidx, ch = idx_chunk
+        tr = gemini_translate_batch(ch, lang_code, api_key)
+        print(f"  [{lang_code}] batch {bidx+1}/{len(chunks)} done ({len(tr)} cues)", flush=True)
+        return bidx, tr
+
+    results: List[List[str]] = [[] for _ in chunks]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for bidx, tr in ex.map(_job, list(enumerate(chunks))):
+            results[bidx] = tr
+    translated_all = [line for group in results for line in group]
 
     lines: List[str] = []
     for (idx, ts, _), tr_text in zip(cues, translated_all):
