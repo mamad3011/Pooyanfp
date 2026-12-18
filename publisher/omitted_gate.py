@@ -242,6 +242,27 @@ def check_metadata(meta: Dict[str, Any], is_short: bool) -> List[str]:
         if sz > 2_097_152:
             errs.append(f"Thumbnail exceeds YouTube 2MB hard limit ({sz} bytes).")
 
+    # Anti-fake-caption check: reject non-English .srt files that are untranslated copies of en.srt!
+    caps = meta.get("captions") or []
+    en_sample = ""
+    for c in caps:
+        if isinstance(c, dict) and str(c.get("lang") or "").lower().startswith("en") and c.get("file") and Path(c["file"]).exists():
+            en_sample = Path(c["file"]).read_text(encoding="utf-8-sig", errors="replace")[:1200].strip()
+            break
+    if en_sample:
+        fake_langs = []
+        for c in caps:
+            if not isinstance(c, dict):
+                continue
+            lg = str(c.get("lang") or "").strip()
+            fp = c.get("file")
+            if lg and not lg.lower().startswith("en") and fp and Path(fp).exists():
+                sample = Path(fp).read_text(encoding="utf-8-sig", errors="replace")[:1200].strip()
+                if sample == en_sample:
+                    fake_langs.append(lg)
+        if fake_langs:
+            errs.append(f"Fake untranslated captions detected (exact English copy) for langs: {fake_langs}")
+
     return errs
 
 
