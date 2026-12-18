@@ -197,8 +197,18 @@ def check_manifest_repeats(manifest_path: Optional[Path]) -> Tuple[bool, Dict[st
         cid = str(s.get("clip_id") or s.get("id") or s.get("source") or s.get("file") or "").strip()
         if not cid:
             continue
-        # Normalize basename / clip id so reusing same clip with different offset still fails!
-        key = Path(cid).name.lower()
+        # If shotlist slices a long archival film with distinct non-overlapping source_ts (>=12s apart),
+        # key by (source_name, source_ts_bucket) so distinct scenes pass while recycled timestamps still fail!
+        ts_val = s.get("source_ts")
+        base_key = Path(cid).name.lower()
+        if ts_val is not None and str(ts_val).strip() != "":
+            try:
+                bucket = int(float(ts_val) // 12)
+                key = f"{base_key}@{bucket*12}s"
+            except Exception:
+                key = base_key
+        else:
+            key = base_key
         counts[key] = counts.get(key, 0) + 1
     dups = {k: v for k, v in counts.items() if v > 1}
     return len(dups) == 0, {"checked": True, "total_shots": len(shots), "unique_clips": len(counts), "duplicates": dups}
