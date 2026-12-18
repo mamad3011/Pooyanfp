@@ -274,27 +274,38 @@ class DriveHelper:
         return flist[0] if flist else None
 
     def download_to_path(self, file_id: str, dest: Path, is_google_doc: bool = False) -> Path:
+        import time as _time
         args: Dict[str, Any] = {"fileId": file_id}
         if is_google_doc:
             args["mime_type"] = "text/plain"
-        resp = self._exec("GOOGLEDRIVE_DOWNLOAD_FILE", args, f"DOWNLOAD_{dest.name}")
-        if not resp.get("successful"):
-            raise RuntimeError(f"Drive download failed for {file_id}: {str(resp)[:260]}")
-        data = resp.get("data") or {}
-        dfc = data.get("downloaded_file_content")
-        if isinstance(dfc, dict):
-            s3url = dfc.get("s3url") or dfc.get("download_url") or dfc.get("url")
-            if s3url:
-                stream_download(s3url, dest)
-                return dest
-        if isinstance(dfc, str):
-            dest.write_text(dfc, encoding="utf-8")
-            return dest
-        for k in ("content", "text", "file_content"):
-            if isinstance(data.get(k), str):
-                dest.write_text(data[k], encoding="utf-8")
-                return dest
-        raise RuntimeError(f"Unexpected download response for {file_id}: {list(data.keys())}")
+        last_err: Optional[Exception] = None
+        for attempt in range(1, 6):
+            try:
+                resp = self._exec("GOOGLEDRIVE_DOWNLOAD_FILE", args, f"DOWNLOAD_{dest.name}")
+                if not resp.get("successful"):
+                    raise RuntimeError(f"Drive download failed for {file_id}: {str(resp)[:260]}")
+                data = resp.get("data") or {}
+                dfc = data.get("downloaded_file_content")
+                if isinstance(dfc, dict):
+                    s3url = dfc.get("s3url") or dfc.get("download_url") or dfc.get("url")
+                    if s3url:
+                        stream_download(s3url, dest)
+                        return dest
+                if isinstance(dfc, str):
+                    dest.write_text(dfc, encoding="utf-8")
+                    return dest
+                for k in ("content", "text", "file_content"):
+                    if isinstance(data.get(k), str):
+                        dest.write_text(data[k], encoding="utf-8")
+                        return dest
+                raise RuntimeError(f"Unexpected download response for {file_id}: {list(data.keys())}")
+            except Exception as exc:
+                last_err = exc
+                if attempt < 5:
+                    wait_s = min(15, 2 * attempt)
+                    print(f"  [retry] download {dest.name} attempt {attempt}/5 failed ({str(exc)[:100]}), retrying in {wait_s}s...", flush=True)
+                    _time.sleep(wait_s)
+        raise last_err if last_err else RuntimeError(f"Drive download failed for {file_id}")
 
     def read_json(self, filename: str) -> Optional[Dict[str, Any]]:
         meta = self.files.get(filename)
