@@ -49,6 +49,16 @@
       "youtube_url": "https://youtu.be/1dQqyXab8hY",
       "privacy": "private",
       "uploaded_utc": "2026-12-18T07:55:11Z"
+    },
+    {
+      "dedupe_key": "14UkrMfSp9XOQkwAAyCqPhhwqN2l9Kjrz:1ZVowDMqAnvK0XLKbUoWJMwWv6OuHb1hZ",
+      "job_id": "manual-14UkrMfSp9",
+      "video_file_id": "14UkrMfSp9XOQkwAAyCqPhhwqN2l9Kjrz",
+      "bundle_file_id": "1ZVowDMqAnvK0XLKbUoWJMwWv6OuHb1hZ",
+      "youtube_video_id": "BKKb5JqMF-g",
+      "youtube_url": "https://youtu.be/BKKb5JqMF-g",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-18T07:57:40Z"
     }
   ]
 }
