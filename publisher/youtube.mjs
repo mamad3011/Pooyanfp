@@ -100,6 +100,28 @@ async function caption(videoId, lang, file, name = lang) {
   await call("POST", `${UP}/captions?part=snippet&uploadType=multipart`, new Uint8Array(parts), { "content-type": `multipart/related; boundary=${B}` });
   console.log(`✓ caption ${lang} (${name})`);
 }
+async function captionUpdate(videoId, lang, file, name = lang) {
+  const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
+  const match = (cl.items || []).find((x) => x.snippet.language === lang && x.snippet.trackKind !== "asr");
+  if (!match) { await caption(videoId, lang, file, name); return; }
+  const body = fs.readFileSync(need(file));
+  const B = "nfp" + Date.now();
+  const meta = JSON.stringify({ id: match.id, snippet: { isDraft: false } });
+  const parts = Buffer.concat([
+    Buffer.from(`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${B}\r\nContent-Type: application/octet-stream\r\n\r\n`),
+    body, Buffer.from(`\r\n--${B}--`),
+  ]);
+  await call("PUT", `${UP}/captions?part=snippet&uploadType=multipart`, new Uint8Array(parts), { "content-type": `multipart/related; boundary=${B}` });
+  console.log(`✓ caption UPDATED ${lang} (${match.id})`);
+}
+async function captionDel(videoId, lang) {
+  const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
+  const matches = (cl.items || []).filter((x) => x.snippet.language === lang && x.snippet.trackKind !== "asr");
+  for (const m of matches) {
+    await call("DELETE", `${API}/captions?id=${m.id}`);
+    console.log(`✓ caption DELETED ${lang} (${m.id})`);
+  }
+}
 async function addToPlaylist(videoId, playlistId) {
   const { j: has } = await call("GET", `${API}/playlistItems?part=id&maxResults=1&playlistId=${playlistId}&videoId=${videoId}`);
   if (has.items?.length) { console.log(`= playlist ${playlistId} (already in it)`); return; }
@@ -410,6 +432,8 @@ async function comment(videoId, file) {
 const run = {
   whoami, diag, videos: () => videos(+rest[0] || 10), stats: () => stats(+rest[0] || 12), analytics: () => { const o = (x) => (x && x !== "-" && x !== '""' ? x : undefined); return analytics(+rest[0] || 7, o(rest[1]), o(rest[2]), o(rest[3]), o(rest[4])); }, reach: () => reach(+rest[0] || 14), upload: () => upload(rest[0]), update: () => update(rest[0]), inspect: () => inspect(rest[0]), studio, updates: () => updates(rest[0]), rebrand, channel, channelset: () => channelset(rest[0]),
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
+  captionupdate: () => captionUpdate(rest[0], rest[1], rest[2], rest[3]),
+  captiondel: () => captionDel(rest[0], rest[1]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
   comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]), comment: () => comment(rest[0], rest[1]),
 }[cmd];
