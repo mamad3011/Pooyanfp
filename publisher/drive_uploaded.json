@@ -59,6 +59,16 @@
       "youtube_url": "https://youtu.be/BKKb5JqMF-g",
       "privacy": "private",
       "uploaded_utc": "2026-12-18T07:57:40Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Azorian_v6_1_MASTER.mp4.part:81:1dsXbhYPk5HsQYErYy2j-A97pJMkeN1qs",
+      "job_id": "azorian-v6-1-master",
+      "video_file_id": "parts:OmittedHQ_Azorian_v6_1_MASTER.mp4.part:81",
+      "bundle_file_id": "1dsXbhYPk5HsQYErYy2j-A97pJMkeN1qs",
+      "youtube_video_id": "HDOizgENbAI",
+      "youtube_url": "https://youtu.be/HDOizgENbAI",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-18T13:37:43Z"
     }
   ]
 }
