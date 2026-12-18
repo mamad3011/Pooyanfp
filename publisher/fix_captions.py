@@ -98,7 +98,7 @@ def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> Li
             "responseMimeType": "application/json",
         },
     }
-    for attempt in range(1, 5):
+    for attempt in range(1, 9):
         try:
             req = urllib.request.Request(
                 url,
@@ -115,8 +115,9 @@ def gemini_translate_batch(texts: List[str], lang_code: str, api_key: str) -> Li
             out = [str(mapped.get(str(i), texts[i])).strip() for i in range(len(texts))]
             return out
         except Exception as exc:
-            print(f"  [retry] gemini batch attempt {attempt}/4 failed: {str(exc)[:140]}", flush=True)
-            time.sleep(3 * attempt)
+            wait_s = min(25, 3 * attempt)
+            print(f"  [retry] gemini batch attempt {attempt}/8 failed: {str(exc)[:120]} (wait {wait_s}s)", flush=True)
+            time.sleep(wait_s)
     raise RuntimeError(f"Gemini translation failed for {lang_code}")
 
 
@@ -124,10 +125,9 @@ def translate_srt(en_path: Path, lang_code: str, out_path: Path, api_key: str) -
     from concurrent.futures import ThreadPoolExecutor
 
     cues = parse_srt(en_path.read_text(encoding="utf-8-sig"))
-    print(f"[translate] {lang_code}: {len(cues)} cues (parallel)...", flush=True)
-    # Prime model once before spawning threads
+    print(f"[translate] {lang_code}: {len(cues)} cues (2-worker gentle)...", flush=True)
     resolve_and_cache(api_key)
-    batch_size = 55
+    batch_size = 90
     chunks = [[c[2] for c in cues[i : i + batch_size]] for i in range(0, len(cues), batch_size)]
 
     def _job(idx_chunk):
@@ -137,7 +137,7 @@ def translate_srt(en_path: Path, lang_code: str, out_path: Path, api_key: str) -
         return bidx, tr
 
     results: List[List[str]] = [[] for _ in chunks]
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for bidx, tr in ex.map(_job, list(enumerate(chunks))):
             results[bidx] = tr
     translated_all = [line for group in results for line in group]
