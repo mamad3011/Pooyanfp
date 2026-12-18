@@ -1,0 +1,2035 @@
+1
+00:00:00,500 --> 00:00:04,518
+Imagine baixar uma garra de aço de duzentas toneladas a cinco quilômetros de profundidade nas águas escuras do Pacífico - mais profundas
+
+2
+00:00:04,568 --> 00:00:08,585
+de onze Torres Sears empilhadas de ponta a ponta - para roubar uma bomba nuclear soviética afundada
+
+3
+00:00:08,635 --> 00:00:10,776
+submarino bem debaixo do nariz de Moscou.
+
+4
+00:00:10,826 --> 00:00:15,469
+Para conseguir isso, no verão de 1974, a CIA não enviou um navio de guerra.
+
+5
+00:00:15,519 --> 00:00:19,537
+Eles recrutaram o excêntrico bilionário Howard Hughes para construir uma falsa mineração em alto mar no valor de oitocentos milhões de dólares.
+
+6
+00:00:19,587 --> 00:00:20,789
+navio - o Hughes Glomar Explorer.
+
+7
+00:00:20,839 --> 00:00:24,543
+No papel, estava à procura de nódulos de manganês no fundo do oceano.
+
+8
+00:00:24,593 --> 00:00:28,611
+Na realidade, sua barriga escondia uma baía inundada do tamanho de uma catedral, projetada para uma única função:
+
+9
+00:00:28,661 --> 00:00:32,053
+engolindo inteira uma enorme seção de cento e trinta e dois pés de um submarino soviético com mísseis balísticos.
+
+10
+00:00:32,103 --> 00:00:36,121
+Quando os repórteres finalmente descobriram o roubo, a CIA inventou um escudo legal de seis palavras
+
+11
+00:00:36,171 --> 00:00:40,189
+isso mudou para sempre o segredo americano: "Não podemos confirmar nem negar." Aquele único
+
+12
+00:00:40,239 --> 00:00:44,256
+frase - ainda hoje chamada de resposta Glomar - nasceu para enterrar o que aconteceu a cinco quilômetros
+
+13
+00:00:44,306 --> 00:00:45,195
+abaixo deste navio.
+
+14
+00:00:45,245 --> 00:00:49,263
+Porque a meio caminho do abismo, a nove mil pés, o aço da garra
+
+15
+00:00:49,313 --> 00:00:50,514
+os dedos começaram a estalar.
+
+16
+00:00:50,564 --> 00:00:54,582
+O que a CIA realmente colocou naquele casco escuro – e o que caiu
+
+17
+00:00:54,632 --> 00:00:58,963
+o fundo do oceano – permaneceu um dos segredos mais profundos da Guerra Fria durante quase quatro décadas.
+
+18
+00:00:59,013 --> 00:01:03,030
+ATO 1: A EXPLOSÃO QUE NINGUÉM DEVERIA OUVIR Começa no
+
+19
+00:01:03,080 --> 00:01:06,159
+águas geladas e cinzentas ao largo da Península de Kamchatka em fevereiro de 1968.
+
+20
+00:01:06,209 --> 00:01:10,227
+Fique nos cais gelados de Rybachiy, o principal submarino da Frota Soviética do Pacífico
+
+21
+00:01:10,277 --> 00:01:13,982
+base e observe um casco de aço escuro deslizar silenciosamente sob as ondas.
+
+22
+00:01:14,032 --> 00:01:18,050
+Esse barco é o K-129 – um submarino diesel-elétrico da classe Golf II, com trezentos e vinte e cinco pés de comprimento,
+
+23
+00:01:18,100 --> 00:01:19,301
+transportando noventa e oito marinheiros soviéticos.
+
+24
+00:01:19,351 --> 00:01:21,179
+O K-129 não é um navio de patrulha de rotina.
+
+25
+00:01:21,229 --> 00:01:25,246
+Embalados verticalmente dentro de sua torre de comando ampliada estão três mísseis balísticos nucleares SS-N-5,
+
+26
+00:01:25,296 --> 00:01:27,124
+cada um armado com uma ogiva da classe megaton.
+
+27
+00:01:27,174 --> 00:01:29,940
+À frente, em sua sala de torpedos, estão dois torpedos com ponta nuclear.
+
+28
+00:01:29,990 --> 00:01:34,008
+E trancados dentro de seus compartimentos seguros estão os objetos mais bem guardados da Marinha Soviética.
+
+29
+00:01:34,058 --> 00:01:36,198
+máquinas criptográficas, tabelas de frequência e livros de códigos ativos.
+
+30
+00:01:36,248 --> 00:01:40,266
+Suas ordens são dissuasoras padrão da Guerra Fria: cruzar a extensão vazia do
+
+31
+00:01:40,316 --> 00:01:44,333
+Pacífico Norte, assuma uma estação de patrulha a uma curta distância do Havaí e do
+
+32
+00:01:44,383 --> 00:01:47,462
+Costa Oeste Americana e transmitir check-ins criptografados em intervalos programados.
+
+33
+00:01:47,512 --> 00:01:50,592
+No início de março de 1968, K-129 envia uma reportagem de rádio de rotina.
+
+34
+00:01:50,642 --> 00:01:51,530
+Tudo parece normal.
+
+35
+00:01:51,580 --> 00:01:54,346
+Então, em 8 de março de 1968, o rádio fica em silêncio.
+
+36
+00:01:54,396 --> 00:01:55,285
+Nenhum sinal de socorro.
+
+37
+00:01:55,335 --> 00:01:56,224
+Nenhuma bóia de emergência.
+
+38
+00:01:56,274 --> 00:01:57,162
+Nenhuma transmissão final.
+
+39
+00:01:57,212 --> 00:02:00,917
+Noventa e oito homens simplesmente desaparecem nas profundezas do Pacífico Norte.
+
+40
+00:02:00,967 --> 00:02:04,672
+A princípio, o Comando da Frota Soviética presume uma falha de comunicação ou interferência atmosférica.
+
+41
+00:02:04,722 --> 00:02:09,053
+Quando o K-129 perde um segundo check-in agendado, sinos de alarme tocam em Vladivostok e Petropavlovsk.
+
+42
+00:02:09,103 --> 00:02:12,808
+Em poucos dias, Moscou desencadeia a maior busca naval em tempos de paz da história soviética.
+
+43
+00:02:12,858 --> 00:02:16,562
+Destruidores, cruzadores, bombardeiros de reconhecimento de longo alcance e submarinos de ataque surgem do porto.
+
+44
+00:02:16,612 --> 00:02:20,630
+Observando aquele êxodo repentino através de um periscópio perto de Kamchatka está um americano
+
+45
+00:02:20,680 --> 00:02:24,072
+submarino de ataque nuclear, o USS Barb, comandado por Bernard "Bud" Kauderer.
+
+46
+00:02:24,122 --> 00:02:27,827
+Anos depois, Kauderer lembra que nunca tinha visto nada parecido.
+
+47
+00:02:27,877 --> 00:02:31,895
+Quatro ou cinco submarinos soviéticos correm direto para o mar, mergulhando e voltando
+
+48
+00:02:31,945 --> 00:02:35,962
+até a profundidade do periscópio e martelando o oceano com sonar ativo – abandonando completamente a furtividade.
+
+49
+00:02:36,012 --> 00:02:36,588
+Para os EUA
+
+50
+00:02:36,638 --> 00:02:40,656
+Inteligência Naval, esse tipo de pânico aberto só pode significar uma coisa: Moscou
+
+51
+00:02:40,706 --> 00:02:41,907
+perdeu um submarino.
+
+52
+00:02:41,957 --> 00:02:45,036
+Durante dois meses consecutivos, os navios soviéticos cruzaram o Pacífico Norte.
+
+53
+00:02:45,086 --> 00:02:49,104
+Eles queimam combustível, varrem milhares de quilômetros quadrados e procuram cegamente ao longo
+
+54
+00:02:49,154 --> 00:02:50,356
+Rota de patrulha planejada do K-129.
+
+55
+00:02:50,406 --> 00:02:54,424
+Eles não encontram nada – nem um colete salva-vidas, nem uma mancha de óleo, nem um único
+
+56
+00:02:54,474 --> 00:02:55,675
+pedaço de entulho flutuante.
+
+57
+00:02:55,725 --> 00:02:59,117
+Em maio de 1968, a Marinha Soviética cancela silenciosamente a busca.
+
+58
+00:02:59,167 --> 00:03:03,185
+Noventa e oito marinheiros são declarados perdidos no mar e o K-129 é considerado
+
+59
+00:03:03,235 --> 00:03:05,375
+desapareceu para sempre em três milhas de água.
+
+60
+00:03:05,425 --> 00:03:08,191
+Exceto que a União Soviética tinha um ponto cego fatal.
+
+61
+00:03:08,241 --> 00:03:11,633
+Eles não sabiam que os Estados Unidos haviam conectado o fundo do oceano.
+
+62
+00:03:11,683 --> 00:03:13,198
+Desde a década de 1950, os EUA
+
+63
+00:03:13,248 --> 00:03:17,265
+A Marinha mantinha secretamente o SOSUS – o Sistema de Vigilância Sonora – uma rede secreta de hidrofones do fundo do mar
+
+64
+00:03:17,315 --> 00:03:20,707
+estendendo-se por bacias oceânicas inteiras para rastrear submarinos soviéticos pelo som.
+
+65
+00:03:20,757 --> 00:03:24,775
+Quando os analistas americanos descobrem que os soviéticos estão perdendo um barco, eles retrocedem o
+
+66
+00:03:24,825 --> 00:03:28,843
+Fitas SOSUS de 8 de março de 1968 e compare-as com as acústicas da Força Aérea
+
+67
+00:03:28,893 --> 00:03:31,346
+sensores originalmente construídos para detectar testes de mísseis nucleares.
+
+68
+00:03:31,396 --> 00:03:35,414
+Bem ali, nas leituras do papel, está um evento acústico nítido e inconfundível: um
+
+69
+00:03:35,464 --> 00:03:39,481
+explosão, seguida momentos depois pelo esmagamento de um casco de pressão implodindo
+
+70
+00:03:39,531 --> 00:03:40,420
+em águas profundas.
+
+71
+00:03:40,470 --> 00:03:44,488
+Ao comparar os tempos de chegada em quatro estações de escuta distintas do Pacífico, os analistas da Marinha triangularam
+
+72
+00:03:44,538 --> 00:03:48,556
+a explosão em uma caixa de busca com apenas oito quilômetros de largura: quarenta graus seis
+
+73
+00:03:48,606 --> 00:03:52,623
+minutos ao norte, cento e setenta e nove graus e cinquenta e quatro minutos a leste - cerca de mil e quinhentos a dezoito
+
+74
+00:03:52,673 --> 00:03:55,752
+centenas de milhas a noroeste do Havaí, dependendo do ponto de medição.
+
+75
+00:03:55,802 --> 00:03:57,317
+Existe apenas um problema.
+
+76
+00:03:57,367 --> 00:04:00,133
+O fundo do mar não está a algumas centenas de metros de profundidade.
+
+77
+00:04:00,183 --> 00:04:04,201
+Está a dezesseis mil e quinhentos pés abaixo da superfície – mais de cinco quilômetros inteiros, quase
+
+78
+00:04:04,251 --> 00:04:07,330
+quatro mil pés mais fundo que os destroços do Titanic.
+
+79
+00:04:07,380 --> 00:04:11,397
+Para confirmar o que realmente está naquela caixa abissal, a Marinha envia seu
+
+80
+00:04:11,447 --> 00:04:13,588
+submarino mais estranho e secreto: o USS Halibut.
+
+81
+00:04:13,638 --> 00:04:17,655
+Originalmente construído como um barco com mísseis de cruzeiro, o Halibut foi destruído e reconstruído como
+
+82
+00:04:17,705 --> 00:04:21,723
+uma plataforma de espionagem submarina - completa com uma câmara escura fotográfica a bordo e uma pesada blindagem
+
+83
+00:04:21,773 --> 00:04:25,791
+trenó chamado "Peixe", repleto de luzes estroboscópicas de alta potência e câmeras de alto mar rebocadas
+
+84
+00:04:25,841 --> 00:04:27,355
+em quilômetros de cabo de aço.
+
+85
+00:04:27,405 --> 00:04:31,423
+No verão de 1968, Halibut paira silenciosamente no meio do
+
+86
+00:04:31,473 --> 00:04:35,491
+Pacífico Norte, baixando o peixe três milhas abaixo e cortando a grama para frente e para trás
+
+87
+00:04:35,541 --> 00:04:37,055
+através da grade de pesquisa de cinco milhas.
+
+88
+00:04:37,105 --> 00:04:40,497
+Semana após semana, as câmeras não retornam nada além de lama abissal estéril.
+
+89
+00:04:40,547 --> 00:04:44,565
+Dentro da apertada câmara escura de Halibut, os técnicos revelam milhares de quadros de filme em preto e branco por
+
+90
+00:04:44,615 --> 00:04:48,633
+mão, olhando quadro após quadro vazio em busca de uma única linha reta que
+
+91
+00:04:48,683 --> 00:04:49,571
+a natureza não poderia construir.
+
+92
+00:04:49,621 --> 00:04:53,952
+Então, depois de três semanas e mais de vinte mil fotografias, um estroboscópio atinge o aço.
+
+93
+00:04:54,002 --> 00:04:58,020
+Sentado a estibordo, em três milhas de água quase gelada, está o K-129.
+
+94
+00:04:58,070 --> 00:04:59,584
+As fotografias são surpreendentemente nítidas.
+
+95
+00:04:59,634 --> 00:05:03,652
+Logo atrás da torre de comando, um buraco irregular de quase três metros de largura abriu
+
+96
+00:05:03,702 --> 00:05:05,842
+foi soprado diretamente através do casco de pressão.
+
+97
+00:05:05,892 --> 00:05:09,910
+Um dos três silos de mísseis nucleares foi reduzido a um tubo retorcido.
+
+98
+00:05:09,960 --> 00:05:11,787
+Um segundo míssil está faltando completamente.
+
+99
+00:05:11,837 --> 00:05:13,978
+Mas o terceiro silo de mísseis parece intacto.
+
+100
+00:05:14,028 --> 00:05:18,671
+E o casco dianteiro – que abriga o compartimento criptográfico, os livros de códigos e os torpedos com ponta nuclear – permanece praticamente inteiro.
+
+101
+00:05:18,721 --> 00:05:22,739
+Quando os mosaicos fotográficos do Halibut chegam às mesas em Washington, a Inteligência dos Estados Unidos
+
+102
+00:05:22,789 --> 00:05:26,494
+Board encara o maior jackpot de inteligência da Guerra Fria.
+
+103
+00:05:26,544 --> 00:05:30,562
+Dentro daquele tubo de aço afundado estão projetos de ogivas nucleares soviéticas, orientação de mísseis balísticos
+
+104
+00:05:30,612 --> 00:05:34,629
+hardware, frequências de sonar ativas e livros de códigos navais ao vivo que poderiam permitir que Washington lesse
+
+105
+00:05:34,679 --> 00:05:36,507
+Tráfego submarino soviético em tempo real.
+
+106
+00:05:36,557 --> 00:05:38,071
+Há apenas um problema.
+
+107
+00:05:38,121 --> 00:05:39,010
+Até mesmo veteranos dos EUA
+
+108
+00:05:39,060 --> 00:05:43,078
+Os almirantes da Marinha olham para a profundidade - dezesseis mil e quinhentos pés - e dizem ao White
+
+109
+00:05:43,128 --> 00:05:47,145
+Casa que levanta uma seção submarina de mil e setecentas e cinquenta toneladas a mais de cinco quilômetros de profundidade
+
+110
+00:05:47,195 --> 00:05:48,710
+é uma loucura e fisicamente impossível.
+
+111
+00:05:48,760 --> 00:05:52,778
+É aí que a Direcção de Ciência e Tecnologia da Agência Central de Inteligência dá um passo à frente.
+
+112
+00:05:52,828 --> 00:05:56,845
+Dois engenheiros veteranos da CIA – o vice-diretor Carl Duckett e seu feroz e reservado vice John
+
+113
+00:05:56,895 --> 00:05:59,349
+Parangosky, conhecido dentro do programa apenas como "Sr.
+
+114
+00:05:59,399 --> 00:06:01,226
+P" - recuse-se a aceitar a palavra impossível.
+
+115
+00:06:01,276 --> 00:06:05,294
+Até os próprios analistas internos da CIA calculam a probabilidade de sucesso da missão em
+
+116
+00:06:05,344 --> 00:06:06,232
+apenas dez por cento.
+
+117
+00:06:06,282 --> 00:06:10,300
+Pior ainda, o custo projetado subirá para oitocentos milhões de dólares na década de 1970.
+
+118
+00:06:10,350 --> 00:06:12,178
+dinheiro – mais de quatro bilhões de dólares hoje.
+
+119
+00:06:12,228 --> 00:06:16,245
+No entanto, em 1969, o diretor da CIA, Richard Helms, e o Departamento de Segurança Nacional do presidente Richard Nixon
+
+120
+00:06:16,295 --> 00:06:17,810
+Conselho dá luz verde.
+
+121
+00:06:17,860 --> 00:06:20,626
+A operação recebe um codinome confidencial: Projeto Açoriano.
+
+122
+00:06:20,676 --> 00:06:24,694
+Para retirá-lo, você não pode usar cabos – cabos de aço com cinco quilômetros de comprimento
+
+123
+00:06:24,744 --> 00:06:28,448
+quebraria sob seu próprio peso antes mesmo de tocar o submarino.
+
+124
+00:06:28,498 --> 00:06:32,516
+Você não pode usar mergulhadores – a pressão da água a dezesseis mil e quinhentos pés excede sete
+
+125
+00:06:32,566 --> 00:06:36,584
+mil libras por polegada quadrada, o suficiente para esmagar um submarino nuclear moderno como
+
+126
+00:06:36,634 --> 00:06:37,523
+uma lata de refrigerante.
+
+127
+00:06:37,573 --> 00:06:41,590
+E acima de tudo, não se pode esconder um navio de salvamento de seiscentos pés no
+
+128
+00:06:41,640 --> 00:06:44,406
+meio do Oceano Pacífico a partir de satélites espiões soviéticos.
+
+129
+00:06:44,456 --> 00:06:45,658
+O momento em que um EUA
+
+130
+00:06:45,708 --> 00:06:49,726
+navios do governo estacionam diretamente acima do túmulo de K-129, Moscou saberá instantaneamente - e enviará navios de guerra
+
+131
+00:06:49,776 --> 00:06:50,665
+para pará-lo.
+
+132
+00:06:50,715 --> 00:06:54,419
+Então a CIA percebe que não pode esconder o navio no escuro.
+
+133
+00:06:54,469 --> 00:06:56,923
+Eles têm que esconder isso à vista de todos.
+
+134
+00:06:56,973 --> 00:07:00,990
+E só existe um homem na América suficientemente rico, excêntrico e
+
+135
+00:07:01,040 --> 00:07:04,432
+obsessivo o suficiente para fazer um navio falso de oitocentos milhões de dólares parecer completamente verossímil.
+
+136
+00:07:04,482 --> 00:07:07,248
+Eles pegam o telefone e ligam para Howard Hughes.
+
+137
+00:07:07,298 --> 00:07:11,316
+ATO 2: A HISTÓRIA DE CAPA DE US$ 800 MILHÕES DE HOWARD HUGHES Em 1970, Howard Hughes é
+
+138
+00:07:11,366 --> 00:07:15,384
+vivendo como um recluso quase total em uma cobertura escura em Las Vegas, supervisionando um
+
+139
+00:07:15,434 --> 00:07:18,826
+vasto império aeroespacial e de defesa através de sua holding, Summa Corporation.
+
+140
+00:07:18,876 --> 00:07:21,329
+Para a CIA, esse isolamento é ouro puro.
+
+141
+00:07:21,379 --> 00:07:22,268
+Se os EUA
+
+142
+00:07:22,318 --> 00:07:26,335
+Marinha anuncia um navio gigante de salvamento em águas profundas, todos os oficiais da inteligência soviética em Washington
+
+143
+00:07:26,385 --> 00:07:28,839
+imediatamente pergunta o que ele realmente foi construído para agarrar.
+
+144
+00:07:28,889 --> 00:07:32,906
+Se Howard Hughes anunciar que está construindo um bizarro navio de mineração em alto mar para escavar
+
+145
+00:07:32,956 --> 00:07:36,974
+metais preciosos do fundo do Pacífico, o mundo inteiro dá de ombros e diz: "Isso é
+
+146
+00:07:37,024 --> 00:07:41,042
+Howard Hughes." A história de capa é surpreendentemente inteligente: nódulos de manganês – rochas minerais do tamanho de batatas espalhadas
+
+147
+00:07:41,092 --> 00:07:44,171
+através do abismo do Pacífico, rico em níquel, cobre e cobalto.
+
+148
+00:07:44,221 --> 00:07:48,551
+No início da década de 1970, geólogos marinhos e executivos de mineração ficaram genuinamente intrigados com eles.
+
+149
+00:07:48,601 --> 00:07:52,619
+A Summa Corporation contrata publicitários, lança folhetos brilhantes, realiza conferências de imprensa e até patenteia
+
+150
+00:07:52,669 --> 00:07:53,558
+máquinas de mineração em alto mar.
+
+151
+00:07:53,608 --> 00:07:57,626
+A capa é tão convincente que as empresas mineiras privadas rivais chegam a gastar milhões
+
+152
+00:07:57,676 --> 00:08:01,693
+de dólares do seu próprio dinheiro em pesquisas reais de mineração em alto mar apenas para
+
+153
+00:08:01,743 --> 00:08:03,258
+acompanhe Howard Hughes.
+
+154
+00:08:03,308 --> 00:08:07,326
+Por trás dessa cortina de fumaça comercial, a verdadeira engenharia começa na Sun Shipbuilding and Dry
+
+155
+00:08:07,376 --> 00:08:11,393
+Dock Company em Chester, Pensilvânia, trabalhando a partir de projetos elaborados por pioneiros do petróleo offshore
+
+156
+00:08:11,443 --> 00:08:13,271
+na Global Marine – incluindo os engenheiros John R.
+
+157
+00:08:13,321 --> 00:08:14,522
+Graham e James F.
+
+158
+00:08:14,572 --> 00:08:14,835
+McNary.
+
+159
+00:08:14,885 --> 00:08:19,529
+Lançado em 4 de novembro de 1972, o Hughes Glomar Explorer é diferente de qualquer outro navio já navegado.
+
+160
+00:08:19,579 --> 00:08:23,596
+Seiscentos e dezenove pés de comprimento, deslocando sessenta e três mil toneladas, ela olha do
+
+161
+00:08:23,646 --> 00:08:27,664
+lá fora, como uma monstruosa plataforma de perfuração de petróleo offshore - completa com uma imponente torre de aço subindo
+
+162
+00:08:27,714 --> 00:08:28,603
+de sua barriga.
+
+163
+00:08:28,653 --> 00:08:31,419
+Olhe dentro de sua barriga, porém, e a ilusão desaparece.
+
+164
+00:08:31,469 --> 00:08:35,487
+Esculpida diretamente no centro do casco há uma cavidade enorme e fechada
+
+165
+00:08:35,537 --> 00:08:39,554
+quase sessenta metros de comprimento - uma "piscina lunar" selada no fundo por gigantescas
+
+166
+00:08:39,604 --> 00:08:40,493
+portas deslizantes hidráulicas.
+
+167
+00:08:40,543 --> 00:08:44,561
+Quando essas portas se abrem por baixo do navio, o Oceano Pacífico inunda o interior.
+
+168
+00:08:44,611 --> 00:08:48,629
+Uma vez que um submarino capturado é içado para aquela câmara escondida, as portas
+
+169
+00:08:48,679 --> 00:08:52,696
+fecham, bombas de alta capacidade drenam a água e as equipes da CIA podem desmontar
+
+170
+00:08:52,746 --> 00:08:55,825
+um barco nuclear soviético completamente invisível para espionar os satélites acima.
+
+171
+00:08:55,875 --> 00:08:58,641
+Construir uma doca seca secreta flutuante é apenas o primeiro passo.
+
+172
+00:08:58,691 --> 00:09:02,709
+Baixar uma garra mecânica três milhas direto sobre um alvo dificilmente
+
+173
+00:09:02,759 --> 00:09:07,403
+Com trinta pés de largura, o navio não pode flutuar nem alguns metros em ondas de 3,6 metros do Pacífico.
+
+174
+00:09:07,453 --> 00:09:11,470
+Os engenheiros equiparam o Glomar Explorer com um dos primeiros sistemas de posicionamento dinâmico controlado por computador
+
+175
+00:09:11,520 --> 00:09:16,164
+sistemas na história marítima, combinando cinco enormes propulsores de proa e popa com transponders acústicos do fundo do mar.
+
+176
+00:09:16,214 --> 00:09:19,293
+Acima da piscina lunar fica um gigantesco gimbal hidráulico de compensação de elevação.
+
+177
+00:09:19,343 --> 00:09:23,361
+Mesmo enquanto as ondas do oceano balançam e balançam o navio de 63 mil toneladas, o aço de três milhas
+
+178
+00:09:23,411 --> 00:09:25,551
+coluna pendurada abaixo dela permanece estranhamente imóvel.
+
+179
+00:09:25,601 --> 00:09:29,619
+E veja o que conecta o navio ao fundo do mar: não é um cabo de aço,
+
+180
+00:09:29,669 --> 00:09:33,686
+mas tubo de perfuração de aço de alta resistência projetado pela Western Gear Corporation em Everett, Washington.
+
+181
+00:09:33,736 --> 00:09:37,754
+Centenas de seções de tubos de aço de trinta pés, rosqueadas em pares, baixadas passo a passo
+
+182
+00:09:37,804 --> 00:09:42,135
+passo agonizante até que cinco quilômetros sólidos de aço – pesando milhões de libras – cheguem à planície abissal.
+
+183
+00:09:42,185 --> 00:09:46,203
+Na parte inferior daquela agulha de aço de três milhas está pendurada a mais audaciosa
+
+184
+00:09:46,253 --> 00:09:49,332
+peça de hardware de espionagem já construída: o Veículo de Captura – apelidado de Clementine.
+
+185
+00:09:49,382 --> 00:09:53,399
+Construído secretamente pela Lockheed Missiles and Space Company em Redwood City, Califórnia, Clementine
+
+186
+00:09:53,449 --> 00:09:55,277
+é uma armadilha subaquática para ursos de duas mil toneladas.
+
+187
+00:09:55,327 --> 00:09:59,344
+Imagine uma estrutura de aço maior que um ônibus urbano, forrada com oito curvas,
+
+188
+00:09:59,394 --> 00:10:03,725
+dedos de aço articulados – ou dentes – movidos por sistemas hidráulicos de alta pressão, guiados por câmeras de televisão subaquáticas e propulsores.
+
+189
+00:10:03,775 --> 00:10:07,793
+O plano é aparentemente simples no papel: baixar o Clementine diretamente sobre o casco do K-129,
+
+190
+00:10:07,843 --> 00:10:11,861
+deixe suas pesadas pernas de aço afundarem no lodo macio do Pacífico, balance o
+
+191
+00:10:11,911 --> 00:10:15,928
+oito dentes curvados para dentro, como costelas gigantes sob a barriga do submarino, prenda-os
+
+192
+00:10:15,978 --> 00:10:20,309
+feche e puxe a seção dianteira de cento e trinta e dois pés diretamente para dentro da piscina lunar.
+
+193
+00:10:20,359 --> 00:10:24,377
+Isso deixa uma enorme dor de cabeça de segurança: como você carrega um arquivo classificado de duas mil toneladas?
+
+194
+00:10:24,427 --> 00:10:28,444
+atacar um navio de seiscentos pés sem um único trabalhador portuário, repórter ou soviético
+
+195
+00:10:28,494 --> 00:10:29,383
+satélite vendo isso?
+
+196
+00:10:29,433 --> 00:10:33,451
+Você constrói um segundo navio secreto: o Hughes Mining Barge 1, ou HMB-1 – um
+
+197
+00:10:33,501 --> 00:10:38,144
+hangar flutuante gigante com telhado arqueado que parece uma barcaça de armazém industrial comum.
+
+198
+00:10:38,194 --> 00:10:42,212
+No início de 1974, na costa da Ilha Catalina, no sul da Califórnia, o HMB-1
+
+199
+00:10:42,262 --> 00:10:46,280
+inunda seus tanques de lastro e afunda diretamente abaixo da superfície, pairando a cem
+
+200
+00:10:46,330 --> 00:10:48,783
+quarenta pés debaixo d'água diretamente abaixo do Glomar Explorer.
+
+201
+00:10:48,833 --> 00:10:52,851
+Sob a cobertura do próprio oceano, o teto arqueado do HMB-1 se abre, Glomar Explorer
+
+202
+00:10:52,901 --> 00:10:56,918
+desliza os portões da piscina lunar, e a garra gigante de duas mil toneladas é içada
+
+203
+00:10:56,968 --> 00:11:00,986
+silenciosamente para cima na barriga do navio - completamente invisível do céu e da costa.
+
+204
+00:11:01,036 --> 00:11:05,367
+A bordo do Glomar Explorer, cada membro da tripulação está isolado dentro de compartimentos de segurança rígidos.
+
+205
+00:11:05,417 --> 00:11:09,434
+A maioria dos marinheiros comerciais que operam os motores acreditam genuinamente que estão indo
+
+206
+00:11:09,484 --> 00:11:10,999
+para extrair nódulos de manganês.
+
+207
+00:11:11,049 --> 00:11:15,067
+Apenas um seleto círculo interno de oficiais da CIA, engenheiros da Lockheed e especialistas da Marinha
+
+208
+00:11:15,117 --> 00:11:19,134
+sabemos o que realmente está por trás das anteparas de aço trancadas da piscina lunar.
+
+209
+00:11:19,184 --> 00:11:23,515
+Até mesmo o guarda-chuva de segurança que protege o programa tem seu próprio codinome: Jennifer.
+
+210
+00:11:23,565 --> 00:11:27,583
+Então, apenas duas semanas antes da data marcada para a partida do Glomar Explorer, o desastre
+
+211
+00:11:27,633 --> 00:11:30,712
+greves – não em Moscovo, nem no mar, mas em Hollywood.
+
+212
+00:11:30,762 --> 00:11:34,780
+Na noite de 5 de junho de 1974, quatro ladrões armados invadem Summa
+
+213
+00:11:34,830 --> 00:11:37,909
+Sede indefinida da corporação em 7000 Romaine Street, em Los Angeles.
+
+214
+00:11:37,959 --> 00:11:39,160
+Eles não são agentes da KGB.
+
+215
+00:11:39,210 --> 00:11:42,602
+Eles são ladrões comuns em busca de dinheiro e sujeira de Howard Hughes.
+
+216
+00:11:42,652 --> 00:11:46,670
+Eles amarram um segurança, abrem um cofre e saem
+
+217
+00:11:46,720 --> 00:11:49,486
+noite adentro com caixas de registros corporativos confidenciais.
+
+218
+00:11:49,536 --> 00:11:53,554
+Enterrado dentro de uma dessas caixas roubadas está um memorando interno que nunca
+
+219
+00:11:53,604 --> 00:11:57,621
+deveria ter existido no papel - um documento ligando diretamente Howard Hughes, o Glomar Explorer,
+
+220
+00:11:57,671 --> 00:11:59,186
+e a Agência Central de Inteligência.
+
+221
+00:11:59,236 --> 00:12:03,254
+Dias depois, os ladrões tentam resgatar os documentos de volta à Summa Corporation.
+
+222
+00:12:03,304 --> 00:12:05,131
+e o Departamento de Polícia de Los Angeles.
+
+223
+00:12:05,181 --> 00:12:08,260
+De repente, a sede da CIA em Langley está em plena crise.
+
+224
+00:12:08,310 --> 00:12:12,328
+O diretor da CIA, William Colby, intervém pessoalmente junto à polícia local e às autoridades federais,
+
+225
+00:12:12,378 --> 00:12:16,708
+comprar de volta ou enterrar o memorando roubado antes que um único jornalista o leia.
+
+226
+00:12:16,758 --> 00:12:20,776
+Cada dia que eles atrasam aumenta as chances de o vazamento chegar à primeira página – e
+
+227
+00:12:20,826 --> 00:12:24,844
+se o Glomar Explorer perder a estreita janela climática de verão no Norte
+
+228
+00:12:24,894 --> 00:12:27,347
+Pacífico, toda a missão de oitocentos milhões de dólares morre no porto.
+
+229
+00:12:27,397 --> 00:12:29,224
+Então Langley faz uma aposta estressante.
+
+230
+00:12:29,274 --> 00:12:33,292
+Com o memorando roubado ainda flutuando em algum lugar do submundo de Los Angeles, o
+
+231
+00:12:33,342 --> 00:12:37,360
+O Hughes Glomar Explorer desliza suas linhas em 20 de junho e segue para noroeste em direção
+
+232
+00:12:37,410 --> 00:12:38,299
+o Pacífico aberto.
+
+233
+00:12:38,349 --> 00:12:42,053
+Durante treze dias, ela avançou continuamente através do oceano vazio a oito nós.
+
+234
+00:12:42,103 --> 00:12:44,557
+Em 4 de julho de 1974 — Dia da Independência — exatamente às 13h01.
+
+235
+00:12:44,607 --> 00:12:48,624
+hora local, apenas um dia depois que o presidente Nixon deixou Moscou de um frio
+
+236
+00:12:48,674 --> 00:12:52,692
+Cimeira da guerra, o Glomar Explorer pára diretamente acima do K-129 subaquático
+
+237
+00:12:52,742 --> 00:12:56,760
+sepultura - começando mais de um mês de operações ininterruptas em águas profundas antes da elevação real
+
+238
+00:12:56,810 --> 00:12:58,637
+começará mesmo em 1º de agosto.
+
+239
+00:12:58,687 --> 00:13:00,202
+O horizonte está completamente vazio.
+
+240
+00:13:00,252 --> 00:13:00,828
+Sem navios.
+
+241
+00:13:00,878 --> 00:13:01,453
+Sem aviões.
+
+242
+00:13:01,503 --> 00:13:05,521
+Apenas quilômetros de águas cinzentas – e cinco quilômetros direto para baixo, uma bomba nuclear soviética afundada
+
+243
+00:13:05,571 --> 00:13:07,086
+submarino esperando no escuro.
+
+244
+00:13:07,136 --> 00:13:08,963
+Quase imediatamente, o Pacífico revida.
+
+245
+00:13:09,013 --> 00:13:13,031
+Em 16 de julho, a tempestade tropical Harriet avança em direção à zona de recuperação, provocando
+
+246
+00:13:13,081 --> 00:13:17,099
+ondas de quase dois metros e forçando as tripulações dentro da piscina lunar em setenta e duas horas seguidas
+
+247
+00:13:17,149 --> 00:13:20,228
+de soldagem de emergência ininterrupta apenas para manter a missão viva.
+
+248
+00:13:20,278 --> 00:13:22,418
+No entanto, o clima não é o seu pior problema.
+
+249
+00:13:22,468 --> 00:13:27,111
+Fora da névoa no horizonte, uma silhueta cinza aparece – empunhando a foice e o martelo.
+
+250
+00:13:27,161 --> 00:13:29,615
+É o Chazhma, um navio soviético de instrumentação de alcance de mísseis.
+
+251
+00:13:29,665 --> 00:13:31,179
+E ela não está passando.
+
+252
+00:13:31,229 --> 00:13:35,247
+Ela se aproxima a três quilômetros do Glomar Explorer, circulando lentamente, eriçado
+
+253
+00:13:35,297 --> 00:13:36,811
+com antenas de radar e câmeras.
+
+254
+00:13:36,861 --> 00:13:41,505
+Dias depois, em 22 de julho, chega um segundo navio soviético: o rebocador naval SB-10.
+
+255
+00:13:41,555 --> 00:13:45,573
+A bordo do Glomar Explorer, a tripulação da CIA teme que os soviéticos possam tentar um ataque
+
+256
+00:13:45,623 --> 00:13:46,511
+embarque surpresa em helicóptero.
+
+257
+00:13:46,561 --> 00:13:50,579
+Em minutos, os marinheiros empilham pesadas caixas de madeira em seu próprio heliporto para que não haja
+
+258
+00:13:50,629 --> 00:13:54,647
+O helicóptero soviético pode pousar - enquanto salas de trituração classificadas ficam em alerta.
+
+259
+00:13:54,697 --> 00:13:56,211
+Faça uma pausa e imagine aquela cena.
+
+260
+00:13:56,261 --> 00:14:00,279
+Duas embarcações da Marinha Soviética estão estacionadas ao lado, com binóculos fixados no
+
+261
+00:14:00,329 --> 00:14:04,347
+convés, observando os "mineiros" americanos acenarem casualmente para eles - completamente alheios a que três milhas
+
+262
+00:14:04,397 --> 00:14:08,727
+debaixo das suas quilhas, uma garra da CIA já está a descer em direção ao seu submarino nuclear desaparecido.
+
+263
+00:14:08,777 --> 00:14:12,482
+Dentro do centro de operações escuro, os monitores de televisão subaquáticos ganham vida.
+
+264
+00:14:12,532 --> 00:14:16,863
+Através de nuvens rodopiantes de lodo, a parte traseira curva de aço do K-129 preenche a tela.
+
+265
+00:14:16,913 --> 00:14:18,740
+Os braços de aço da garra balançam para baixo.
+
+266
+00:14:18,790 --> 00:14:21,243
+Eles ficam presos na lama abaixo do casco.
+
+267
+00:14:21,293 --> 00:14:25,311
+Os guinchos são acionados - e pela primeira vez em seis anos, um míssil balístico soviético
+
+268
+00:14:25,361 --> 00:14:27,814
+submarino começa a subir do fundo do Pacífico.
+
+269
+00:14:27,864 --> 00:14:31,882
+Ninguém a bordo percebe que três milhas de aço estão prestes a traí-los.
+
+270
+00:14:31,932 --> 00:14:35,950
+ATO 3: SOB O NARIZ DE MOSCOVO E O SNAP Para entender a pura tensão
+
+271
+00:14:35,999 --> 00:14:40,018
+das próximas setenta e duas horas, coloque-se dentro do controle central do Glomar Explorer
+
+272
+00:14:40,068 --> 00:14:41,582
+sala por volta de 1º de agosto de 1974.
+
+273
+00:14:41,632 --> 00:14:45,650
+Pendurados sob suas botas estão quinhentos e cinquenta seções de pesado tubo de aço.
+
+274
+00:14:45,700 --> 00:14:49,717
+Entre o peso da coluna de tubos, o veículo de captura de duas mil toneladas e o
+
+275
+00:14:49,767 --> 00:14:53,785
+destroços inundados do próprio K-129, os enormes macacos hidráulicos do navio estão segurando
+
+276
+00:14:53,835 --> 00:14:57,540
+mais de quatro milhões de libras de peso morto suspensos sobre o abismo.
+
+277
+00:14:57,590 --> 00:14:59,730
+Cada puxão de dez metros leva minutos agonizantes.
+
+278
+00:14:59,780 --> 00:15:03,798
+Os macacos hidráulicos elevam a coluna do tubo dez metros, braçadeiras gigantes de aço travam
+
+279
+00:15:03,848 --> 00:15:07,866
+no lugar, as equipes desparafusam a seção superior do tubo e colocam-no verticalmente
+
+280
+00:15:07,916 --> 00:15:12,246
+na torre e repita - centenas de vezes seguidas, hora após hora sem dormir.
+
+281
+00:15:12,296 --> 00:15:16,314
+Abaixo, a dezesseis mil e quinhentos pés, os oito dentes curvos de aço de Clementine
+
+282
+00:15:16,364 --> 00:15:17,879
+escavado com sucesso sob o casco do K-129.
+
+283
+00:15:17,929 --> 00:15:21,946
+Nos consoles de controle, os manômetros confirmam que o submarino se libertou do
+
+284
+00:15:21,996 --> 00:15:24,450
+seis anos de sucção na lama do Pacífico.
+
+285
+00:15:24,500 --> 00:15:28,517
+Na ponte, o rebocador soviético SB-10 ainda está vagando dentro do alcance visual
+
+286
+00:15:28,567 --> 00:15:32,585
+alcance, piscando uma lâmpada de sinalização através das ondas para perguntar o que o Glomar
+
+287
+00:15:32,635 --> 00:15:33,524
+O Explorador está fazendo.
+
+288
+00:15:33,574 --> 00:15:37,592
+O capitão americano relembra a história de capa ensaiada: “Conduzindo operações de mineração em alto mar.
+
+289
+00:15:37,642 --> 00:15:38,843
+Equipamento pesado implantado abaixo.
+
+290
+00:15:38,893 --> 00:15:42,911
+Por favor, mantenha-se afastado." Surpreendentemente, o SB-10 fica para trás - observando passivamente enquanto a América rouba um dos
+
+291
+00:15:42,961 --> 00:15:46,040
+as armas nucleares mais sensíveis do Kremlin mesmo debaixo da sua quilha.
+
+292
+00:15:46,090 --> 00:15:50,108
+Pé por pé, trinta por trinta metros, K-129 sobe na escuridão.
+
+293
+00:15:50,158 --> 00:15:51,046
+Dezesseis mil pés.
+
+294
+00:15:51,096 --> 00:15:51,985
+Quatorze mil pés.
+
+295
+00:15:52,035 --> 00:15:52,924
+Doze mil pés.
+
+296
+00:15:52,974 --> 00:15:57,617
+Dentro da sala de controle, os exaustos engenheiros da CIA ousam acreditar que venceram as probabilidades de dez para um.
+
+297
+00:15:57,667 --> 00:16:01,685
+O que ninguém naquela sala pode prever é como as garras de Clementine irão
+
+298
+00:16:01,735 --> 00:16:04,501
+comportar-se quando o submarino quebrado entra em correntes variáveis de meia-água.
+
+299
+00:16:04,551 --> 00:16:08,569
+Mesmo décadas depois, a razão exata pela qual a garra falhou nunca foi conclusivamente
+
+300
+00:16:08,619 --> 00:16:10,133
+estabelecido no registro público.
+
+301
+00:16:10,183 --> 00:16:14,201
+O engenheiro da CIA, Sherman Wetmore, admitiu mais tarde que a causa exata do rompimento
+
+302
+00:16:14,251 --> 00:16:15,453
+continuou a assombrá-lo.
+
+303
+00:16:15,503 --> 00:16:19,520
+A principal explicação de engenharia aponta para dentes de aço ultraduros e de alta resistência submetidos a severas
+
+304
+00:16:19,570 --> 00:16:23,588
+torque assimétrico enquanto o casco corroído e danificado pela explosão do K-129 se deslocava de maneira desigual através dos braços curvos.
+
+305
+00:16:23,638 --> 00:16:28,282
+A cerca de três mil metros abaixo da superfície — quase a meio caminho de casa — os instrumentos da sala de controle estremecem de repente.
+
+306
+00:16:28,332 --> 00:16:30,785
+Todo o navio de seiscentos e dezenove pés dá uma guinada nauseante.
+
+307
+00:16:30,835 --> 00:16:33,601
+No indicador de peso, a agulha de carga oscila violentamente.
+
+308
+00:16:33,651 --> 00:16:37,982
+Três mil metros abaixo, um dos gigantescos dentes de aço endurecido de Clementine se quebra como vidro.
+
+309
+00:16:38,032 --> 00:16:41,111
+Uma fração de segundo depois, um segundo dente se quebra – depois um terceiro.
+
+310
+00:16:41,161 --> 00:16:45,491
+Sem suporte por baixo, o casco corroído do K-129 rasga violentamente ao meio, dentro da garra.
+
+311
+00:16:45,541 --> 00:16:49,559
+Dois terços do submarino - incluindo toda a torre de comando que contém os três SS-N-5 nucleares
+
+312
+00:16:49,609 --> 00:16:53,627
+mísseis balísticos e a sala criptográfica central - se liberta e cai de volta no
+
+313
+00:16:53,677 --> 00:16:54,565
+o abismo negro.
+
+314
+00:16:54,615 --> 00:16:58,633
+Minutos depois, os dois terços quebrados do K-129 batem de volta no fundo do oceano,
+
+315
+00:16:58,683 --> 00:17:01,449
+quebrando-se em pedaços além de qualquer esperança de simples recuperação.
+
+316
+00:17:01,499 --> 00:17:04,265
+Na sala de controle, o medidor de peso desce.
+
+317
+00:17:04,315 --> 00:17:06,143
+Por vários segundos agonizantes, ninguém fala.
+
+318
+00:17:06,193 --> 00:17:07,394
+Oitocentos milhões de dólares.
+
+319
+00:17:07,444 --> 00:17:08,959
+Seis anos de engenharia secreta.
+
+320
+00:17:09,009 --> 00:17:12,401
+E nos instrumentos parece que perderam tudo.
+
+321
+00:17:12,451 --> 00:17:14,904
+Em seguida, um engenheiro aponta para a célula de carga.
+
+322
+00:17:14,954 --> 00:17:16,781
+A agulha não caiu para zero.
+
+323
+00:17:16,831 --> 00:17:20,223
+Algo enorme ainda está preso dentro dos dedos de aço intactos de Clementine.
+
+324
+00:17:20,273 --> 00:17:24,291
+Movendo-se ainda mais cautelosamente agora, com medo de que um solavanco errado possa acontecer
+
+325
+00:17:24,341 --> 00:17:28,359
+o que resta, a tripulação retoma a agonizante subida - nove metros a cada
+
+326
+00:17:28,409 --> 00:17:30,236
+hora após hora, durante dias.
+
+327
+00:17:30,286 --> 00:17:34,304
+Finalmente, em 8 de agosto de 1974 – uma semana após o início da elevação – o último tubo
+
+328
+00:17:34,354 --> 00:17:35,243
+seções aparecem.
+
+329
+00:17:35,293 --> 00:17:39,936
+Nas profundezas da quilha do Glomar Explorer, Clementine desliza silenciosamente para cima, na piscina lunar inundada.
+
+330
+00:17:39,986 --> 00:17:43,691
+Os gigantescos portões deslizantes se fecham, isolando o Oceano Pacífico.
+
+331
+00:17:43,741 --> 00:17:47,759
+Enormes bombas de esgoto ganham vida, drenando milhões de galões de água do mar
+
+332
+00:17:47,809 --> 00:17:49,010
+da baía escondida.
+
+333
+00:17:49,060 --> 00:17:51,826
+À medida que a linha d'água desce, os holofotes cortam a névoa.
+
+334
+00:17:51,876 --> 00:17:55,894
+Dentro das mandíbulas de aço desgastadas de Clementine está uma seção de nove metros de comprimento.
+
+335
+00:17:55,944 --> 00:17:59,962
+Proa dianteira do K-129 - pingando água do mar, rasgada na antepara, cheirando a óleo diesel
+
+336
+00:18:00,012 --> 00:18:01,839
+e seis anos de lama oceânica.
+
+337
+00:18:01,889 --> 00:18:05,907
+Antes que alguém entre, especialistas em radiação em trajes de proteção completos descem pela
+
+338
+00:18:05,957 --> 00:18:07,159
+passarelas com contadores Geiger.
+
+339
+00:18:07,209 --> 00:18:11,226
+Ninguém sabe se as ogivas nucleares dentro da sala de torpedos avançados se romperam
+
+340
+00:18:11,276 --> 00:18:13,104
+e revestiu o convés com plutônio.
+
+341
+00:18:13,154 --> 00:18:17,172
+As agulhas vibram – vestígios de contaminação por plutônio e ácido tóxico de bateria – mas o compartimento está
+
+342
+00:18:17,222 --> 00:18:19,049
+seguro o suficiente para entrar com respiradores.
+
+343
+00:18:19,099 --> 00:18:23,117
+Como a história desclassificada da CIA ainda oculta a recolha exacta de informações, o que veio
+
+344
+00:18:23,167 --> 00:18:27,184
+daquele arco de nove metros de altura depende de relatos de testemunhas oculares e de historiadores da inteligência – que relatam
+
+345
+00:18:27,234 --> 00:18:31,252
+a recuperação de dois torpedos soviéticos com ponta nuclear, manuais técnicos, hardware de controle de tiro de torpedo e
+
+346
+00:18:31,302 --> 00:18:35,320
+amostras de aço de casco soviético e soldas que os engenheiros americanos nunca haviam tocado antes.
+
+347
+00:18:35,370 --> 00:18:38,762
+E então, bem no fundo do escuro compartimento dianteiro, as lanternas param.
+
+348
+00:18:38,812 --> 00:18:41,265
+O Projeto Açorian não apenas retirou o hardware soviético.
+
+349
+00:18:41,315 --> 00:18:43,455
+Retirou seis marinheiros soviéticos.
+
+350
+00:18:43,505 --> 00:18:47,523
+Silenciosamente, o Glomar Explorer limpa a zona de recuperação, deixando os navios soviéticos para trás
+
+351
+00:18:47,573 --> 00:18:51,591
+sem que Moscovo tenha a menor ideia de que a América detém agora parte da sua
+
+352
+00:18:51,641 --> 00:18:55,346
+submarino nuclear perdido - e seis de seus homens mortos - dentro de uma doca seca flutuante secreta.
+
+353
+00:18:55,396 --> 00:18:58,162
+De volta a Washington, os líderes da CIA enfrentam duas decisões imediatas.
+
+354
+00:18:58,212 --> 00:19:02,229
+Primeiro: como enterrar respeitosamente seis militares estrangeiros no meio do
+
+355
+00:19:02,279 --> 00:19:03,168
+um assalto ultrassecreto?
+
+356
+00:19:03,218 --> 00:19:07,236
+Segundo: eles podem redesenhar a garra e voltar no próximo verão – em uma continuação
+
+357
+00:19:07,286 --> 00:19:11,616
+missão chamada Projeto MATADOR – para capturar o resto do submarino e seus mísseis nucleares?
+
+358
+00:19:11,666 --> 00:19:13,181
+Eles não terão a chance.
+
+359
+00:19:13,231 --> 00:19:17,249
+Porque em Los Angeles, aquele memorando roubado de Howard Hughes de 7000 Romaine
+
+360
+00:19:17,299 --> 00:19:21,004
+Street está prestes a detonar na primeira página dos jornais americanos.
+
+361
+00:19:21,054 --> 00:19:25,071
+Antes que a história exploda, porém, a CIA filma um dos mais estranhos e mais
+
+362
+00:19:25,121 --> 00:19:27,574
+cenas inesperadamente humanas de toda a Guerra Fria.
+
+363
+00:19:27,624 --> 00:19:31,642
+E poucas semanas depois, a pergunta de um único jornalista forçará a CIA a
+
+364
+00:19:31,692 --> 00:19:34,458
+inventar o segredo de seis palavras mais famoso da história jurídica.
+
+365
+00:19:34,508 --> 00:19:38,526
+ATO 4: SEIS MARINHEIROS E O NASCIMENTO DA RESPOSTA GLOMAR Em setembro
+
+366
+00:19:38,576 --> 00:19:42,594
+No dia 4 de janeiro de 1974, no Pacífico, a tripulação do Hughes Glomar
+
+367
+00:19:42,644 --> 00:19:44,471
+Explorer se reúne silenciosamente na cauda.
+
+368
+00:19:44,521 --> 00:19:47,600
+Uma equipe de filmagem de documentários da CIA liga suas câmeras de 16 milímetros.
+
+369
+00:19:47,650 --> 00:19:51,668
+Devido à potencial contaminação por radiação dos torpedos nucleares danificados, os seis soviéticos
+
+370
+00:19:51,718 --> 00:19:53,858
+os marinheiros não podem ser enterrados em mortalhas de lona.
+
+371
+00:19:53,908 --> 00:19:57,926
+Eles são colocados dentro de uma câmara de aço selada, respeitosamente envolta em tecido branco e azul.
+
+372
+00:19:57,976 --> 00:19:59,803
+alferes naval da União Soviética.
+
+373
+00:19:59,853 --> 00:20:03,871
+Em traje militar completo, oficiais americanos realizam um enterro naval formal no mar - lendo
+
+374
+00:20:03,921 --> 00:20:07,939
+o serviço religioso em inglês e russo, tocando o hino nacional soviético
+
+375
+00:20:07,989 --> 00:20:12,007
+alto-falantes do navio e enviar os seis marinheiros de volta ao Pacífico com
+
+376
+00:20:12,057 --> 00:20:12,945
+honras militares completas.
+
+377
+00:20:12,995 --> 00:20:17,013
+A CIA tranca aquele rolo de filme num cofre durante dezoito anos.
+
+378
+00:20:17,063 --> 00:20:21,081
+Só em Outubro de 1992 – depois do colapso da própria União Soviética – é que o Director da CIA, Robert
+
+379
+00:20:21,131 --> 00:20:25,148
+Gates voa para Moscou e entrega pessoalmente uma cópia da fita funerária
+
+380
+00:20:25,198 --> 00:20:29,216
+ao Presidente russo, Boris Yeltsin, dando finalmente às famílias daqueles seis marinheiros
+
+381
+00:20:29,266 --> 00:20:31,406
+prova do que aconteceu com seus filhos.
+
+382
+00:20:31,456 --> 00:20:35,474
+No entanto, no início de 1975, a CIA luta pela sobrevivência da
+
+383
+00:20:35,524 --> 00:20:39,542
+Projeto MATADOR – o segundo mergulho planejado para recuperar o míssil nuclear intacto e os livros de códigos do K-129.
+
+384
+00:20:39,592 --> 00:20:43,610
+Em fevereiro de 1975, a notícia do memorando roubado da Summa Corporation chegou a Los Angeles.
+
+385
+00:20:43,660 --> 00:20:45,800
+Chefe da sucursal do Angeles Times em Washington, Jack Nelson.
+
+386
+00:20:45,850 --> 00:20:49,868
+Ele descobre que o gigante navio de mineração de Howard Hughes era na verdade uma CIA
+
+387
+00:20:49,918 --> 00:20:52,058
+cobertura para levantar um submarino soviético afundado.
+
+388
+00:20:52,108 --> 00:20:56,126
+Em 7 de fevereiro de 1975, o Los Angeles Times publica uma história curta e cautelosa
+
+389
+00:20:56,176 --> 00:21:00,193
+enterrado em uma página interna - identificando erroneamente a missão pelo nome do compartimento de segurança, "Projeto
+
+390
+00:21:00,243 --> 00:21:02,697
+Jenifer." O diretor da CIA, William Colby, entra em ação.
+
+391
+00:21:02,747 --> 00:21:06,764
+Ele visita pessoalmente editores do New York Times, do Washington Post, da Time,
+
+392
+00:21:06,814 --> 00:21:10,832
+e Newsweek, implorando-lhes, por motivos de segurança nacional, que mantivessem a história
+
+393
+00:21:10,882 --> 00:21:13,648
+para que o Glomar Explorer possa retornar para buscar os mísseis.
+
+394
+00:21:13,698 --> 00:21:17,090
+Durante cinco semanas, os principais jornais concordam em permanecer em silêncio.
+
+395
+00:21:17,140 --> 00:21:21,158
+O então colunista sindicalizado Jack Anderson quebra o embargo às rádios nacionais em março
+
+396
+00:21:21,208 --> 00:21:23,974
+18 de outubro de 1975, argumentando que a União Soviética já sabe.
+
+397
+00:21:24,024 --> 00:21:28,042
+Na manhã seguinte, 19 de março, Seymour Hersh conta a história completa
+
+398
+00:21:28,092 --> 00:21:30,545
+a primeira página do New York Times.
+
+399
+00:21:30,595 --> 00:21:33,987
+Dentro da Casa Branca, o gabinete do presidente Gerald Ford explode em frustração.
+
+400
+00:21:34,037 --> 00:21:37,742
+O secretário da Defesa, James Schlesinger, e a liderança da CIA sabem que o jogo acabou.
+
+401
+00:21:37,792 --> 00:21:41,809
+Com o mundo inteiro olhando para o Glomar Explorer, os navios de guerra soviéticos nunca
+
+402
+00:21:41,859 --> 00:21:43,687
+deixe-a se aproximar das coordenadas do K-129 novamente.
+
+403
+00:21:43,737 --> 00:21:45,251
+O projeto MATADOR foi silenciosamente cancelado.
+
+404
+00:21:45,301 --> 00:21:47,129
+O segundo assalto nunca acontecerá.
+
+405
+00:21:47,179 --> 00:21:49,945
+No entanto, a história não termina quando as manchetes desaparecem.
+
+406
+00:21:49,995 --> 00:21:54,013
+Em vez disso, o Projeto Açoriano desencadeia uma batalha legal que remodela o sigilo do governo americano.
+
+407
+00:21:54,063 --> 00:21:55,264
+até os dias atuais.
+
+408
+00:21:55,314 --> 00:21:59,332
+Uma jornalista chamada Harriet Ann Phillippi apresenta uma Lei formal de Liberdade de Informação
+
+409
+00:21:59,382 --> 00:22:03,400
+pedido, exigindo todos os registros da CIA mostrando como o Diretor Colby pressionou as organizações de notícias
+
+410
+00:22:03,450 --> 00:22:05,277
+para enterrar a história do Glomar Explorer.
+
+411
+00:22:05,327 --> 00:22:09,032
+Pense na armadilha legal em que os advogados da CIA se encontram subitamente.
+
+412
+00:22:09,082 --> 00:22:13,100
+De acordo com a lei federal, se disserem "Sim, temos registos, mas são confidenciais",
+
+413
+00:22:13,150 --> 00:22:17,167
+eles confirmam oficialmente que a CIA roubou um submarino soviético - desencadeando uma crise diplomática com
+
+414
+00:22:17,217 --> 00:22:19,358
+Moscou durante a frágil era da Détente.
+
+415
+00:22:19,408 --> 00:22:23,425
+Por outro lado, se disserem a um juiz federal "Não existem registos",
+
+416
+00:22:23,475 --> 00:22:24,677
+eles estão cometendo perjúrio.
+
+417
+00:22:24,727 --> 00:22:29,371
+Assim, o conselheiro geral da CIA inventa uma terceira porta – uma resposta que não responde a nada.
+
+418
+00:22:29,421 --> 00:22:33,438
+Eles respondem a Harriet Phillippi: “A CIA não pode confirmar nem negar
+
+419
+00:22:33,488 --> 00:22:37,506
+a existência ou inexistência de registros que respondam à sua solicitação." Em 1976, em
+
+420
+00:22:37,556 --> 00:22:39,071
+o caso histórico Phillippi v.
+
+421
+00:22:39,121 --> 00:22:40,009
+CIA, os EUA
+
+422
+00:22:40,059 --> 00:22:41,887
+Tribunal de Apelações do D.C.
+
+423
+00:22:41,937 --> 00:22:45,954
+A Circuit defende o direito da agência de usar essa recusa exata sempre que reconhecer um
+
+424
+00:22:46,004 --> 00:22:48,145
+a mera existência do segredo pode prejudicar a segurança nacional.
+
+425
+00:22:48,195 --> 00:22:52,212
+A partir dessa decisão judicial única, a "resposta Glomar" entra no vocabulário permanente dos
+
+426
+00:22:52,262 --> 00:22:55,029
+lei de inteligência - nomeada diretamente em homenagem ao falso navio de mineração de Howard Hughes.
+
+427
+00:22:55,079 --> 00:22:59,096
+Décadas mais tarde, as agências de inteligência ainda invocam “Glomar” milhares de vezes por ano para
+
+428
+00:22:59,146 --> 00:23:01,599
+proteger tudo, desde ataques de drones até vigilância por satélite.
+
+429
+00:23:01,649 --> 00:23:05,667
+Em 2014, quando a CIA finalmente aderiu ao Twitter, o seu primeiro post brincava
+
+430
+00:23:05,717 --> 00:23:09,735
+sobre sua própria criação: "Não podemos confirmar nem negar que isso seja
+
+431
+00:23:09,785 --> 00:23:12,551
+nosso primeiro tweet." Quanto ao próprio navio de oitocentos milhões de dólares?
+
+432
+00:23:12,601 --> 00:23:16,619
+Durante anos, o Glomar Explorer ficou enferrujando silenciosamente na naftalina de Suisun Bay, na Califórnia.
+
+433
+00:23:16,669 --> 00:23:20,686
+frota - antes de eventualmente ser convertido em um verdadeiro navio de perfuração de petróleo em águas profundas e, finalmente,
+
+434
+00:23:20,736 --> 00:23:22,251
+sucateado na China em 2015.
+
+435
+00:23:22,301 --> 00:23:26,319
+Durante trinta e cinco anos após o assalto, a CIA recusou-se a reconhecer oficialmente o Projecto.
+
+436
+00:23:26,369 --> 00:23:27,257
+Açoriano até existiu.
+
+437
+00:23:27,307 --> 00:23:28,196
+Até fevereiro de 2010.
+
+438
+00:23:28,246 --> 00:23:32,264
+Após uma persistente batalha FOIA do historiador de inteligência Matthew Aid, a CIA finalmente
+
+439
+00:23:32,314 --> 00:23:36,332
+desclassificou uma história interna de cinquenta páginas fortemente redigida, escrita em 1985 para seu
+
+440
+00:23:36,382 --> 00:23:37,896
+jornal interno, Studies in Intelligence.
+
+441
+00:23:37,946 --> 00:23:41,964
+Pela primeira vez, a agência admitiu oficialmente o nome de Projecto Açoriano, confirmado
+
+442
+00:23:42,014 --> 00:23:46,032
+a missão do Glomar Explorer, e verificou que a proa do K-129 havia sido levantada
+
+443
+00:23:46,082 --> 00:23:46,970
+três milhas abaixo.
+
+444
+00:23:47,020 --> 00:23:49,161
+No entanto, observe atentamente essas páginas desclassificadas.
+
+445
+00:23:49,211 --> 00:23:53,228
+Quase todos os parágrafos detalhando o que mais surgiu dentro daquela piscina lunar – e
+
+446
+00:23:53,278 --> 00:23:56,670
+o que a comunidade de inteligência realmente aprendeu com isso ainda está oculto.
+
+447
+00:23:56,720 --> 00:24:00,738
+O que levanta a questão mais inquietante do Projecto Açoriano: será que a CIA realmente
+
+448
+00:24:00,788 --> 00:24:02,302
+perder dois terços do prêmio...
+
+449
+00:24:02,352 --> 00:24:06,057
+ou conseguiram muito mais do que alguma vez deixaram Moscovo acreditar?
+
+450
+00:24:06,107 --> 00:24:10,125
+ATO 5: O QUE AINDA ESTÁ 3 MILHAS PARA BAIXO E PONTE DE SESSÃO Mais de
+
+451
+00:24:10,175 --> 00:24:14,193
+cinquenta anos depois do verão de 1974, a destruição de dois terços da União Soviética
+
+452
+00:24:14,243 --> 00:24:18,260
+O submarino K-129 ainda está a três milhas abaixo do Pacífico Norte - junto com noventa e dois de seus
+
+453
+00:24:18,310 --> 00:24:19,512
+seus noventa e oito marinheiros originais.
+
+454
+00:24:19,562 --> 00:24:23,580
+Oficialmente, a CIA sustenta que a falha do dente a nove mil pés roubou
+
+455
+00:24:23,630 --> 00:24:27,648
+do prêmio principal: a torre de comando contendo as três armas nucleares SS-N-5
+
+456
+00:24:27,698 --> 00:24:29,838
+mísseis balísticos e o conjunto criptográfico central.
+
+457
+00:24:29,888 --> 00:24:33,906
+No entanto, anos mais tarde, Carl Duckett – um dos dois engenheiros da CIA que realmente dirigiu
+
+458
+00:24:33,956 --> 00:24:37,973
+Projeto Açoriano – sugeriu em privado a antigos colegas que a agência pode ter recuperado muito
+
+459
+00:24:38,023 --> 00:24:40,789
+mais inteligência do K-129 do que jamais admitiu publicamente.
+
+460
+00:24:40,839 --> 00:24:43,918
+Pare e pense como um oficial de inteligência por um segundo.
+
+461
+00:24:43,968 --> 00:24:47,986
+Suponha que você tenha conseguido um hardware criptográfico intacto ou uma ogiva nuclear soviética
+
+462
+00:24:48,036 --> 00:24:49,551
+gatilho ou assinaturas acústicas classificadas.
+
+463
+00:24:49,601 --> 00:24:53,618
+Qual é a coisa mais inteligente que você poderia deixar vazar para a imprensa?
+
+464
+00:24:53,668 --> 00:24:57,686
+Você diz ao mundo que a garra quebrou e as partes boas caíram
+
+465
+00:24:57,736 --> 00:24:58,625
+para o fundo.
+
+466
+00:24:58,675 --> 00:25:02,693
+Porque se Moscou acredita que o roubo falhou em grande parte, eles têm muito menos motivos
+
+467
+00:25:02,743 --> 00:25:06,760
+destruir toda a sua arquitectura de ogivas nucleares e rede de cifras submarinas durante a noite.
+
+468
+00:25:06,810 --> 00:25:11,454
+Mesmo considerando o relato oficial pelo seu valor nominal, o Projecto Açorian não esteve nem perto de ser um fracasso.
+
+469
+00:25:11,504 --> 00:25:15,522
+Se as testemunhas oculares e os relatos históricos de dois torpedos com ponta nuclear recuperados forem precisos, isso
+
+470
+00:25:15,572 --> 00:25:19,589
+o hardware por si só teria dado aos físicos americanos acesso físico direto ao plutônio soviético
+
+471
+00:25:19,639 --> 00:25:22,092
+engenharia de ogivas – algo que nenhum satélite espião jamais poderia fotografar.
+
+472
+00:25:22,142 --> 00:25:26,160
+Apenas analisando as ligas de aço, as soldas e os revestimentos acústicos daquela proa de nove metros de altura.
+
+473
+00:25:26,210 --> 00:25:27,099
+deu aos EUA
+
+474
+00:25:27,149 --> 00:25:31,792
+Uma visão inestimável da Marinha sobre até que profundidade os submarinos soviéticos podiam mergulhar e quão silenciosamente funcionavam.
+
+475
+00:25:31,842 --> 00:25:35,234
+E, ironicamente, a falsa história de capa também remodelou o mundo real.
+
+476
+00:25:35,284 --> 00:25:39,302
+Os computadores de posicionamento dinâmico, os compensadores de levantamento pesado e os sistemas de manuseio de tubos em águas profundas inventados secretamente para
+
+477
+00:25:39,352 --> 00:25:43,370
+o Hughes Glomar Explorer tornou-se a base tecnológica da moderna engenharia offshore em águas ultraprofundas.
+
+478
+00:25:43,420 --> 00:25:47,438
+Um último mistério ainda paira sobre o K-129 como a névoa sobre o Pacífico Norte:
+
+479
+00:25:47,488 --> 00:25:51,192
+por que ela afundou em 8 de março de 1968, em primeiro lugar?
+
+480
+00:25:51,242 --> 00:25:52,757
+Tanto a Rússia quanto a corrente principal dos EUA
+
+481
+00:25:52,807 --> 00:25:56,825
+avaliações de inteligência apontam para um acidente interno catastrófico – seja um acúmulo de hidrogênio explosivo
+
+482
+00:25:56,875 --> 00:26:00,892
+gás de suas enormes baterias diesel-elétricas durante o carregamento, ou uma ignição acidental de
+
+483
+00:26:00,942 --> 00:26:04,960
+propelente de foguete líquido dentro de um de seus três tubos de mísseis, soprando aquele esfarrapado
+
+484
+00:26:05,010 --> 00:26:07,776
+buraco de três metros direto em seu casco, atrás da vela.
+
+485
+00:26:07,826 --> 00:26:09,966
+Uma contra-teoria persistente – veementemente negada pelos EUA
+
+486
+00:26:10,016 --> 00:26:14,034
+Marinha - afirma que o K-129 colidiu debaixo d'água com um submarino de ataque americano, o USS Swordfish,
+
+487
+00:26:14,084 --> 00:26:17,163
+que chegou ao Japão para reparos de emergência no periscópio dias depois.
+
+488
+00:26:17,213 --> 00:26:21,231
+Como os restantes ficheiros soviéticos e americanos de Março de 1968 permanecem firmemente trancados,
+
+489
+00:26:21,281 --> 00:26:25,299
+a faísca exata que matou noventa e oito homens no meio do Pacífico
+
+490
+00:26:25,349 --> 00:26:26,550
+pode nunca ser confirmado.
+
+491
+00:26:26,600 --> 00:26:30,618
+O que sabemos é que o Projecto Açorian é o único na história
+
+492
+00:26:30,668 --> 00:26:34,686
+de espionagem: uma aposta de quatro bilhões de dólares no dinheiro de hoje, construída em torno de um falso bilionário
+
+493
+00:26:34,736 --> 00:26:39,066
+navio de mineração, executado a três milhas debaixo d’água, enquanto navios de guerra soviéticos observavam a três quilômetros de distância.
+
+494
+00:26:39,116 --> 00:26:43,134
+Provou que, no auge da Guerra Fria, havia literalmente
+
+495
+00:26:43,184 --> 00:26:46,889
+nenhuma profundidade – e nenhum preço – é extrema demais para uma única informação de inteligência.
+
+496
+00:26:46,939 --> 00:26:50,957
+E aqui está a parte mais louca: enquanto o mundo estava distraído pelo Glomar
+
+497
+00:26:51,007 --> 00:26:53,773
+Explorador no meio do Pacífico, os EUA
+
+498
+00:26:53,823 --> 00:26:57,840
+A Marinha e a NSA já estavam realizando um assalto subaquático ainda mais arriscado – bem lá dentro
+
+499
+00:26:57,890 --> 00:26:59,405
+próprio quintal da União Soviética.
+
+500
+00:26:59,455 --> 00:27:03,473
+Nas águas geladas e fortemente patrulhadas do Mar de Okhotsk, a saturação americana
+
+501
+00:27:03,523 --> 00:27:07,540
+mergulhadores estavam saindo de um submarino nuclear modificado a 120 metros
+
+502
+00:27:07,590 --> 00:27:11,608
+para fixar uma escuta telefónica gigante alimentada por energia nuclear directamente no cabo militar submarino ultra-secreto de Moscovo.
+
+503
+00:27:11,658 --> 00:27:15,676
+Durante uma década, aquele único toque permitiu a Washington ouvir mensagens navais soviéticas não criptografadas.
+
+504
+00:27:15,726 --> 00:27:19,744
+segredos - até que um membro da NSA entrou na Embaixada Soviética e vendeu todo o
+
+505
+00:27:19,794 --> 00:27:21,308
+operação por trinta e cinco mil dólares.
+
+506
+00:27:21,358 --> 00:27:23,811
+Se você quiser ver como os EUA
+
+507
+00:27:23,861 --> 00:27:27,879
+realizou a escuta telefônica submarina mais audaciosa da história da Guerra Fria - e como alguém
+
+508
+00:27:27,929 --> 00:27:31,947
+traidor explodiu tudo - clique no vídeo na sua tela agora mesmo para
+
+509
+00:27:31,997 --> 00:27:34,450
+assista a história completa da Operação Ivy Bells.
