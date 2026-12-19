@@ -35,6 +35,11 @@ on:
         required: false
         default: false
         type: boolean
+      force_analytics:
+        description: 'Force immediate refresh of youtube_analytics.json in Google Drive'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -89,5 +94,8 @@ jobs:
           [ -n "${{ inputs.thumbnail_choice }}" ] && ARGS="$ARGS --thumbnail-choice ${{ inputs.thumbnail_choice }}"
           if [ "${{ inputs.allow_schedule }}" = "true" ]; then
             ARGS="$ARGS --allow-schedule"
+          fi
+          if [ "${{ inputs.force_analytics }}" = "true" ]; then
+            ARGS="$ARGS --force-analytics"
           fi
           python -u publisher/drive_youtube_autopublish.py $ARGS
