@@ -863,7 +863,7 @@ def main() -> None:
     # 1b. Export live @OmittedHQ analytics snapshot -> youtube_analytics.json (auto every 3h or on demand)
     if not args.dry_run:
         try:
-            export_youtube_analytics(drive, force=(bool(args.force_analytics) or ops_force_analytics or did_ops), max_age_hours=3.0)
+            export_youtube_analytics(drive, force=(bool(args.force_analytics) or ops_force_analytics or did_ops), max_age_hours=1.0)
         except Exception as exc:
             print(f"[drive-yt] youtube_analytics export warning: {exc}", file=sys.stderr, flush=True)
 
