@@ -2,7 +2,7 @@ name: YouTube Auto-Publish from Google Drive (Neon Bridge · Personal 10k Quota)
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       video_drive_id:
