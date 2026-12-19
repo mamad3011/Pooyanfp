@@ -508,18 +508,132 @@ def run_youtube_cmd(args_list: List[str]) -> str:
     return proc.stdout
 
 
-def _process_ops_doc(drive: DriveHelper, filename: str, status_filename: str, dry_run: bool = False) -> bool:
-    """Process channel_ops.json or studio_actions.json from OmittedHQ-AutoPublish."""
+def run_youtube_json(args_list: List[str]) -> Any:
+    """Run a youtube.mjs read command and parse its JSON stdout."""
+    out = run_youtube_cmd(args_list).strip()
+    if not out:
+        return None
+    # youtube.mjs prints pure JSON via out(); locate first '{' or '[' in case of leading log lines
+    for ch in ("{", "["):
+        idx = out.find(ch)
+        if idx >= 0:
+            try:
+                return json.loads(out[idx:])
+            except Exception:
+                pass
+    return json.loads(out)
+
+
+def _parse_iso_utc(ts: str) -> Optional[dt.datetime]:
+    if not ts:
+        return None
+    try:
+        s = ts.strip().replace("Z", "+00:00")
+        p = dt.datetime.fromisoformat(s)
+        return p if p.tzinfo else p.replace(tzinfo=dt.timezone.utc)
+    except Exception:
+        return None
+
+
+def export_youtube_analytics(drive: DriveHelper, force: bool = False, max_age_hours: float = 3.0) -> Optional[Dict[str, Any]]:
+    """Export live @OmittedHQ channel stats, video list, 28d analytics & viewer comments into youtube_analytics.json."""
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    tehran_now = now_utc.astimezone(dt.timezone(dt.timedelta(hours=3, minutes=30)))
+
+    if not force:
+        existing = drive.read_json("youtube_analytics.json")
+        if isinstance(existing, dict):
+            prev = _parse_iso_utc(str(existing.get("updated_utc") or ""))
+            if prev and ((now_utc - prev).total_seconds() / 3600.0) < max_age_hours:
+                print("[drive-yt] youtube_analytics.json is fresh (<3h) — skipping refresh.", flush=True)
+                return existing
+
+    print("[drive-yt] Exporting live @OmittedHQ analytics -> youtube_analytics.json...", flush=True)
+    whoami = None
+    stats_doc = None
+    comments_list: List[Dict[str, Any]] = []
+    analytics_28d_totals = None
+    analytics_28d_videos = None
+    analytics_28d_traffic = None
+    errors: List[str] = []
+
+    try:
+        whoami = run_youtube_json(["whoami"])
+    except Exception as exc:
+        errors.append(f"whoami: {str(exc)[:160]}")
+
+    try:
+        stats_doc = run_youtube_json(["stats", "45"])
+    except Exception as exc:
+        errors.append(f"stats: {str(exc)[:160]}")
+
+    try:
+        c_raw = run_youtube_json(["comments", "25"])
+        if isinstance(c_raw, list):
+            comments_list = c_raw
+    except Exception as exc:
+        errors.append(f"comments: {str(exc)[:160]}")
+
+    try:
+        analytics_28d_totals = run_youtube_json(
+            ["analytics", "28", "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,comments,shares"]
+        )
+    except Exception as exc:
+        errors.append(f"analytics_28d_totals: {str(exc)[:160]}")
+
+    try:
+        analytics_28d_videos = run_youtube_json(
+            ["analytics", "28", "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained", "video", "-", "-views"]
+        )
+    except Exception as exc:
+        errors.append(f"analytics_28d_videos: {str(exc)[:160]}")
+
+    try:
+        analytics_28d_traffic = run_youtube_json(
+            ["analytics", "28", "views,estimatedMinutesWatched", "insightTrafficSourceType", "-", "-views"]
+        )
+    except Exception as exc:
+        errors.append(f"analytics_28d_traffic: {str(exc)[:160]}")
+
+    videos_list = (stats_doc or {}).get("videos") or []
+    payload = {
+        "updated_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_tehran": tehran_now.strftime("%Y-%m-%d %H:%M IRST"),
+        "channel": whoami,
+        "lifetime_statistics": (stats_doc or {}).get("channel"),
+        "summary": {
+            "videos_listed": len(videos_list),
+            "unanswered_comments_count": sum(1 for c in comments_list if c.get("needsAnswer")),
+            "total_views_listed": sum(int(v.get("views") or 0) for v in videos_list),
+        },
+        "analytics_28d_totals": analytics_28d_totals,
+        "analytics_28d_top_videos": analytics_28d_videos,
+        "analytics_28d_traffic_sources": analytics_28d_traffic,
+        "videos": videos_list,
+        "recent_comments": comments_list,
+        "errors": errors,
+    }
+    drive.write_text("youtube_analytics.json", json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    print(f"[drive-yt] Saved youtube_analytics.json ({len(videos_list)} videos, {len(comments_list)} comments).", flush=True)
+    return payload
+
+
+def _process_ops_doc(drive: DriveHelper, filename: str, status_filename: str, dry_run: bool = False) -> Tuple[bool, bool]:
+    """Process channel_ops.json or studio_actions.json from OmittedHQ-AutoPublish.
+
+    Returns (did_process, force_refresh_analytics).
+    """
     doc = drive.read_json(filename)
     if not doc or str(doc.get("status") or "").lower() != "pending":
-        return False
+        return False, False
     items = doc.get("operations") or doc.get("actions") or []
     if not items:
-        return False
+        return False, False
 
     now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     results: List[Dict[str, Any]] = []
     any_error = False
+    force_refresh = False
 
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
@@ -579,6 +693,44 @@ def _process_ops_doc(drive: DriveHelper, filename: str, status_filename: str, dr
                     if not dry_run:
                         run_youtube_cmd(["playlist", vid, pl_id])
                     results.append({"index": idx, "op": atype, "video_id": vid, "playlist_id": pl_id, "ok": True})
+                elif atype == "reply_comment":
+                    thread_id = str(act.get("thread_id") or act.get("parent_id") or act.get("comment_id") or "").strip()
+                    reply_text = str(act.get("text") or act.get("message") or act.get("reply") or "").strip()
+                    if not thread_id or not reply_text:
+                        raise RuntimeError("reply_comment requires 'thread_id' and 'text'")
+                    rpath = work / f"act_{idx}_reply.txt"
+                    rpath.write_text(reply_text, encoding="utf-8")
+                    if not dry_run:
+                        run_youtube_cmd(["reply", thread_id, str(rpath)])
+                    results.append({"index": idx, "op": atype, "thread_id": thread_id, "ok": True})
+                    force_refresh = True
+                elif atype == "set_privacy":
+                    priv = str(act.get("privacy") or act.get("privacyStatus") or "private").strip().lower()
+                    pub_at = str(act.get("publishAt") or "").strip()
+                    cmd_args = ["privacy", vid, priv]
+                    if pub_at:
+                        cmd_args.extend(["--at", pub_at])
+                    if not dry_run:
+                        run_youtube_cmd(cmd_args)
+                    results.append({"index": idx, "op": atype, "video_id": vid, "privacy": priv, "publishAt": pub_at or None, "ok": True})
+                    force_refresh = True
+                elif atype == "update_channel":
+                    ch_obj = {
+                        k: act[k]
+                        for k in ("description", "keywords", "unsubscribedTrailer", "country", "defaultLanguage")
+                        if act.get(k) is not None
+                    }
+                    if not ch_obj:
+                        raise RuntimeError("update_channel needs at least one of description, keywords, unsubscribedTrailer, country, defaultLanguage")
+                    ch_path = work / f"act_{idx}_channel.json"
+                    ch_path.write_text(json.dumps(ch_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    if not dry_run:
+                        run_youtube_cmd(["channelset", str(ch_path)])
+                    results.append({"index": idx, "op": atype, "fields": list(ch_obj.keys()), "ok": True})
+                    force_refresh = True
+                elif atype == "refresh_analytics":
+                    force_refresh = True
+                    results.append({"index": idx, "op": atype, "ok": True})
                 else:
                     results.append({"index": idx, "op": atype, "video_id": vid, "ok": False, "error": f"Unknown op: {atype}"})
                     any_error = True
@@ -597,14 +749,14 @@ def _process_ops_doc(drive: DriveHelper, filename: str, status_filename: str, dr
         json.dumps({"updated_utc": now_utc, "source": filename, "status": doc["status"], "results": results}, ensure_ascii=False, indent=2) + "\n",
     )
     print(f"[drive-yt] Processed {len(results)} ops from {filename} (status={doc['status']}).", flush=True)
-    return True
+    return True, force_refresh
 
 
-def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> bool:
+def process_studio_actions(drive: DriveHelper, dry_run: bool = False) -> Tuple[bool, bool]:
     """Process both channel_ops.json (Neon standard) and studio_actions.json from OmittedHQ-AutoPublish."""
-    did_ops = _process_ops_doc(drive, "channel_ops.json", "channel_ops_status.json", dry_run=dry_run)
-    did_act = _process_ops_doc(drive, "studio_actions.json", "studio_actions_status.json", dry_run=dry_run)
-    return did_ops or did_act
+    did_ops, ref_ops = _process_ops_doc(drive, "channel_ops.json", "channel_ops_status.json", dry_run=dry_run)
+    did_act, ref_act = _process_ops_doc(drive, "studio_actions.json", "studio_actions_status.json", dry_run=dry_run)
+    return (did_ops or did_act), (ref_ops or ref_act)
 
 
 def run_youtube_upload(video_path: Path, meta_path: Path) -> Dict[str, Any]:
@@ -660,6 +812,7 @@ def main() -> None:
     parser.add_argument("--thumbnail-choice", default="A")
     parser.add_argument("--playlist-id", default="")
     parser.add_argument("--allow-schedule", action="store_true")
+    parser.add_argument("--force-analytics", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -704,8 +857,15 @@ def main() -> None:
     if not drive.connect():
         return
 
-    # 1. Process studio_actions.json (update existing videos, post comments, add to playlists)
-    process_studio_actions(drive, dry_run=args.dry_run)
+    # 1. Process channel_ops.json & studio_actions.json (update videos, reply/post comments, playlists, channel branding)
+    did_ops, ops_force_analytics = process_studio_actions(drive, dry_run=args.dry_run)
+
+    # 1b. Export live @OmittedHQ analytics snapshot -> youtube_analytics.json (auto every 3h or on demand)
+    if not args.dry_run:
+        try:
+            export_youtube_analytics(drive, force=(bool(args.force_analytics) or ops_force_analytics or did_ops), max_age_hours=3.0)
+        except Exception as exc:
+            print(f"[drive-yt] youtube_analytics export warning: {exc}", file=sys.stderr, flush=True)
 
     # 2. Collect pending upload job(s) (supports single job OR {"jobs": [...]} queue, with zip bundle OR inline meta!)
     jobs_to_run: List[Dict[str, Any]] = []
