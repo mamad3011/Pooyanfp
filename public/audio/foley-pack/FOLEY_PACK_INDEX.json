@@ -1,151 +1,74 @@
 {
-  "version": "1.0",
-  "license": "CC0 (Alvana Audio)",
-  "count": 28,
+  "version": "2.0",
+  "license": "CC0 (Alvana Audio / HoliznaCC0) + Mixkit Free License",
+  "sfx_count": 100,
+  "music_stems_count": 16,
+  "voice_engine": "tools/gemini-tts.mjs v2.0 (--preset omitted-doc|omitted-short|omitted-dark|omitted-quote|darycheh-fa|blackgarage-fa|pooya-fx --master)",
+  "live_sfx_scraper": "tools/mixkit-sfx.mjs (zero-key search & download from Mixkit Free Sound Effects)",
   "assets": [
     {
-      "file": "public/audio/foley-pack/ocean_waves_bed_1.wav",
-      "alvana_source": "public/audio/sfx/ambience/water-01.wav",
-      "category": "ocean/ship",
-      "use_for": "6.4s loop \u2014 steady ocean water bed under ship scenes",
-      "recommended_db_under_vo": -28,
-      "size_bytes": 611296
-    },
-    {
-      "file": "public/audio/foley-pack/ocean_waves_bed_2.wav",
-      "alvana_source": "public/audio/sfx/ambience/water-02.wav",
-      "category": "ocean/ship",
-      "use_for": "8.7s loop \u2014 deep ocean swells / hull wash",
-      "recommended_db_under_vo": -28,
-      "size_bytes": 838472
-    },
-    {
-      "file": "public/audio/foley-pack/underwater_bubbles_1.wav",
-      "alvana_source": "public/audio/sfx/ambience/bubbles-1.wav",
-      "category": "submarine/deep_sea",
-      "use_for": "4.4s loop \u2014 underwater diver/sub bubbles",
-      "recommended_db_under_vo": -30,
-      "size_bytes": 423116
-    },
-    {
-      "file": "public/audio/foley-pack/underwater_bubbles_2.wav",
-      "alvana_source": "public/audio/sfx/ambience/bubbles-02.wav",
-      "category": "submarine/deep_sea",
-      "use_for": "7.3s loop \u2014 deep ocean abyssal bubbles",
-      "recommended_db_under_vo": -30,
-      "size_bytes": 704062
-    },
-    {
-      "file": "public/audio/foley-pack/rain_bed.wav",
-      "alvana_source": "public/audio/sfx/ambience/rain.wav",
-      "category": "storm/weather",
-      "use_for": "6.8s loop \u2014 rain on glass/street/deck",
-      "recommended_db_under_vo": -28,
-      "size_bytes": 655392
-    },
-    {
-      "file": "public/audio/foley-pack/thunder_storm.wav",
-      "alvana_source": "public/audio/sfx/ambience/thunder-01.wav",
-      "category": "storm/weather",
-      "use_for": "5.3s \u2014 rolling distant storm thunder",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 505460
-    },
-    {
-      "file": "public/audio/foley-pack/arctic_wind.wav",
-      "alvana_source": "public/audio/sfx/ambience/wind.wav",
-      "category": "outdoor/arctic",
-      "use_for": "12.0s loop \u2014 Arctic/open-sea wind bed",
-      "recommended_db_under_vo": -30,
-      "size_bytes": 2304044
-    },
-    {
-      "file": "public/audio/foley-pack/room_tone.wav",
-      "alvana_source": "public/audio/sfx/ambience/room-tone.wav",
-      "category": "indoor/universal",
-      "use_for": "12.0s loop \u2014 universal anti-dead-air indoor room tone",
-      "recommended_db_under_vo": -32,
-      "size_bytes": 2304044
-    },
-    {
-      "file": "public/audio/foley-pack/sub_turbine_hum.wav",
-      "alvana_source": "public/audio/sfx/ambience/machine-01.wav",
-      "category": "ship/submarine",
-      "use_for": "7.6s loop \u2014 submarine engine/hull hum",
-      "recommended_db_under_vo": -30,
-      "size_bytes": 725588
-    },
-    {
-      "file": "public/audio/foley-pack/ship_machinery_bed.wav",
-      "alvana_source": "public/audio/sfx/ambience/machine-02.wav",
-      "category": "shipyard/machinery",
-      "use_for": "10.7s loop \u2014 heavy industrial ship/crane machinery",
-      "recommended_db_under_vo": -29,
-      "size_bytes": 1022598
-    },
-    {
-      "file": "public/audio/foley-pack/steel_claw_snap.wav",
-      "alvana_source": "public/audio/sfx/impact/metallic.wav",
-      "category": "metal/impact",
-      "use_for": "2.9s \u2014 massive steel fracture / heavy metallic clang",
+      "file": "public/audio/foley-pack/mx_cars_starting.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "automotive/blackgarage",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cars Starting",
       "recommended_db_under_vo": -18,
-      "size_bytes": 547980
+      "size_bytes": 2741838
     },
     {
-      "file": "public/audio/foley-pack/metal_hit_heavy.wav",
-      "alvana_source": "public/audio/sfx/impact/metal-heavy-000.wav",
-      "category": "metal/impact",
-      "use_for": "0.17s \u2014 sharp metal impact / door slam",
+      "file": "public/audio/foley-pack/mx_fast_car_drive_by.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "automotive/blackgarage",
+      "use_for": "Mixkit studio cinema SFX \u2014 Fast Car Drive By",
+      "recommended_db_under_vo": -18,
+      "size_bytes": 721786
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_transition_swoosh_heartbeat_trailer.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "cinema/mixkit",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Transition Swoosh Heartbeat Trailer",
       "recommended_db_under_vo": -20,
-      "size_bytes": 15862
+      "size_bytes": 1557006
     },
     {
-      "file": "public/audio/foley-pack/distant_boom.wav",
-      "alvana_source": "public/audio/sfx/impact/distant-boom.wav",
-      "category": "impact/sub_bass",
-      "use_for": "4.2s \u2014 distant explosion / low sub-bass reveal hit",
-      "recommended_db_under_vo": -20,
-      "size_bytes": 812084
+      "file": "public/audio/foley-pack/radio_static.wav",
+      "alvana_source": "public/audio/sfx/glitch/static.wav",
+      "category": "comms/cold_war",
+      "use_for": "0.60s \u2014 Cold War radio static / intercept burst",
+      "recommended_db_under_vo": -26,
+      "size_bytes": 57644
     },
     {
-      "file": "public/audio/foley-pack/metal_latch.wav",
-      "alvana_source": "public/audio/sfx/mechanical/metal-latch.wav",
-      "category": "mechanical/door",
-      "use_for": "0.25s \u2014 heavy steel hatch/vault latch",
+      "file": "public/audio/foley-pack/camera_shutter_dslr.wav",
+      "alvana_source": "public/audio/sfx/camera/shutter-dslr.wav",
+      "category": "document/camera",
+      "use_for": "0.26s crisp archival camera shutter",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 49744
+    },
+    {
+      "file": "public/audio/foley-pack/camera_shutter_fast.wav",
+      "alvana_source": "public/audio/sfx/camera/shutter-fast.wav",
+      "category": "document/camera",
+      "use_for": "0.20s rapid photo evidence snap",
       "recommended_db_under_vo": -22,
-      "size_bytes": 48412
+      "size_bytes": 38008
     },
     {
-      "file": "public/audio/foley-pack/gear_ratchet.wav",
-      "alvana_source": "public/audio/sfx/mechanical/gear-ratchet.wav",
-      "category": "mechanical/crane",
-      "use_for": "0.50s \u2014 hydraulic winch / crane ratchet",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 96152
+      "file": "public/audio/foley-pack/camera_shutter_film.wav",
+      "alvana_source": "public/audio/sfx/camera/shutter-film.wav",
+      "category": "document/camera",
+      "use_for": "0.80s vintage 35mm film camera shutter + wind",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 153236
     },
     {
-      "file": "public/audio/foley-pack/clock_tick.wav",
-      "alvana_source": "public/audio/sfx/mechanical/clock-tick-tock.wav",
-      "category": "tension/countdown",
-      "use_for": "3.6s loop \u2014 ticking countdown / diplomatic tension",
-      "recommended_db_under_vo": -28,
-      "size_bytes": 344624
-    },
-    {
-      "file": "public/audio/foley-pack/teletype_print.wav",
-      "alvana_source": "public/audio/sfx/mechanical/classic-print.wav",
+      "file": "public/audio/foley-pack/marker_highlight.wav",
+      "alvana_source": "public/audio/sfx/foley-v09/marker.wav",
       "category": "document/foia",
-      "use_for": "0.45s \u2014 Cold War teletype / FOIA printer burst",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 43244
-    },
-    {
-      "file": "public/audio/foley-pack/switch_click.wav",
-      "alvana_source": "public/audio/sfx/mechanical/switch-01.wav",
-      "category": "mechanical/hud",
-      "use_for": "0.19s \u2014 radar/control-room toggle switch",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 17844
+      "use_for": "red highlighter sweep across FOIA text",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 172878
     },
     {
       "file": "public/audio/foley-pack/paper_page_flip.wav",
@@ -164,36 +87,20 @@
       "size_bytes": 85636
     },
     {
-      "file": "public/audio/foley-pack/footstep_concrete.wav",
-      "alvana_source": "public/audio/sfx/footsteps/concrete-000.wav",
-      "category": "footsteps/walk",
-      "use_for": "0.10s \u2014 crisp shoe tap on concrete/corridor",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 9934
-    },
-    {
-      "file": "public/audio/foley-pack/footstep_wood.wav",
-      "alvana_source": "public/audio/sfx/footsteps/wood-01.wav",
-      "category": "footsteps/walk",
-      "use_for": "0.22s \u2014 shoe tap on wooden floor/hallway",
-      "recommended_db_under_vo": -24,
-      "size_bytes": 21500
-    },
-    {
-      "file": "public/audio/foley-pack/radio_static.wav",
-      "alvana_source": "public/audio/sfx/glitch/static.wav",
-      "category": "comms/cold_war",
-      "use_for": "0.60s \u2014 Cold War radio static / intercept burst",
-      "recommended_db_under_vo": -26,
-      "size_bytes": 57644
-    },
-    {
-      "file": "public/audio/foley-pack/marker_highlight.wav",
-      "alvana_source": "public/audio/sfx/foley-v09/marker.wav",
+      "file": "public/audio/foley-pack/stamp_hit.wav",
+      "alvana_source": "public/audio/sfx/impact/classic-stamp.wav",
       "category": "document/foia",
-      "use_for": "red highlighter sweep across FOIA text",
-      "recommended_db_under_vo": -22,
-      "size_bytes": 172878
+      "use_for": "red CLASSIFIED / FOIA stamp slam",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 48044
+    },
+    {
+      "file": "public/audio/foley-pack/teletype_print.wav",
+      "alvana_source": "public/audio/sfx/mechanical/classic-print.wav",
+      "category": "document/foia",
+      "use_for": "0.45s \u2014 Cold War teletype / FOIA printer burst",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 43244
     },
     {
       "file": "public/audio/foley-pack/typewriter_burst.wav",
@@ -204,6 +111,166 @@
       "size_bytes": 102382
     },
     {
+      "file": "public/audio/foley-pack/door_close_heavy.wav",
+      "alvana_source": "public/audio/sfx/door/close-03.wav",
+      "category": "foley/door",
+      "use_for": "0.41s solid wooden/office door close",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 39578
+    },
+    {
+      "file": "public/audio/foley-pack/door_close_slam.wav",
+      "alvana_source": "public/audio/sfx/door/close-04.wav",
+      "category": "foley/door",
+      "use_for": "0.42s sharp door shut for scene lock",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 40658
+    },
+    {
+      "file": "public/audio/foley-pack/door_open.wav",
+      "alvana_source": "public/audio/sfx/door/open.wav",
+      "category": "foley/door",
+      "use_for": "0.37s room/office door opening",
+      "recommended_db_under_vo": -23,
+      "size_bytes": 35132
+    },
+    {
+      "file": "public/audio/foley-pack/vault_box_open.wav",
+      "alvana_source": "public/audio/sfx/door/wooded-box-open.wav",
+      "category": "foley/door",
+      "use_for": "0.34s archive crate / dossier box open",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 32984
+    },
+    {
+      "file": "public/audio/foley-pack/foley_glass_clink.wav",
+      "alvana_source": "public/audio/sfx/foley/glass-01-2.wav",
+      "category": "foley/physical",
+      "use_for": "0.23s crisp glass/lens tap",
+      "recommended_db_under_vo": -23,
+      "size_bytes": 22328
+    },
+    {
+      "file": "public/audio/foley-pack/foley_metal_clang.wav",
+      "alvana_source": "public/audio/sfx/foley/metal-06-2.wav",
+      "category": "foley/physical",
+      "use_for": "0.26s resonant hollow steel clank",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 24548
+    },
+    {
+      "file": "public/audio/foley-pack/foley_metal_scrape.wav",
+      "alvana_source": "public/audio/sfx/foley/metal-02.wav",
+      "category": "foley/physical",
+      "use_for": "0.27s metallic tool / weapon clink",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 26120
+    },
+    {
+      "file": "public/audio/foley-pack/foley_wood_knock.wav",
+      "alvana_source": "public/audio/sfx/foley/wood-04.wav",
+      "category": "foley/physical",
+      "use_for": "0.16s desk / gavel wood knock",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 15504
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_carpet.wav",
+      "alvana_source": "public/audio/sfx/footsteps/carpet-001.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.14s quiet office carpet footstep",
+      "recommended_db_under_vo": -25,
+      "size_bytes": 13666
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_concrete.wav",
+      "alvana_source": "public/audio/sfx/footsteps/concrete-000.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.10s \u2014 crisp shoe tap on concrete/corridor",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 9934
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_concrete_2.wav",
+      "alvana_source": "public/audio/sfx/footsteps/concrete-001.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.11s concrete step variant 2 (for natural walk loops)",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 10100
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_concrete_3.wav",
+      "alvana_source": "public/audio/sfx/footsteps/concrete-002.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.11s concrete step variant 3",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 10594
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_wood.wav",
+      "alvana_source": "public/audio/sfx/footsteps/wood-01.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.22s \u2014 shoe tap on wooden floor/hallway",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 21500
+    },
+    {
+      "file": "public/audio/foley-pack/footstep_wood_2.wav",
+      "alvana_source": "public/audio/sfx/footsteps/wood-03.wav",
+      "category": "footsteps/walk",
+      "use_for": "0.15s wooden floor step variant 2",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 14322
+    },
+    {
+      "file": "public/audio/foley-pack/heartbeat_fast.wav",
+      "alvana_source": "public/audio/sfx/body/heartbeat-fast.wav",
+      "category": "human/suspense",
+      "use_for": "2.11s panic / crisis rapid heartbeat",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 202754
+    },
+    {
+      "file": "public/audio/foley-pack/heartbeat_slow.wav",
+      "alvana_source": "public/audio/sfx/body/heartbeat.wav",
+      "category": "human/suspense",
+      "use_for": "1.55s deep suspense heartbeat pulse",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 148754
+    },
+    {
+      "file": "public/audio/foley-pack/mx_big_cinematic_impact.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "impact/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Big Cinematic Impact",
+      "recommended_db_under_vo": -18,
+      "size_bytes": 1522490
+    },
+    {
+      "file": "public/audio/foley-pack/explosion_bang.wav",
+      "alvana_source": "public/audio/sfx/explosion/bang-08.wav",
+      "category": "impact/explosion",
+      "use_for": "0.62s sharp shockwave bang",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 59064
+    },
+    {
+      "file": "public/audio/foley-pack/explosion_boom.wav",
+      "alvana_source": "public/audio/sfx/explosion/explosion.wav",
+      "category": "impact/explosion",
+      "use_for": "0.43s tight low-end detonation punch",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 41216
+    },
+    {
+      "file": "public/audio/foley-pack/gunshot_distant.wav",
+      "alvana_source": "public/audio/sfx/explosion/shot-01.wav",
+      "category": "impact/explosion",
+      "use_for": "0.39s archival crack / impact snap",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 37674
+    },
+    {
       "file": "public/audio/foley-pack/cinematic_sub_boom.wav",
       "alvana_source": "public/audio/sfx/impact/cinematic-heavy.wav",
       "category": "impact/sub_bass",
@@ -212,12 +279,236 @@
       "size_bytes": 580500
     },
     {
-      "file": "public/audio/foley-pack/stamp_hit.wav",
-      "alvana_source": "public/audio/sfx/impact/classic-stamp.wav",
-      "category": "document/foia",
-      "use_for": "red CLASSIFIED / FOIA stamp slam",
+      "file": "public/audio/foley-pack/distant_boom.wav",
+      "alvana_source": "public/audio/sfx/impact/distant-boom.wav",
+      "category": "impact/sub_bass",
+      "use_for": "4.2s \u2014 distant explosion / low sub-bass reveal hit",
       "recommended_db_under_vo": -20,
-      "size_bytes": 48044
+      "size_bytes": 812084
+    },
+    {
+      "file": "public/audio/foley-pack/room_tone.wav",
+      "alvana_source": "public/audio/sfx/ambience/room-tone.wav",
+      "category": "indoor/universal",
+      "use_for": "12.0s loop \u2014 universal anti-dead-air indoor room tone",
+      "recommended_db_under_vo": -32,
+      "size_bytes": 2304044
+    },
+    {
+      "file": "public/audio/foley-pack/gear_ratchet.wav",
+      "alvana_source": "public/audio/sfx/mechanical/gear-ratchet.wav",
+      "category": "mechanical/crane",
+      "use_for": "0.50s \u2014 hydraulic winch / crane ratchet",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 96152
+    },
+    {
+      "file": "public/audio/foley-pack/metal_latch.wav",
+      "alvana_source": "public/audio/sfx/mechanical/metal-latch.wav",
+      "category": "mechanical/door",
+      "use_for": "0.25s \u2014 heavy steel hatch/vault latch",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 48412
+    },
+    {
+      "file": "public/audio/foley-pack/switch_click.wav",
+      "alvana_source": "public/audio/sfx/mechanical/switch-01.wav",
+      "category": "mechanical/hud",
+      "use_for": "0.19s \u2014 radar/control-room toggle switch",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 17844
+    },
+    {
+      "file": "public/audio/foley-pack/metal_hit_heavy.wav",
+      "alvana_source": "public/audio/sfx/impact/metal-heavy-000.wav",
+      "category": "metal/impact",
+      "use_for": "0.17s \u2014 sharp metal impact / door slam",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 15862
+    },
+    {
+      "file": "public/audio/foley-pack/steel_claw_snap.wav",
+      "alvana_source": "public/audio/sfx/impact/metallic.wav",
+      "category": "metal/impact",
+      "use_for": "2.9s \u2014 massive steel fracture / heavy metallic clang",
+      "recommended_db_under_vo": -18,
+      "size_bytes": 547980
+    },
+    {
+      "file": "public/audio/foley-pack/mx_sea_waves_with_birds_loop.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "ocean/ship",
+      "use_for": "Mixkit studio cinema SFX \u2014 Sea Waves With Birds Loop",
+      "recommended_db_under_vo": -27,
+      "size_bytes": 7304038
+    },
+    {
+      "file": "public/audio/foley-pack/mx_small_waves_harbor_rocks.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "ocean/ship",
+      "use_for": "Mixkit studio cinema SFX \u2014 Small Waves Harbor Rocks",
+      "recommended_db_under_vo": -27,
+      "size_bytes": 14948434
+    },
+    {
+      "file": "public/audio/foley-pack/ocean_waves_bed_1.wav",
+      "alvana_source": "public/audio/sfx/ambience/water-01.wav",
+      "category": "ocean/ship",
+      "use_for": "6.4s loop \u2014 steady ocean water bed under ship scenes",
+      "recommended_db_under_vo": -28,
+      "size_bytes": 611296
+    },
+    {
+      "file": "public/audio/foley-pack/ocean_waves_bed_2.wav",
+      "alvana_source": "public/audio/sfx/ambience/water-02.wav",
+      "category": "ocean/ship",
+      "use_for": "8.7s loop \u2014 deep ocean swells / hull wash",
+      "recommended_db_under_vo": -28,
+      "size_bytes": 838472
+    },
+    {
+      "file": "public/audio/foley-pack/arctic_wind.wav",
+      "alvana_source": "public/audio/sfx/ambience/wind.wav",
+      "category": "outdoor/arctic",
+      "use_for": "12.0s loop \u2014 Arctic/open-sea wind bed",
+      "recommended_db_under_vo": -30,
+      "size_bytes": 2304044
+    },
+    {
+      "file": "public/audio/foley-pack/riser_noise_2s.wav",
+      "alvana_source": "public/audio/sfx/riser/noise-2s.wav",
+      "category": "riser/build",
+      "use_for": "2.5s atmospheric noise tension riser",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 486216
+    },
+    {
+      "file": "public/audio/foley-pack/riser_noise_4s.wav",
+      "alvana_source": "public/audio/sfx/riser/noise-4s.wav",
+      "category": "riser/build",
+      "use_for": "4.0s long documentary transition riser",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 776124
+    },
+    {
+      "file": "public/audio/foley-pack/riser_quick_1s.wav",
+      "alvana_source": "public/audio/sfx/riser/quick-1s.wav",
+      "category": "riser/build",
+      "use_for": "1.9s fast riser into hook or reveal",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 368948
+    },
+    {
+      "file": "public/audio/foley-pack/riser_tension_4s.wav",
+      "alvana_source": "public/audio/sfx/riser/tension-4s.wav",
+      "category": "riser/build",
+      "use_for": "4.3s cinema trailer suspense riser",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 833588
+    },
+    {
+      "file": "public/audio/foley-pack/riser_tonal_3s.wav",
+      "alvana_source": "public/audio/sfx/riser/tonal-3s.wav",
+      "category": "riser/build",
+      "use_for": "3.6s synth tonal suspense riser",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 697396
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_trailer_riser.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "riser/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Trailer Riser",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 494478
+    },
+    {
+      "file": "public/audio/foley-pack/downlifter_dark.wav",
+      "alvana_source": "public/audio/sfx/riser/downlifter-dark.wav",
+      "category": "riser/release",
+      "use_for": "2.4s dark abyssal sub downlifter",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 468648
+    },
+    {
+      "file": "public/audio/foley-pack/downlifter_long.wav",
+      "alvana_source": "public/audio/sfx/riser/downlifter-long.wav",
+      "category": "riser/release",
+      "use_for": "3.2s cinematic tension release tail",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 609972
+    },
+    {
+      "file": "public/audio/foley-pack/downlifter_short.wav",
+      "alvana_source": "public/audio/sfx/riser/downlifter-short.wav",
+      "category": "riser/release",
+      "use_for": "1.8s crisp downlifter after reveal hit",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 354248
+    },
+    {
+      "file": "public/audio/foley-pack/sub_turbine_hum.wav",
+      "alvana_source": "public/audio/sfx/ambience/machine-01.wav",
+      "category": "ship/submarine",
+      "use_for": "7.6s loop \u2014 submarine engine/hull hum",
+      "recommended_db_under_vo": -30,
+      "size_bytes": 725588
+    },
+    {
+      "file": "public/audio/foley-pack/ship_machinery_bed.wav",
+      "alvana_source": "public/audio/sfx/ambience/machine-02.wav",
+      "category": "shipyard/machinery",
+      "use_for": "10.7s loop \u2014 heavy industrial ship/crane machinery",
+      "recommended_db_under_vo": -29,
+      "size_bytes": 1022598
+    },
+    {
+      "file": "public/audio/foley-pack/mx_calm_thunderstorm_in_the_jungle.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "storm/weather",
+      "use_for": "Mixkit studio cinema SFX \u2014 Calm Thunderstorm In The Jungle",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 9408078
+    },
+    {
+      "file": "public/audio/foley-pack/mx_rain_and_thunder_storm.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "storm/weather",
+      "use_for": "Mixkit studio cinema SFX \u2014 Rain And Thunder Storm",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 5568078
+    },
+    {
+      "file": "public/audio/foley-pack/rain_bed.wav",
+      "alvana_source": "public/audio/sfx/ambience/rain.wav",
+      "category": "storm/weather",
+      "use_for": "6.8s loop \u2014 rain on glass/street/deck",
+      "recommended_db_under_vo": -28,
+      "size_bytes": 655392
+    },
+    {
+      "file": "public/audio/foley-pack/thunder_storm.wav",
+      "alvana_source": "public/audio/sfx/ambience/thunder-01.wav",
+      "category": "storm/weather",
+      "use_for": "5.3s \u2014 rolling distant storm thunder",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 505460
+    },
+    {
+      "file": "public/audio/foley-pack/underwater_bubbles_1.wav",
+      "alvana_source": "public/audio/sfx/ambience/bubbles-1.wav",
+      "category": "submarine/deep_sea",
+      "use_for": "4.4s loop \u2014 underwater diver/sub bubbles",
+      "recommended_db_under_vo": -30,
+      "size_bytes": 423116
+    },
+    {
+      "file": "public/audio/foley-pack/underwater_bubbles_2.wav",
+      "alvana_source": "public/audio/sfx/ambience/bubbles-02.wav",
+      "category": "submarine/deep_sea",
+      "use_for": "7.3s loop \u2014 deep ocean abyssal bubbles",
+      "recommended_db_under_vo": -30,
+      "size_bytes": 704062
     },
     {
       "file": "public/audio/foley-pack/sonar_beeps.wav",
@@ -226,6 +517,392 @@
       "use_for": "naval radar / sonar data telemetry beeps",
       "recommended_db_under_vo": -26,
       "size_bytes": 295424
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_glass_hit_suspense.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "suspense/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Glass Hit Suspense",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 906054
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_suspense_swell.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "suspense/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Suspense Swell",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 2164110
+    },
+    {
+      "file": "public/audio/foley-pack/mx_game_show_suspense_waiting.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "suspense/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Game Show Suspense Waiting",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 8027262
+    },
+    {
+      "file": "public/audio/foley-pack/mx_suspense_mystery_bass.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "suspense/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Suspense Mystery Bass",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 12592010
+    },
+    {
+      "file": "public/audio/foley-pack/glitch_long.wav",
+      "alvana_source": "public/audio/sfx/glitch/long.wav",
+      "category": "tech/glitch",
+      "use_for": "0.90s heavy signal-loss static burst",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 172844
+    },
+    {
+      "file": "public/audio/foley-pack/glitch_short_1.wav",
+      "alvana_source": "public/audio/sfx/glitch/short-1.wav",
+      "category": "tech/glitch",
+      "use_for": "0.24s short digital intercept glitch",
+      "recommended_db_under_vo": -23,
+      "size_bytes": 46576
+    },
+    {
+      "file": "public/audio/foley-pack/glitch_short_2.wav",
+      "alvana_source": "public/audio/sfx/glitch/short-2.wav",
+      "category": "tech/glitch",
+      "use_for": "0.30s sharp VHS / telemetry glitch",
+      "recommended_db_under_vo": -23,
+      "size_bytes": 57644
+    },
+    {
+      "file": "public/audio/foley-pack/glitch_short_3.wav",
+      "alvana_source": "public/audio/sfx/glitch/short-3.wav",
+      "category": "tech/glitch",
+      "use_for": "0.40s screen-corruption glitch cut",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 76844
+    },
+    {
+      "file": "public/audio/foley-pack/glitch_stutter.wav",
+      "alvana_source": "public/audio/sfx/glitch/stutter.wav",
+      "category": "tech/glitch",
+      "use_for": "0.26s rapid neural/data stutter",
+      "recommended_db_under_vo": -23,
+      "size_bytes": 49168
+    },
+    {
+      "file": "public/audio/foley-pack/keyboard_click_1.wav",
+      "alvana_source": "public/audio/sfx/keyboard/key-001.wav",
+      "category": "tech/typing",
+      "use_for": "0.22s single crisp mechanical key click",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 20974
+    },
+    {
+      "file": "public/audio/foley-pack/keyboard_click_2.wav",
+      "alvana_source": "public/audio/sfx/keyboard/key-002.wav",
+      "category": "tech/typing",
+      "use_for": "0.25s typing keystroke variant 2",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 24044
+    },
+    {
+      "file": "public/audio/foley-pack/keyboard_click_3.wav",
+      "alvana_source": "public/audio/sfx/keyboard/key-005.wav",
+      "category": "tech/typing",
+      "use_for": "0.25s typing keystroke variant 3",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 24044
+    },
+    {
+      "file": "public/audio/foley-pack/clock_tick.wav",
+      "alvana_source": "public/audio/sfx/mechanical/clock-tick-tock.wav",
+      "category": "tension/countdown",
+      "use_for": "3.6s loop \u2014 ticking countdown / diplomatic tension",
+      "recommended_db_under_vo": -28,
+      "size_bytes": 344624
+    },
+    {
+      "file": "public/audio/foley-pack/mx_tick_tock_clock_close_up.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "tension/countdown",
+      "use_for": "Mixkit studio cinema SFX \u2014 Tick Tock Clock Close Up",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 2245902
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_whoosh_deep_impact.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "transition/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Whoosh Deep Impact",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 780198
+    },
+    {
+      "file": "public/audio/foley-pack/mx_cinematic_whoosh_fast_transition.wav",
+      "source": "Mixkit Free Sound Effects (commercial license)",
+      "category": "transition/cinema",
+      "use_for": "Mixkit studio cinema SFX \u2014 Cinematic Whoosh Fast Transition",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 256234
+    },
+    {
+      "file": "public/audio/foley-pack/transition_riser_hit.wav",
+      "alvana_source": "public/audio/sfx/transition/riser-hit.wav",
+      "category": "transition/hit",
+      "use_for": "4.86s full trailer riser-to-boom impact",
+      "recommended_db_under_vo": -18,
+      "size_bytes": 933880
+    },
+    {
+      "file": "public/audio/foley-pack/transition_whoosh_hit_1.wav",
+      "alvana_source": "public/audio/sfx/transition/whoosh-hit-1.wav",
+      "category": "transition/hit",
+      "use_for": "2.86s dramatic whoosh-to-hit reveal",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 549476
+    },
+    {
+      "file": "public/audio/foley-pack/transition_whoosh_hit_2.wav",
+      "alvana_source": "public/audio/sfx/transition/whoosh-hit-2.wav",
+      "category": "transition/hit",
+      "use_for": "1.12s tight punchy whoosh-hit for Reels",
+      "recommended_db_under_vo": -19,
+      "size_bytes": 214448
+    },
+    {
+      "file": "public/audio/foley-pack/transition_cymbal_long.wav",
+      "alvana_source": "public/audio/sfx/transition/swell-cymbal-long.wav",
+      "category": "transition/swell",
+      "use_for": "2.5s long documentary reverse cymbal swell",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 478012
+    },
+    {
+      "file": "public/audio/foley-pack/transition_cymbal_short.wav",
+      "alvana_source": "public/audio/sfx/transition/swell-cymbal-short.wav",
+      "category": "transition/swell",
+      "use_for": "1.0s reverse cymbal swell into chapter",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 192044
+    },
+    {
+      "file": "public/audio/foley-pack/transition_power_down.wav",
+      "alvana_source": "public/audio/sfx/transition/power-down.wav",
+      "category": "transition/tech",
+      "use_for": "1.41s system failure / blackout power-down",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 270640
+    },
+    {
+      "file": "public/audio/foley-pack/transition_power_up.wav",
+      "alvana_source": "public/audio/sfx/transition/power-up.wav",
+      "category": "transition/tech",
+      "use_for": "1.52s radar / reactor startup power-up",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 292392
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_deep.wav",
+      "alvana_source": "public/audio/sfx/whoosh/deep.wav",
+      "category": "transition/whoosh",
+      "use_for": "1.02s heavy low-end scene-change whoosh",
+      "recommended_db_under_vo": -20,
+      "size_bytes": 195172
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_double.wav",
+      "alvana_source": "public/audio/sfx/whoosh/double.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.88s double-cut montage whip whoosh",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 170340
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_fast_bright.wav",
+      "alvana_source": "public/audio/sfx/whoosh/fast-bright.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.66s crisp bright graphic whip-pan",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 127388
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_reverse.wav",
+      "alvana_source": "public/audio/sfx/whoosh/reverse.wav",
+      "category": "transition/whoosh",
+      "use_for": "1.23s reverse suck-in before cut",
+      "recommended_db_under_vo": -21,
+      "size_bytes": 236596
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_soft_medium.wav",
+      "alvana_source": "public/audio/sfx/whoosh/soft-medium.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.94s documentary map pan air whoosh",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 180072
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_soft_short.wav",
+      "alvana_source": "public/audio/sfx/whoosh/soft-short.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.76s soft air movement for smooth zooms",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 147352
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_stutter.wav",
+      "alvana_source": "public/audio/sfx/whoosh/stutter.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.92s digital glitch whoosh for data HUD",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 177664
+    },
+    {
+      "file": "public/audio/foley-pack/whoosh_swish_thin.wav",
+      "alvana_source": "public/audio/sfx/whoosh/swish-thin.wav",
+      "category": "transition/whoosh",
+      "use_for": "0.65s fast text/card swipe whoosh",
+      "recommended_db_under_vo": -22,
+      "size_bytes": 126180
+    },
+    {
+      "file": "public/audio/foley-pack/ui_button_press.wav",
+      "alvana_source": "public/audio/sfx/ui/button-press.wav",
+      "category": "ui/hud",
+      "use_for": "0.11s tactile toggle confirm press",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 10602
+    },
+    {
+      "file": "public/audio/foley-pack/ui_click_crisp.wav",
+      "alvana_source": "public/audio/sfx/ui/click-crisp.wav",
+      "category": "ui/hud",
+      "use_for": "0.10s crisp HUD counter / map pin tick",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 9476
+    },
+    {
+      "file": "public/audio/foley-pack/ui_click_tonal.wav",
+      "alvana_source": "public/audio/sfx/ui/click-tonal.wav",
+      "category": "ui/hud",
+      "use_for": "0.09s tonal data readout ping",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 8678
+    },
+    {
+      "file": "public/audio/foley-pack/ui_key_mech.wav",
+      "alvana_source": "public/audio/sfx/ui/key-mech.wav",
+      "category": "ui/hud",
+      "use_for": "0.10s rapid mechanical HUD digit roll",
+      "recommended_db_under_vo": -25,
+      "size_bytes": 9182
+    },
+    {
+      "file": "public/audio/foley-pack/ui_toggle_off.wav",
+      "alvana_source": "public/audio/sfx/ui/toggle-off.wav",
+      "category": "ui/hud",
+      "use_for": "0.16s switch-off HUD click",
+      "recommended_db_under_vo": -24,
+      "size_bytes": 14992
+    }
+  ],
+  "music_stems": [
+    {
+      "file": "public/audio/music/horror/tension-in-the-air.mp3",
+      "mood": "cold_war_tension",
+      "use_for": "Act 1\u20132 investigative espionage suspense bed",
+      "recommended_db_under_vo": -22
+    },
+    {
+      "file": "public/audio/music/horror/tragedy-waiting-to-happen.mp3",
+      "mood": "impending_crisis",
+      "use_for": "Act 2\u20133 escalating cover-up / high stakes bed",
+      "recommended_db_under_vo": -22
+    },
+    {
+      "file": "public/audio/music/horror/between-life-and-death.mp3",
+      "mood": "climax_danger",
+      "use_for": "Act 3 peak mechanical / nuclear danger bed",
+      "recommended_db_under_vo": -21
+    },
+    {
+      "file": "public/audio/music/dark/game-over-1.mp3",
+      "mood": "dark_pulse_mid",
+      "use_for": "100 BPM dark investigative pulse (100% CC0)",
+      "recommended_db_under_vo": -23
+    },
+    {
+      "file": "public/audio/music/dark/game-over-3.mp3",
+      "mood": "dark_slow_65bpm",
+      "use_for": "65 BPM deep cold-war brooding atmosphere",
+      "recommended_db_under_vo": -23
+    },
+    {
+      "file": "public/audio/music/dark/game-over-4.mp3",
+      "mood": "dark_minimal_79bpm",
+      "use_for": "79 BPM minimalist Lemmino-style tension bed",
+      "recommended_db_under_vo": -23
+    },
+    {
+      "file": "public/audio/music/sad/cellar-door.mp3",
+      "mood": "haunting_aftermath",
+      "use_for": "Act 4 poignant declassified aftermath & human cost",
+      "recommended_db_under_vo": -23
+    },
+    {
+      "file": "public/audio/music/sad/static.mp3",
+      "mood": "melancholic_archive",
+      "use_for": "70 BPM nostalgic archival tragedy / reflection",
+      "recommended_db_under_vo": -23
+    },
+    {
+      "file": "public/audio/music/sad/mixed-signals.mp3",
+      "mood": "somber_mystery",
+      "use_for": "64 BPM quiet espionage epilogue",
+      "recommended_db_under_vo": -24
+    },
+    {
+      "file": "public/audio/music/ambient/cave-1.mp3",
+      "mood": "abyssal_drone",
+      "use_for": "Deep underwater / subterranean dark ambient bed",
+      "recommended_db_under_vo": -25
+    },
+    {
+      "file": "public/audio/music/ambient/cave-2.mp3",
+      "mood": "deep_sonar_drone",
+      "use_for": "Cold War undersea / bunker atmosphere",
+      "recommended_db_under_vo": -25
+    },
+    {
+      "file": "public/audio/music/ambient/cave-5.mp3",
+      "mood": "minimal_void",
+      "use_for": "Sparse minimal tension under narration",
+      "recommended_db_under_vo": -25
+    },
+    {
+      "file": "public/audio/music/mixkit/echoes.mp3",
+      "mood": "mixkit_cinematic",
+      "use_for": "Mixkit Free Cinematic Soundtrack \u2014 Echoes",
+      "recommended_db_under_vo": -22
+    },
+    {
+      "file": "public/audio/music/mixkit/fright_night.mp3",
+      "mood": "mixkit_cinematic",
+      "use_for": "Mixkit Free Cinematic Soundtrack \u2014 Fright Night",
+      "recommended_db_under_vo": -22
+    },
+    {
+      "file": "public/audio/music/mixkit/silent_descent.mp3",
+      "mood": "mixkit_cinematic",
+      "use_for": "Mixkit Free Cinematic Soundtrack \u2014 Silent Descent",
+      "recommended_db_under_vo": -22
+    },
+    {
+      "file": "public/audio/music/mixkit/vastness.mp3",
+      "mood": "mixkit_cinematic",
+      "use_for": "Mixkit Free Cinematic Soundtrack \u2014 Vastness",
+      "recommended_db_under_vo": -22
     }
   ]
 }
