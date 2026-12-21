@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Omitted Master Video Lock v3.0 — Hard Production Gate (11 Enforced Checks).
+"""Omitted Master Video Lock v4.0 — Hard Production Gate (12 Enforced Checks).
 
 Runs automatically inside `publisher/drive_youtube_autopublish.py` BEFORE any upload
-to `@OmittedHQ`. Enforces all 11 technical, policy, and cinema locks:
+to `@OmittedHQ`. Enforces all 12 technical, policy, monetization, and cinema locks:
   1. Category lock (`categoryId == "27"` Education — blocks News & Politics 25).
   2. Brand hygiene (bans `OmittedFiles` / `Footnote America`; requires `Omitted` / `@OmittedHQ`).
   3. Title length limit (<= 68 chars for long videos; target <= 58).
@@ -14,6 +14,8 @@ to `@OmittedHQ`. Enforces all 11 technical, policy, and cinema locks:
   9. Forensic MP4 perceptual dHash clip-repeat scanner (>=3 consecutive 2s matches >30s apart).
  10. Audio QC via FFmpeg: digital silence > 0.45s at -55dB, loudness `-14.0 +/- 1.5 LUFS`, `TP <= -0.5 dBTP`.
  11. Video QC via FFmpeg: freeze frames >= 2.5s and pitch-dark/blank frame luma < 15.0.
+ 12. Ad-Suitability & Binge-Bridge Shield: scans first 30s of `en.srt` for yellow-dollar triggers
+     AND scans final 15s of `en.srt` to block dead farewells ("thanks for watching", "don't forget to subscribe").
 
 Exit codes:
   0 = PASS (all hard gates green)
@@ -34,7 +36,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 BANNED_BRAND_RE = re.compile(r"\b(omittedfiles|footnote\s*america)\b", re.IGNORECASE)
 SENSITIVE_HOOK_RE = re.compile(
-    r"\b(killed|killing|assassinated|assassination|murdered|slaughtered|civilian\s+casualties)\b",
+    r"\b(killed|killing|assassinated|assassination|murdered|slaughtered|massacre|terrorist|terrorism|dead\s+bodies|suicide|beheaded|civilian\s+casualties|nuclear\s+explosion)\b",
+    re.IGNORECASE,
+)
+DEAD_FAREWELL_RE = re.compile(
+    r"\b(thanks\s+for\s+watching|thank\s+you\s+for\s+watching|don'?t\s+forget\s+to\s+(like\s+and\s+)?subscribe|see\s+you\s+in\s+the\s+next\s+(video|episode)|smash\s+that\s+like\s+button)\b",
     re.IGNORECASE,
 )
 OFF_NICHE_90D_RE = re.compile(
@@ -434,12 +440,14 @@ def check_metadata(meta: Dict[str, Any], is_short: bool) -> List[str]:
         if sz > 2_097_152:
             errs.append(f"Thumbnail exceeds YouTube 2MB hard limit ({sz} bytes).")
 
-    # Anti-fake-caption check: reject non-English .srt files that are untranslated copies of en.srt!
+    # Anti-fake-caption check + Gate 12 (First-30s Yellow-Dollar & Final-15s Dead-Farewell SRT Shield)
     caps = meta.get("captions") or []
+    en_full = ""
     en_sample = ""
     for c in caps:
         if isinstance(c, dict) and str(c.get("lang") or "").lower().startswith("en") and c.get("file") and Path(c["file"]).exists():
-            en_sample = Path(c["file"]).read_text(encoding="utf-8-sig", errors="replace")[:1200].strip()
+            en_full = Path(c["file"]).read_text(encoding="utf-8-sig", errors="replace")
+            en_sample = en_full[:1200].strip()
             break
     if en_sample:
         fake_langs = []
@@ -454,6 +462,36 @@ def check_metadata(meta: Dict[str, Any], is_short: bool) -> List[str]:
                     fake_langs.append(lg)
         if fake_langs:
             errs.append(f"Fake untranslated captions detected (exact English copy) for langs: {fake_langs}")
+
+        # Gate 12: parse SRT timestamps to inspect first 30s (yellow-dollar shield) & last 15s (anti-farewell bridge)
+        def _ts_sec(ts: str) -> float:
+            hh, mm, rest = ts.replace(",", ".").split(":")
+            return int(hh) * 3600 + int(mm) * 60 + float(rest)
+
+        srt_blocks = re.split(r"\r?\n\r?\n+", en_full.strip())
+        first_30_texts: List[str] = []
+        timed_blocks: List[Tuple[float, float, str]] = []
+        for blk in srt_blocks:
+            lines = [ln.strip() for ln in blk.splitlines() if ln.strip()]
+            ts_m = next((m for ln in lines if (m := re.match(r"(\d\d:\d\d:\d\d[,.]\d+)\s*-->\s*(\d\d:\d\d:\d\d[,.]\d+)", ln))), None)
+            if not ts_m:
+                continue
+            s_sec = _ts_sec(ts_m.group(1))
+            e_sec = _ts_sec(ts_m.group(2))
+            txt = " ".join(ln for ln in lines if not ln.isdigit() and "-->" not in ln)
+            timed_blocks.append((s_sec, e_sec, txt))
+            if s_sec < 30.0:
+                first_30_texts.append(txt)
+        if first_30_texts:
+            m_30 = SENSITIVE_HOOK_RE.search(" ".join(first_30_texts))
+            if m_30:
+                errs.append(f"Gate 12 (First-30s Ad-Suitability Shield): yellow-dollar trigger `{m_30.group(0)}` detected in first 30s of en.srt.")
+        if timed_blocks:
+            max_end = max(b[1] for b in timed_blocks)
+            tail_txt = " ".join(b[2] for b in timed_blocks if b[1] >= max(0.0, max_end - 15.0))
+            m_fw = DEAD_FAREWELL_RE.search(tail_txt)
+            if m_fw:
+                errs.append(f"Gate 12 (Binge-Bridge Law): banned dead farewell `{m_fw.group(0)}` in final 15s of en.srt. Replace with an End-Screen Bridge Hook.")
 
     return errs
 
@@ -488,7 +526,7 @@ def run_gate(video_path: Path, meta_path: Path, manifest_path: Optional[Path] = 
 
     return {
         "passed": len(failures) == 0,
-        "gate_version": "3.0",
+        "gate_version": "4.0",
         "video": str(video_path.name),
         "duration_sec": round(duration, 2),
         "resolution": f"{info.get('width', 0)}x{info.get('height', 0)}",
@@ -505,7 +543,7 @@ def run_gate(video_path: Path, meta_path: Path, manifest_path: Optional[Path] = 
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Omitted Master Video Lock v3.0 — Hard Production Gate")
+    p = argparse.ArgumentParser(description="Omitted Master Video Lock v4.0 — Hard Production Gate (12 Checks)")
     p.add_argument("video", type=Path)
     p.add_argument("--meta", type=Path, required=True)
     p.add_argument("--manifest", type=Path, default=None)
