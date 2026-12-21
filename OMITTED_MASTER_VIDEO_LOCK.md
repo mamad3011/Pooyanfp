@@ -1,11 +1,11 @@
 ---
 name: omitted-master-video-lock
-description: Unified v3.0 Master YouTube Documentary & Shorts Production, Ultra-High-CTR Thumbnail Science, 30s/60s Hook Engineering, Diegetic Soundscape & Foley, 3D Multi-Angle Animated Diagrams/Maps, Narration, Split/Retention Editing, and Hard QC Gate Lock for Omitted (@OmittedHQ) and Pooyanfp Video Studio. Benchmark: Lemmino, Fern, Johnny Harris, Vox, Veritasium, Imperial, MagnatesMedia, Paddy Galloway. Use BEFORE researching, titling, thumbnailing, scripting, scoring, animating, editing, rendering, or uploading ANY @OmittedHQ long-form documentary or Short.
+description: Unified v4.0 Master YouTube Documentary & Shorts Production, Ultra-High-CTR Thumbnail Science & A/B Rescue, 30s/60s Hook & Open-Loop Engineering, Binge Session-Time Engine, 4-Act Narrative Color Reset, Diegetic Soundscape & Foley, 3D Multi-Angle Animated Diagrams/Maps, Zero-Yellow-Dollar Ad Shield, Multi-Language Audio Dubbing, 72h Retention Autopsy, and 12-Gate Hard QC Lock for Omitted (@OmittedHQ) and Pooyanfp Video Studio. Benchmark: Lemmino, Fern, Johnny Harris, Vox, Veritasium, Imperial, MagnatesMedia, Paddy Galloway. Use BEFORE researching, titling, thumbnailing, scripting, scoring, animating, editing, rendering, or uploading ANY @OmittedHQ long-form documentary or Short.
 ---
 
-# OMITTED MASTER VIDEO LOCK v3.0 (Unified Single Source of Truth)
+# OMITTED MASTER VIDEO LOCK v4.0 (Unified Single Source of Truth)
 
-> **OWNER LOCK (2026-12-21):** Non-negotiable 10/10 gate for BOTH **Antigravity (Desktop)** AND **Gemini Neon (Mobile/Cloud)**. This file supersedes all older conflicting rules (`OMITTED_2_0_MASTER_STANDARD.md`, `skill-omitted-growth-launch-lock.md` v1/v2). Whenever two rules conflict, THIS document wins.
+> **OWNER LOCK (2026-12-21 — v4.0 Growth, Packaging & Cinema Upgrade):** Non-negotiable 10/10 gate for BOTH **Antigravity (Desktop)** AND **Gemini Neon (Mobile/Cloud)**. This file supersedes all older conflicting rules (`OMITTED_2_0_MASTER_STANDARD.md`, `skill-omitted-growth-launch-lock.md` v1/v2, and `v3.0`). Whenever two rules conflict, THIS document wins.
 > **Language Lock:** Always speak to the owner in concise, direct Iranian Persian (Tehrani). All `@OmittedHQ` narration, titles, thumbnails, captions, and descriptions are strictly English (LTR).
 
 ---
@@ -158,8 +158,8 @@ Treat `0:00–1:00` as a high-stakes movie trailer — NOT an introduction. **Ze
 
 ## 7. HARD TECHNICAL QC GATES, PERSONAL PUBLISHER & LAUNCH SYSTEM
 
-1. **Automated Pre-Upload Blocker (`mamad3011/Pooyanfp/publisher/omitted_gate.py`):**
-   No upload reaches YouTube unless ALL automated code gates pass (Exit Code `0`):
+1. **Automated Pre-Upload Blocker (`mamad3011/Pooyanfp/publisher/omitted_gate.py` — v4.0 / 12 Hard Gates):**
+   No upload reaches YouTube unless ALL 12 automated code gates pass (Exit Code `0`):
    - `categoryId == "27"` (Education)
    - Brand hygiene (zero `OmittedFiles` / `Footnote America`), title `<= 68 chars` (target `<= 58`)
    - Zero monetization-sensitive / 90-day off-niche breaking-news words in Title or first 2 Description lines
@@ -169,6 +169,7 @@ Treat `0:00–1:00` as a high-stakes movie trailer — NOT an introduction. **Ze
    - Manifest zero-duplicate `clip_id` check + **Perceptual dHash MP4 clip-repeat scanner**
    - Audio QC: **Loudness `-14.0 ± 1.5 LUFS`**, **True Peak `<= -0.5 dBTP`**, **Zero digital dead-air silence `> 0.45s` at `-55 dB`**
    - Video QC: **Zero freeze frames `>= 2.5s`**, **Minimum brightness `luma >= 15.0`**
+   - **Gate 12 (v4.0 Ad-Suitability & Binge-Bridge Shield):** Scans the **first 30 seconds of `en.srt`** for yellow-dollar trigger words AND scans the **last 15 seconds of `en.srt`** to block dead farewells (*"thanks for watching"*, *"don't forget to subscribe"*).
 2. **Personal NFP Publisher & Quota Lock:**
    - ALL uploads and metadata updates MUST use the owner's personal **NFP Publisher** (`mamad3011/Pooyanfp`, Google Cloud project `982876488708`, **10,000 personal units/day**, resets `08:00 UTC` / `11:30 Tehran`) via GitHub Actions or `OmittedHQ-AutoPublish`. NEVER rely on Composio's shared quota for uploads.
    - **Privacy Lock:** First upload is ALWAYS `privacy: "private"` (never public without explicit owner approval).
@@ -178,8 +179,102 @@ Treat `0:00–1:00` as a high-stakes movie trailer — NOT an introduction. **Ze
    - Upload **3 A/B/C Thumbnails** in Test & Compare; toggle **Altered/Synthetic Content** if AI reconstructions were used.
    - Add to thematic playlist (`Cold War Espionage`, `Broken Arrows`, `Declassified`).
    - Set **1 End Screen video + Subscribe** (last 20s) + **1 Mid-Roll Info Card**; update prior top episodes' End Screens & `▶ WATCH NEXT` descriptions via `channel_ops.json` to point forward to the new launch.
-   - Pin a **2-option debate comment** by `@OmittedHQ` immediately at launch, and reply to every viewer comment.
-4. **48-Hour & 14-Day Analytics Autopsy:**
-   - Diagnose strictly in order: **(1) CTR** (packaging) → **(2) Retention Curve** (hook & pacing dips) → **(3) Watch Time per Viewer & Returning Viewers** (channel health).
-   - At **48h**: log every sharp retention dip for the next script without disturbing Test & Compare.
-   - At **Days 7–14**: judge Test & Compare winner against `@OmittedHQ`'s own historical trend.
+   - Pin a **2-option debate comment** by `@OmittedHQ` immediately at launch (within 3 minutes), post a pre-launch **Community Tab image poll** 24h before premiere, and reply to every viewer comment.
+
+---
+
+## 8. BINGE LOOP, END-SCREEN BRIDGE & 3-VIDEO CLUSTER ENGINE (Session Time Law)
+
+1. **YouTube Rewards Session Time Above All Else:** Getting a viewer to click a *second* `@OmittedHQ` video right after finishing the first triggers massive Homepage & Browse expansion (Fern / Johnny Harris core multiplier).
+2. **Zero Farewells — Mandatory 10–15s Bridge Hook:**
+   - **HARD BAN** (enforced in `omitted_gate.py` Gate 12): *"Thanks for watching"*, *"Thank you for watching"*, *"Don't forget to like and subscribe"*, *"See you in the next video"*, or any closing wind-down tone that tells the brain the video is over.
+   - **Exact Closing Formula (Final 12–15s):** Answer the opening question cleanly → deliver one resonant signature beat (*"The official record ends here."*) → IMMEDIATELY launch a **Bridge Hook** directly into one specific companion episode on `@OmittedHQ` (*"If stealing a sunken Soviet submarine from three miles down sounds impossible, ten years earlier U.S. Navy divers clamped a secret wiretap straight onto Moscow's undersea nuclear cable inside Soviet waters—click right here to see how Operation Ivy Bells pulled it off."*) while the single End-Screen video card appears over live moving footage!
+3. **3-Video Linked Cluster Strategy:**
+   - Never publish disconnected one-offs. Plan every 3 episodes as a **linked Cold War sub-trilogy** (e.g., *Undersea Cold War Covert Ops*: `Operation Ivy Bells` → `Project Azorian` → `K-129 / USS Scorpion`; or *Broken Arrows*: `Palomares` → `Thule` → `Goldsboro`) so every episode chains viewers into 2–3 consecutive watches and rolls cleanly into a 60–90 min Binge Compilation.
+
+---
+
+## 9. 3-THUMBNAIL A/B TESTING & 24H / 48H CTR RESCUE PROTOCOL
+
+1. **Never Ship With 1 Thumbnail:** Before uploading ANY long-form episode, design **3 psychologically distinct A/B/C thumbnail angles** + **3 title variants** for YouTube Studio **Test & Compare**:
+   - **Variant A (Scale / Impossible Engineering):** Massive visual contrast of the physical machine/weapon/depth (e.g., Giant Claw + Sunken Sub under ship).
+   - **Variant B (Human / Geopolitical Mystery):** High-emotion rim-lit historical face/official silhouette + crimson secrecy element (`DECLASSIFIED` / hidden threat).
+   - **Variant C (Map / Surface vs. Secret Split):** Crisp 55/45 red-line map or X-ray cutaway showing hidden danger directly beneath an innocent surface.
+2. **24h / 48h CTR Rescue Protocol (Veritasium Method):**
+   - Check Studio analytics at **Hour 1, Hour 24, and Hour 48** (without touching an active winning Test & Compare if CTR is strong):
+   - If at **Hour 24** CTR is `< 6.0%` OR the episode ranks `8/10–10/10` on channel trajectory, immediately deploy **Backup Title B/C** (stronger curiosity gap / shorter <= 52 chars) and swap losing thumbnail slots with a fresh high-contrast visual angle.
+
+---
+
+## 10. OVERLAPPING OPEN LOOPS, HUMAN ANCHOR, TANGIBLE SCALE & ARCHIVAL DEPTH
+
+1. **Overlapping Open-Loop Ladder (Zero Dead Valleys):**
+   - Retention collapses at the exact second a viewer gets an answer with no bigger unanswered question active.
+   - **Rule:** NEVER close a chapter's mystery until **20–30 seconds BEFORE closing it**, you have already opened a *larger, higher-stakes* question!
+2. **Mandatory Midpoint Re-Hook (40%–50% Runtime):**
+   - Place the sharpest structural twist + **1.5s Music Silence Drop** + visual palette shift at the 40–50% mark to flatten the mid-video retention valley.
+3. **Human Anchor Law (No Pure-Hardware Documentaries):**
+   - Hardware (submarines, bombs, planes, claws) creates awe; **named human beings facing mortal or career stakes** create watch-time completion. Anchor every act around at least one real named figure (e.g., journalist Harriet Phillippi, Navy diver, submarine officer, NSA analyst Ronald Pelton, Soviet K-129 crew).
+4. **Tangible Scale Metaphors (Show, Don't Tell):**
+   - **BANNED:** Dropping raw abstract numbers on screen alone (`16,500 ft`, `550 pipes`, `400 tons`).
+   - **REQUIRED:** Translate every major number into an instant **visual human-scale comparison** (*"3 miles straight down — eleven Eiffel Towers stacked beneath pitch-black water"*, *"wider than a football field hidden inside the ship's belly"*).
+5. **Depth-of-Field Archival Camera Law:**
+   - Never display flat PowerPoint-style scans of FOIA documents or newspapers. Always render archival papers with **shallow Depth of Field (subtle edge blur), warm directional spotlight/vignette, tactile paper grain, and slow 3D camera push/tilt** while highlighting only 3–7 key words in crimson.
+
+---
+
+## 11. ACT-BASED NARRATIVE COLOR GRADING (4-Act Palette Reset Law)
+
+To eliminate visual fatigue across 15–35 minute documentaries, **do NOT lock the entire runtime to a single monotonous tint**. Shift lighting temperature cleanly by narrative act while keeping the core `@OmittedHQ` identity intact:
+1. **Act 1 — The Mystery / Surface & Sea:** Cold Deep Navy (`#0A1120`) + Ice White + subtle Crimson accents.
+2. **Act 2 — The Paper Trail / Washington & Archives:** Warm 1970s Archival Tungsten (`#EFE6D2` cream parchment, sepia/amber shadow lift, sharp typewriter ink contrast).
+3. **Act 3 — The Crisis / Peak Danger:** High-Contrast Dark Obsidian + **Emergency Crimson Alert lighting (`#E62117`)**, tight framing, high dynamic contrast.
+4. **Act 4 — The Aftermath / Declassified Truth:** Desaturated Cold Steel / Slate Blue (`#8EA0B8`) — austere, haunting documentary finish.
+
+---
+
+## 12. ZERO-YELLOW-DOLLAR AD SHIELD, HIGH-RPM GEO LOCK & 3-SOURCE VERIFICATION
+
+1. **First-30s & Metadata Monetization Shield (Enforced by `omitted_gate.py` Gate 12):**
+   - YouTube's automated ad-suitability classifier heavily weights the **Title, Thumbnail, first 2 lines of Description, and the first 30 seconds of spoken audio (`en.srt`)**.
+   - **HARD BAN in those zones:** `killed`, `killing`, `assassinated`, `assassination`, `murdered`, `slaughtered`, `massacre`, `terrorist`, `terrorism`, `dead bodies`, `suicide`, `beheaded`, `civilian casualties`, `nuclear explosion`.
+   - **Clean Documentary Replacements:** `lost`, `vanished`, `eliminated`, `declassified incident`, `recovery mission`, `missing nuclear device`, `fallen crew`, `covert operation`.
+2. **High-RPM Tier-1 Geo Lock ($8–$18 RPM):**
+   - Prioritize **U.S. / Cold War Intelligence, Naval Engineering, Aerospace, Nuclear Near-Misses, and Hidden Government Finance** topics engineered for Tier-1 English audiences (USA, UK, Canada, Australia) with 100% advertiser-safe framing.
+3. **3-Source Fact Verification & On-Screen Document IDs:**
+   - Every key date, dimension, depth, and dollar figure MUST be verified across **2–3 authoritative primary/reference sources** (CIA FOIA Reading Room, NSA Declassified Archive, U.S. Naval History & Heritage Command, National Security Archive, Britannica). If a cost figure is historically disputed (e.g., Azorian's `$350M` vs `$800M`), omit it from titles/hooks or cite the exact declassified estimate range.
+   - Display real **archival document identifiers** (`CIA-RDP...`, `NARA 111-TV-...`, `FOIA CASE 75-1265`) subtly in the corner of document pop-ins to build authoritative viewer trust.
+
+---
+
+## 13. MULTI-LANGUAGE AUDIO TRACKS, ENGAGEMENT FUNNEL & 72-HOUR RETENTION AUTOPSY
+
+1. **Multi-Language Audio Dubbing (2x–3x Global Reach Multiplier):**
+   - Beyond translated `.srt` captions, for flagship long-form episodes generate **time-matched Multi-Language Audio Tracks** using Gemini TTS (`Charon` voice profile) for top global documentary markets — starting with **Spanish (`es`) and Portuguese (`pt-BR`)**, expanding to **German (`de`), French (`fr`), Hindi (`hi`)** — mixed onto the exact same Foley + Music stem (`M&E` stem) so every dubbed language retains 100% cinema sound design!
+   - **Production Rule:** Always export a clean **Voice-Free M&E Stem (`music + Foley` without English VO)** alongside every long-form master so dubbing takes minutes, not days.
+2. **Launch-Minute Engagement Funnel:**
+   - **T-24h:** Post a high-contrast visual **Community Tab Poll** teasing the mystery before launch to warm returning subscribers.
+   - **T+3min:** Pin an `@OmittedHQ` **2-Option Debate Comment** (*"Do you think the CIA could have raised the full sub, or was the claw doomed from day one? A or B?"*) + companion episode link.
+3. **72-Hour & 14-Day Retention Autopsy Loop:**
+   - At **72 hours** after every long-form or Short publish, log real Studio metrics into `videos/<id>/autopsy.md`:
+     - **Long-Form:** CTR (%), 30-second retention (%), Average Percentage Viewed (AVP), exact timestamp of steepest retention dip, and End-Screen click rate (%).
+     - **Shorts:** Viewed vs. Swiped Away (%), Average Percentage Viewed (target `>85%` on 35–45s Shorts), and Related Video clicks.
+   - Feed the #1 diagnosed leak directly into the next episode's hook, pacing, or packaging — never guess when real retention curves tell the truth.
+
+---
+
+## 14. UPGRADED STUDIO VOICE, FOLEY, HD/4K FOOTAGE & PINTEREST STYLE STACK (v4.0)
+
+1. **Master Cinema Voice Engine (`tools/gemini-tts.mjs` v2.0):**
+   - Always generate narration with `--preset <name> --master`:
+     - `omitted-doc` (`Charon`, `en-US`, `1.02x`): Lemmino / Johnny Harris investigative documentary gravitas.
+     - `omitted-short` (`Charon`, `en-US`, `1.07x`): Punchy 40s viral thriller Shorts cadence.
+     - `omitted-dark` (`Fenrir`, `en-US`, `1.03x`): Heavy bass for nuclear/crisis episodes.
+     - `omitted-quote` (`Orus`, `en-US`, `1.0x`): Formal 1970s government/FOIA secondary voice contrast.
+   - `--master` automatically applies the **Broadcast Cinema Vocal Chain** (`highpass=75Hz`, `+2.5dB @ 125Hz` chest warmth, `+2dB @ 3.2kHz` presence, `-1.5dB @ 6.8kHz` de-ess, `3:1` optical compression, `-16 LUFS` target).
+2. **100+ Cinema Foley, SFX Roots & Soundtrack Library:**
+   - **Local Curated Master Pack (`public/audio/foley-pack/FOLEY_PACK_INDEX.json` v2.0):** 100+ CC0 & Mixkit-Free WAV SFX (ocean beds, underwater bubbles, turbine hum, steel snaps, risers, downlifters, whooshes, heartbeats, footsteps, typewriter/FOIA hits, camera shutters, thunderstorms, car revs) + 16 dark/cinematic music stems.
+   - **Live Zero-Key Expansion Engines:** `node tools/alvana-get.mjs` (1,200+ CC0 SFX + 157 tracks) AND **`node tools/mixkit-audio.mjs sfx|music <query> --get ... --wav`** (thousands of Mixkit Free Cinema SFX & soundtracks, zero API key!).
+3. **11-Source HD/4K Visual Footage Hub & Pinterest Style DNA:**
+   - **Footage Hub (`tools/footage.mjs`):** 8 zero-key sources ALWAYS live (`coverr` 4K, `mixkit` 1080p, `nasa` 4K, `archive`, `commons`, `cleveland`, `wellcome`, `europeana`) + 3 instant-enable 4K sources (`pexels`, `pixabay`, `unsplash` via free keys in `.env`). Always prefer `1080p/4K` clips and visually audit contact sheets before cutting.
+   - **Pinterest & Visual Style DNA (`tools/pinterest-style.mjs`):** Accepts any Pinterest pin URL (official `oembed.json`) or local reference images/MP4 reels → extracts dominant 6-color HEX palette, lighting mood, aspect ratio, and shot/SFX cadence (`tools/ref-study.mjs`) into `STYLE_DNA.json` so Remotion/Cinetic matches elite editorial aesthetics using 100% clean HD/4K licensed footage.
