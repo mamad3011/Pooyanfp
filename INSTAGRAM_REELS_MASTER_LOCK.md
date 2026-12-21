@@ -1,11 +1,11 @@
 ---
 name: instagram-reels-master-lock
-description: Dedicated Master Production, 3-Second & 30s/60s Hook Engineering, 3:4 High-CTR Grid Cover, DM-Share/Save Virality, Diegetic Soundscape/Foley, Kinetic Persian Typography, and Editing Lock for Pooyanfp Instagram pages (@darycheh_, @blackgarage.media, @mohammadpooya.fx). Use BEFORE scripting, cutting, captioning, designing covers, or rendering ANY Instagram Reel.
+description: Dedicated v2.0 Master Production, 3-Second & 30s/60s Hook Engineering, 3:4 High-CTR Grid Cover, DM-Share/Save & Comment-to-DM Funnel Virality, Reel+Carousel Double-Hit System, Diegetic Soundscape/Foley, Kinetic Persian Typography, Anti-Shadowban Shield, 72h Insights Autopsy, and Editing Lock for Pooyanfp Instagram pages (@darycheh_, @blackgarage.media, @mohammadpooya.fx). Use BEFORE scripting, cutting, captioning, designing covers, or rendering ANY Instagram Reel or Carousel.
 ---
 
-# INSTAGRAM REELS MASTER LOCK v1.0 (Pooyanfp Studio)
+# INSTAGRAM REELS MASTER LOCK v2.0 (Pooyanfp Studio)
 
-> **OWNER LOCK (2026-12-21):** Dedicated Instagram Reels growth & cinema production standard — completely separate from YouTube Long-Form pacing. Applies to **`@darycheh_`** (Neuroscience/Psychology), **`@blackgarage.media`** (Automotive), and **`@mohammadpooya.fx`** (Personal/Trading/Editorial).
+> **OWNER LOCK (2026-12-21 — v2.0 Funnel & Double-Hit Upgrade):** Dedicated Instagram Reels & Carousel growth + cinema production standard — completely separate from YouTube Long-Form pacing. Applies to **`@darycheh_`** (Neuroscience/Psychology), **`@blackgarage.media`** (Automotive), and **`@mohammadpooya.fx`** (Personal/Trading/Editorial).
 > **Language Lock:** Talk to owner in concise Iranian Persian (Tehrani). All Persian Reels use natural conversational Iranian Persian (zero AI slop / zero formal bookish phrasing — lint with `ig-human`).
 
 ---
@@ -82,3 +82,43 @@ Every Reel MUST explicitly bake in:
    - **Caption:** Hook line surviving the `... more` cut + primary Persian search keywords + **3 to 5 targeted hashtags** (write each `#` cleanly on separate tokens so RTL copy never strips `#`).
    - Use **Trial Reels** to A/B test risky hooks on non-followers first before pushing winners to the main grid.
    - **Daricheh Remake Lock:** Preserve every key named scene from the reference script without skipping beats, and deliver finished MP4 + 3:4 cover + ready-to-post Persian caption with hashtags.
+
+---
+
+## 7. COMMENT-TO-DM KEYWORD FUNNEL LAW (ManyChat / Organic Growth Engine)
+
+1. **Single-Word Comment Trigger:** On every high-value educational, AI/tool, breakdown, or resource Reel/Carousel (`@mohammadpooya.fx`, `@darycheh_`), end with a **clean 1-word Persian Comment Trigger** (*«کلمه «ادیت» رو کامنت کن تا پرامپت‌ها + ۳ نکته طلایی برات ارسال شه»*).
+2. **Why It Works:** Single-word comments multiply comment velocity in the first 30 minutes (pushing Explore reach) AND move warm viewers directly into Instagram DMs (the strongest relationship signal in IG's 2026 ranking graph).
+3. **Rule:** Never ask for 3 actions at once ("لایک و سیو و کامنت و فالو کن" is **BANNED**!). Pick **ONE** clear value-exchange ask per post: either **Comment Keyword → DM**, **DM-Share to a friend**, or **Save for later**.
+
+---
+
+## 8. REEL + CAROUSEL 48-HOUR DOUBLE-HIT SYSTEM
+
+1. **Two Algorithmic Surfaces From One Winning Idea:**
+   - **Day 1 (Discovery Hit):** Publish the topic as a high-retention **9:16 Reel** (`30–60s`, diegetic Foley, 3s hook, 3:4 high-CTR cover) to capture non-follower Reels Explore reach.
+   - **Day 3 (+48 Hours — Save Machine):** Repurpose the exact winning insight into a **6–8 slide `1080×1350` Carousel** (built with `ig-carousel` skill: bold Persian cover slide + visual step-by-step cards + final slide Comment-Keyword CTA) to capture Home Feed re-impressions and high Save-to-Reach ratio!
+2. **Story Poll Warmup (T-6h):** Post 1 interactive Persian Poll/Slider Story 4–6 hours before a major Reel or Carousel drops so active followers trigger strong early engagement.
+
+---
+
+## 9. VISUAL RESET, TANGIBLE SCALE, ANTI-SHADOWBAN SHIELD & 72H AUTOPSY
+
+1. **Act-Based Visual & Color Reset:** On 45–60s Reels, execute a clear **visual lighting/background reset at the 25–30s midpoint** (e.g., dark navy tension → high-contrast bright card / split-screen comparison / crimson alert) so thumbs never fatigue.
+2. **Tangible Scale Metaphors:** Whenever citing a stat, brain fact, or car spec, show an instant visual comparison instead of raw text (e.g., split-screen speedometer, visual scale bar, side-by-side comparison).
+3. **Anti-Shadowban & Account-Status Hygiene:** Avoid restricted graphic violence, explicit medical claims, copyright-flagged full commercial songs (use native IG audio at 5–10% OR royalty-free Alvana/CC0), and engagement-bait spam phrases in captions.
+4. **72-Hour Insights Autopsy Loop:** 72 hours after posting, evaluate strictly in order:
+   - **3-Second Hold Rate** (target `>= 65%` — if low, rewrite the visual+spoken 0–3s hook)
+   - **Average Watch Time vs. Length** (target `>= 85–100%+` — inspect exact drop second)
+   - **Sends (DM Shares) + Saves per Reach** (if low, sharpen the identity/value trigger on the next post).
+
+---
+
+## 10. STUDIO VOICE PRESETS, FOLEY PACK, HD FOOTAGE & PINTEREST STYLE DNA (v2.0)
+
+1. **Persian Cinema Voice Engine (`tools/gemini-tts.mjs` v2.0 `--master`):**
+   - `darycheh-fa` (`Charon`, `fa-IR`, `1.10x`): Warm, intimate Tehrani storyteller for `@darycheh_`.
+   - `blackgarage-fa` (`Fenrir`, `fa-IR`, `1.12x`): Bold, high-energy bass Tehrani delivery for `@blackgarage.media`.
+   - `pooya-fx` (`Orus`, `fa-IR`, `1.10x`): Sharp, trustworthy editorial authority for `@mohammadpooya.fx`.
+2. **Cinema Foley & Zero-Key SFX Expansion:** Use `public/audio/foley-pack/FOLEY_PACK_INDEX.json` v2.0 (100+ WAVs incl. car revs, heartbeats, glitches, risers, whooshes, footsteps) + live `node tools/mixkit-audio.mjs sfx <topic> --wav` & `node tools/alvana-get.mjs`.
+3. **HD/4K Visual Sourcing & Pinterest Style DNA:** Source clean 1080p/4K footage via `tools/footage.mjs` (Mixkit, Coverr, NASA, Archive, Cleveland, Wellcome + Pexels/Pixabay/Unsplash when keyed) and extract visual aesthetics/palettes/edit rhythm from any Pinterest pin or reference reel with `node tools/pinterest-style.mjs <pin_url|folder|mp4> <outDir>`.
