@@ -80,6 +80,12 @@ Treat `0:00–1:00` as a high-stakes movie trailer — NOT an introduction. **Ze
 | **`0:15–0:30`** | **Central Open Loop (Zeigarnik Lock)** | Confirm the packaging promise cleanly and plant the **central unanswered mystery** that only the full documentary pays off. Show a rapid 1–2s primary-source FOIA highlight or 3D tactical map zoom proving it is 100% real. |
 | **`0:30–1:00`** | **Stakes Escalation & Micro-Tease** | Raise human & geopolitical stakes, flash **2–3 micro-clips** of peak evidence/turning points later in the episode (*"And what happened nine thousand feet underwater..."*), then launch directly into Act 1 via an **audio J-Cut** (no slow title card!). Begin paying off the core promise within the first **10 minutes**. |
 
+### A2. Riveting First-Minute Gate (Owner Lock, 2026-12-22 — Minimal Add-on)
+- **3-Hook Pick (`0:00–0:15`):** Draft 3 quick cold-open lines (1. Paradox/Scale, 2. *"Imagine you are…"* human stakes, 3. Official Lie vs. Secret Proof) and lock only the sharpest before pulling B-roll.
+- **Frame-0 Hit (`0:00–0:03`):** Audio hits at `0.0s` (diegetic SFX, zero fade-in silence) + Thumbnail-matched moving frame + opening line **`<= 12 words`**.
+- **Pacing & Breathing Beat:** Cut every `3–5s` (`avg <= 4.0s`, zero static shot `> 5.0s`); pair rising tension with one sharp 3–4 word punch + one `0.8–1.2s` breathing beat over the key visual (ambient bed `-26 to -32 dB` stays live).
+- **Hard Bans (`0:00–1:00`):** No greetings, no Wikipedia date openers, no logo `> 1.5s` in `0:00–0:30`, no closing the open loop inside Minute 1, zero yellow-dollar triggers. **Target:** `>= 70%` at `0:30`, `>= 60%` at `1:00` (log in `autopsy.md`).
+
 ### B. YouTube Shorts Native 9:16 Lock (High-Retention 30–45s Funnel)
 1. **Format Lock:** Strictly native **`1080×1920` (9:16 full-bleed)**, `30fps`. **HARD BAN** on 16:9 letterbox strips, blurred top/bottom filler bars, or static bottom "WATCH FULL DOC" ad banners.
 2. **Real Moving Footage Lock for Shorts:** Minimum **80% real moving video footage** (authentic archival film / ocean / naval / aircraft footage) + crisp motion-graphic/FOIA pop-ins. **BAN** Shorts made purely of static AI stills with Ken Burns zooms (proven to stall at <100 views vs. 1,200–1,400 views for moving archival Shorts).
