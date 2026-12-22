@@ -15,7 +15,7 @@
    - شامل:
      - قفل ۹۰ روزهٔ نیچ جنگ سرد و دستهٔ **`27` (Education)** + موضوعات **High-RPM** (مخاطب Tier-1)
      - علم تامنیل نرخ کلیک بالا (**55/45، Rim-Light، Rule of Three، تست 168×94، ۳ واریانت A/B/C Test & Compare + پروتکل نجات CTR ۲۴/۴۸ ساعته**)
-     - معماری هوک **۳۰ ثانیه و ۶۰ ثانیه** + **نردبان حلقه‌های باز هم‌پوشان** + **شوک دقیقه ۴۵٪** + **ستون انسانی (Human Anchor)** + **مقایسه مقیاس ملموس** + **آرشیو با عمق میدان (DOF)**
+     - معماری هوک **۳۰ ثانیه و ۶۰ ثانیه** + **بند `3.A2` (قانون هوک اول و دقیقه‌ی اول میخکوب‌کننده، `2026-12-22`)** + **نردبان حلقه‌های باز هم‌پوشان** + **شوک دقیقه ۴۵٪** + **ستون انسانی (Human Anchor)** + **مقایسه مقیاس ملموس** + **آرشیو با عمق میدان (DOF)**
      - **موتور سشن‌تایم و پل End-Screen (Binge Loop):** ممنوعیت خداحافظی؛ ۱۰–۱۵ ثانیه آخر پل مستقیم به ویدیوی مرتبط کانال + استراتژی **سه‌گانه‌های زنجیره‌ای (3-Video Clusters)**
      - **پالت رنگی ۴پرده‌ای (Act-Based Color Reset)** برای جلوگیری از خستگی چشم
      - قانون **۹۰٪ فیلم متحرک واقعی / ۱۰٪ دیاگرام و نقشه سه‌بعدی با زاویه دوربین متحرک** (برای Shorts: حداقل **۸۰٪ فیلم متحرک واقعی**، native 9:16، بدون لترابکس و بدون اسلایدشو عکس AI)
@@ -27,6 +27,16 @@
    - Google Drive ID: `1DBigw9GMd0Ah4QzkIP0tnP8ALWh-6mi_` (`OmittedHQ-AutoPublish`) و `1VMoHdr9ZY-INQRwFOh9b2eOVfkx5nHQ7` (`Skills`)
    - GitHub: `https://github.com/mamad3011/Pooyanfp/blob/main/INSTAGRAM_REELS_MASTER_LOCK.md`
    - شامل: هوک ۰ تا ۳ ثانیه، ریتم ۱٫۵–۲٫۵ ثانیه، کاور ۳:۴ پرکنتراست، **قیف کامنت کلمه کلیدی → DM**، **ضربه دوبل Reel + Carousel (۴۸ ساعته)**، ریست رنگی نیمه‌ویدیو، فولی هم‌تصویر، کپشن فارسی کینتیک، سپر ضد شدوبن و کالبدشکافی ۷۲ ساعته.
+
+3. **ممیزی و کنترل‌کیفیت نهایی بی‌رحم (`@OmittedHQ`):** **`OMITTED_RUTHLESS_QC_AUDIT_LOCK_SKILL.md`**
+   - Google Drive ID: `1BemOuAhbb3cVabUE1WSmPBPAPP22lt7G` (`OmittedHQ-AutoPublish`)
+   - GitHub: `https://github.com/mamad3011/Pooyanfp/blob/main/skills/omitted-ruthless-qc-audit-lock/SKILL.md`
+   - شامل: ۳ پرسونا (QC / YPP / Viral)، ۱۲ گیت + جدول فکت‌چک و منابع + ماتریس اصالت و آناکرونیسم (`KEEP/REPLACE/RELABEL`) + حالت هوشمند `COVERAGE` + چک‌لیست `A2` و تطبیق واقعی با `omitted_gate.py`.
+
+4. **شو‌رانر و دروازه ۱۰ از ۱۰ (`footnote-showrunner`):** **`skill-footnote-showrunner.md`**
+   - Google Drive ID: `1-29GckzTHhFtCjaHMA1h8VSOjhL2fnHt`
+   - GitHub: `https://github.com/mamad3011/Pooyanfp/blob/main/.claude/skills/footnote-showrunner/SKILL.md`
+   - همگام‌شده با قوانین Omitted 2.0 + بخش `9` (قانون هوک اول و دقیقه‌ی اول میخکوب‌کننده).
 
 ---
 
