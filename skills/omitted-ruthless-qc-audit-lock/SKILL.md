@@ -63,13 +63,17 @@ Violating any law invalidates the audit report:
    - Zero early narrative spoilers in diagrams or lower-thirds.
    - Anti-clumping: at least 2 clean archival shots between any two 3D diagrams or split-screens (except the final Binge-Bridge).
    - Audible Foley (`-26 to -32 dB` relative to VO), dramatic music silence drops before major twists, and 4-Act visual/color progression.
+   - **Authenticity & Anachronism Table (Required for dubious/historical shots):** `TC | Narration | Visual | Type (Event Archive / Era Archive / Modern Stock / AI / 3D) | Relevance 1-5 | Label OK? | KEEP / REPLACE / RELABEL` (supply exact search query + allowed source for every `REPLACE`).
+   - **Direction & Script Compliance:** Check `direction.md` / final script vs. `en.srt` & MP4 (`YES / PARTIAL / NO`), flag unclosed Open Loops, repeated twist reveals, mispronounced proper nouns (with phonetic spelling), and check Bridge Hook word-count vs. final 15s duration.
+   - **Fact-Check Table:** `Claim | TC | Fact / Inference / Opinion | Primary Source & Page | Confidence | Needs Verification` — unsourced quote = `CRITICAL`; flag internal math/date/unit contradictions and absolute claims (*"never"*, *"only"*, *"for the first time"*).
+   - **Token-Smart `COVERAGE` Mode:** Always log `COVERAGE: sentences X/X, shots Y/Y, audio Z/Z` at the end of each 2-minute chunk. Run full row-by-row microscopic tables on **Minute `00:00-02:00`, Midpoint, and Final `01:00`** (and everywhere when the user explicitly requests `MICROSCOPIC FULL`); use defect-only rows + coverage count for clean middle chunks.
 3. **Persist to `audit_log.md`**: After every 2-minute chunk, append that chunk's `Defect Register` table (`ID | Timecode | Severity | Category | Evidence | Exact Fix`) to `audit_log.md` in the workspace so no defect is lost across long documentaries.
 
 ### Phase B: Merge & Hard Runtime Justification Gate
 
 1. Merge all chunk tables directly from `audit_log.md` into one deduplicated master Defect Register (`D01..DN`).
 2. **Runtime Justification Gate (`>25 min`)**: Explicitly judge whether every minute sustains narrative tension or if 5-10 minutes of padding should be cut to protect AVD and watch time.
-3. Deliver the ruthless overall score (`X.X / 10`), YPP approval readiness verdict, and prioritized fix plan. Stop and wait for explicit `FIX ALL & RENDER` approval.
+3. Deliver the ruthless overall score (`X.X / 10`), YPP approval readiness verdict, **Top 10 high-impact defects**, **5 lowest-confidence items** for manual owner spot-check, and prioritized `MUST / SHOULD / NICE` fix plan. Stop and wait for explicit `FIX ALL & RENDER` approval.
 
 ### Phase C: `FIX ALL & RENDER` (Only After User Green-Light)
 
@@ -85,3 +89,9 @@ Violating any law invalidates the audit report:
 - **dHash Boundary Windows**: A perceptual dHash repeat flagged at second `T` checks a 6-second window starting at `T`, which often hits the shot immediately AFTER a boundary at `T`. Verify which `shot_id` spans `T..T+6s` before swapping.
 - **FFmpeg `ass=` Filter with `=` in Paths**: If the workspace path contains `=` (such as `ttl=63d`), write temporary `.ass` subtitle files to `/tmp/` before burning captions into `9:16` Shorts.
 - **Large MP4 Delivery Limits**: Files over ~1 GB can exceed chat/Drive single-request payload limits; always keep the full 1080p master intact and provide a fast 720p preview alongside the QC report and contact sheets when needed.
+- **Known Lock-vs-Code / Topic Nuances (Report, Never Fake)**:
+  - **Code vs. Target Audio Thresholds:** `publisher/omitted_gate.py` v4.0 enforces `-14.0 +/- 1.5 LUFS`, `TP <= -0.5 dBTP`, and `avg_luma >= 15.0 / dark_frames <= 20%`; this audit's stricter mastery target (`+/- 0.5 LUFS`, `TP <= -1.5 dBTP`) catches AAC overshoot before release.
+  - **Hook Rule Sync (`OMITTED_MASTER_VIDEO_LOCK` §3.A2):** Any of the 3 winning cold-open angles (Paradox/Scale, *"Imagine/You are"*, or Official Lie vs. Proof) passes `00:00-00:05` — do not reject a strong Paradox hook just for lacking *"You are"*.
+  - **4-Act Color vs. 5-Act Scripts:** Map 5-act scripts cleanly onto the 4-Act Color Reset (Act 1 = `#0A1120` Navy, Act 2 = `#EFE6D2` Tungsten, Acts 3-4 = Obsidian + `#E62117`, Act 5 = `#8EA0B8` Cold Slate) and report any mismatch explicitly.
+  - **Photo-Heavy Archival Topics (e.g., Berlin Tunnel / Operation Gold):** If authentic moving film of the classified interior does not exist, report the `90%` moving-footage gap honestly instead of padding with unrelated generic clips.
+  - **Automated Gate Blind Spots:** Passing all 12 checks in `omitted_gate.py` does NOT verify factual accuracy, pronunciation, anachronisms, `RECONSTRUCTION` label visibility, or `M&E` stem existence — always audit those manually in Phases 0 & A.
