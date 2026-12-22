@@ -85,3 +85,70 @@ Re-renders cost the owner's tokens, so these are checked in code and contact she
 5. Every small text (red kicker, subtitle, source line) on a dark translucent box or strong shadow; read it at phone size.
 6. When the narration quotes a document, show the document card with the line highlighted or circled in red (≤ 2 s pop-in over film).
 7. At least 2–3 clean explainer graphics (like V41's two-stage diagram) instead of repeated B-roll.
+
+## 7. Auto-upload rule (owner lock, 2026-12-15: «ازین به بعد فیلم ساختی خودکار پرایوت آپلودش کن» + «همه رو خودکار با سهمیه شخصی باشه»)
+- Whenever a new video, thumbnail, or metadata update is ready for `@OmittedHQ` (Omitted), publish using the owner's personal **NFP Publisher** quota (`gh workflow run youtube.yml -R mamad3011/Pooyanfp` via authenticated GitHub account `mamad3011`, Google Cloud project `982876488708`, 10,000 personal units/day — never rely on Composio's shared YouTube quota first).
+- New video uploads MUST always use `privacy: "private"` (`privacyStatus: "private"`), never `public` or `unlisted` automatically without explicit owner approval.
+
+---
+
+## 8. 🔒 OMITTED 2.0 MASTER LEVEL-UP LOCK — FEDERAL-RESERVE VAULT STANDARD (Owner Lock, 2026-12-17)
+> **NON-NEGOTIABLE ENFORCEMENT:** Every single rule below is a HARD PASS/FAIL GATE for BOTH Antigravity AND Neon 4 Gemini. A single violation = **AUTOMATIC REJECT / NO RENDER / NO UPLOAD**. Benchmark: **Lemmino, Fern, Imperial, Johnny Harris**.
+
+### LAW 1 — Zero-Mismatched-B-Roll Vault (100% Vision-Audited Frames)
+- **HARD BAN:** Never ship unverified keyword-matched stock or public-domain archive wallpaper. Every single clip in a long video or Short MUST be visually audited frame-by-frame (start, middle, end) against the exact spoken sentence BEFORE final render.
+- **Instant-Fail Triggers:** Any unrelated everyday object (e.g., teacup during naval incident), any wrong-era or unrelated archival title card (e.g., `"Operation Crossroads"`, `"THE INDISPENSABLES"`), any mismatched portrait/location, or any burnt-in `DOD ARCHIVE` caption contradicting the footage.
+- **Mandatory Fallback:** When exact authentic moving footage does not exist for a sentence, NEVER pad with unrelated archive clips — replace with either a **custom Remotion 2.5D/3D graphic** (map, cutaway diagram, FOIA document zoom) or a **dark-mood cinematic 3D/photoreal reconstruction** (Nano Banana / Veo / Gemini Omni styled to Fern/Imperial).
+
+### LAW 2 — Visual Storytelling Ratio (90 / 10 Real Moving Video Lock — Updated 2026-12-21)
+- Aligned with `omitted-master-video-lock` v3.0 (supersedes legacy 45/35/20 split):
+  - **~90% Vision-Audited Real Moving Video (`1920×1080`, `24fps`):** Full-screen authentic archival/public-domain moving footage (zero clip repetition across the entire video, zero watermarks, zero static zoomed photos), supplemented ONLY where cameras never existed by dark `#0A1120` moving reconstructions explicitly labeled `RECONSTRUCTION`. *(For Shorts: minimum **80% real moving video** — static AI photo slideshows banned!)*
+  - **~10% Max Essential 3D Animated Diagrams, Tactical Maps & FOIA Overlays:** Strictly dynamic 3D tilted camera fly-overs, multi-angle orbits, glowing 3D route arcs (e.g., Germany → U.S.), and beat-synced reveals inside subtitle-safe zone (`y+h <= 820`); heavy 3D metaphors limited to 2–3 peak moments per episode.
+- **Two-Speed Visual Pacing Gate:** Cut every **3–5 seconds** during Minute 1 (`0:00–1:00`), then **4–7 seconds** after Minute 1 (never static >7s; hard code gate avg `<= 6.5s`, max `<= 10.5s`, `luma >= 15.0`, zero freeze `>= 2.5s`). Use dynamic **Split-Screen** for ironic juxtaposition (propaganda vs. declassified truth).
+
+### LAW 3 — Packaging-First & Thumbnail-to-First-Frame Continuity
+- **Order of Production (Locked):** NEVER write a full script until **1) Topic, 2) High-CTR Title (<58 chars, curiosity gap + concrete number, zero demonetization triggers), and 3) 10/10 Thumbnail (verified at 360px mobile size + A/B/C variants)** are approved first.
+- **First 5 Seconds Continuity:** `00:00–00:05` MUST visually match the Thumbnail's exact promise/scene so click-to-watch momentum never drops.
+- **Banned in First 30 Seconds:** Slow brand logo intro cards (e.g., `00:08 DECLASSIFIED · OMITTED`). Any brand sting must be ≤ 1.5 s AFTER the hook lands (or overlaid subtly on live moving action).
+
+### LAW 4 — Open-Loop Thriller Script Architecture (Zero Wikipedia Openings)
+- **00:00–00:08 (Paradox / Lie / Shock):** Start *in media res* with a concrete contradiction, cover-up, or physical impossibility. BANNED: textbook geographical/chronological openings (*"At the top of the world in 1968, the U.S. operated..."*).
+- **00:08–00:35 (Visual Proof + Core Stakes):** Visually prove the paradox on a map or declassified file and open the central mystery question that only pays off in the final act.
+- **Re-Hook Every 3–4 Minutes:** Open the next unresolved mystery *before* closing the current chapter. Never give the viewer a neat psychological exit point mid-video.
+- **Monetization-Safe Copy Lock:** Keep Title, first 2 lines of Description, and first 30 s of audio free of graphic/violent triggers (`removing`, `neutralizing`, `cover-up`, `declassified` instead of graphic words) and free of obscure local names (`Tehran` instead of `Pasteur`).
+
+### LAW 5 — Cinema-Grade Diegetic Soundscape, Foley & Dynamic Voice Architecture (Updated 2026-12-21)
+- **HARD BAN:** Looping a single background music track/beat for >90 seconds; flat encyclopedic TTS cadence; digital dead air `>0.45s` (`-55 dB`); silent visuals without physical sound.
+- **Mandatory 4-Layer Audio Architecture:**
+  - **1. Expressive Voiceover (`-16 to -18 LUFS`):** Deliberate `0.4–0.8s` dramatic pauses before twists, dynamic pace shifts, vocal weight on numbers/dates, 80 Hz high-pass + optical compression + de-ess + analog warmth.
+  - **2. Diegetic Environmental Ambience & Synced Foley (`-26 to -32 dB`):** EVERY visible action & environment MUST sound alive (ship → ocean waves + hull creak + foghorn; storm → rain + thunder + lightning; walking → footsteps on stone/wood/deck; documents/maps → paper rustle, marker stroke, pin drop, sonar ping, Geiger clicks, tape whirr, continuous room tone).
+  - **3. 3–5 Distinct Original Musical Act Stems (`-20 to -26 dB`, sidechain-ducked `-18 to -25 dB` under VO):** Track emotional arc + **1–2s Music Silence Drops** before major twists (keeping voice or subtle room tone underneath so silence never trips `0.45s`).
+  - **4. J-Cuts (`0.5–0.8s`), L-Cuts & 40 Hz Sub-Bass:** Next scene's ambient SFX enters early before the cut; master to **`-14.0 ± 0.5 LUFS`**, target **`<= -1.5 dBTP`** (hard gate `<= -0.5 dBTP`).
+
+### LAW 6 — Growth Discipline, Calibrated Runtime & Native Shorts Funnel (Updated 2026-12-21)
+- **Unified Cadence & Runtime (Aligned with `omitted-master-video-lock` v4.0):** Publish **1 polished episode every 2.5 to 3 weeks** in **3-Video Linked Clusters**. Target **15–25 minutes** of zero-fluff thriller density on early growth episodes; extend to **25–35+ minutes** ONLY when genuine primary-source tension sustains every minute without padding (**180–250+ unique visual assets** per episode, **300–400+** per 60–90 min compilation).
+- **Strict 90-Day Niche Lock (until 5,000+ subs):** 100% **Evergreen Cold War Covert Ops, CIA/NSA Intelligence & U.S./Soviet Nuclear Near-Misses** (`Category 27: Education` mandatory, High-RPM Tier-1 safe). **BANNED:** Breaking geopolitical news, modern Middle East/active war topics, unrelated disasters, pre-20th-century history.
+- **Mandatory Release Bundle Per Long Video:**
+  1. Real translated 15-language `.srt` captions (anti-fake-caption checked) + clean **M&E Stem (voice-free music+Foley)** for Multi-Language Audio Dubbing (ES/PT-BR) + **3 A/B/C Rim-Lit 55/45 compressed (`<1.95 MB`, `168×94px` squint-tested) thumbnails** for YouTube Studio Test & Compare + 24h/48h CTR Rescue backups + Altered Content toggle.
+  2. T-24h Community Tab Poll + T+3min pinned 2-option debate comment by `@OmittedHQ` + **Zero-Farewell 12–15s End-Screen Bridge Hook** + 1 End Screen video + Subscribe (last 20s) + 1 Mid-Roll Info Card + `▶ WATCH NEXT` backlinks via `channel_ops.json` + **72h Retention Autopsy**.
+  3. **3–5 Native 9:16 Shorts** (`30–45s`, `>=80%` real moving footage, zero letterbox, zero-context opening hook, `#FFFFFF` + `#FF3B30` safe-area captions, `Category 27`, sharp loop ending), scheduled **24h apart at 22:30 Tehran (`19:00 UTC`)**, with **Related Video** linked in Studio.
+- **Brand, Gate & Quota Lock:** Brand is strictly **`Omitted` (`@OmittedHQ`)**. Every upload MUST pass all **12 hard checks** in `publisher/omitted_gate.py` (including Gate 12 First-30s Ad-Suitability & Anti-Farewell Bridge check) and use personal **NFP Publisher** (`mamad3011/Pooyanfp`, 10,000 units/day, `privacy: "private"` default). Full unified spec: `~/.gemini/config/skills/omitted-master-video-lock/SKILL.md` (v4.0).
+
+
+### LAW 7 — Odyssey-Grade Asset Scale, Human Immersion & Compilation Flywheel (Added 2026-12-17)
+1. **Multi-Source Zero-Repeat Asset Pool:** Pull unique moving clips from **Pixabay + Mixkit + Coverr + NARA + Wikimedia Commons** (minimum **180–250+ unique visual assets** per 25–35 min episode, **300–400+** per 60-min compilation) + **Natural Earth custom vector maps** + explicitly labeled **`RECONSTRUCTION`** dark cinematic scenes. Enforced automatically by `publisher/omitted_gate.py`.
+2. **Second-Person Human Stakes ("YOU" Immersion):** Open every episode with a concrete human protagonist and second-person tension (*"Imagine..."* / *"You are..."*) instead of cold third-person encyclopedia narration.
+3. **55/45 Clean Thumbnail Composition:** Pair Omitted's locked palette (`#0A1120` / `#FFFFFF` / `#E62117`) with ultra-clean framing: **55% one massive emotional/cinematic focal scene on the LEFT + 45% massive 2-line bold text over clean dark negative space on the RIGHT** (zero clutter, zero thin grids, dark bottom-right timestamp zone).
+4. **Original Scene-Matched Score:** Generate distinct per-act custom musical stems (ElevenLabs / Gemini Music / curated non-looping stems) — never a single repetitive free lo-fi beat.
+5. **25+ Min Episodes -> 60+ Min Mega-Compilation Flywheel:** Ship **1 ultra-polished 25–35 min episode/week** + 3 native Shorts; after every 2–3 thematically linked episodes, compile them into one seamless **60–90 minute TV/Binge mega-documentary** with a unifying narrative bridge to maximize Session Time and Watch Hours.
+
+---
+
+## 9. 🔒 قانون هوک اول و یک دقیقه‌ی اول میخکوب‌کننده (Owner Lock, 2026-12-22)
+> **الزامی برای هر ویدیوی `@OmittedHQ`:** هیچ ویدیویی بدون رد کردن این گیت مستقل برای `0:00–1:00` وارد انتخاب کامل فوتیج یا رندر نمی‌شود (**هدف ریتنشن: `>=70%` در `0:30` و `>=60%` در `1:00`**). جزئیات کامل در `omitted-master-video-lock/SKILL.md` بخش `3.A2`.
+
+1. **تست ۳ هوک رقیب (`0:00–0:15`):** قبل از نوشتن پرده‌ی اول، ۳ هوک مختلف بنویس و فقط قوی‌ترین را انتخاب کن: (۱) پارادوکس فیزیکی/مقیاس غیرممکن (سبک Mustard)، (۲) درگیری انسانی اول‌شخص/دوم‌شخص (*"Imagine you are..."*)، (۳) تضاد دروغ رسمی با سند محرمانه.
+2. **فریم صفر و ضربه‌ی اول (`0:00–0:03`):** صدای محیط و افکتِ ضربه‌ای دقیقاً از ثانیه‌ی `0.0` (صفر سکوت/فِید)؛ تصویر متحرک هم‌راستا با وعده‌ی تامبنیل؛ جمله‌ی اول **حداکثر ۱۲ کلمه** با پارادوکس، خطر یا مقیاس شوکه‌کننده.
+3. **مدولاسیون جمله و یک تنفس تصویری (`0:15–0:35`):** بعد از جمله‌ی بلندِ تنش‌ساز، یک جمله‌ی کوبنده‌ی ۳–۴ کلمه‌ای (*"Then, the signal died."*)؛ یک مکث کوتاه **`0.8–1.2s`** روی کات‌اوی/سند کلیدی با صدای محیط `-26 تا -32 dB` و حرکت نرم دوربین (هرگز `dead air` یا `freeze frame` نشود).
+4. **موارد رد خودکار (Fail فوری در `0:00–1:00`):** هرگونه سلام و احوالپرسی، شروع تاریخ‌محور/ویکی‌پدیایی، لوگو/تایتل‌کارت بالای `1.5s` در ۳۰ ثانیه اول، هر شات ثابت/بدون کات بالای `5.0s` در دقیقه اول (هدف میانگین `<=4.0s`)، بستن/جواب دادن معمای هوک داخل دقیقه اول، نبود صدای محیطی/نریشن یکنواخت، یا وجود کلمه حساس زرددلار در ۳۰ ثانیه اول.
+5. **ثبت در `gate.md` و کالبدشکافی ۷۲ ساعته:** قبل از رندر وضعیت ۳ هوک و دقایق `0:00–1:00` در `gate.md` چک شود و ۷۲ ساعت بعد از انتشار، ریتنشن دقیق `0:30` و `1:00` در `autopsy.md` ثبت شود.
