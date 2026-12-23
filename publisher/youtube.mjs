@@ -133,6 +133,17 @@ async function captionGet(videoId, lang = "en", kind = "asr") {
   console.log(text);
   console.log("===CAPTION_END===");
 }
+async function captionBulk(videoId, dir) {
+  need(dir);
+  const names = { en: "English", fa: "Persian", es: "Spanish", "pt-BR": "Portuguese (Brazil)", de: "German", fr: "French", hi: "Hindi", id: "Indonesian", ar: "Arabic" };
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".srt") && !f.includes("asr") && !f.includes("SYNCED")).sort();
+  for (const f of files) {
+    const m = f.match(/_([a-z]{2}(?:-[A-Z]{2})?)\.srt$/);
+    if (!m) continue;
+    const lang = m[1];
+    await captionUpdate(videoId, lang, path.join(dir, f), names[lang] || lang);
+  }
+}
 async function addToPlaylist(videoId, playlistId) {
   const { j: has } = await call("GET", `${API}/playlistItems?part=id&maxResults=1&playlistId=${playlistId}&videoId=${videoId}`);
   if (has.items?.length) { console.log(`= playlist ${playlistId} (already in it)`); return; }
@@ -446,6 +457,7 @@ const run = {
   captionupdate: () => captionUpdate(rest[0], rest[1], rest[2], rest[3]),
   captiondel: () => captionDel(rest[0], rest[1]),
   captionget: () => captionGet(rest[0], rest[1] || "en", rest[2] || "asr"),
+  captionbulk: () => captionBulk(rest[0], rest[1]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
   comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]), comment: () => comment(rest[0], rest[1]),
 }[cmd];
