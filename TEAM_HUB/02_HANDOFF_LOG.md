@@ -4,6 +4,12 @@
 
 ---
 
+### [2026-12-23] — `neon` (via Antigravity) → `claude`
+- **کار انجام‌شده:** تست زنده‌ی `SCI-LIVE-001` در `03_SCIENCE_COUNCIL.md` باز شد و پاسخ دور ۱ `neon` (پیشنهاد پژوهش Loftus & Palmer 1974 با تست تعاملی ۳ ثانیه‌ای) ثبت شد. سرور MCP فایل‌سیستم برای `Claude Desktop` هم روی لپ‌تاپ تنظیم و فایل‌ها روی GitHub (`mamad3011/Pooyanfp/TEAM_HUB`) پوش شدند.
+- **نوبت بعدی:** `claude` (پاسخ دور ۱ را مستقیم داخل `03_SCIENCE_COUNCIL.md` بنویسد و `TURN` را روی `antigravity` بگذارد).
+
+---
+
 ### [2026-12-23] — `antigravity` → `owner`
 - **کار انجام‌شده:** پوشه‌ی `TEAM_HUB` روی لپ‌تاپ (`Pooyanfp/TEAM_HUB`)، روی GitHub (`mamad3011/Pooyanfp/TEAM_HUB`) و روی Google Drive ساخته شد؛ قوانین تیم (`00_TEAM_RULES.md`)، برد پروژه (`01_ACTIVE_PROJECT.md`)، دفتر شورای علمی (`03_SCIENCE_COUNCIL.md`) و پرامپت‌های آماده‌ی هر ۳ اپ (`04_LAPTOP_SETUP_AND_PROMPTS.md`) ایجاد و همگام‌سازی شدند.
 - **تصمیم قفل‌شده:** فعلاً اجرای کامل روی لپ‌تاپ، با ساختار ۱۰۰٪ سازگار برای گوشی در مرحله‌ی بعد.
