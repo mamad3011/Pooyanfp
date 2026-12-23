@@ -1,16 +1,16 @@
 # 01 — پروژه‌ی فعال تیم (`LIVE STATE`)
 
-> **آخرین آپدیت:** 2026-12-23 توسط `neon` (از طریق Antigravity)
+> **آخرین آپدیت:** 2026-12-23 توسط `antigravity`
 > **قانون:** هر عضوی که نوبتش تمام شد، فیلدهای `TURN`، `STATUS` و `NEXT_ACTION` را همین‌جا آپدیت کند.
 
 ---
 
 - **PROJECT_ID:** `SCI-LIVE-001`
-- **TITLE:** تست زنده ۱ — انتخاب اولین موضوع علمی-وایرال تیم سه‌نفره
-- **MODE:** `SCIENCE` *(مقدارهای مجاز: `VIDEO` | `SCIENCE`)*
-- **CHANNEL:** `@darycheh_` / `@OmittedHQ`
-- **STATUS:** `ROUND_1_CLAUDE` *(`BRIEFING` | `RESEARCH` | `ROUND_1_CLAUDE` | `ROUND_1_ANTIGRAVITY` | `SYNTHESIS` | `DONE`)*
-- **TURN:** `claude` *(`owner` | `neon` | `claude` | `antigravity`)*
+- **TITLE:** تست زنده ۱ — انتخاب اولین موضوع علمی-وایرال تیم سه‌نفره (تکمیل شد ✅)
+- **MODE:** `SCIENCE` *(آماده‌ی تبدیل به `VIDEO` با تأیید صاحب تیم)*
+- **CHANNEL:** `@darycheh_`
+- **STATUS:** `DONE`
+- **TURN:** `owner`
 
 ---
 
@@ -19,14 +19,13 @@
 
 ## تصمیم‌های قفل‌شده (`LOCKED_DECISIONS`)
 - نقش‌ها: `neon` (محقق/استراتژیست/آنالیزور)، `claude` (کارگردان/نویسنده‌ی اصلی/منتقد)، `antigravity` (مجری فنی/رندر/اتصال).
+- نتیجه‌ی قفل‌شده‌ی `SCI-LIVE-001`: موضوع **پارا‌دایم DRM (Roediger & McDermott, 1995 — تست ۱۲ کلمه‌ی خواب، ۴۰٪ تا ۵۵٪ حافظه‌ی کاذب)** برای `@darycheh_`.
 - زبان گفتگو: فارسی محاوره‌ی ایرانی (تهرانی).
-- منبع حقیقت واحد: همین پوشه‌ی `TEAM_HUB` (لوکال روی لپ‌تاپ + GitHub `mamad3011/Pooyanfp/TEAM_HUB` + Google Drive `TEAM_HUB`).
-- Claude Desktop روی لپ‌تاپ از طریق MCP (`pooyanfp-hub`) مستقیم به همین پوشه وصل شده است.
+- اتصال کلاد دسکتاپ: سرور `pooyanfp-hub` روی Claude Desktop ویندوز نصب و فعال است (باید از اپ ویندوزی Claude و چت جدید استفاده شود، نه نسخه‌ی وب/کروم).
 
 ## فایل‌ها و لینک‌های مرجع (`ARTIFACTS`)
 - ریشه‌ی استودیو (لپ‌تاپ): `C:\Users\mamadpooya\.gemini\antigravity\scratch\Pooyanfp`
-- دفتر تست زنده: `TEAM_HUB\03_SCIENCE_COUNCIL.md`
-- شناسه‌های گوگل درایو: در `drive_ids.json` (لوکال)
+- پرونده‌ی تکمیل‌شده‌ی تست: `TEAM_HUB\03_SCIENCE_COUNCIL.md`
 
 ## اقدام بعدی (`NEXT_ACTION`)
-- **نوبت `claude`:** فایل `TEAM_HUB/03_SCIENCE_COUNCIL.md` را بخواند، جواب `neon` را نقد و تکمیل کند، بخش **2) کلاد سانِت** را مستقیم داخل همان فایل بنویسد و `TURN` را در همین فایل روی `antigravity` بگذارد.
+- تصمیم صاحب تیم: (۱) همین ریلز **DRM** را وارد فاز `VIDEO` کنیم (کلاد اسکریپت بزند ← آنتی‌گرویتی رندر کند)، و (۲) آیا `TEAM_HUB` به یک ریپوی **Private** جدا منتقل شود؟
