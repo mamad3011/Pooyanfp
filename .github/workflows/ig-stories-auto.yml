@@ -1,0 +1,76 @@
+name: Auto Publish Instagram Stories & YouTube Comments (Every 8h Tehran)
+
+on:
+  schedule:
+    # Iran Standard Time (Asia/Tehran) is permanently UTC+3:30 (no DST)
+    # 04:30 UTC = 08:00 Tehran | 12:30 UTC = 16:00 Tehran | 20:30 UTC = 00:00 Tehran
+    - cron: '30 4,12,20 * * *'
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: 'Target brand (all, mohammadpooya, darycheh, blackgarage)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - mohammadpooya
+          - darycheh
+          - blackgarage
+      force_cta:
+        description: 'Force CTA even on @mohammadpooya.fx'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ig-stories-sync
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout instagram_bridge
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            instagram_bridge
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install --quiet -r instagram_bridge/requirements.txt
+
+      - name: Ensure Vazirmatn Persian fonts
+        run: |
+          mkdir -p instagram_bridge/fonts
+          for w in Regular SemiBold Bold Black; do
+            if [ ! -f "instagram_bridge/fonts/Vazirmatn-${w}.ttf" ]; then
+              curl -fsSL "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-${w}.ttf" -o "instagram_bridge/fonts/Vazirmatn-${w}.ttf"
+            fi
+          done
+
+      - name: Generate, render, and publish stories + DM & YouTube sync (Zero-Commit)
+        working-directory: instagram_bridge
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRAND="${{ inputs.brand || 'all' }}"
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_cta }}" = "true" ]; then
+            FORCE_FLAG="--force-cta"
+          fi
+          python -u run_stories.py --mode stories --brand "$BRAND" $FORCE_FLAG

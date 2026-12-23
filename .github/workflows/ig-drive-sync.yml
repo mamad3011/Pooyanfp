@@ -1,0 +1,63 @@
+name: Instagram Drive Sync, Neon Ops, Analytics & DMs (Every 15m)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_analytics:
+        description: 'Force immediate refresh of page_analytics.json in Google Drive'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ig-stories-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout instagram_bridge
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            instagram_bridge
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install --quiet -r instagram_bridge/requirements.txt
+
+      - name: Ensure Vazirmatn Persian fonts
+        run: |
+          mkdir -p instagram_bridge/fonts
+          for w in Regular SemiBold Bold Black; do
+            if [ ! -f "instagram_bridge/fonts/Vazirmatn-${w}.ttf" ]; then
+              curl -fsSL "https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-${w}.ttf" -o "instagram_bridge/fonts/Vazirmatn-${w}.ttf"
+            fi
+          done
+
+      - name: Sync Neon Drive Control Plane, IG Ops, Analytics & Fresh DMs (Zero-Commit)
+        working-directory: instagram_bridge
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_analytics }}" = "true" ]; then
+            FORCE_FLAG="--force-analytics"
+          fi
+          python -u run_stories.py --mode dms $FORCE_FLAG
