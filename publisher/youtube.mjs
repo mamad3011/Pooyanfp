@@ -122,6 +122,17 @@ async function captionDel(videoId, lang) {
     console.log(`✓ caption DELETED ${lang} (${m.id})`);
   }
 }
+async function captionGet(videoId, lang = "en", kind = "asr") {
+  const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
+  const match = (cl.items || []).find((x) => x.snippet.language === lang && x.snippet.trackKind === kind);
+  if (!match) die(`caption ${lang}:${kind} not found on ${videoId}`);
+  const r = await fetch(`${API}/captions/${match.id}?tfmt=srt`, { headers: { authorization: `Bearer ${await token()}` } });
+  const text = await r.text();
+  if (!r.ok) die(`GET captions/${match.id} → ${r.status}: ${text.slice(0, 300)}`);
+  console.log("===CAPTION_START===");
+  console.log(text);
+  console.log("===CAPTION_END===");
+}
 async function addToPlaylist(videoId, playlistId) {
   const { j: has } = await call("GET", `${API}/playlistItems?part=id&maxResults=1&playlistId=${playlistId}&videoId=${videoId}`);
   if (has.items?.length) { console.log(`= playlist ${playlistId} (already in it)`); return; }
@@ -434,6 +445,7 @@ const run = {
   thumb: () => thumb(rest[0], rest[1]), caption: () => caption(rest[0], rest[1], rest[2], rest[3]),
   captionupdate: () => captionUpdate(rest[0], rest[1], rest[2], rest[3]),
   captiondel: () => captionDel(rest[0], rest[1]),
+  captionget: () => captionGet(rest[0], rest[1] || "en", rest[2] || "asr"),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
   comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]), comment: () => comment(rest[0], rest[1]),
 }[cmd];
