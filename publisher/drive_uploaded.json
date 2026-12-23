@@ -79,6 +79,16 @@
       "youtube_url": "https://youtu.be/dPlbnY7SP-o",
       "privacy": "private",
       "uploaded_utc": "2026-12-22T22:57:15Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_OpGold_Ep2_v7_3_MASTER.mp4.part:85:1gNY6ei1_6wuA98Sw7mOdrdT9I596fgsL",
+      "job_id": "opgold-ep2-v7-3-audio-master",
+      "video_file_id": "parts:OmittedHQ_OpGold_Ep2_v7_3_MASTER.mp4.part:85",
+      "bundle_file_id": "1gNY6ei1_6wuA98Sw7mOdrdT9I596fgsL",
+      "youtube_video_id": "2DULCWl0q9o",
+      "youtube_url": "https://youtu.be/2DULCWl0q9o",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-23T10:54:26Z"
     }
   ]
 }
