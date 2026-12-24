@@ -99,6 +99,26 @@
       "youtube_url": "https://youtu.be/-jy7RdqPkjc",
       "privacy": "private",
       "uploaded_utc": "2026-12-23T19:41:26Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Azorian_Short2_Glomar.mp4.part:3:inline:azorian-short2-glomar-response-v1",
+      "job_id": "azorian-short2-glomar-response-v1",
+      "video_file_id": "parts:OmittedHQ_Azorian_Short2_Glomar.mp4.part:3",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "IZ-9oEAVzrg",
+      "youtube_url": "https://youtu.be/IZ-9oEAVzrg",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-24T00:27:36Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Azorian_Short3_FakeShip.mp4.part:3:inline:azorian-short3-fake-ship-v1",
+      "job_id": "azorian-short3-fake-ship-v1",
+      "video_file_id": "parts:OmittedHQ_Azorian_Short3_FakeShip.mp4.part:3",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "UHiUZS1ifos",
+      "youtube_url": "https://youtu.be/UHiUZS1ifos",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-24T00:27:46Z"
     }
   ]
 }
