@@ -68,7 +68,7 @@ async function token() {
   TOKEN = j.access_token;
   return TOKEN;
 }
-async function call(method, url, body, headers = {}) {
+async function call(method, url, body, headers = {}, opts = {}) {
   const h = { authorization: `Bearer ${await token()}`, ...headers };
   if (body && !(body instanceof Uint8Array) && typeof body !== "string") { h["content-type"] = "application/json"; body = JSON.stringify(body); }
   const r = await fetch(url, { method, headers: h, body });
@@ -76,7 +76,14 @@ async function call(method, url, body, headers = {}) {
   let j = null; try { j = text ? JSON.parse(text) : {}; } catch { j = { raw: text.slice(0, 300) }; }
   if (!r.ok) {
     const reason = j?.error?.errors?.[0]?.reason || j?.error?.status || r.status;
-    die(`${method} ${url.split("?")[0]} → ${r.status} ${reason}: ${j?.error?.message || text.slice(0, 200)}`);
+    const msg = `${method} ${url.split("?")[0]} → ${r.status} ${reason}: ${j?.error?.message || text.slice(0, 200)}`;
+    if (opts.throwOnError) {
+      const err = new Error(msg);
+      err.status = r.status;
+      err.reason = String(reason);
+      throw err;
+    }
+    die(msg);
   }
   return { j, r };
 }
@@ -89,7 +96,7 @@ async function thumb(videoId, file) {
   await call("POST", `${UP}/thumbnails/set?videoId=${videoId}&uploadType=media`, new Uint8Array(buf), { "content-type": type });
   console.log(`✓ thumbnail ${file}`);
 }
-async function caption(videoId, lang, file, name = lang) {
+async function caption(videoId, lang, file, name = lang, opts = {}) {
   const body = fs.readFileSync(need(file));
   const B = "nfp" + Date.now();
   const meta = JSON.stringify({ snippet: { videoId, language: lang, name, isDraft: false } });
@@ -97,7 +104,7 @@ async function caption(videoId, lang, file, name = lang) {
     Buffer.from(`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${B}\r\nContent-Type: application/octet-stream\r\n\r\n`),
     body, Buffer.from(`\r\n--${B}--`),
   ]);
-  await call("POST", `${UP}/captions?part=snippet&uploadType=multipart`, new Uint8Array(parts), { "content-type": `multipart/related; boundary=${B}` });
+  await call("POST", `${UP}/captions?part=snippet&uploadType=multipart`, new Uint8Array(parts), { "content-type": `multipart/related; boundary=${B}` }, opts);
   console.log(`✓ caption ${lang} (${name})`);
 }
 async function captionUpdate(videoId, lang, file, name = lang) {
@@ -133,12 +140,25 @@ async function captionGet(videoId, lang = "en", kind = "asr") {
   console.log(text);
   console.log("===CAPTION_END===");
 }
+const CAPTION_PRIORITY = ["en", "fa", "es", "pt-BR", "de", "fr", "hi", "id", "ar", "ru", "ja", "ko", "it", "tr", "zh-Hans"];
+const capRank = (lang) => { const i = CAPTION_PRIORITY.indexOf(lang); return i >= 0 ? i : 99; };
+
 async function captionBulk(videoId, dir) {
   need(dir);
-  const names = { en: "English", fa: "Persian", es: "Spanish", "pt-BR": "Portuguese (Brazil)", de: "German", fr: "French", hi: "Hindi", id: "Indonesian", ar: "Arabic" };
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".srt") && !f.includes("asr") && !f.includes("SYNCED")).sort();
+  const names = {
+    en: "English", fa: "Persian", es: "Spanish", "pt-BR": "Portuguese (Brazil)",
+    de: "German", fr: "French", hi: "Hindi", id: "Indonesian", ar: "Arabic",
+    ru: "Russian", ja: "Japanese", ko: "Korean", it: "Italian", tr: "Turkish", "zh-Hans": "Chinese (Simplified)",
+  };
+  const files = fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".srt") && !f.includes("asr") && !f.includes("SYNCED"))
+    .sort((a, b) => {
+      const ma = a.match(/_([a-z]{2}(?:-[A-Za-z]{2,4})?)\.srt$/);
+      const mb = b.match(/_([a-z]{2}(?:-[A-Za-z]{2,4})?)\.srt$/);
+      return capRank(ma?.[1] || "") - capRank(mb?.[1] || "") || a.localeCompare(b);
+    });
   for (const f of files) {
-    const m = f.match(/_([a-z]{2}(?:-[A-Z]{2})?)\.srt$/);
+    const m = f.match(/_([a-z]{2}(?:-[A-Za-z]{2,4})?)\.srt$/);
     if (!m) continue;
     const lang = m[1];
     await captionUpdate(videoId, lang, path.join(dir, f), names[lang] || lang);
@@ -164,16 +184,47 @@ function statusFrom(m, base = {}) {
   return st;
 }
 async function extras(videoId, m) {
-  if (m.thumbnail) await thumb(videoId, m.thumbnail);
+  if (m.thumbnail) {
+    try { await thumb(videoId, m.thumbnail); }
+    catch (e) { console.warn(`⚠ thumbnail skipped: ${e.message}`); }
+  }
+  if (m.playlistId) {
+    try { await addToPlaylist(videoId, m.playlistId); }
+    catch (e) { console.warn(`⚠ playlist skipped: ${e.message}`); }
+  }
+  const deferredCaptions = [];
   if (m.captions?.length) {
-    const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`);
-    const have = new Set((cl.items || []).filter((x) => x.snippet.trackKind !== "asr").map((x) => x.snippet.language));
-    for (const c of m.captions) {
+    let have = new Set();
+    try {
+      const { j: cl } = await call("GET", `${API}/captions?part=snippet&videoId=${videoId}`, null, {}, { throwOnError: true });
+      have = new Set((cl.items || []).filter((x) => x.snippet.trackKind !== "asr").map((x) => x.snippet.language));
+    } catch (e) {
+      console.warn(`⚠ captions list skipped (${e.reason || e.status}): ${e.message}`);
+    }
+    const ordered = [...m.captions].sort((a, b) => capRank(a.lang) - capRank(b.lang));
+    let quotaHit = false;
+    for (const c of ordered) {
       if (have.has(c.lang)) { console.log(`= caption ${c.lang} (already there)`); continue; }
-      await caption(videoId, c.lang, c.file, c.name || c.lang);
+      if (quotaHit) { deferredCaptions.push(c.lang); continue; }
+      try {
+        await caption(videoId, c.lang, c.file, c.name || c.lang, { throwOnError: true });
+      } catch (e) {
+        if (e.status === 403 && /quota/i.test(e.reason + " " + e.message)) {
+          quotaHit = true;
+          deferredCaptions.push(c.lang);
+          console.warn(`⚠ YouTube daily quota reached on caption '${c.lang}' — video upload succeeded; remaining captions deferred for next quota reset.`);
+        } else {
+          console.warn(`⚠ caption '${c.lang}' failed (${e.status || ""}): ${e.message}`);
+          deferredCaptions.push(c.lang);
+        }
+      }
+    }
+    if (deferredCaptions.length) {
+      console.log(`ℹ deferred captions (${deferredCaptions.length}): ${deferredCaptions.join(", ")}`);
+      summary(`⚠ deferred captions (quota): ${deferredCaptions.join(", ")}`);
     }
   }
-  if (m.playlistId) await addToPlaylist(videoId, m.playlistId);
+  return { deferredCaptions };
 }
 
 // ── commands
