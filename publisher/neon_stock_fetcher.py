@@ -11,15 +11,16 @@ Supported Video Sources (all commercial-safe free licenses):
   4. mixkit   (1080p cinematic stock — NO API KEY NEEDED)
   5. nasa     (4K/1080p space/science/aircraft — NO API KEY NEEDED, Public Domain)
   6. commons  (Wikimedia Commons HD/archival video — NO API KEY NEEDED)
+  7. archive  (Internet Archive curated PD/CC historical newsreels & FedFlix — NO API KEY NEEDED)
 
 Usage:
-  # Search across all enabled sources (reads keys from private Drive NEON_STOCK_KEYS.json or .env):
-  python3 publisher/neon_stock_fetcher.py search "rainy city street night" \
-      --keys-json NEON_STOCK_KEYS.json --src pixabay,pexels,coverr,mixkit --per 6
+  # Automatically searches ALL 7 sources together by default!
+  python3 publisher/neon_stock_fetcher.py search "washington dc government building" \
+      --keys-json NEON_STOCK_KEYS.json --per 4
 
   # Search AND download top N crisp 16:9 HD/4K MP4s straight into a folder:
   python3 publisher/neon_stock_fetcher.py download "dark office files night" \
-      --keys-json NEON_STOCK_KEYS.json --src pixabay,pexels,coverr,mixkit --count 4 --out-dir ./stock_clips
+      --keys-json NEON_STOCK_KEYS.json --count 4 --out-dir ./stock_clips
 """
 
 import argparse
@@ -221,6 +222,71 @@ def search_nasa(query, per=6):
     return out
 
 
+def search_commons(query, per=4):
+    qs = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+        "gsrsearch": f"{query} filetype:video", "gsrlimit": per,
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+        "iiextmetadatafilter": "LicenseShortName|LicenseUrl",
+    })
+    data = json.loads(http_get(f"https://commons.wikimedia.org/w/api.php?{qs}", headers={"User-Agent": "NFP-Footage/1.0 (+https://alvana.me)"}).decode("utf-8"))
+    pages = sorted((data.get("query", {}).get("pages") or {}).values(), key=lambda x: x.get("index", 999))
+    out = []
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        url = ii.get("url", "")
+        lic = str(((ii.get("extmetadata") or {}).get("LicenseShortName") or {}).get("value", ""))
+        if not url or re.search(r"\b(nc|nd|non-commercial|copyright)\b", lic, re.I):
+            continue
+        out.append({
+            "source": "commons",
+            "id": pg.get("title", "").replace("File:", "")[:40],
+            "title": pg.get("title", "").replace("File:", "").replace("_", " "),
+            "w": int(ii.get("width", 0) or 0),
+            "h": int(ii.get("height", 0) or 0),
+            "dur": float(ii.get("duration", 0) or 0),
+            "url": url,
+            "page": ii.get("descriptionurl", ""),
+            "license": lic or "Wikimedia Open",
+        })
+    return out[:per]
+
+
+def search_archive(query, per=4):
+    q = f'({query}) AND mediatype:movies AND (collection:prelinger OR collection:fedflix OR collection:usnationalarchives OR collection:universal_newsreels OR licenseurl:*publicdomain* OR licenseurl:*zero*)'
+    qs = urllib.parse.urlencode({
+        "q": q, "fl[]": ["identifier", "title", "year"], "rows": per, "page": 1, "output": "json", "sort[]": "downloads desc"
+    }, doseq=True)
+    data = json.loads(http_get(f"https://archive.org/advancedsearch.php?{qs}", timeout=20).decode("utf-8"))
+    out = []
+    for doc in data.get("response", {}).get("docs", [])[:per]:
+        ident = doc.get("identifier")
+        if not ident:
+            continue
+        try:
+            meta = json.loads(http_get(f"https://archive.org/metadata/{ident}", timeout=15).decode("utf-8"))
+            mp4s = [f for f in meta.get("files", []) if str(f.get("name", "")).lower().endswith(".mp4") and not str(f.get("name", "")).endswith("_512kb.mp4")]
+            if not mp4s:
+                mp4s = [f for f in meta.get("files", []) if str(f.get("name", "")).lower().endswith(".mp4")]
+            if not mp4s:
+                continue
+            pick = sorted(mp4s, key=lambda f: int(f.get("width", 0) or 0), reverse=True)[0]
+            out.append({
+                "source": "archive",
+                "id": ident,
+                "title": str(doc.get("title", ident)),
+                "w": int(pick.get("width", 0) or 0),
+                "h": int(pick.get("height", 0) or 0),
+                "dur": float(pick.get("length", 0) or 0),
+                "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(pick['name'])}",
+                "page": f"https://archive.org/details/{ident}",
+                "license": "Internet Archive PD/Open",
+            })
+        except Exception:
+            continue
+    return out[:per]
+
+
 def run_search(query, sources, keys, per=6, landscape_only=True, min_width=1280):
     results = []
     errors = []
@@ -236,12 +302,16 @@ def run_search(query, sources, keys, per=6, landscape_only=True, min_width=1280)
                 items = search_mixkit(query, per=per)
             elif src == "nasa":
                 items = search_nasa(query, per=per)
+            elif src == "commons":
+                items = search_commons(query, per=per)
+            elif src == "archive":
+                items = search_archive(query, per=per)
             else:
                 continue
             for it in items:
                 if landscape_only and it["w"] > 0 and it["h"] > 0 and it["w"] < it["h"]:
                     continue
-                if min_width and it["w"] > 0 and it["w"] < min_width:
+                if min_width and src not in ("archive", "commons") and it["w"] > 0 and it["w"] < min_width:
                     continue
                 results.append(it)
         except Exception as e:
@@ -250,13 +320,13 @@ def run_search(query, sources, keys, per=6, landscape_only=True, min_width=1280)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pooyanfp Neon Multi-Source 4K/HD Stock Fetcher v1.0")
+    ap = argparse.ArgumentParser(description="Pooyanfp Neon All-In-One 7-Source Stock & Archive Fetcher v1.1")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     for name in ("search", "download"):
         sp = sub.add_parser(name)
         sp.add_argument("query", help="Concrete English visual query")
-        sp.add_argument("--src", default="pixabay,pexels,coverr,mixkit,nasa", help="Comma-separated sources")
+        sp.add_argument("--src", default="pixabay,pexels,coverr,mixkit,nasa,commons,archive", help="Comma-separated sources (default: ALL 7 automatically!)")
         sp.add_argument("--keys-json", default="", help="Path to private Drive NEON_STOCK_KEYS.json")
         sp.add_argument("--env-file", default=".env", help="Optional .env file")
         sp.add_argument("--per", type=int, default=6)
