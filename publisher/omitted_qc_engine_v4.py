@@ -39,28 +39,30 @@ except ImportError:
     Image = None
     ImageStat = None
 
-# Permanently poisoned / off-topic archival reel IDs (HARD BLACKLIST)
+# Permanently poisoned / off-topic archival reel IDs (HARD BLACKLIST — Ep1/Ep2/Ep3)
 POISONED_REEL_BLACKLIST = [
-    "2569606",
-    "2569497",
-    "2569527",
-    "2569813",
-    "Sciencei1956",
-    "c11_cold_war_airbase",
-    "2569494_0702s",
-    "2569494_0291s",
-    "65508_0550s",
-    "68514_0632s",
-    "65508_0898s",
-    "65508_0170s",
-    "2569804_0886s",
-    "OnGuard1956_0095s",
-    "LivingSt1958_0095s",
+    # Ep2 poisoned reels
+    "2569606", "2569497", "2569527", "2569813", "Sciencei1956",
+    "c11_cold_war_airbase", "2569494_0702s", "2569494_0291s",
+    "65508_0550s", "68514_0632s", "65508_0898s", "65508_0170s",
+    "2569804_0886s", "OnGuard1956_0095s", "LivingSt1958_0095s",
+    # Ep3 poisoned sources (C-SPAN watermark, Filegate, Oliver North, modern planes/trains/Moscow, Paris/Pisa/warship/shooting-range/MAYOR)
+    "cspan", "ia_fbi", "wm_air", "wm_airport", "wm_trn", "ex_train",
+    "wm2_mos", "wm2_moscow", "b4_europe", "disk_b4", "loc_ampex",
+    "ia_rome_b", "ia_berlin_b", "ia_recon89", "ia2_recon89",
+    "nara_senate87_2460", "nara_senate87_0370", "ber81_1163", "ddr88_",
+    "arch_moscow86_41_2679", "arch_surv93_09_0397",
+    "arch_moscow86_07_0503", "arch_moscow86_32_2103", "arch_moscow86_44_2871",
 ]
 
 YELLOW_DOLLAR_TRIGGERS = [
     "suicide", "self-harm", "gore", "decapitat", "massacre", "torture chamber",
     "rape", "sexual assault", "nazi swastika", "terrorist attack",
+]
+
+FIRST_30S_AD_BAN = [
+    "executed", "firing squad", "killed", "killing", "murdered",
+    "assassinated", "slaughter", "bloodbath", "dead",
 ]
 
 FAREWELL_PATTERNS = [
@@ -69,6 +71,7 @@ FAREWELL_PATTERNS = [
 ]
 
 REQUIRED_8_LANGS = ["en", "es", "pt-BR", "de", "fr", "hi", "id", "ar"]
+REQUIRED_15_LANGS = ["en", "fa", "es", "pt-BR", "de", "fr", "hi", "id", "ar", "ja", "ko", "it", "tr", "ru", "zh-Hans"]
 
 
 def run_cmd(cmd):
@@ -185,6 +188,10 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
             for kw in YELLOW_DOLLAR_TRIGGERS:
                 if kw in cl:
                     yd_hits.append(f"{sid}({kw})")
+            if start_s < 35.0:
+                for kw in FIRST_30S_AD_BAN:
+                    if re.search(rf"\b{re.escape(kw)}\b", cl):
+                        yd_hits.append(f"{sid}@<35s({kw})")
             if total_dur > 0 and start_s >= total_dur - 18.0:
                 for fw in FAREWELL_PATTERNS:
                     if fw in cl:
@@ -205,9 +212,11 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
                     if term.lower() in hay:
                         spoiler_hits.append(f"{sid}@{start_s:.1f}s({term})")
 
-        # Gate 16: Poisoned Reel Blacklist + Visual Whitelist
+        # Gate 16: Poisoned Reel Blacklist + Visual Whitelist (case-insensitive)
+        fp_l, src_l = fp.lower(), src.lower()
         for bad in POISONED_REEL_BLACKLIST:
-            if bad in fp or bad in src:
+            bl = bad.lower()
+            if bl in fp_l or bl in src_l:
                 blacklist_hits.append(f"{sid}({bad})")
         if whitelist_set is not None and vtype == "REAL_ARCHIVAL_VIDEO":
             if bn not in whitelist_set:
@@ -308,12 +317,14 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
     return results, shots, total_dur
 
 
-def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None):
+def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None, min_langs=8):
     if not subs_zip or not os.path.exists(subs_zip):
-        return [{"check": "GATE_14_SUBTITLE_8LANG_LOCK", "pass": False, "detail": f"Missing {subs_zip}"}]
+        return [{"check": "GATE_14_SUBTITLE_LANG_LOCK", "pass": False, "detail": f"Missing {subs_zip}"}]
 
+    req_langs = REQUIRED_15_LANGS if min_langs >= 15 else REQUIRED_8_LANGS
     hashes = {}
     drift_fails = []
+    overlap_fails = []
     num_fails = []
     found_langs = set()
 
@@ -324,20 +335,29 @@ def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None):
             raw = zf.read(name)
             h = hashlib.sha256(raw).hexdigest()[:12]
             hashes[name] = h
-            for lang in REQUIRED_8_LANGS:
+            for lang in req_langs:
                 if name.endswith(f"_{lang}.srt") or name == f"{lang}.srt":
                     found_langs.add(lang)
 
-            txt = raw.decode("utf-8", errors="replace")
-            blocks = [b.strip() for b in txt.strip().split("\n\n") if b.strip()]
+            txt = raw.decode("utf-8-sig", errors="replace")
+            blocks = [b.strip() for b in re.split(r"\r?\n\r?\n+", txt.strip()) if b.strip()]
+            prev_end = -1.0
+            overlaps = 0
+            for b in blocks:
+                ts_m = re.findall(r"\d{2}:\d{2}:\d{2},\d{3}", b)
+                if len(ts_m) >= 2:
+                    st, en = parse_srt_ts(ts_m[0]), parse_srt_ts(ts_m[1])
+                    if st < prev_end - 0.005:
+                        overlaps += 1
+                    prev_end = en
+            if overlaps > 0:
+                overlap_fails.append(f"{name}({overlaps})")
             if blocks:
-                # Check end timestamp drift vs expected_dur
                 ts_matches = re.findall(r"\d{2}:\d{2}:\d{2},\d{3}", blocks[-1])
                 if ts_matches and expected_dur > 0:
                     last_end = parse_srt_ts(ts_matches[-1])
                     if abs(last_end - expected_dur) > 0.35:
                         drift_fails.append(f"{name}(end={last_end:.2f}s vs {expected_dur:.2f}s)")
-                # Check Cue 1 numeric sanity (rejects wrong translations like 'sieben' or '60' when 27/68 expected)
                 if cue1_numbers:
                     c1 = blocks[0].lower()
                     spelled_map = {
@@ -350,14 +370,46 @@ def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None):
                     if not any(tok in c1 for tok in accepted):
                         num_fails.append(f"{name}(cue1 missing {cue1_numbers})")
 
-    missing_langs = [l for l in REQUIRED_8_LANGS if l not in found_langs]
+    missing_langs = [l for l in req_langs if l not in found_langs]
     unique_hashes = len(set(hashes.values()))
-    ok = (len(missing_langs) == 0 and unique_hashes == len(hashes) and len(hashes) >= 8
-          and len(drift_fails) == 0 and len(num_fails) == 0)
+    ok = (len(missing_langs) == 0 and unique_hashes == len(hashes) and len(hashes) >= len(req_langs)
+          and len(drift_fails) == 0 and len(overlap_fails) == 0 and len(num_fails) == 0)
     return [{
-        "check": "GATE_14_SUBTITLE_8LANG_LOCK",
+        "check": "GATE_14_SUBTITLE_LANG_LOCK",
         "pass": ok,
-        "detail": f"langs={len(found_langs)}/8, unique_sha256={unique_hashes}/{len(hashes)}, drift_fails={drift_fails[:3]}, cue1_num_fails={num_fails[:3]}"
+        "detail": f"langs={len(found_langs)}/{len(req_langs)}, unique_sha256={unique_hashes}/{len(hashes)}, overlaps={overlap_fails[:3]}, drift_fails={drift_fails[:3]}, cue1_num_fails={num_fails[:3]}"
+    }]
+
+
+def audit_meta_json(meta_path):
+    if not os.path.exists(meta_path):
+        return [{"check": "GATE_18_META_JSON_LOCK", "pass": False, "detail": f"Missing {meta_path}"}]
+    with open(meta_path, "r", encoding="utf-8") as f:
+        m = json.load(f)
+    errs = []
+    if m.get("privacy") != "private":
+        errs.append(f"privacy={m.get('privacy')}!=private")
+    if str(m.get("category_id")) != "27":
+        errs.append(f"category_id={m.get('category_id')}!=27")
+    if m.get("altered_content_disclosure") is not True:
+        errs.append("altered_content_disclosure!=true")
+    titles = m.get("titles_ab_test") or []
+    if len(titles) < 3 or any(len(t) > 58 for t in titles):
+        errs.append(f"titles_ab_test invalid (count={len(titles)})")
+    thumbs = m.get("thumbnails") or []
+    if len(thumbs) < 3:
+        errs.append(f"thumbnails count={len(thumbs)}<3")
+    qcm = m.get("qc_metrics")
+    if not isinstance(qcm, dict) or len(qcm) < 5:
+        errs.append("qc_metrics missing/empty")
+    else:
+        empty_keys = [k for k, v in qcm.items() if v is None or v == "" or v == []]
+        if empty_keys:
+            errs.append(f"qc_metrics null/empty={empty_keys}")
+    return [{
+        "check": "GATE_18_META_JSON_LOCK",
+        "pass": (len(errs) == 0),
+        "detail": "ALL_CLEAR (private, cat27, 3 titles<=58c, 3 thumbs, qc_metrics populated)" if not errs else "; ".join(errs)
     }]
 
 
@@ -439,8 +491,8 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
 
     results.append({
         "check": "LAW_2_FULLSCREEN_RESOLUTION",
-        "pass": (w == exp_w and h == exp_h and pillarbox_hits <= max(2, int(len(files) * 0.02))),
-        "detail": f"{w}x{h} (expected {exp_w}x{exp_h}), dur={v_dur:.2f}s, pillarbox={pillarbox_hits}/{len(files)}"
+        "pass": (w == exp_w and h == exp_h and pillarbox_hits == 0),
+        "detail": f"{w}x{h} (expected {exp_w}x{exp_h}), dur={v_dur:.2f}s, pillarbox={pillarbox_hits}/{len(files)} (strict==0)"
     })
 
     results.append({
@@ -498,17 +550,21 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.0")
+    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.5")
     ap.add_argument("--mode", choices=["youtube", "reels"], default="youtube")
     ap.add_argument("--precheck", action="store_true", help="Fast pre-render gate check (no MP4 required)")
     ap.add_argument("--mp4", help="Final rendered MP4 path")
     ap.add_argument("--shotlist", help="Shotlist JSON path")
-    ap.add_argument("--subs-zip", help="8-language subtitles ZIP path")
+    ap.add_argument("--subs-zip", help="Multi-language subtitles ZIP path")
+    ap.add_argument("--min-langs", type=int, default=15, help="Minimum required subtitle languages (8 or 15; default 15 for youtube)")
+    ap.add_argument("--min-duration", type=float, default=None, help="Hard minimum duration in sec (default 900s for youtube; set 1380 for 25-min docs)")
+    ap.add_argument("--max-duration", type=float, default=None, help="Hard maximum duration in sec (optional)")
+    ap.add_argument("--meta-json", help="Optional meta.json path to verify completeness (zero null/empty qc_metrics)")
     ap.add_argument("--spoiler-terms", default="", help="Comma-separated spoiler terms forbidden before --reveal-sec")
     ap.add_argument("--reveal-sec", type=float, default=0.0, help="Timestamp (sec) before which spoiler terms fail")
     ap.add_argument("--required-diagrams", default="", help="Comma-separated diagram filenames required in shotlist")
     ap.add_argument("--cue1-numbers", default="", help="Comma-separated numbers expected in Cue 1 across SRTs")
-    ap.add_argument("--whitelist", help="Optional JSON of visually-approved archival clip basenames")
+    ap.add_argument("--whitelist", help="Mandatory JSON of visually-approved archival clip basenames")
     ap.add_argument("--json-out", help="Output QC report JSON path")
     args = ap.parse_args()
 
@@ -534,13 +590,27 @@ def main():
         if v_dur > 0:
             expected_dur = v_dur
 
+    # GATE 17: HARD RUNTIME FLOOR/CEILING LOCK (prevents 13-min docs passing when 15-25+ min required!)
+    min_d = args.min_duration if args.min_duration is not None else (900.0 if args.mode == "youtube" else 25.0)
+    max_d = args.max_duration
+    if expected_dur > 0:
+        dur_ok = (expected_dur >= min_d) and (max_d is None or expected_dur <= max_d)
+        all_results.append({
+            "check": "GATE_17_RUNTIME_FLOOR_LOCK",
+            "pass": dur_ok,
+            "detail": f"dur={expected_dur:.2f}s ({int(expected_dur//60)}:{int(expected_dur%60):02d}), required>={min_d:.0f}s" + (f" & <={max_d:.0f}s" if max_d else "")
+        })
+
     if args.subs_zip:
-        all_results.extend(audit_subtitles(args.subs_zip, expected_dur=expected_dur, cue1_numbers=cue1_nums))
+        all_results.extend(audit_subtitles(args.subs_zip, expected_dur=expected_dur, cue1_numbers=cue1_nums, min_langs=args.min_langs))
+
+    if args.meta_json:
+        all_results.extend(audit_meta_json(args.meta_json))
 
     passed = all(r["pass"] for r in all_results) and len(all_results) > 0
     verdict = ("PRECHECK_PASSED" if passed else "PRECHECK_REJECTED") if args.precheck else ("GATE_PASSED" if passed else "GATE_REJECTED")
     report = {
-        "engine": "pooyanfp_master_gate_v4.0",
+        "engine": "pooyanfp_master_gate_v4.5",
         "mode": args.mode,
         "precheck": args.precheck,
         "verdict": verdict,
@@ -549,7 +619,7 @@ def main():
         "checks": all_results,
     }
 
-    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.0 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
+    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.5 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
     for r in all_results:
         status = "PASS" if r["pass"] else "FAIL"
         print(f"  [{status}] {r['check']:36s} -> {r['detail']}")
