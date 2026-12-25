@@ -11,6 +11,7 @@ When running on **Gemini 4 Neon** (`gemini-4-neon`) in this repo:
 3. Load the exact specialist skill under `.claude/skills/` for the current job:
    - `.claude/skills/footnote-showrunner/SKILL.md` — Omitted (`@OmittedHQ`) 10/10 gate & thumbnail 5-rule lock
    - `.claude/skills/nfp-alvana/SKILL.md` — NFP-Alvana Persian motion-graphics & documentary kit
+   - `.claude/skills/nfp-alvana/FOOTAGE.md` — NFP Footage Add-on v1.1 (11-source free-license video/photo finder `tools/footage.mjs`, Remotion components `src/footage/`, and local web app `nfp-archive/` at `http://127.0.0.1:47821`)
    - `.claude/skills/alvana-audio/SKILL.md` — CC0/CC BY music/SFX + `-14 LUFS` mix
    - `.claude/skills/remotion-best-practices/SKILL.md` — Official Remotion rules
    - `.claude/skills/remotion-motion-graphics/SKILL.md` — Spring/interpolate motion craft rules

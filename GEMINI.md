@@ -25,8 +25,10 @@ Whenever working in this repository using **Gemini 4 Neon** (Mobile / Gem / AI S
   - 7 locked presets (`omitted-doc`, `omitted-short`, `omitted-dark`, `omitted-quote`, `darycheh-fa`, `blackgarage-fa`, `pooya-fx`) + `--master` Broadcast Cinema Vocal Chain (`highpass 75Hz`, `125Hz` chest warmth, `3.2kHz` presence, de-ess, optical compression, `-16 LUFS`).
 - **100-SFX Cinema Foley Pack + 16 Music Stems (`public/audio/foley-pack/FOLEY_PACK_INDEX.json` v2.0):**
   - Curated CC0 & Mixkit-Free WAV SFX + Dark/Tension/Documentary stems, expandable live with zero API keys via `node tools/alvana-get.mjs` and **`node tools/mixkit-audio.mjs sfx|music <topic> --wav`**.
-- **11-Source HD/4K Footage Hub (`tools/footage.mjs`):**
+- **11-Source HD/4K Footage Hub (`tools/footage.mjs` + `FOOTAGE.md` + `nfp-archive/`):**
   - 8 live zero-key HD/4K sources (`coverr`, `mixkit`, `nasa`, `archive`, `commons`, `cleveland`, `wellcome`, `europeana`) + 3 instant-enable 4K sources (`pexels`, `pixabay`, `unsplash` via `.env`).
+  - Always read `.claude/skills/nfp-alvana/FOOTAGE.md` before sourcing real footage or archival photos; starter template in `src/footage-starter/`, components in `src/footage/`, and mandatory caption credits via `node tools/footage.mjs credits NN`.
+  - **Local NFP Archive Web App (`nfp-archive/`):** When the owner asks to open the footage archive page («صفحه‌ی آرشیو فوتیج رو باز کن»), launch `node nfp-archive/server.mjs --open` in the background and share `http://127.0.0.1:47821` (also launchable directly via `nfp-archive/start.bat`).
 - **Pinterest & Visual Style DNA Extractor (`tools/pinterest-style.mjs` + `tools/ref-study.mjs`):**
   - Extracts dominant 6-color HEX palette, lighting mood, aspect ratio, cut cadence & audio hits (`STYLE_DNA.json`) from any Pinterest pin URL or local reference images/MP4s.
 
