@@ -45,12 +45,13 @@ POISONED_REEL_BLACKLIST = [
     "2569606", "2569497", "2569527", "2569813", "Sciencei1956",
     "c11_cold_war_airbase", "2569494_0702s", "2569494_0291s",
     "65508_0550s", "68514_0632s", "65508_0898s", "65508_0170s",
-    "2569804_0886s", "OnGuard1956_0095s", "LivingSt1958_0095s",
-    # Ep3 poisoned sources (C-SPAN watermark, Filegate, Oliver North, modern planes/trains/Moscow, Paris/Pisa/warship/shooting-range/MAYOR)
+    "2569804_0886s", "OnGuard1956", "LivingSt1958_0095s",
+    # Ep3 poisoned sources (C-SPAN watermark, Filegate, Oliver North, Elliott Abrams, modern planes/trains/Moscow, Paris/Pisa/warship/shooting-range/MAYOR, 1950s domestic housewife, unnamed panelists, IBM sign)
     "cspan", "ia_fbi", "wm_air", "wm_airport", "wm_trn", "ex_train",
     "wm2_mos", "wm2_moscow", "b4_europe", "disk_b4", "loc_ampex",
     "ia_rome_b", "ia_berlin_b", "ia_recon89", "ia2_recon89",
-    "nara_senate87_2460", "nara_senate87_0370", "ber81_1163", "ddr88_",
+    "nara_senate87", "arch_senate87", "arch_intel92", "ntis_intel92",
+    "townandt1950", "ibm", "ber81_1163", "ddr88_",
     "arch_moscow86_41_2679", "arch_surv93_09_0397",
     "arch_moscow86_07_0503", "arch_moscow86_32_2103", "arch_moscow86_44_2871",
 ]
@@ -99,6 +100,22 @@ def parse_srt_ts(ts_str):
     return int(hh) * 3600 + int(mm) * 60 + int(ss) + int(ms) / 1000.0
 
 
+def canonical_clip_key(bn):
+    """Strip anti-cheat clone prefixes (v5b_, copy_, dup_, flip_, alt_, rev_, mirror_) to expose recycled clips."""
+    key = re.sub(r"^(?:v\d+[a-z]?_|copy_|dup_|alt_|flip_|rev_|mirror_)+", "", bn.lower())
+    return key
+
+
+def parse_clip_source_ts(bn):
+    """Extract (canonical_reel, ts_sec) from filenames like arch_moscow86_05_0375s.mp4."""
+    key = canonical_clip_key(bn)
+    m = re.match(r"(.+?)_(\d{3,5})s\.[a-z0-9]+$", key)
+    if m:
+        reel = re.sub(r"_\d{2}$", "", m.group(1))
+        return reel, float(m.group(2))
+    return None, None
+
+
 def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec=0.0,
                    required_diagrams=None, whitelist_path=None):
     results = []
@@ -109,7 +126,8 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
 
     seen_ids = set()
     seen_fps = set()
-    dup_ids, dup_fps, near_dups = [], [], []
+    seen_canon = {}
+    dup_ids, dup_fps, clone_fps, near_dups = [], [], [], []
     by_source = {}
     real_cnt, flow_cnt, static_cnt = 0, 0, 0
     hud_violations = []
@@ -145,9 +163,19 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
             if fp in seen_fps:
                 dup_fps.append(f"{sid}({bn})")
             seen_fps.add(fp)
+            ckey = canonical_clip_key(bn)
+            if ckey in seen_canon:
+                clone_fps.append(f"{sid}({bn})=={seen_canon[ckey]}")
+            else:
+                seen_canon[ckey] = sid
 
         src = str(s.get("source", ""))
         ts = s.get("source_ts", s.get("ts", None))
+        if not ts and bn:
+            p_reel, p_ts = parse_clip_source_ts(bn)
+            if p_reel and p_ts is not None:
+                src = p_reel
+                ts = p_ts
         if src and ts is not None:
             try:
                 ts_val = float(ts)
@@ -222,11 +250,11 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
             if bn not in whitelist_set:
                 whitelist_hits.append(f"{sid}({bn})")
 
-    # 1. LAW_1_ZERO_REPEATS_JSON
+    # 1. LAW_1_ZERO_REPEATS_JSON (includes v5b_/copy_/flip_ clone catcher!)
     results.append({
         "check": "LAW_1_ZERO_REPEATS_JSON",
-        "pass": (len(dup_ids) == 0 and len(dup_fps) == 0 and len(near_dups) == 0),
-        "detail": f"total={total}, dup_ids={len(dup_ids)}, dup_files={len(dup_fps)}, near_dups(<15s)={len(near_dups)}"
+        "pass": (len(dup_ids) == 0 and len(dup_fps) == 0 and len(clone_fps) == 0 and len(near_dups) == 0),
+        "detail": f"total={total}, dup_ids={len(dup_ids)}, dup_files={len(dup_fps)}, prefix_clones={len(clone_fps)}, near_dups(<15s)={len(near_dups)}" + (f" clones={clone_fps[:3]}" if clone_fps else "")
     })
 
     # 2. LAW_2_90PCT_REAL_VIDEO
@@ -326,7 +354,11 @@ def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None, min_langs=8):
     drift_fails = []
     overlap_fails = []
     num_fails = []
+    escape_fails = []
+    parity_fails = []
+    untranslated_fails = []
     found_langs = set()
+    parsed_cues = {}
 
     with zipfile.ZipFile(subs_zip, "r") as zf:
         for name in sorted(zf.namelist()):
@@ -335,21 +367,30 @@ def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None, min_langs=8):
             raw = zf.read(name)
             h = hashlib.sha256(raw).hexdigest()[:12]
             hashes[name] = h
+            lang_hit = None
             for lang in req_langs:
                 if name.endswith(f"_{lang}.srt") or name == f"{lang}.srt":
                     found_langs.add(lang)
+                    lang_hit = lang
 
             txt = raw.decode("utf-8-sig", errors="replace")
+            if "\\$" in txt or "\\*" in txt or "**" in txt:
+                escape_fails.append(name)
             blocks = [b.strip() for b in re.split(r"\r?\n\r?\n+", txt.strip()) if b.strip()]
             prev_end = -1.0
             overlaps = 0
+            cue_texts = []
             for b in blocks:
+                lines = [l.strip() for l in b.splitlines() if l.strip()]
                 ts_m = re.findall(r"\d{2}:\d{2}:\d{2},\d{3}", b)
                 if len(ts_m) >= 2:
                     st, en = parse_srt_ts(ts_m[0]), parse_srt_ts(ts_m[1])
                     if st < prev_end - 0.005:
                         overlaps += 1
                     prev_end = en
+                    if len(lines) >= 3:
+                        cue_texts.append(" ".join(lines[2:]).strip())
+            parsed_cues[name] = (lang_hit, cue_texts)
             if overlaps > 0:
                 overlap_fails.append(f"{name}({overlaps})")
             if blocks:
@@ -370,14 +411,37 @@ def audit_subtitles(subs_zip, expected_dur=0.0, cue1_numbers=None, min_langs=8):
                     if not any(tok in c1 for tok in accepted):
                         num_fails.append(f"{name}(cue1 missing {cue1_numbers})")
 
+    # Anti-cheat: verify cue-count parity & <=5% untranslated English cues vs en.srt!
+    en_texts = set()
+    en_count = 0
+    for name, (lang_hit, cue_texts) in parsed_cues.items():
+        if lang_hit == "en":
+            en_texts = set(cue_texts)
+            en_count = len(cue_texts)
+            break
+    if en_count > 0:
+        for name, (lang_hit, cue_texts) in parsed_cues.items():
+            if lang_hit == "en":
+                continue
+            if abs(len(cue_texts) - en_count) > max(5, int(en_count * 0.05)):
+                parity_fails.append(f"{name}({len(cue_texts)} vs en={en_count})")
+            same_en = sum(1 for t in cue_texts if t in en_texts and len(t.split()) >= 4)
+            if cue_texts and (same_en / len(cue_texts)) > 0.05:
+                untranslated_fails.append(f"{name}({same_en}/{len(cue_texts)} EN)")
+
     missing_langs = [l for l in req_langs if l not in found_langs]
     unique_hashes = len(set(hashes.values()))
     ok = (len(missing_langs) == 0 and unique_hashes == len(hashes) and len(hashes) >= len(req_langs)
-          and len(drift_fails) == 0 and len(overlap_fails) == 0 and len(num_fails) == 0)
+          and len(drift_fails) == 0 and len(overlap_fails) == 0 and len(num_fails) == 0
+          and len(escape_fails) == 0 and len(parity_fails) == 0 and len(untranslated_fails) == 0)
     return [{
         "check": "GATE_14_SUBTITLE_LANG_LOCK",
         "pass": ok,
-        "detail": f"langs={len(found_langs)}/{len(req_langs)}, unique_sha256={unique_hashes}/{len(hashes)}, overlaps={overlap_fails[:3]}, drift_fails={drift_fails[:3]}, cue1_num_fails={num_fails[:3]}"
+        "detail": (
+            f"langs={len(found_langs)}/{len(req_langs)}, unique_sha256={unique_hashes}/{len(hashes)}, "
+            f"overlaps={overlap_fails[:2]}, drift={drift_fails[:2]}, escapes={escape_fails[:2]}, "
+            f"cue_parity={parity_fails[:2]}, untranslated={untranslated_fails[:3]}"
+        )
     }]
 
 
@@ -442,10 +506,12 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
         run_cmd(["ffmpeg", "-y", "-i", mp4_path, "-vf", f"fps={sample_fps},scale={scale_s}", "-q:v", "4", f"{tmp}/f_%04d.jpg"])
         files = sorted(f for f in os.listdir(tmp) if f.endswith(".jpg"))
         hashes = []
+        hashes_flip = []
         pillarbox_hits = 0
         for fn in files:
             im = Image.open(os.path.join(tmp, fn)).convert("RGB")
             hashes.append(dhash(im))
+            hashes_flip.append(dhash(im.transpose(Image.FLIP_LEFT_RIGHT)))
             if mode == "youtube":
                 left_luma = ImageStat.Stat(im.crop((0, 0, 12, 180)).convert("L")).mean[0]
                 right_luma = ImageStat.Stat(im.crop((308, 0, 320, 180)).convert("L")).mean[0]
@@ -458,11 +524,15 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
         gap = 15 if mode == "youtube" else 6
         for i in range(gap, n - 2):
             for j in range(0, i - gap):
-                if (hamming(hashes[i], hashes[j]) <= 4 and
-                    hamming(hashes[i+1], hashes[j+1]) <= 4 and
-                    hamming(hashes[i+2], hashes[j+2]) <= 4):
+                norm_match = (hamming(hashes[i], hashes[j]) <= 4 and
+                              hamming(hashes[i+1], hashes[j+1]) <= 4 and
+                              hamming(hashes[i+2], hashes[j+2]) <= 4)
+                flip_match = (hamming(hashes[i], hashes_flip[j]) <= 4 and
+                              hamming(hashes[i+1], hashes_flip[j+1]) <= 4 and
+                              hamming(hashes[i+2], hashes_flip[j+2]) <= 4)
+                if norm_match or flip_match:
                     step_s = 2 if mode == "youtube" else 1
-                    repeat_runs.append((j * step_s, i * step_s))
+                    repeat_runs.append((j * step_s, i * step_s, "flip" if flip_match and not norm_match else "norm"))
                     break
 
         black_shots = []
@@ -550,7 +620,7 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.5")
+    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.6")
     ap.add_argument("--mode", choices=["youtube", "reels"], default="youtube")
     ap.add_argument("--precheck", action="store_true", help="Fast pre-render gate check (no MP4 required)")
     ap.add_argument("--mp4", help="Final rendered MP4 path")
@@ -610,7 +680,7 @@ def main():
     passed = all(r["pass"] for r in all_results) and len(all_results) > 0
     verdict = ("PRECHECK_PASSED" if passed else "PRECHECK_REJECTED") if args.precheck else ("GATE_PASSED" if passed else "GATE_REJECTED")
     report = {
-        "engine": "pooyanfp_master_gate_v4.5",
+        "engine": "pooyanfp_master_gate_v4.6",
         "mode": args.mode,
         "precheck": args.precheck,
         "verdict": verdict,
@@ -619,7 +689,7 @@ def main():
         "checks": all_results,
     }
 
-    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.5 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
+    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.6 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
     for r in all_results:
         status = "PASS" if r["pass"] else "FAIL"
         print(f"  [{status}] {r['check']:36s} -> {r['detail']}")
