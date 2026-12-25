@@ -143,8 +143,8 @@ def main():
     ap.add_argument("--qc-dir", required=True, help="Directory for 5 mandatory QC verification outputs")
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--crf", type=int, default=19, help="Target x264 CRF (default 19 -> ~550-750 MB for 25-30 min)")
-    ap.add_argument("--min-duration", type=float, default=1440.0, help="Hard runtime floor in sec (default 1440s = 24:00 for 25-30m target)")
-    ap.add_argument("--max-duration", type=float, default=1860.0, help="Hard runtime ceiling in sec (default 1860s = 31:00)")
+    ap.add_argument("--min-duration", type=float, default=900.0, help="Minimum duration in sec (default 900s = 15:00; story-driven, no rigid cap)")
+    ap.add_argument("--max-duration", type=float, default=None, help="Optional max duration in sec (default None = no ceiling)")
     ap.add_argument("--spoiler-terms", default="")
     ap.add_argument("--reveal-sec", type=float, default=0.0)
     ap.add_argument("--required-diagrams", default="")
@@ -159,8 +159,9 @@ def main():
         "--shotlist", args.shotlist,
         "--whitelist", args.whitelist,
         "--min-duration", str(args.min_duration),
-        "--max-duration", str(args.max_duration),
     ]
+    if args.max_duration is not None:
+        pre_cmd += ["--max-duration", str(args.max_duration)]
     if args.spoiler_terms:
         pre_cmd += ["--spoiler-terms", args.spoiler_terms, "--reveal-sec", str(args.reveal_sec)]
     if args.required_diagrams:
@@ -238,9 +239,10 @@ def main():
         "--shotlist", synced_sl_path,
         "--whitelist", args.whitelist,
         "--min-duration", str(args.min_duration),
-        "--max-duration", str(args.max_duration),
         "--json-out", qc_json,
     ]
+    if args.max_duration is not None:
+        post_cmd += ["--max-duration", str(args.max_duration)]
     if args.spoiler_terms:
         post_cmd += ["--spoiler-terms", args.spoiler_terms, "--reveal-sec", str(args.reveal_sec)]
     if args.required_diagrams:
