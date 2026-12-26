@@ -43,18 +43,23 @@ description: Unified v3.0 Master YouTube Documentary & Shorts Production, Ultra-
 > Benchmark: **Paddy Galloway, Fern, Lemmino, Johnny Harris, Veritasium, Imperial.**
 > **Hard Rule:** NEVER write a full script until the **Title (<58 chars)** AND **3 distinct A/B/C Test & Compare Thumbnails** are designed, mobile-tested, and locked.
 
-1. **80/20 Concept-First Psychology:** 80% of CTR is the **unfolding high-stakes narrative moment or visual paradox** — NOT decoration. Freeze the frame *one second before catastrophe or revelation* (Surface vs. Secret cutaway, impossible scale, hidden threat beneath calm reality).
-2. **Rule of Three & 55/45 Composition Lock:**
-   - Strictly **max 3 visual layers**: (1) One massive iconic **Hero Subject** on the **LEFT 55%**, (2) Subtle **Contextual Artifact** (map/radar/document glow/ice cutaway) grounding the premise, (3) **0 to 4 bold words** on the **RIGHT 45%** over clean dark negative space.
-   - **Postage-Stamp Zoom:** Zoom 30% closer onto the Hero Subject so its silhouette is unmistakable in `<0.4 seconds` at **`168×94px`** mobile size. Eliminate all clutter (tiny stamps, folder tabs, thin grids, busy collages).
-3. **Locked 3-Color Psychology & Color Bridge:**
-   - **Deep Arctic Navy (`#0A1120`):** Background atmosphere, depth, and clean negative space (pops cleanly on BOTH YouTube Dark Mode and Light Mode).
-   - **Crisp Ice-White (`#FFFFFF`):** High-luminance contrast highlights & secondary text.
-   - **Vivid Crimson-Red (`#E62117`):** Reserved **EXCLUSIVELY** for the single primary threat/anomaly in the image AND the primary danger word in the text — creating an instant **Color Bridge** that pulls the eye from text → threat in `<0.3 seconds`.
-4. **Cinematic Lighting, Rim-Light & Micro-Detail Grade (Anti-Flat Rule):**
-   - **Mandatory Rim Lighting (Edge Lighting):** Carve the hero subject (submarine, bomber, dossier, silhouette) out of dark navy shadows with a crisp ice-white or crimson rim light so it NEVER melts into the background.
-   - **Tonal & Atmospheric Depth:** Layer foreground haze, volumetric spotlight beams, shallow depth-of-field background blur, and authentic film texture (weathered steel, ocean mist, archival paper grain).
-   - **Historical Micro-Accuracy:** Visually audit every AI-assisted thumbnail detail for zero anachronisms (correct Cold War submarine sails, B-52 engine nacelles, era-accurate uniforms/insignia).
+1. **80/20 Concept-First Psychology & 2026 Home-Feed Hyper-Clarity Lock:** 80% of CTR is the **unfolding high-stakes narrative moment or visual paradox** — NOT decoration. Freeze the frame *one second before catastrophe or revelation* (Surface vs. Secret cutaway, impossible scale, hidden threat beneath calm reality).
+   - **ANTI-MUDDY-DARK / ANTI-AI-NOIR RULE (LOCKED 2026-12-26):** YouTube's dark-mode background is pitch black (`#0F0F0F`). Heavy dark-noir lighting, thick fog, rain clutter, muddy shadows, and heavy dark vignettes **disappear on mobile feeds** and scream "generic AI poster".
+   - **PROVEN 1M–19M WINNER STYLES (Use ONLY these 4 crisp visual archetypes):**
+     - **Archetype A — Crisp Natural Daylight Reality (`0` words):** Authentic 35mm press/documentary photo or photorealistic CGI in bright natural daylight (clear pale sky, crisp edges, zero fog, zero vignette — benchmark: *Yarnhub*, *Dark Seas*, *Navy Media*).
+     - **Archetype B — Studio-Lit 3D Engineering / Architectural Cutaway (`0–2` words):** Razor-sharp bright CAD/3D cross-section slicing surface reality vs. hidden underground/underwater mechanism (benchmark: *Mentour's Black Box*, *SYG DESIGNWORKS*, *Coldrange*).
+     - **Archetype C — High-Contrast Satellite Map / Multibeam Sonar (`0–2` words):** Ultra-sharp overhead satellite terrain or vibrant cyan/amber/crimson sonar scan with ONE crisp red route/marker (benchmark: *Scary Interesting*, *Dark Seas*).
+     - **Archetype D — Bright Clean Split Comparison (`0–2` numbers/words):** Crisp sunlit side-by-side contrast separated by a clean white vertical divider (benchmark: *Свет Древних*, *GEIGER*).
+2. **Rule of Three, Zero-Text Default & Postage-Stamp Zoom:**
+   - **Word Count Lock:** Default to **`0` words (wordless)** whenever the visual paradox speaks in `<0.3s`. Use **`1–2` words MAX** ONLY when an ordinary real-world scene needs a sharp reveal punchline (e.g., `3 REACTORS INSIDE.`, `$540,000`, `NOBODY KNEW`). **Never exceed 3 words.**
+   - **Postage-Stamp Zoom:** Zoom 30% closer onto the Hero Subject so its silhouette and contrast are unmistakable in `<0.4 seconds` at **`168×94px`** mobile size. Eliminate all clutter (tiny stamps, folder tabs, thin grids, busy collages).
+3. **High-Luminance Contrast Palette (Pops Off `#0F0F0F` Dark Mode):**
+   - **Bright Natural Daylight / Clean Studio Luminance:** Pale blue sky, crisp sunlit surfaces, or luminous cyan/indigo sonar so the thumbnail boundary leaps off YouTube's black background.
+   - **Crisp Pure White (`#FFFFFF`) & Vivid Yellow-Gold (`#FFD000`):** High-luminance highlights and rare 1–2 word callouts.
+   - **Vivid Crimson-Red (`#E62117`):** Reserved **EXCLUSIVELY** for the single focal anomaly, target marker, or crimson hero object — pulling the eye instantly in `<0.3 seconds`.
+4. **Hyper-Sharp Optical Realism & Historical Micro-Accuracy:**
+   - **Razor-Sharp Surface & Edges:** Full-frame 50mm/85mm optical crispness or CAD-clean 3D lighting — ZERO foggy haze, ZERO artificial rain/smoke overlays, ZERO plastic AI smoothing.
+   - **Historical Micro-Accuracy:** Visually audit every AI-assisted thumbnail detail for zero anachronisms (correct Cold War submarine sails, B-52 engine nacelles, era-accurate vehicles/uniforms, exact spelling on real physical signs).
 5. **Eye-Tracking, Gaze Cues & Safe Zone:**
    - Use natural **eye-lines, spotlight cones, radar arcs, or tilted perspectives** pointing directly toward the focal threat or text punchline.
    - Keep the **bottom-right corner (15% width × 12% height)** completely dark and clear so the YouTube duration timestamp NEVER covers any text or subject.
