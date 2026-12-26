@@ -183,17 +183,30 @@ class DriveHelper:
         )
         return res["data"]["results"][0]["response"]
 
-    def refresh_folder(self) -> None:
-        resp = self._exec(
-            "GOOGLEDRIVE_FIND_FILE",
-            {
-                "q": f"'{self.folder_id}' in parents and trashed = false",
-                "fields": "files(id, name, mimeType, size, modifiedTime)",
+    def _list_all_pages(self, q: str, step: str, max_pages: int = 15) -> List[Dict[str, Any]]:
+        out: List[Dict[str, Any]] = []
+        tok: Optional[str] = None
+        for page_i in range(max_pages):
+            args: Dict[str, Any] = {
+                "q": q,
+                "fields": "nextPageToken, files(id, name, mimeType, size, modifiedTime)",
                 "pageSize": 100,
-            },
-            "LIST_AUTOPUBLISH_FOLDER",
-        )
-        if not resp.get("successful"):
+            }
+            if tok:
+                args["pageToken"] = tok
+            resp = self._exec("GOOGLEDRIVE_FIND_FILE", args, f"{step}_P{page_i+1}")
+            if not resp.get("successful"):
+                break
+            data = resp.get("data") or {}
+            out.extend(data.get("files") or [])
+            tok = data.get("nextPageToken")
+            if not tok:
+                break
+        return out
+
+    def refresh_folder(self) -> None:
+        flist = self._list_all_pages(f"'{self.folder_id}' in parents and trashed = false", "LIST_AUTOPUBLISH_FOLDER")
+        if not flist:
             f_resp = self._exec(
                 "GOOGLEDRIVE_FIND_FILE",
                 {
@@ -207,34 +220,17 @@ class DriveHelper:
             if not folders:
                 return
             self.folder_id = folders[0]["id"]
-            resp = self._exec(
-                "GOOGLEDRIVE_FIND_FILE",
-                {
-                    "q": f"'{self.folder_id}' in parents and trashed = false",
-                    "fields": "files(id, name, mimeType, size, modifiedTime)",
-                    "pageSize": 100,
-                },
-                "LIST_AUTOPUBLISH_FOLDER",
-            )
-        flist = (resp.get("data") or {}).get("files") or []
+            flist = self._list_all_pages(f"'{self.folder_id}' in parents and trashed = false", "LIST_AUTOPUBLISH_FOLDER")
         flist.sort(key=lambda f: f.get("modifiedTime", ""))
         self.files = {f["name"]: f for f in flist if f.get("name") and f.get("id")}
 
     def find_parts_by_prefix(self, prefix: str) -> List[Dict[str, Any]]:
-        """Find all chunk files matching prefix (e.g. 'video.mp4.part') in folder or anywhere in Drive."""
+        """Find all chunk files matching prefix (e.g. 'video.mp4.part') across ALL Drive pages."""
         matches = [f for f in self.files.values() if f["name"].startswith(prefix)]
+        safe = prefix.replace("'", "\\'")
         if not matches:
-            safe = prefix.replace("'", "\\'")
-            resp = self._exec(
-                "GOOGLEDRIVE_FIND_FILE",
-                {
-                    "q": f"name contains '{safe}' and trashed = false",
-                    "fields": "files(id, name, mimeType, size, modifiedTime)",
-                    "pageSize": 200,
-                },
-                "SEARCH_VIDEO_PARTS",
-            )
-            matches = [f for f in ((resp.get("data") or {}).get("files") or []) if f.get("name", "").startswith(prefix)]
+            found = self._list_all_pages(f"name contains '{safe}' and trashed = false", "SEARCH_VIDEO_PARTS")
+            matches = [f for f in found if f.get("name", "").startswith(prefix)]
         # Deduplicate by name keeping latest modifiedTime, then sort by name (.part000, .part001, ...)
         by_name: Dict[str, Dict[str, Any]] = {}
         for f in sorted(matches, key=lambda x: x.get("modifiedTime", "")):
