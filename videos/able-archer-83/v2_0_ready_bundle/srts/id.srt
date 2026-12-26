@@ -1,0 +1,1451 @@
+1
+00:00:00,000 --> 00:00:04,583
+Pada November 1983, NATO menggelar gladi resik perang nuklir.
+
+2
+00:00:04,583 --> 00:00:08,021
+Moskow mungkin tidak percaya bahwa itu sekadar latihan.
+
+3
+00:00:08,021 --> 00:00:12,789
+Bayangkan diri Anda berada di dalam pusat komando NATO di Eropa Barat pada
+
+4
+00:00:12,789 --> 00:00:16,256
+hari Senin, 7 November 1983.
+
+5
+00:00:16,256 --> 00:00:21,269
+Di atas meja di depan Anda tergeletak map tebal berstempel 'Khusus Latihan'.
+
+6
+00:00:21,269 --> 00:00:25,457
+Tugas Anda selama lima hari ke depan adalah menjalankan
+
+7
+00:00:25,457 --> 00:00:30,078
+rangkaian kode persis yang diperlukan untuk mengesahkan serangan nuklir.
+
+8
+00:00:30,078 --> 00:00:33,301
+Beralih ke format radio terenkripsi yang belum familier.
+
+9
+00:00:33,301 --> 00:00:40,534
+Berlatih memindahkan staf sekutu dari gedung masa damai permanen ke markas perang alternatif.
+
+10
+00:00:40,534 --> 00:00:45,332
+Naik melewati setiap tingkat siaga hingga simulasi siaga umum.
+
+11
+00:00:45,332 --> 00:00:48,803
+Setiap perwira di ruangan Anda tahu ini adalah latihan —
+
+12
+00:00:48,803 --> 00:00:52,708
+latihan komando tahunan NATO bernama Able Archer 83.
+
+13
+00:00:52,708 --> 00:00:57,292
+Seribu mil ke timur, di Moskow, pemandangannya tampak sangat berbeda.
+
+14
+00:00:57,292 --> 00:01:02,090
+Para perwira intelijen Soviet tidak memegang map 'Khusus Latihan' Anda.
+
+15
+00:01:02,090 --> 00:01:07,083
+Mereka memantau Eropa melalui jaringan peringatan rahasia mereka sendiri —
+
+16
+00:01:07,083 --> 00:01:11,279
+sebuah sistem yang dibangun untuk menangkap momen persis saat Amerika Serikat
+
+17
+00:01:11,279 --> 00:01:15,983
+menyamarkan serangan pertama mendadak di balik manuver militer rutin.
+
+18
+00:01:15,983 --> 00:01:20,566
+Dan selama lima hari yang membekukan pada November 1983...
+
+19
+00:01:20,566 --> 00:01:26,152
+Sinyal-sinyal dari Eropa Barat mulai selaras dengan skenario terburuk Moskow.
+
+20
+00:01:27,552 --> 00:01:32,058
+Untuk memahami bagaimana latihan NATO lima hari mendorong pejabat Amerika dan Soviet
+
+21
+00:01:32,058 --> 00:01:36,630
+menuju apa yang kelak disebut penyelidikan Gedung Putih sebagai 'ambang
+
+22
+00:01:36,630 --> 00:01:39,112
+pelatuk', mari mundur dua setengah tahun ke belakang.
+
+23
+00:01:39,112 --> 00:01:41,566
+25 Mei 1981.
+
+24
+00:01:41,566 --> 00:01:46,640
+Di dalam konferensi tertutup KGB di Moskow, Ketua Yuri Andropov menyampaikan
+
+25
+00:01:46,640 --> 00:01:50,543
+mandat lugas dan sangat rahasia kepada para perwira intelijen senior.
+
+26
+00:01:50,543 --> 00:01:55,443
+Dalam penilaian Andropov, pemerintahan Reagan yang baru tidak lagi sekadar
+
+27
+00:01:55,443 --> 00:01:59,167
+membendung Moskow — mereka mungkin sedang menyiapkan landasan bagi
+
+28
+00:01:59,167 --> 00:02:01,715
+serangan nuklir pertama yang mendadak dan melumpuhkan.
+
+29
+00:02:01,715 --> 00:02:06,415
+Menurut ringkasan Stasi Jerman Timur atas pertemuan Mei 1981 tersebut
+
+30
+00:02:06,415 --> 00:02:11,375
+yang dideklasifikasi setelah Perang Dingin, tuntutan utama Andropov bermuara
+
+31
+00:02:11,375 --> 00:02:13,921
+pada satu pesan tegas: 'jangan sampai ada kejutan.'
+
+32
+00:02:13,921 --> 00:02:18,350
+Program peringatan yang digerakkan Andropov itu disebut Operasi RYAN
+
+33
+00:02:18,350 --> 00:02:21,412
+— akronim bahasa Rusia untuk Serangan Rudal Nuklir.
+
+34
+00:02:21,412 --> 00:02:26,837
+Program itu berkembang menjadi operasi pengumpulan intelijen masa damai terbesar dalam sejarah Soviet.
+
+35
+00:02:26,837 --> 00:02:31,604
+Tiga ratus posisi KGB dialokasikan untuk mendukung upaya ini, ditopang
+
+36
+00:02:31,604 --> 00:02:36,697
+oleh divisi khusus beranggotakan lima puluh perwira di Moskow yang bertugas mengolah
+
+37
+00:02:36,697 --> 00:02:38,526
+indikator peringatan sepanjang waktu.
+
+38
+00:02:38,526 --> 00:02:44,006
+Pada awal 1982, stasiun intelijen Soviet di berbagai ibu kota Barat —
+
+39
+00:02:44,006 --> 00:02:46,812
+London, Washington, Bonn, Paris, dan Roma —
+
+40
+00:02:46,812 --> 00:02:51,248
+diperintahkan menjadikan Operasi RYAN sebagai prioritas utama mereka.
+
+41
+00:02:51,248 --> 00:02:55,446
+Operasi RYAN sangat berbeda dari spionase Perang Dingin tradisional.
+
+42
+00:02:55,446 --> 00:03:03,002
+Agen biasa memburu rahasia konkret: spesifikasi sonar kapal selam, frekuensi radar jet tempur, atau tabel sandi.
+
+43
+00:03:03,002 --> 00:03:07,494
+Perwira RYAN diperintahkan memburu sesuatu yang jauh lebih sulit ditafsirkan:
+
+44
+00:03:07,494 --> 00:03:11,010
+gejala awal yang halus dari hitungan mundur yang mendekat.
+
+45
+00:03:11,010 --> 00:03:16,878
+Pada Februari 1983, Pusat Moskow mengirimkan arahan sandi menyeluruh
+
+46
+00:03:16,878 --> 00:03:19,160
+dan sangat rahasia ke residensi London —
+
+47
+00:03:19,160 --> 00:03:24,507
+dokumen yang kelak diselundupkan keluar dan dipublikasikan oleh mantan orang dalam KGB, Oleg Gordievsky.
+
+48
+00:03:24,507 --> 00:03:29,267
+Para perwira diperintahkan melacak keberadaan persis para pemimpin
+
+49
+00:03:29,267 --> 00:03:31,288
+politik dan militer senior Barat.
+
+50
+00:03:31,288 --> 00:03:36,002
+Mengawasi pergantian penjagaan dan perubahan kesiagaan di pangkalan Amerika serta Inggris.
+
+51
+00:03:36,002 --> 00:03:42,331
+Memeriksa apakah rumah sakit diam-diam menimbun plasma darah atau menaikkan bayaran bagi pendonor darah.
+
+52
+00:03:42,331 --> 00:03:48,402
+Memantau rumah potong hewan untuk lonjakan mendadak pengolahan daging guna memasok pasukan yang dimobilisasi.
+
+53
+00:03:48,402 --> 00:03:53,026
+Bahkan berkendara melewati kementerian pertahanan setelah gelap, menghitung berapa banyak
+
+54
+00:03:53,026 --> 00:03:56,087
+jendela kantor yang tetap menyala hingga larut malam.
+
+55
+00:03:57,887 --> 00:04:01,507
+Bahkan sekutu spionase terdekat Moskow meragukan metode tersebut.
+
+56
+00:04:01,507 --> 00:04:06,427
+Markus Wolf, kepala veteran dinas intelijen luar negeri Jerman Timur,
+
+57
+00:04:06,427 --> 00:04:10,780
+HVA, kelak menulis dengan nada meremehkan dalam memoarnya tentang upaya Soviet
+
+58
+00:04:10,780 --> 00:04:15,637
+memasukkan petunjuk-petunjuk terpencar ke model komputer yang kaku, seraya memperingatkan bahwa
+
+59
+00:04:15,637 --> 00:04:18,981
+semangat birokratis berisiko menyingkirkan akal sehat militer yang mendasar.
+
+60
+00:04:18,981 --> 00:04:24,597
+Sebab Operasi RYAN menyimpan titik buta struktural yang tertanam langsung dalam insentifnya.
+
+61
+00:04:24,597 --> 00:04:28,448
+Ketika hierarki yang kaku memerintahkan ratusan perwira untuk membuktikan bahwa
+
+62
+00:04:28,448 --> 00:04:30,089
+serangan rahasia akan segera datang...
+
+63
+00:04:30,089 --> 00:04:33,459
+Tekanan karier mendorong setiap stasiun ke satu arah yang sama.
+
+64
+00:04:33,459 --> 00:04:38,015
+Tak seorang pun naik pangkat dengan mengirim kawat ke Moskow: 'Tidak ada apa-apa di sini.'
+
+65
+00:04:38,015 --> 00:04:40,823
+Jaga malam rutin bisa tampak seperti ruang perang.
+
+66
+00:04:40,823 --> 00:04:44,755
+Rapat administratif biasa bisa tampak seperti dewan krisis.
+
+67
+00:04:44,755 --> 00:04:49,061
+Di bawah tekanan yang cukup besar, hampir setiap bayangan mulai menyerupai ancaman.
+
+68
+00:04:49,061 --> 00:04:53,720
+Menjelang musim gugur 1983, jaringan peringatan itu beroperasi
+
+69
+00:04:53,720 --> 00:04:56,238
+di tengah tahun yang luar biasa bergejolak.
+
+70
+00:04:56,238 --> 00:05:00,474
+Menyusul wafatnya Leonid Brezhnev, Yuri Andropov tidak lagi
+
+71
+00:05:00,474 --> 00:05:01,992
+sekadar kepala KGB —
+
+72
+00:05:01,992 --> 00:05:05,848
+ia adalah Sekretaris Jenderal, pemimpin tertinggi Uni Soviet.
+
+73
+00:05:05,848 --> 00:05:10,966
+Dan dari sudut pandang Kremlin, tahun 1983 tampak sangat mengancam.
+
+74
+00:05:10,966 --> 00:05:16,208
+Pada bulan Maret, Presiden Ronald Reagan secara terbuka menyebut Uni Soviet sebagai 'kekaisaran jahat'.
+
+75
+00:05:16,208 --> 00:05:20,430
+Dua minggu kemudian, Reagan meluncurkan Inisiatif Pertahanan Strategis —
+
+76
+00:05:20,430 --> 00:05:25,156
+usulan perisai rudal berbasis antariksa yang dikhawatirkan perencana Soviet kelak
+
+77
+00:05:25,156 --> 00:05:29,251
+dapat melumpuhkan serangan balasan Soviet setelah serangan pertama Amerika.
+
+78
+00:05:29,251 --> 00:05:32,925
+Di daratan Jerman Barat, NATO bersiap mengerahkan rudal balistik
+
+79
+00:05:32,925 --> 00:05:35,522
+Pershing II baru milik Amerika —
+
+80
+00:05:35,522 --> 00:05:40,145
+senjata cepat dan sangat akurat yang mampu menjangkau target-target vital di
+
+81
+00:05:40,145 --> 00:05:44,769
+bagian barat Uni Soviet dalam sekitar delapan hingga sepuluh menit, memadatkan waktu
+
+82
+00:05:44,769 --> 00:05:46,226
+peringatan hingga setipis mata pisau.
+
+83
+00:05:46,226 --> 00:05:50,634
+Sementara itu, di sepanjang tepi wilayah udara dan perairan pesisir Soviet, pesawat
+
+84
+00:05:50,634 --> 00:05:55,293
+serta gugus serang laut AS melancarkan operasi pengintaian agresif —
+
+85
+00:05:55,293 --> 00:06:00,268
+penerbangan perang psikologis yang menguji jangkauan radar dan kecepatan respons Soviet.
+
+86
+00:06:00,268 --> 00:06:04,817
+Seperti yang kelak digambarkan seorang mantan pejabat AS tentang manuver itu: 'Satu skuadron
+
+87
+00:06:04,817 --> 00:06:09,051
+akan terbang lurus menuju wilayah udara Soviet, lalu radar-radar lain menyala
+
+88
+00:06:09,051 --> 00:06:11,010
+dan unit-unit masuk status siaga.
+
+89
+00:06:11,010 --> 00:06:15,370
+Kemudian pada menit terakhir, skuadron itu berbelok dan pulang.'
+
+90
+00:06:17,170 --> 00:06:20,100
+Lalu tibalah 1 September 1983.
+
+91
+00:06:20,100 --> 00:06:22,158
+Sebuah pesawat penumpang sipil Korea Selatan —
+
+92
+00:06:22,158 --> 00:06:23,914
+Korean Air Lines Penerbangan 007 —
+
+93
+00:06:23,914 --> 00:06:29,786
+menyimpang jauh ke wilayah udara terlarang Soviet di dekat Kamchatka dan Pulau Sakhalin pada malam hari.
+
+94
+00:06:29,786 --> 00:06:34,195
+Mengira jet itu sebagai pesawat pengintai Amerika, sebuah jet pencegat
+
+95
+00:06:34,195 --> 00:06:35,705
+Su-15 Soviet menembak jatuhnya.
+
+96
+00:06:35,705 --> 00:06:38,695
+Seluruh 269 orang di dalamnya tewas.
+
+97
+00:06:38,695 --> 00:06:43,153
+Kontak diplomatik antara Washington dan Moskow membeku ke titik terendah
+
+98
+00:06:43,153 --> 00:06:46,527
+sejak Krisis Rudal Kuba dua puluh satu tahun sebelumnya.
+
+99
+00:06:46,527 --> 00:06:50,573
+Tepat dua minggu sebelum Able Archer dimulai, dua krisis yang tidak saling terkait
+
+100
+00:06:50,573 --> 00:06:52,686
+pecah di belahan bumi yang berlawanan.
+
+101
+00:06:52,686 --> 00:06:56,775
+Pada 23 Oktober, serangan bom truk dahsyat menghantam barak Marinir
+
+102
+00:06:56,775 --> 00:07:02,970
+AS di Beirut, mendorong pangkalan Amerika di seluruh dunia segera memperketat keamanan fisik.
+
+103
+00:07:02,970 --> 00:07:07,726
+Empat puluh delapan jam kemudian, pada 25 Oktober, Amerika Serikat menginvasi pulau
+
+104
+00:07:07,726 --> 00:07:11,759
+Karibia Grenada — anggota Persemakmuran Inggris.
+
+105
+00:07:11,759 --> 00:07:16,455
+Karena Washington hampir tidak memberi pemberitahuan awal kepada London, lalu lintas sandi
+
+106
+00:07:16,455 --> 00:07:20,548
+mendesak antara Gedung Putih dan Downing Street melonjak dalam semalam.
+
+107
+00:07:20,548 --> 00:07:25,451
+Bagi pejabat di Washington, Beirut dan Grenada adalah darurat regional yang terpisah.
+
+108
+00:07:25,451 --> 00:07:28,952
+Namun melalui lensa Operasi RYAN di Moskow, pengetatan keamanan pangkalan AS
+
+109
+00:07:28,952 --> 00:07:34,023
+yang dibarengi lonjakan mendadak kawat sangat rahasia Washington-London
+
+110
+00:07:34,023 --> 00:07:38,067
+tampak sangat mirip dengan indikator awal sebuah hitungan mundur.
+
+111
+00:07:38,067 --> 00:07:42,590
+Setiap musim gugur, NATO menggelar payung besar manuver militer terkoordinasi
+
+112
+00:07:42,590 --> 00:07:45,122
+di seluruh Eropa Barat yang disebut Autumn Forge.
+
+113
+00:07:45,122 --> 00:07:48,172
+Pada 1983, pengerahannya luar biasa masif.
+
+114
+00:07:48,172 --> 00:07:50,901
+Tepat sebelum Able Archer berlangsung Reforger —
+
+115
+00:07:50,901 --> 00:07:52,660
+singkatan dari Kembalinya Pasukan ke Jerman —
+
+116
+00:07:52,660 --> 00:07:57,815
+pengangkutan udara lintas Atlantik yang memindahkan 19.000 tentara Amerika ke Eropa melalui
+
+117
+00:07:57,815 --> 00:08:00,787
+sekitar 170 penerbangan dengan radio hening.
+
+118
+00:08:00,787 --> 00:08:05,202
+Tepat di belakang Reforger berdiri klimaks nuklir simulasi dari Autumn Forge:
+
+119
+00:08:05,202 --> 00:08:09,617
+Able Archer 83, yang dipimpin dari Markas Besar Tertinggi Sekutu Eropa —
+
+120
+00:08:09,617 --> 00:08:11,310
+SHAPE — di Casteau, Belgia.
+
+121
+00:08:12,810 --> 00:08:17,102
+Namun, selama lebih dari tiga puluh tahun, bahkan catatan sejarah arus utama
+
+122
+00:08:17,102 --> 00:08:19,064
+keliru mengenai satu detail penting tentang Able Archer.
+
+123
+00:08:19,064 --> 00:08:23,292
+Puluhan tahun buku pelajaran mengulang bahwa latihan itu berlangsung sepuluh hari, dari
+
+124
+00:08:23,292 --> 00:08:25,559
+2 November hingga 11 November.
+
+125
+00:08:25,559 --> 00:08:29,913
+Linimasa itu baru menjadi jelas setelah National Security Archive
+
+126
+00:08:29,913 --> 00:08:35,003
+memperoleh laporan pasca-operasi kontemporer dari Divisi Udara Ketujuh Angkatan Udara AS
+
+127
+00:08:35,003 --> 00:08:37,701
+melalui Undang-Undang Kebebasan Informasi.
+
+128
+00:08:37,701 --> 00:08:42,611
+Meski skenario latihan memundurkan tanggal krisis politik fiksinya ke 2 November,
+
+129
+00:08:42,611 --> 00:08:46,416
+latihan aktif Able Archer 83 sesungguhnya berlangsung selama
+
+130
+00:08:46,416 --> 00:08:51,879
+lima hari — dimulai Senin, 7 November, dengan simulasi prosedur peluncuran nuklir
+
+131
+00:08:51,879 --> 00:08:54,518
+memuncak pada 8 hingga 10 November.
+
+132
+00:08:54,518 --> 00:08:58,282
+Tanggal mulai itu membawa bobot simbolis yang sangat besar di Moskow.
+
+133
+00:08:58,282 --> 00:09:00,560
+7 November adalah Hari Revolusi —
+
+134
+00:09:00,560 --> 00:09:04,871
+peringatan Revolusi Bolshevik, salah satu hari libur paling penting
+
+135
+00:09:04,871 --> 00:09:06,842
+dalam kalender Soviet.
+
+136
+00:09:06,842 --> 00:09:11,013
+Dalam perencanaan militer Perang Dingin di kedua kubu, hari libur nasional besar
+
+137
+00:09:11,013 --> 00:09:15,860
+dipandang sebagai periode kerentanan tinggi, saat para pemimpin politik
+
+138
+00:09:15,860 --> 00:09:18,559
+teralihkan perhatiannya dan jumlah personel rutin menipis.
+
+139
+00:09:18,559 --> 00:09:23,706
+Dan pada 7 November 1983, krisis pribadi yang tak terbantahkan
+
+140
+00:09:23,706 --> 00:09:25,176
+membayangi Kremlin sendiri.
+
+141
+00:09:25,176 --> 00:09:29,455
+Untuk pertama kalinya sejak berkuasa, Sekretaris Jenderal Yuri Andropov
+
+142
+00:09:29,455 --> 00:09:33,979
+tidak hadir di atas Mausoleum Lenin di Lapangan Merah untuk parade tahunan.
+
+143
+00:09:33,979 --> 00:09:38,340
+Ia dirawat di rumah sakit akibat gagal ginjal, sakit parah dan perlahan menghilang
+
+144
+00:09:38,340 --> 00:09:42,762
+dari pandangan — meninggalkan kepemimpinan Soviet yang kaku dan cemas bekerja tanpa
+
+145
+00:09:42,762 --> 00:09:44,482
+seorang pemimpin yang sehat di pucuk kendali.
+
+146
+00:09:46,282 --> 00:09:50,753
+Seandainya Able Archer 83 sekadar mengulang naskah rutin dari musim-musim gugur
+
+147
+00:09:50,753 --> 00:09:55,625
+sebelumnya, para pemantau Soviet mungkin mengarsipkannya sebagai sandiwara yang bisa ditebak.
+
+148
+00:09:55,625 --> 00:10:01,324
+Sebaliknya, para perencana NATO membuat edisi 1983 jauh lebih realistis.
+
+149
+00:10:01,324 --> 00:10:06,396
+Beberapa minggu sebelumnya, lebih dari lima puluh perwira staf NATO telah menyelesaikan
+
+150
+00:10:06,396 --> 00:10:10,667
+pelatihan khusus untuk mempraktikkan prosedur peluncuran senjata nuklir yang diperbarui.
+
+151
+00:10:10,667 --> 00:10:16,166
+Selama lima hari itu, markas sekutu melangkah secara sistematis melewati setiap fase
+
+152
+00:10:16,166 --> 00:10:19,921
+siaga, naik hingga mencapai simulasi Siaga Umum —
+
+153
+00:10:19,921 --> 00:10:21,932
+padanan NATO untuk DEFCON 1.
+
+154
+00:10:21,932 --> 00:10:28,360
+Tim komando berlatih berpindah dari Markas Perang Permanen ke Markas Perang Alternatif.
+
+155
+00:10:28,360 --> 00:10:32,705
+Di dalam skenario latihan — yang mempertemukan pasukan 'Biru' NATO melawan
+
+156
+00:10:32,705 --> 00:10:35,847
+invasi fiktif 'Oranye' ke Eropa Barat —
+
+157
+00:10:35,847 --> 00:10:43,402
+para komandan menempuh rantai politik resmi untuk meminta otorisasi nuklir dari Washington dan London.
+
+158
+00:10:43,402 --> 00:10:48,873
+Pejabat senior AS sengaja tidak mengikutsertakan Presiden Reagan dan Wakil Presiden
+
+159
+00:10:48,873 --> 00:10:53,077
+George H. W. Bush secara langsung agar tidak memprovokasi Moskow.
+
+160
+00:10:53,077 --> 00:10:58,156
+Namun karena NATO secara bersamaan menerapkan format pesan terenkripsi baru dan
+
+161
+00:10:58,156 --> 00:11:03,971
+periode keheningan radio yang disengaja, intelijen sinyal Soviet yang menyadap dari luar
+
+162
+00:11:03,971 --> 00:11:08,516
+melihat prosedur yang tampak luar biasa mirip dengan persiapan masa perang.
+
+163
+00:11:08,516 --> 00:11:13,998
+Arsip yang dideklasifikasi juga mematahkan klaim menenangkan pascaperang bahwa Able Archer
+
+164
+00:11:13,998 --> 00:11:16,070
+tidak pernah keluar dari ruang rapat.
+
+165
+00:11:16,070 --> 00:11:21,918
+Sementara perwira markas bekerja dengan map Khusus Latihan, dokumen FOIA mengonfirmasi
+
+166
+00:11:21,918 --> 00:11:24,203
+bahwa unit-unit lapangan di Jerman Barat —
+
+167
+00:11:24,203 --> 00:11:27,093
+di dekat Ulm, Schwäbisch Gmünd, dan Heilbronn —
+
+168
+00:11:27,093 --> 00:11:32,268
+mengeluarkan sistem rudal tanpa hulu ledak dari garnisun ke lokasi penyebaran di hutan,
+
+169
+00:11:32,268 --> 00:11:34,890
+dikawal oleh konvoi pengamanan yang realistis.
+
+170
+00:11:34,890 --> 00:11:39,560
+Bagi perwira NATO di dalam latihan, realisme melayani tujuan masa damai
+
+171
+00:11:39,560 --> 00:11:44,763
+yang jelas: prosedur darurat tidak berguna jika tidak pernah diuji di bawah tekanan.
+
+172
+00:11:44,763 --> 00:11:49,647
+Bagi pengamat yang mengawasi dari balik Tirai Besi, realisme itu sulit
+
+173
+00:11:49,647 --> 00:11:51,787
+dibedakan dari mobilisasi sungguhan.
+
+174
+00:11:51,787 --> 00:11:56,956
+Dan Moskow memiliki preseden pahit sendiri untuk mencurigai manuver di perbatasan.
+
+175
+00:11:56,956 --> 00:12:02,180
+Lima belas tahun sebelumnya, pada Agustus 1968, Uni Soviet sendiri
+
+176
+00:12:02,180 --> 00:12:07,271
+telah menggunakan latihan militer Pakta Warsawa berskala besar sebagai kedok operasional bagi
+
+177
+00:12:07,271 --> 00:12:09,347
+invasinya ke Cekoslowakia.
+
+178
+00:12:09,347 --> 00:12:13,705
+Dalam pengalaman Kremlin, sebuah permainan perang bukanlah jaminan bahwa
+
+179
+00:12:13,705 --> 00:12:15,046
+perdamaian aman.
+
+180
+00:12:15,046 --> 00:12:16,902
+Ia bisa juga menjadi kamuflase.
+
+181
+00:12:16,902 --> 00:12:21,863
+Di tengah lima hari yang menegangkan itu, gambaran intelijen terbelah menjadi
+
+182
+00:12:21,863 --> 00:12:25,886
+dua ruangan — dan dua mata-mata yang mengirim laporan mendesak ke arah
+
+183
+00:12:25,886 --> 00:12:28,233
+berlawanan melintasi Tirai Besi.
+
+184
+00:12:29,633 --> 00:12:35,133
+Ruangan pertama berada di dalam Kedutaan Besar Soviet di London, di Kensington Palace Gardens.
+
+185
+00:12:35,133 --> 00:12:38,686
+Di balik meja residensi KGB duduk seorang perwira senior intelijen Soviet
+
+186
+00:12:38,686 --> 00:12:41,464
+bernama Oleg Gordievsky.
+
+187
+00:12:41,464 --> 00:12:46,425
+Moskow mempercayakan lalu lintas sandi paling sensitif stasiun itu kepada Gordievsky dan
+
+188
+00:12:46,425 --> 00:12:50,354
+sedang bersiap mengangkatnya sebagai pelaksana tugas kepala stasiun KGB di Inggris.
+
+189
+00:12:50,354 --> 00:12:55,075
+Yang tidak diketahui Moskow adalah bahwa sejak 1974, Gordievsky
+
+190
+00:12:55,075 --> 00:12:59,732
+diam-diam membocorkan rahasia KGB langsung kepada intelijen Inggris —
+
+191
+00:12:59,732 --> 00:13:01,866
+MI6 — dengan nama sandi Sunbeam.
+
+192
+00:13:01,866 --> 00:13:03,998
+Sekitar 8 atau 9 November —
+
+193
+00:13:03,998 --> 00:13:08,263
+tepat saat Able Archer mencapai fase simulasi peluncuran nuklirnya —
+
+194
+00:13:08,263 --> 00:13:14,337
+Gordievsky kelak menuturkan menerima telegram kilat mendesak dari markas KGB di Moskow.
+
+195
+00:13:14,337 --> 00:13:17,855
+Menjaga disiplin catatan sejarah sangatlah penting di sini.
+
+196
+00:13:17,855 --> 00:13:21,851
+Hingga hari ini, belum ada naskah arsip asli dari telegram kilat 8 atau
+
+197
+00:13:21,851 --> 00:13:26,105
+9 November tersebut yang pernah dirilis ke publik oleh Moskow.
+
+198
+00:13:26,105 --> 00:13:30,995
+National Security Archive secara tegas menyoroti celah itu, dan hal tersebut tetap menjadi
+
+199
+00:13:30,995 --> 00:13:36,657
+salah satu alasan sejarawan masih memperdebatkan redaksi persis perintah internal Pusat Moskow.
+
+200
+00:13:36,657 --> 00:13:41,298
+Yang dikonfirmasi oleh arsip Barat adalah laporan mendesak Gordievsky kepada MI6
+
+201
+00:13:41,298 --> 00:13:44,908
+— dan kepanikan yang ditimbulkannya di London serta Washington.
+
+202
+00:13:44,908 --> 00:13:50,919
+Menurut Gordievsky, Pusat Moskow tidak memperlakukan Able Archer sebagai gertakan rutin NATO.
+
+203
+00:13:50,919 --> 00:13:56,671
+Markas besar secara mendesak memerintahkan residensi di Barat memeriksa apakah pangkalan Amerika
+
+204
+00:13:56,671 --> 00:13:58,997
+telah beralih ke siaga tempur sungguhan —
+
+205
+00:13:58,997 --> 00:14:03,327
+berusaha memastikan apakah hitungan mundur Barat benar-benar telah dimulai.
+
+206
+00:14:03,327 --> 00:14:09,274
+Untuk investigasi Perang Dingin terdeklasifikasi langsung dari arsip primer, tekan subscribe.
+
+207
+00:14:09,274 --> 00:14:13,470
+Dua ratus mil ke timur melintasi Selat Inggris terdapat ruangan kedua —
+
+208
+00:14:13,470 --> 00:14:16,310
+di dalam markas besar NATO di Brussels.
+
+209
+00:14:16,310 --> 00:14:22,001
+Bekerja di Direktorat Ekonomi NATO adalah seorang analis Jerman Barat pendiam bernama Rainer Rupp.
+
+210
+00:14:22,001 --> 00:14:25,940
+Bagi rekan-rekannya di Brussels, Rupp adalah staf tepercaya dengan akses ke
+
+211
+00:14:25,940 --> 00:14:28,781
+dokumen aliansi berklasifikasi Sangat Rahasia Kosmik.
+
+212
+00:14:28,781 --> 00:14:32,971
+Bagi dinas intelijen Markus Wolf di Berlin Timur, Rupp adalah salah satu
+
+213
+00:14:32,971 --> 00:14:36,839
+agen ganda paling berharga Perang Dingin — dengan nama sandi Agen Topaz.
+
+214
+00:14:36,839 --> 00:14:41,636
+Ironi yang terbentang di seluruh Eropa pekan itu nyaris mustahil ditulis dalam naskah.
+
+215
+00:14:41,636 --> 00:14:44,345
+Di London, mata-mata Inggris di dalam KGB —
+
+216
+00:14:44,345 --> 00:14:49,054
+Gordievsky — memperingatkan Barat bahwa Moskow tampak benar-benar cemas.
+
+217
+00:14:49,054 --> 00:14:53,001
+Pada saat yang sama di Brussels, mata-mata Jerman Timur di dalam
+
+218
+00:14:53,001 --> 00:14:56,882
+NATO — Rupp — menerima pertanyaan gelisah dari para pengendalinya
+
+219
+00:14:56,882 --> 00:15:00,246
+yang menanyakan apakah NATO sedang diam-diam memobilisasi pasukan untuk perang.
+
+220
+00:15:01,646 --> 00:15:06,284
+Setelah memeriksa postur nyata NATO dari dalam gedung, Rupp menyandikan
+
+221
+00:15:06,284 --> 00:15:09,331
+transmisi cepat mendesak kembali ke Berlin Timur.
+
+222
+00:15:09,331 --> 00:15:12,651
+Penilaiannya tegas: NATO tidak sedang melakukan mobilisasi.
+
+223
+00:15:12,651 --> 00:15:15,307
+Able Archer 83 murni sebuah latihan.
+
+224
+00:15:15,307 --> 00:15:17,305
+Meski begitu, dalam wawancara-wawancara berikutnya —
+
+225
+00:15:17,305 --> 00:15:20,501
+termasuk kesaksian dalam film dokumenter tahun 2015 —
+
+226
+00:15:20,501 --> 00:15:25,095
+Rupp mengenang para pengendali Jerman Timurnya mengatakan kepadanya bahwa 'orang-orang Rusia
+
+227
+00:15:25,095 --> 00:15:30,155
+benar-benar ketakutan,' menggambarkan kepemimpinan Soviet yang khawatir Able Archer
+
+228
+00:15:30,155 --> 00:15:34,682
+bisa menjadi kedok serangan nyata meski ia sudah mengirim laporan menenangkan.
+
+229
+00:15:34,682 --> 00:15:39,440
+Bahkan dengan agen tingkat tinggi di dalam markas NATO yang memberi sinyal bahwa
+
+230
+00:15:39,440 --> 00:15:45,585
+latihan itu tidak nyata, kecemasan institusional di Moskow terbukti sangat sulit dipadamkan.
+
+231
+00:15:45,585 --> 00:15:50,276
+Saat para mata-mata mengirim peringatan sunyi di London dan Brussels, pemantau militer
+
+232
+00:15:50,276 --> 00:15:56,619
+NATO di Jerman Barat mulai melacak pergeseran nyata yang tak biasa di seberang perbatasan antar-Jerman.
+
+233
+00:15:56,619 --> 00:16:02,793
+Catatan intelijen terdeklasifikasi kelak mendokumentasikan anomali luas antara 4 November
+
+234
+00:16:02,793 --> 00:16:05,582
+dan 10 November: sebuah 'penghentian mendadak' —
+
+235
+00:16:05,582 --> 00:16:10,163
+penangguhan operasi penerbangan rutin angkatan udara Soviet di seluruh
+
+236
+00:16:10,163 --> 00:16:14,877
+palagan, hanya menyisakan penerbangan pengintaian intelijen di udara.
+
+237
+00:16:14,877 --> 00:16:20,000
+Awalnya, jeda tersebut menyatu dengan jadwal libur seputar Hari Revolusi.
+
+238
+00:16:20,000 --> 00:16:24,729
+Lalu datanglah sadapan militer yang membuat para komandan udara Barat gelisah.
+
+239
+00:16:24,729 --> 00:16:30,501
+Menurut laporan Dewan Penasihat Intelijen Luar Negeri Presiden tahun 1990
+
+240
+00:16:30,501 --> 00:16:35,277
+dan berkas kontemporer terkait, pasukan udara Soviet di Jerman Timur dan
+
+241
+00:16:35,277 --> 00:16:37,864
+Polandia ditempatkan dalam status siaga tinggi.
+
+242
+00:16:37,864 --> 00:16:43,388
+Catatan sejarah yang mengutip arahan angkatan udara Soviet menggambarkan panglima Angkatan Udara
+
+243
+00:16:43,388 --> 00:16:47,248
+Marsekal Pavel Kutakhov memerintahkan divisi pembom-tempur —
+
+244
+00:16:47,248 --> 00:16:51,175
+termasuk unit dari Angkatan Udara Keempat Soviet di Polandia dan
+
+245
+00:16:51,175 --> 00:16:53,438
+resimen serang di Jerman Timur —
+
+246
+00:16:53,438 --> 00:16:58,562
+memasuki kesiagaan tinggi, dengan satu skuadron per resimen dimuati amunisi nuklir
+
+247
+00:16:58,562 --> 00:17:02,822
+dalam postur siaga tiga puluh menit yang dikenal sebagai Kesiagaan 3.
+
+248
+00:17:02,822 --> 00:17:06,962
+Laporan mentah itu mendarat di Pangkalan Udara Ramstein di Jerman Barat,
+
+249
+00:17:06,962 --> 00:17:10,100
+di meja Mayor Jenderal Leonard Perroots —
+
+250
+00:17:10,100 --> 00:17:13,439
+Asisten Kepala Staf Intelijen untuk Angkatan Udara
+
+251
+00:17:13,439 --> 00:17:14,841
+AS di Eropa.
+
+252
+00:17:14,841 --> 00:17:19,683
+Renungkan dilema yang dihadapi Perroots dan atasannya, Panglima Tertinggi
+
+253
+00:17:19,683 --> 00:17:21,474
+USAFE Jenderal Billy Minter.
+
+254
+00:17:21,474 --> 00:17:25,415
+NATO sedang berada di tengah simulasi latihan peluncuran nuklir.
+
+255
+00:17:25,415 --> 00:17:30,250
+Tepat di seberang perbatasan, unit udara Soviet mendadak mengubah operasi
+
+256
+00:17:30,250 --> 00:17:33,231
+dan naik ke kesiagaan tempur tingkat tinggi.
+
+257
+00:17:33,231 --> 00:17:38,742
+Menurut doktrin militer konvensional, langkah birokratis yang aman sudah jelas: merekomendasikan
+
+258
+00:17:38,742 --> 00:17:43,655
+kenaikan tingkat siaga nyata Amerika untuk mengimbangi, melindungi pangkalan NATO dari
+
+259
+00:17:43,655 --> 00:17:45,315
+kemungkinan langkah mendadak.
+
+260
+00:17:46,715 --> 00:17:51,211
+Namun bayangkan apa yang mungkin terjadi beberapa menit setelah siaga itu dinaikkan.
+
+261
+00:17:51,211 --> 00:17:55,877
+Jika pemantau Soviet di bawah Operasi RYAN sudah khawatir bahwa Able Archer
+
+262
+00:17:55,877 --> 00:18:01,743
+menyamarkan serangan yang akan segera datang, melihat pangkalan Amerika nyata dan non-simulasi
+
+263
+00:18:01,743 --> 00:18:07,076
+di seluruh Eropa melonjak ke status siaga perang lebih tinggi bisa tampak seperti pembenaran.
+
+264
+00:18:07,076 --> 00:18:11,403
+Spiral cermin klasik — di mana tak satu pun pihak menginginkan perang, namun
+
+265
+00:18:11,403 --> 00:18:16,463
+tindakan pencegahan defensif kedua pihak mendorong masing-masing lawan kian dekat ke jurang.
+
+266
+00:18:16,463 --> 00:18:20,826
+Mayor Jenderal Perroots menimbang intelijen di hadapannya...
+
+267
+00:18:20,826 --> 00:18:24,091
+Dan menyarankan Jenderal Billy Minter untuk tetap tenang —
+
+268
+00:18:24,091 --> 00:18:29,089
+merekomendasikan agar pasukan AS mempertahankan tingkat siaga nyata mereka tanpa perubahan.
+
+269
+00:18:29,089 --> 00:18:30,015
+Minter setuju.
+
+270
+00:18:30,015 --> 00:18:35,686
+Tujuh tahun kemudian, ketika Dewan Penasihat Intelijen Luar Negeri Presiden mengevaluasi
+
+271
+00:18:35,686 --> 00:18:40,624
+apa yang terjadi di Ramstein, laporan rahasianya memuji penahanan diri mereka —
+
+272
+00:18:40,624 --> 00:18:44,294
+seraya mengungkap cacat mencolok dalam intelijen Amerika.
+
+273
+00:18:44,294 --> 00:18:48,773
+Dalam kata-kata persis dewan tersebut: 'para pejabat ini bertindak benar berdasarkan
+
+274
+00:18:48,773 --> 00:18:52,984
+naluri, bukan panduan yang memadai, sebab pada tahun-tahun menjelang
+
+275
+00:18:52,984 --> 00:18:56,995
+Able Archer mereka tidak menerima panduan apa pun mengenai kemungkinan
+
+276
+00:18:56,995 --> 00:19:02,076
+makna perubahan yang tampak dalam pemikiran militer dan politik Soviet.'
+
+277
+00:19:02,076 --> 00:19:05,381
+Perroots tak pernah melupakan betapa tipisnya batas tersebut terasa.
+
+278
+00:19:05,381 --> 00:19:08,728
+Enam tahun kemudian, pada Januari 1989 —
+
+279
+00:19:08,728 --> 00:19:13,681
+saat itu telah berpangkat Letnan Jenderal bintang tiga dan pensiun sebagai Direktur
+
+280
+00:19:13,681 --> 00:19:16,090
+Badan Intelijen Pertahanan —
+
+281
+00:19:16,090 --> 00:19:21,913
+Perroots menulis lampiran rahasia akhir masa tugas yang memperingatkan bahwa intelijen Amerika
+
+282
+00:19:21,913 --> 00:19:26,866
+gagal menyadari betapa berbahayanya reaksi Moskow terhadap Able Archer 83.
+
+283
+00:19:26,866 --> 00:19:30,997
+Memo pensiun itu turut mendorong Gedung Putih meluncurkan
+
+284
+00:19:30,997 --> 00:19:35,195
+tinjauan menyeluruh dari segala sumber atas kepanikan perang tahun 1983.
+
+285
+00:19:35,195 --> 00:19:41,145
+Pada Jumat, 11 November 1983, Able Archer 83 berakhir sesuai jadwal.
+
+286
+00:19:41,145 --> 00:19:44,252
+Staf NATO menutup map 'Khusus Latihan' mereka.
+
+287
+00:19:44,252 --> 00:19:48,747
+Di seluruh Jerman Timur dan Polandia, unit udara Soviet diam-diam menurunkan status siaga.
+
+288
+00:19:48,747 --> 00:19:53,440
+Tak ada rudal meluncur; tak ada sirene berbunyi di Berlin, London, atau Moskow.
+
+289
+00:19:53,440 --> 00:19:58,200
+Bagi hampir semua orang di Bumi, itu hanyalah hari Jumat kelabu biasa di bulan November.
+
+290
+00:19:58,200 --> 00:20:02,365
+Di balik pintu tertutup, dampak intelijennya berlangsung bertahun-tahun.
+
+291
+00:20:02,365 --> 00:20:07,415
+Arsip Kementerian Pertahanan Inggris yang dideklasifikasi menunjukkan bahwa pada Maret 1984,
+
+292
+00:20:07,415 --> 00:20:15,123
+Komite Intelijen Gabungan Inggris mencatat 'reaksi Soviet yang belum pernah terjadi terhadap Able Archer 83.'
+
+293
+00:20:15,123 --> 00:20:20,069
+Perdana Menteri Margaret Thatcher mengarahkan para menterinya mengkaji cara
+
+294
+00:20:20,069 --> 00:20:24,280
+Barat mengurangi risiko salah perhitungan Soviet dan mendesak
+
+295
+00:20:24,280 --> 00:20:27,220
+Washington menanggapi ketakutan Moskow dengan serius.
+
+296
+00:20:28,720 --> 00:20:33,658
+Di Washington, Presiden Ronald Reagan sudah menghadapi sendiri skala dahsyat
+
+297
+00:20:33,658 --> 00:20:35,240
+perang nuklir secara langsung.
+
+298
+00:20:35,240 --> 00:20:38,736
+Pada Jumat, 18 November 1983 —
+
+299
+00:20:38,736 --> 00:20:40,896
+sepekan setelah Able Archer berakhir —
+
+300
+00:20:40,896 --> 00:20:44,964
+Reagan menghabiskan sore hari di Ruang Situasi Gedung Putih bersama
+
+301
+00:20:44,964 --> 00:20:50,111
+Menteri Pertahanan Caspar Weinberger dan Ketua Kepala Staf Gabungan Jenderal John Vessey
+
+302
+00:20:50,111 --> 00:20:53,861
+untuk pengarahan menyeluruh mengenai rencana perang nuklir Amerika.
+
+303
+00:20:53,861 --> 00:20:59,378
+Malam itu, Reagan mencatat dua bagian luar biasa dalam buku harian resmi Gedung Putihnya.
+
+304
+00:20:59,378 --> 00:21:03,257
+Merenungkan pengarahan di Ruang Situasi, ia menulis: 'Ini adalah
+
+305
+00:21:03,257 --> 00:21:07,073
+renungan yang menggetarkan — kami diberi tahu bahwa kehancurannya akan
+
+306
+00:21:07,073 --> 00:21:09,998
+lebih besar dari apa pun yang pernah disaksikan dunia.
+
+307
+00:21:09,998 --> 00:21:13,369
+Saya keluar dengan tekad yang semakin kuat bahwa kita
+
+308
+00:21:13,369 --> 00:21:17,057
+harus menemukan jalan untuk mewujudkan pembatasan dan pengurangan senjata.'
+
+309
+00:21:17,057 --> 00:21:21,537
+Dan lebih awal dalam catatan 18 November yang sama, setelah berbicara dengan
+
+310
+00:21:21,537 --> 00:21:27,026
+Menteri Luar Negeri George Shultz tentang membuka jalur lebih baik ke Moskow, Reagan menulis:
+
+311
+00:21:27,026 --> 00:21:30,847
+'Saya merasa Soviet begitu berorientasi defensif, begitu paranoid akan
+
+312
+00:21:30,847 --> 00:21:34,477
+diserang, sehingga tanpa bersikap lunak sedikit pun terhadap mereka,
+
+313
+00:21:34,477 --> 00:21:37,406
+kita seharusnya memberi tahu mereka bahwa tak seorang pun di sini punya
+
+314
+00:21:37,406 --> 00:21:39,826
+niat melakukan hal semacam itu.
+
+315
+00:21:39,826 --> 00:21:43,138
+Memangnya apa yang mereka miliki yang diinginkan siapa pun.'
+
+316
+00:21:43,138 --> 00:21:46,694
+Namun perdebatan tentang seberapa dekat dunia sebenarnya berada di tepi jurang
+
+317
+00:21:46,694 --> 00:21:50,694
+pada November 1983 tidak berakhir di dekade delapan puluhan —
+
+318
+00:21:50,694 --> 00:21:53,106
+dan masih membelah para sejarawan hingga hari ini.
+
+319
+00:21:53,106 --> 00:21:58,499
+Pada Mei 1984, Estimasi Intelijen Nasional Khusus CIA SNIE 11-10-84
+
+320
+00:21:58,499 --> 00:22:01,671
+— yang terutama disusun analis senior Fritz Ermarth —
+
+321
+00:22:01,671 --> 00:22:06,428
+mengecilkan kepanikan itu, menilai bahwa Moskow tidak sungguh-sungguh mengantisipasi
+
+322
+00:22:06,428 --> 00:22:10,362
+serangan yang segera terjadi dan sebagian besar hanya 'membesar-besarkan bahaya perang' sebagai
+
+323
+00:22:10,362 --> 00:22:14,485
+propaganda politik untuk memecah belah NATO soal pengerahan Pershing II.
+
+324
+00:22:14,485 --> 00:22:18,098
+Bahkan lebih awal pada musim semi itu, Reagan secara pribadi bertanya kepada Duta Besar AS
+
+325
+00:22:18,098 --> 00:22:23,359
+Arthur Hartman di Moskow apakah para pemimpin Soviet benar-benar takut pada Washington,
+
+326
+00:22:23,359 --> 00:22:25,958
+atau apakah retorika itu sebagian besar hanya propaganda.
+
+327
+00:22:27,458 --> 00:22:32,670
+Enam tahun kemudian, pada 15 Februari 1990, Dewan Penasihat Intelijen
+
+328
+00:22:32,670 --> 00:22:37,426
+Luar Negeri Presiden sampai pada kesimpulan yang jauh lebih kelam dalam laporan
+
+329
+00:22:37,426 --> 00:22:39,511
+rahasianya kepada Presiden George H. W. Bush,
+
+330
+00:22:39,511 --> 00:22:41,465
+berjudul 'Kepanikan Perang Soviet' —
+
+331
+00:22:41,465 --> 00:22:46,742
+yang akhirnya dideklasifikasi pada Oktober 2015 setelah perjuangan FOIA dua belas tahun oleh
+
+332
+00:22:46,742 --> 00:22:48,697
+National Security Archive.
+
+333
+00:22:48,697 --> 00:22:52,790
+Dewan tersebut menyimpulkan hanya sedikit keraguan bahwa Soviet benar-benar
+
+334
+00:22:52,790 --> 00:22:57,273
+dikejutkan oleh Able Archer, memperingatkan bahwa Amerika Serikat 'mungkin
+
+335
+00:22:57,273 --> 00:23:01,561
+secara tidak sengaja menempatkan hubungan kita dengan Uni Soviet di
+
+336
+00:23:01,561 --> 00:23:06,889
+ambang pelatuk,' dan mengecam 'kesalahan amat fatal Washington: berasumsi bahwa
+
+337
+00:23:06,889 --> 00:23:10,138
+karena kita tahu AS tidak akan memulai Perang
+
+338
+00:23:10,138 --> 00:23:14,491
+Dunia Ketiga, para pemimpin Kremlin berikutnya juga akan meyakininya.'
+
+339
+00:23:14,491 --> 00:23:18,598
+Bahkan hari ini, para akademisi terus menguji kedua sisi arsip tersebut.
+
+340
+00:23:18,598 --> 00:23:22,497
+Dalam studi penting tahun 2020 di Journal of Cold War Studies
+
+341
+00:23:22,497 --> 00:23:27,372
+berjudul 'Kepanikan Perang yang Tak Pernah Ada', sejarawan Universitas Duke, Simon Miles,
+
+342
+00:23:27,372 --> 00:23:32,182
+menelaah arsip Blok Timur yang baru dibuka dan berargumen bahwa Operasi
+
+343
+00:23:32,182 --> 00:23:36,472
+RYAN masih jauh dari beroperasi penuh pada 1983 —
+
+344
+00:23:36,472 --> 00:23:40,891
+dan bahwa pemantauan internal Pakta Warsawa atas Able Archer tetap jauh
+
+345
+00:23:40,891 --> 00:23:43,686
+lebih tenang daripada klaim retrospektif Barat.
+
+346
+00:23:43,686 --> 00:23:48,408
+Sejarawan dan arsiparis lain, menunjuk laporan PFIAB, penghentian penerbangan
+
+347
+00:23:48,408 --> 00:23:53,841
+Soviet, dan peringatan Gordievsky, membalas bahwa sistem peringatan yang tak sempurna
+
+348
+00:23:53,841 --> 00:23:59,728
+dan setengah jadi di dalam kepemimpinan paranoid tetap membawa risiko salah hitung yang tak bisa diterima.
+
+349
+00:23:59,728 --> 00:24:02,936
+Tak satu pun peluru ditembakkan selama Able Archer 83.
+
+350
+00:24:02,936 --> 00:24:06,907
+Namun entah Moskow hanya berjarak beberapa inci dari kepanikan atau sekadar tegang,
+
+351
+00:24:06,907 --> 00:24:10,813
+lima hari di bulan November itu membuktikan betapa tipisnya garis antara
+
+352
+00:24:10,813 --> 00:24:14,263
+latihan rutin dan krisis nyata ketika dua
+
+353
+00:24:14,263 --> 00:24:16,346
+negara adidaya beroperasi dalam kegelapan.
+
+354
+00:24:16,346 --> 00:24:21,415
+Dan mata-mata yang membantu memperingatkan London serta Washington membayar harga tak terlupakan.
+
+355
+00:24:21,415 --> 00:24:26,536
+Dua tahun kemudian, pada 1985, Oleg Gordievsky mendadak dipanggil pulang
+
+356
+00:24:26,536 --> 00:24:30,620
+ke Moskow dengan dalih promosi palsu dan nyaris tak lolos melintasi
+
+357
+00:24:30,620 --> 00:24:34,898
+perbatasan Finlandia sambil bersembunyi di bagasi mobil diplomatik Inggris
+
+358
+00:24:34,898 --> 00:24:40,408
+— karena seorang pengkhianat di markas CIA telah membongkar sumber-sumber Barat di Moskow.
+
+359
+00:24:40,408 --> 00:24:43,424
+Catatan resmi berakhir di sini. Ini adalah Omitted.
+
+360
+00:24:43,424 --> 00:24:47,982
+Untuk melihat bagaimana seorang perwira CIA tingkat menengah bergaji 69.000 dolar
+
+361
+00:24:47,982 --> 00:24:50,978
+setahun mengkhianati jaringan mata-mata Soviet milik Amerika —
+
+362
+00:24:50,978 --> 00:24:55,341
+dan membeli rumah setengah juta dolar serta Jaguar merah tua secara tunai
+
+363
+00:24:55,341 --> 00:24:58,400
+— klik di sini.

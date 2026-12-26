@@ -1,0 +1,69 @@
+{
+  "episode": "Episode 4 — Able Archer 83",
+  "version": "v2.0_FINAL_25MIN",
+  "channel": "@OmittedHQ",
+  "privacy": "private",
+  "scheduled_publish_target": "2027-01-01T19:00:00Z",
+  "category_id": "27",
+  "altered_content_disclosure": true,
+  "language": "en",
+  "default_audio_language": "en",
+  "title": "The 1983 War Game Moscow Thought Was Real",
+  "titles_ab_test": [
+    "The 1983 War Game Moscow Thought Was Real",
+    "The NATO War Game Moscow May Have Mistaken for War",
+    "How One Double Agent Exposed a 1983 Crisis"
+  ],
+  "thumbnails": [
+    "Ep4_SLOT1_DEFCON1_EXERCISE_ONLY_v2_1280x720.jpg",
+    "Ep4_SLOT2_BUTTON_VS_MIG23_SPLIT_v2_1280x720.jpg",
+    "Ep4_SLOT3_1983_IRON_CURTAIN_30MIN_v2_1280x720.jpg"
+  ],
+  "playlists": [
+    "Cold War Espionage",
+    "Declassified"
+  ],
+  "description": "In November 1983, NATO rehearsed a five-day command-post exercise across Western Europe called Able Archer 83 — simulating encrypted wartime communications, alternate headquarters, and nuclear-release authorization. A thousand miles east in Moscow, Soviet intelligence officers monitoring the West under Operation RYAN began seeing signals that looked unsettlingly close to a real surprise first strike.\n\nDrawing on the declassified 1990 President's Foreign Intelligence Advisory Board (PFIAB) report, CIA Special National Intelligence Estimate SNIE 11-10-84, USAF 7th Air Division records, Ronald Reagan's November 18, 1983 White House diary, and the parallel accounts of Oleg Gordievsky (MI6) and Rainer Rupp (Agent Topaz), this documentary reconstructs what happened over five days in November 1983 — and examines the modern historians' debate over just how close the Cold War came to a hair-trigger miscalculation.\n\n▶ WATCH NEXT ON OMITTED\n• Aldrich Ames — How a $69K CIA Officer Bought This in Cash: https://youtu.be/pyDD8Um3AXA\n• Operation Gold — The CIA Dug a Secret Tunnel Under Soviet Berlin: https://youtu.be/2DULCWl0q9o\n• Project Azorian — How the CIA Tried to Steal a Sunken Soviet Submarine: https://youtu.be/HDOizgENbAI\n\nCHAPTERS\n00:00 The 1983 War Game\n01:27 Operation RYAN — The Paranoia Machine\n07:38 Autumn Forge & The November 7 Trigger\n12:16 Two Spies in Opposite Directions (Gordievsky vs. Agent Topaz)\n15:45 Ready in 30 Minutes & The Decision at Ramstein\n19:35 November 18, The 1990 PFIAB Report & The Historians' Debate\n\nPRIMARY ARCHIVAL & SCHOLARLY SOURCES\n1. President's Foreign Intelligence Advisory Board (PFIAB), \"The Soviet 'War Scare'\" (Feb. 15, 1990; declassified Oct. 2015, National Security Archive EBB 533): https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/\n2. Ronald Reagan Presidential Foundation — Official White House Diary Entry (Friday, Nov. 18, 1983): https://www.reaganfoundation.org/ronald-reagan/white-house-diaries/diary-entry-11181983\n3. CIA Special National Intelligence Estimate SNIE 11-10-84, \"Implications of Recent Soviet Military-Political Activities\" (May 1984) & National Security Archive Briefing Books on Able Archer 83: https://nsarchive.gwu.edu/briefing-book/aa83/2018-11-05/soviet-side-1983-war-scare\n4. Lt. Gen. Leonard H. Perroots, Classified End-of-Tour Addendum (Jan. 1989, National Security Archive): https://nsarchive.gwu.edu/briefing-book/aa83/2021-02-17/able-archer-war-scare-potentially-disastrous\n5. Simon Miles, \"The War Scare That Wasn't: Able Archer 83 and the Myths of the Second Cold War,\" Journal of Cold War Studies (2020).\n\nARCHIVAL MEDIA & AUDIO CREDITS\nPublic-domain 1980s Cold War film footage courtesy of U.S. National Archives (NARA), FedFlix, U.S. Department of Defense (DIMOC), USAF, U.S. Army Europe, and Internet Archive; satellite cartography via NASA Blue Marble (Public Domain); atmospheric footage via Pixabay; music and diegetic Foley via Alvana Audio (CC0 / CC BY 4.0).\n\nNote: Historical scenes lacking archival camera footage are clearly labeled RECONSTRUCTION.",
+  "tags": [
+    "Able Archer 83",
+    "1983 war scare",
+    "Operation RYAN",
+    "Cold War documentary",
+    "NATO exercise 1983",
+    "Oleg Gordievsky",
+    "Rainer Rupp Agent Topaz",
+    "Leonard Perroots",
+    "PFIAB 1990 report",
+    "declassified CIA documentary",
+    "Ronald Reagan 1983 diary",
+    "Cold War espionage",
+    "Soviet intelligence KGB",
+    "nuclear near miss",
+    "history documentary",
+    "Omitted documentary",
+    "Pershing II Cold War",
+    "real spy stories"
+  ],
+  "pinned_comment": "During Able Archer 83, Major General Leonard Perroots advised his commander NOT to raise U.S. alert levels even as Soviet air units went on heightened readiness. Looking back at the declassified 1990 PFIAB report, was holding steady the smartest restraint of the Cold War — or too dangerous a gamble?",
+  "subtitles_zip": "OmittedHQ_Ep4_v2_0_Subtitles_15Lang.zip",
+  "qc_metrics": {
+    "engine": "pooyanfp_master_gate_v4.6",
+    "verdict": "GATE_PASSED",
+    "passed_gates": "18/18",
+    "audio_loudness_lufs": -14.36,
+    "audio_true_peak_dbtp": -1.76,
+    "duration_sec": 1498.183,
+    "duration_mmss": "24:58",
+    "av_sync_delta_sec": 0.093,
+    "real_archival_ratio": "93.0% (239/257 real moving video; 68-71% 1980s DoD/NARA/FedFlix)",
+    "pillarbox_frames": 0,
+    "dhash_repeats": 0,
+    "prefix_clones": 0,
+    "freeze_segments": 0,
+    "dark_or_blank_frames": 0,
+    "subtitles_languages": 15,
+    "subtitles_cues_per_lang": 363,
+    "subtitles_verified_by": "Antigravity + omitted_qc_engine v4.6",
+    "video_status": "APPROVED_BY_ANTIGRAVITY_9.5_OF_10"
+  }
+}
