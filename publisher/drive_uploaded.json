@@ -119,6 +119,16 @@
       "youtube_url": "https://youtu.be/UHiUZS1ifos",
       "privacy": "private",
       "uploaded_utc": "2026-12-24T00:27:46Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Ep3_AldrichAmes_v5_1_MASTER_1080p.mp4.part:202:1La6OrUkcohQBVokT7_-6j5zlgNpQuRWF",
+      "job_id": "ep3-aldrich-ames-v5-1-final",
+      "video_file_id": "parts:OmittedHQ_Ep3_AldrichAmes_v5_1_MASTER_1080p.mp4.part:202",
+      "bundle_file_id": "1La6OrUkcohQBVokT7_-6j5zlgNpQuRWF",
+      "youtube_video_id": "pyDD8Um3AXA",
+      "youtube_url": "https://youtu.be/pyDD8Um3AXA",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-26T09:42:35Z"
     }
   ]
 }
