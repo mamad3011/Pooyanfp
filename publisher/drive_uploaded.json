@@ -129,6 +129,16 @@
       "youtube_url": "https://youtu.be/pyDD8Um3AXA",
       "privacy": "private",
       "uploaded_utc": "2026-12-26T09:42:35Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Ep5_Tu144_Concordski_v1_3_FINAL_MASTER_1080p.mp4.part:104:gh:videos/tu144-concordski/v1_3_ready_bundle@a6df9376",
+      "job_id": "ep5-tu144-concordski-v1-3-final",
+      "video_file_id": "parts:OmittedHQ_Ep5_Tu144_Concordski_v1_3_FINAL_MASTER_1080p.mp4.part:104",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "GdEA7qYbjNQ",
+      "youtube_url": "https://youtu.be/GdEA7qYbjNQ",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-27T22:29:03Z"
     }
   ]
 }
