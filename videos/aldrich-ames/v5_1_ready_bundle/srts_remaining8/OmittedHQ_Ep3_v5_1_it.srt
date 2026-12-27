@@ -1,0 +1,1415 @@
+1
+00:00:00,080 --> 00:00:01,936
+Nella primavera del 1985,
+
+2
+00:00:01,966 --> 00:00:06,050
+la rete di spionaggio americana in Unione Sovietica iniziò a sgretolarsi.
+
+3
+00:00:06,080 --> 00:00:11,245
+Prima, un riservato ingegnere della difesa sovietico che passava segreti cruciali sui radar aviotrasportati a
+
+4
+00:00:11,275 --> 00:00:13,649
+Washington scomparve senza lasciare traccia.
+
+5
+00:00:13,679 --> 00:00:19,050
+Mesi dopo, un tenente colonnello del KGB di stanza a Washington tornò in volo a Mosca
+
+6
+00:00:19,080 --> 00:00:22,860
+per una missione di scorta di routine e fu arrestato non appena atterrato.
+
+7
+00:00:22,890 --> 00:00:27,095
+Nei mesi successivi, le operazioni di intelligence crollarono in diversi
+
+8
+00:00:27,125 --> 00:00:27,975
+Paesi.
+
+9
+00:00:28,480 --> 00:00:29,990
+Alcune fonti scomparvero.
+
+10
+00:00:30,020 --> 00:00:31,413
+Altre vennero arrestate.
+
+11
+00:00:31,443 --> 00:00:35,380
+Entro la fine del 1986, il danno era impossibile da ignorare.
+
+12
+00:00:35,410 --> 00:00:37,672
+Il tradimento costò vite umane.
+
+13
+00:00:37,702 --> 00:00:38,849
+Secondo la
+
+14
+00:00:38,879 --> 00:00:42,610
+Commissione Intelligence del Senato USA e l'FBI, dieci fonti sovietiche dell'intelligence
+
+15
+00:00:42,640 --> 00:00:48,317
+americana scomparvero e, in nove anni di spionaggio, più di cento
+
+16
+00:00:48,347 --> 00:00:50,898
+operazioni segrete furono compromesse.
+
+17
+00:00:50,928 --> 00:00:55,713
+Per quasi nove anni, la CIA cercò codici violati, microspie nei muri dell'ambasciata
+
+18
+00:00:55,743 --> 00:01:00,370
+e fughe di notizie esterne, prima di affrontare infine la verità: l'uomo che un tempo aveva guidato
+
+19
+00:01:00,400 --> 00:01:05,330
+la stessa sezione di controspionaggio sovietico aveva varcato direttamente l'ingresso
+
+20
+00:01:05,360 --> 00:01:09,539
+principale dell'Ambasciata sovietica e si era offerto di venderli.
+
+21
+00:01:10,080 --> 00:01:11,018
+Per comprendere
+
+22
+00:01:11,048 --> 00:01:16,159
+l'onda d'urto che colpì il quartier generale della CIA nel 1985, bisogna prima capire quanto
+
+23
+00:01:16,189 --> 00:01:21,220
+fosse quasi impossibile reclutare anche una sola spia all'interno dell'Unione Sovietica.
+
+24
+00:01:22,720 --> 00:01:27,463
+A Langley, Mosca era ampiamente considerata l'obiettivo di intelligence più difficile sulla
+
+25
+00:01:27,493 --> 00:01:27,943
+Terra.
+
+26
+00:01:27,973 --> 00:01:29,970
+Ogni diplomatico americano assegnato all'Ambasciata
+
+27
+00:01:30,000 --> 00:01:35,700
+statunitense era pedinato da squadre di sorveglianza a rotazione della Settima Direzione
+
+28
+00:01:35,730 --> 00:01:40,030
+del KGB: specialisti che operavano da furgoni anonimi, travestiti da pendolari,
+
+29
+00:01:40,060 --> 00:01:43,940
+sorvegliando gli angoli delle strade e gli ingressi dei palazzi ventiquattr'ore su ventiquattro.
+
+30
+00:01:44,880 --> 00:01:46,853
+Gli alloggi dell'ambasciata erano costantemente monitorati.
+
+31
+00:01:46,883 --> 00:01:48,110
+Le linee telefoniche erano intercettate.
+
+32
+00:01:48,140 --> 00:01:52,145
+Persino lasciare una finta roccia cava in vetroresina accanto a un albero in un parco di Mosca
+
+33
+00:01:52,175 --> 00:01:56,020
+richiedeva settimane di meticolosa coreografia di controsorveglianza.
+
+34
+00:01:58,079 --> 00:02:01,881
+Se un solo dettaglio andava storto, una fonte sovietica non perdeva soltanto il lavoro.
+
+35
+00:02:01,911 --> 00:02:04,388
+Rischiava la prigione o il plotone d'esecuzione.
+
+36
+00:02:04,418 --> 00:02:10,785
+Eppure, nella primavera del 1985, la CIA aveva costruito la più straordinaria rete
+
+37
+00:02:10,815 --> 00:02:15,445
+di spionaggio umano della propria storia: decine di casi legati ai sovietici tra Mosca,
+
+38
+00:02:15,475 --> 00:02:21,260
+Washington, Londra e oltre, che fornivano segreti dalle viscere dell'apparato
+
+39
+00:02:21,290 --> 00:02:23,330
+militare e di intelligence sovietico.
+
+40
+00:02:23,360 --> 00:02:28,020
+Due uomini in particolare incarnavano tutto ciò che l'America rischiava di perdere.
+
+41
+00:02:28,800 --> 00:02:32,626
+Il primo era un riservato ingegnere elettrico dai capelli grigi di nome Adolf Tolkachev.
+
+42
+00:02:32,656 --> 00:02:37,054
+Tolkachev lavorava al Phazotron, un prestigioso istituto di ricerca militare sovietico
+
+43
+00:02:37,084 --> 00:02:41,405
+che sviluppava radar aviotrasportati, sistemi di controllo del tiro e avionica militare per i
+
+44
+00:02:41,435 --> 00:02:42,740
+caccia sovietici.
+
+45
+00:02:44,720 --> 00:02:48,599
+Tormentato dalla persecuzione subita dalla famiglia di sua moglie sotto Stalin, Tolkachev
+
+46
+00:02:48,629 --> 00:02:51,078
+non aspettò che fosse la CIA ad avvicinarlo.
+
+47
+00:02:51,108 --> 00:02:55,940
+A partire dal 1977, si avvicinò più volte ai veicoli diplomatici americani a Mosca,
+
+48
+00:02:56,800 --> 00:03:00,428
+infilando biglietti scritti a mano nei finestrini per offrire i propri servigi.
+
+49
+00:03:00,458 --> 00:03:06,020
+Per due anni la CIA esitò, terrorizzata dall'idea che fosse una trappola del KGB.
+
+50
+00:03:08,000 --> 00:03:12,509
+Quando nel 1979 corse finalmente il rischio, lo dotò di apparecchiature fotografiche
+
+51
+00:03:12,539 --> 00:03:19,463
+occulte, tra cui una comune fotocamera Pentax ME da 35 mm, e Tolkachev le trasformò in
+
+52
+00:03:19,493 --> 00:03:22,790
+una delle operazioni di spionaggio più redditizie della Guerra Fredda.
+
+53
+00:03:22,820 --> 00:03:27,871
+Durante le pause pranzo al suo istituto, prendeva in prestito progetti radar classificati
+
+54
+00:03:27,901 --> 00:03:32,552
+dalla biblioteca tecnica, li portava a casa nel proprio appartamento, fotografava
+
+55
+00:03:32,582 --> 00:03:36,168
+centinaia di pagine alla luce naturale e restituiva i documenti prima che chiunque
+
+56
+00:03:36,198 --> 00:03:37,570
+si accorgesse della loro assenza.
+
+57
+00:03:37,600 --> 00:03:43,177
+A Langley si guadagnò il soprannome di "La Spia da un Miliardo di Dollari". Successive
+
+58
+00:03:43,207 --> 00:03:48,030
+valutazioni dell'intelligence americana stimarono che i suoi progetti sui radar aviotrasportati,
+
+59
+00:03:48,060 --> 00:03:54,369
+sull'elettronica per il controllo del tiro e sull'avionica fecero risparmiare al Pentagono miliardi di dollari in
+
+60
+00:03:54,399 --> 00:03:56,339
+ricerca e sviluppo.
+
+61
+00:03:56,959 --> 00:04:01,443
+Il secondo uomo occupava un grado ancora più alto nella gerarchia sovietica: il maggior generale Dmitri
+
+62
+00:04:01,473 --> 00:04:07,694
+Polyakov, alto ufficiale del GRU, l'intelligence militare sovietica, noto all'FBI
+
+63
+00:04:07,724 --> 00:04:11,250
+come TOPHAT e alla CIA come BOURBON.
+
+64
+00:04:11,280 --> 00:04:18,348
+A partire dai primi anni Sessanta, tra incarichi a New York, Rangoon, Nuova Delhi e
+
+65
+00:04:18,378 --> 00:04:22,385
+Mosca, Polyakov trasmise silenziosamente agli Stati Uniti oltre vent'anni di intelligence
+
+66
+00:04:22,415 --> 00:04:29,155
+militare sovietica: progetti missilistici, dottrina militare, sistemi anticarro e
+
+67
+00:04:29,185 --> 00:04:32,782
+le identità di agenti illegali sovietici sotto copertura operanti in Occidente.
+
+68
+00:04:32,812 --> 00:04:38,104
+Ciò che tormentava chiunque leggesse il suo fascicolo era il motivo per cui lo faceva.
+
+69
+00:04:38,134 --> 00:04:40,232
+Polyakov rifiutava ingenti pagamenti.
+
+70
+00:04:40,262 --> 00:04:44,050
+Chiedeva soltanto modesta attrezzatura da pesca, articoli da caccia e utensili elettrici.
+
+71
+00:04:44,080 --> 00:04:49,540
+Credeva che la dirigenza sovietica avesse corrotto il suo Paese ed era convinto
+
+72
+00:04:49,570 --> 00:04:53,099
+che fornire a Washington un'intelligence militare accurata avrebbe evitato un catastrofico
+
+73
+00:04:53,129 --> 00:04:55,341
+errore di calcolo tra le superpotenze.
+
+74
+00:04:55,371 --> 00:04:59,622
+Anni dopo, la veterana della CIA Jeanne Vertefeuille parlò di lui con le lacrime agli
+
+75
+00:04:59,652 --> 00:05:04,047
+occhi: "Non lo fece per denaro.
+
+76
+00:05:04,077 --> 00:05:09,173
+Insistette per restare al suo posto per aiutarci." Attorno a pilastri come Tolkachev e
+
+77
+00:05:09,203 --> 00:05:13,299
+Polyakov si estendeva una rete globale di informatori sovietici interni.
+
+78
+00:05:14,560 --> 00:05:19,552
+Proprio all'interno dell'Ambasciata sovietica a Washington, due ufficiali del KGB, Valery Martynov
+
+79
+00:05:19,582 --> 00:05:27,538
+e Sergei Motorin, collaboravano segretamente con l'FBI e la CIA, identificando decine
+
+80
+00:05:27,568 --> 00:05:30,925
+di ufficiali dell'intelligence sovietica operanti sul suolo americano.
+
+81
+00:05:30,955 --> 00:05:37,559
+Dall'altra parte dell'Atlantico, a Londra, il colonnello Oleg Gordievsky, capo della sede
+
+82
+00:05:37,589 --> 00:05:42,247
+britannica del KGB, informava segretamente l'MI6 sulla cerchia ristretta del Cremlino.
+
+83
+00:05:42,277 --> 00:05:46,099
+L'intelligence occidentale non si limitava a intuire le intenzioni di Mosca.
+
+84
+00:05:47,440 --> 00:05:50,790
+Stava leggendo il copione del Cremlino dall'interno.
+
+85
+00:05:50,820 --> 00:05:56,019
+E poi, pezzo dopo pezzo, l'intera rete iniziò a morire.
+
+86
+00:05:57,600 --> 00:05:58,050
+I primi
+
+87
+00:05:58,080 --> 00:06:00,719
+allarmi suonarono nella prima metà del 1985.
+
+88
+00:06:00,749 --> 00:06:05,320
+Adolf Tolkachev, la Spia da un Miliardo di Dollari, smise di presentarsi agli appuntamenti.
+
+89
+00:06:05,350 --> 00:06:11,124
+Le autorità sovietiche lo avevano arrestato e, quando la CIA tentò di ristabilire
+
+90
+00:06:11,154 --> 00:06:15,209
+le comunicazioni a Mosca, intervennero invece gli ufficiali del KGB.
+
+91
+00:06:15,239 --> 00:06:19,620
+Nel 1986, Adolf Tolkachev fu giustiziato dalle autorità sovietiche.
+
+92
+00:06:21,759 --> 00:06:25,090
+L'uomo che aveva fornito a Washington alcuni dei suoi più preziosi segreti
+
+93
+00:06:25,120 --> 00:06:26,078
+militari non c'era più.
+
+94
+00:06:26,108 --> 00:06:30,980
+Quasi simultaneamente, un'altra onda d'urto colpì Londra.
+
+95
+00:06:31,520 --> 00:06:36,050
+Nel maggio 1985, il colonnello Oleg Gordievsky fu bruscamente richiamato a Mosca per
+
+96
+00:06:36,080 --> 00:06:36,593
+essere interrogato.
+
+97
+00:06:36,623 --> 00:06:40,850
+Capendo che il KGB stava stringendo il cerchio, Gordievsky attivò un piano di fuga
+
+98
+00:06:40,880 --> 00:06:47,141
+d'emergenza e l'MI6 lo fece uscire clandestinamente dall'Unione Sovietica oltre il confine
+
+99
+00:06:47,171 --> 00:06:49,610
+finlandese nel bagagliaio di un'auto diplomatica britannica.
+
+100
+00:06:49,640 --> 00:06:52,340
+Notate quella data: maggio 1985.
+
+101
+00:06:53,964 --> 00:06:58,090
+Era settimane prima che Aldrich Ames compisse la sua massiccia consegna di documenti a giugno:
+
+102
+00:06:58,120 --> 00:07:02,537
+un enigma temporale che ricorda ancora agli storici quanto siano intricati i reali disastri
+
+103
+00:07:02,567 --> 00:07:04,419
+del controspionaggio.
+
+104
+00:07:05,440 --> 00:07:08,552
+Il crollo non fu un'ordinata fila di tessere del domino che cadono in linea retta.
+
+105
+00:07:08,582 --> 00:07:11,570
+Fu una tempesta che si abbatté da più direzioni contemporaneamente.
+
+106
+00:07:11,600 --> 00:07:15,859
+Poi arrivò uno degli episodi più strani dell'intera Guerra Fredda.
+
+107
+00:07:16,960 --> 00:07:21,658
+Nell'agosto 1985, Vitaly Yurchenko, un alto ufficiale del KGB, entrò nell'Ambasciata
+
+108
+00:07:21,688 --> 00:07:24,850
+statunitense a Roma e disertò negli Stati Uniti.
+
+109
+00:07:24,880 --> 00:07:29,952
+Tre mesi dopo, mentre cenava in un ristorante di Georgetown a Washington,
+
+110
+00:07:29,982 --> 00:07:33,690
+Yurchenko si alzò, uscì dalla porta, tornò all'Ambasciata sovietica e
+
+111
+00:07:33,720 --> 00:07:36,049
+affermò di essere stato rapito e drogato.
+
+112
+00:07:36,079 --> 00:07:40,930
+L'improvviso ritorno di Yurchenko all'Ambasciata sovietica innescò una delle più strane
+
+113
+00:07:40,960 --> 00:07:42,808
+controversie di intelligence della Guerra Fredda.
+
+114
+00:07:42,838 --> 00:07:45,212
+Alcuni sospettarono un inganno del KGB.
+
+115
+00:07:45,242 --> 00:07:51,177
+Ma le prove disponibili, comprese le successive valutazioni dei vertici della CIA, non
+
+116
+00:07:51,207 --> 00:07:53,792
+dimostrarono mai che la diserzione in sé fosse stata inscenata.
+
+117
+00:07:53,822 --> 00:07:59,620
+Ciò che Mosca fece, tuttavia, fu sfruttare il momento per far scattare una trappola.
+
+118
+00:07:59,840 --> 00:08:04,050
+Il KGB ordinò a Valery Martynov, la fonte segreta dell'FBI all'interno dell'ambasciata
+
+119
+00:08:04,080 --> 00:08:07,482
+di Washington, di scortare Yurchenko sul volo di ritorno a Mosca.
+
+120
+00:08:07,512 --> 00:08:11,620
+Martynov credeva di star svolgendo un incarico diplomatico di routine.
+
+121
+00:08:12,400 --> 00:08:16,820
+Appena arrivato a Mosca, fu arrestato, interrogato e giustiziato.
+
+122
+00:08:17,583 --> 00:08:19,569
+Le perdite continuavano ad accumularsi.
+
+123
+00:08:19,599 --> 00:08:26,699
+Sergei Motorin fu richiamato a Mosca con un pretesto e giustiziato nel febbraio 1987.
+
+124
+00:08:26,729 --> 00:08:31,487
+Il colonnello Leonid Poleshchuk, un ufficiale del controspionaggio del KGB di stanza in Nigeria
+
+125
+00:08:31,517 --> 00:08:37,650
+che lavorava segretamente per l'intelligence americana, fu arrestato e giustiziato.
+
+126
+00:08:37,680 --> 00:08:41,793
+Persino il generale Dmitri Polyakov, ormai in pensione e ritirato a vita privata con la sua
+
+127
+00:08:41,823 --> 00:08:47,850
+famiglia, fu arrestato nel 1986 e giustiziato il 15 marzo 1988.
+
+128
+00:08:47,880 --> 00:08:51,853
+All'interno del quartier generale della CIA a Langley, in Virginia, si diffuse il panico.
+
+129
+00:08:51,883 --> 00:08:55,300
+Perdere una spia fa parte dei rischi del mestiere.
+
+130
+00:08:56,959 --> 00:09:02,085
+Perdere circa trenta casi legati ai sovietici tra il 1985 e il 1986 significava che qualcosa
+
+131
+00:09:02,115 --> 00:09:03,660
+di catastrofico si era rotto.
+
+132
+00:09:03,690 --> 00:09:09,554
+In un primo momento, gli investigatori si concentrarono su un traditore molto reale: Edward Lee Howard.
+
+133
+00:09:09,584 --> 00:09:14,261
+Howard era un ex tirocinante della CIA licenziato nel 1983 per uso di droga e piccoli furti, che
+
+134
+00:09:14,291 --> 00:09:20,165
+nel settembre 1985 sfuggì alla sorveglianza dell'FBI e disertò a Mosca.
+
+135
+00:09:20,195 --> 00:09:24,560
+Howard passò effettivamente segreti sensibili della CIA al KGB, e le valutazioni storiche
+
+136
+00:09:24,590 --> 00:09:30,450
+della CIA lo indicano come un fattore determinante nello smascheramento di Tolkachev.
+
+137
+00:09:30,480 --> 00:09:32,446
+Howard poteva spiegare alcune delle perdite.
+
+138
+00:09:32,476 --> 00:09:34,530
+Ma non poteva spiegare l'intero crollo.
+
+139
+00:09:34,560 --> 00:09:39,218
+Le operazioni compromesse andavano ben oltre le informazioni di cui era notoriamente
+
+140
+00:09:39,248 --> 00:09:40,100
+in possesso.
+
+141
+00:09:41,040 --> 00:09:44,290
+Ancora riluttante ad accettare che un alto ufficiale del quartier generale li stesse
+
+142
+00:09:44,320 --> 00:09:47,730
+tradendo, il controspionaggio della CIA trascorse anni a indagare su spiegazioni tecniche,
+
+143
+00:09:47,760 --> 00:09:52,906
+sospettando apparecchiature d'ambasciata intercettate, comunicazioni compromesse o
+
+144
+00:09:52,936 --> 00:09:56,610
+progressi tecnici del KGB, una teoria che Mosca alimentava attivamente attraverso
+
+145
+00:09:56,640 --> 00:09:57,852
+canali di disinformazione.
+
+146
+00:09:57,882 --> 00:09:59,315
+Passarono gli anni.
+
+147
+00:09:59,345 --> 00:10:05,689
+E seduto nella Divisione Unione Sovietica ed Europa Orientale, incaricato di valutare
+
+148
+00:10:05,719 --> 00:10:09,219
+proprio le macerie che aveva contribuito a creare, c'era Aldrich Ames.
+
+149
+00:10:11,021 --> 00:10:15,650
+Per capire come Aldrich Ames sia sopravvissuto per nove anni, bisogna scartare
+
+150
+00:10:15,680 --> 00:10:22,544
+l'immagine hollywoodiana della spia geniale e osservare invece un paradosso istituzionale
+
+151
+00:10:22,574 --> 00:10:24,293
+ben più inquietante.
+
+152
+00:10:24,323 --> 00:10:29,380
+Ames proveniva da una famiglia della CIA; suo padre aveva lavorato come analista dell'agenzia.
+
+153
+00:10:31,279 --> 00:10:34,798
+Dopo aver studiato per un periodo all'Università di Chicago senza conseguire la
+
+154
+00:10:34,828 --> 00:10:42,678
+laurea, Ames entrò nella CIA nel 1962 come impiegato amministrativo GS-4, completando poi
+
+155
+00:10:42,708 --> 00:10:46,332
+gli studi alla George Washington University mentre avanzava costantemente verso
+
+156
+00:10:46,362 --> 00:10:47,100
+le operazioni.
+
+157
+00:10:47,130 --> 00:10:51,140
+Il suo fascicolo desecretato del Senato è un ritratto di contraddizioni.
+
+158
+00:10:53,279 --> 00:10:57,278
+Sul piano personale, lasciò una scia di segnali d'allarme: un vecchio arresto per ubriachezza
+
+159
+00:10:57,308 --> 00:11:04,018
+molesta, guida spericolata, alcolismo, pratiche cronicamente in ritardo e un
+
+160
+00:11:04,048 --> 00:11:08,610
+noto incidente nel 1976, quando dimenticò una valigetta con materiale operativo
+
+161
+00:11:08,640 --> 00:11:12,770
+classificato su un treno della metropolitana di New York mentre andava a incontrare una fonte
+
+162
+00:11:12,800 --> 00:11:14,180
+sovietica.
+
+163
+00:11:15,040 --> 00:11:20,070
+L'FBI la recuperò ore dopo da un emigrato polacco, e Ames ricevette soltanto un
+
+164
+00:11:20,100 --> 00:11:21,387
+richiamo verbale.
+
+165
+00:11:21,417 --> 00:11:27,677
+Eppure, a livello istituzionale, nella chiusa burocrazia dell'agenzia, Ames era considerato un
+
+166
+00:11:27,707 --> 00:11:32,399
+esperto sovietologo, tanto fidato che nel settembre 1983, di ritorno da Città
+
+167
+00:11:32,429 --> 00:11:37,460
+del Messico, fu nominato capo della Sezione di Controspionaggio Sovietico.
+
+168
+00:11:38,959 --> 00:11:43,170
+Quella sola scrivania gli garantiva accesso legale e quotidiano ad alcune delle operazioni
+
+169
+00:11:43,200 --> 00:11:44,820
+sovietiche più sensibili della CIA.
+
+170
+00:11:45,279 --> 00:11:48,500
+Nel frattempo, la sua vita privata stava cedendo sotto pressione.
+
+171
+00:11:49,519 --> 00:11:54,146
+Alla fine del 1982, a Città del Messico, Ames aveva iniziato una relazione con Rosario Casas
+
+172
+00:11:54,176 --> 00:12:01,189
+Dupuy, addetta culturale colombiana già reclutata da un altro ufficiale della CIA come
+
+173
+00:12:01,219 --> 00:12:02,174
+fonte retribuita.
+
+174
+00:12:02,204 --> 00:12:05,415
+Ames omise di segnalare in modo adeguato e completo la relazione.
+
+175
+00:12:05,445 --> 00:12:08,801
+Tuttavia la CIA venne infine a sapere della storia e dei progetti di matrimonio, e
+
+176
+00:12:08,831 --> 00:12:14,902
+i revisori interni discussero persino di trasferire Ames a un incarico meno sensibile, ma non
+
+177
+00:12:14,932 --> 00:12:15,902
+diedero mai seguito.
+
+178
+00:12:15,932 --> 00:12:20,770
+All'inizio del 1985, un costoso divorzio, circa 50.000 dollari di debiti e le spese per
+
+179
+00:12:20,800 --> 00:12:25,840
+mantenere lo stile di vita di Rosario spinsero Ames sull'orlo del baratro.
+
+180
+00:12:25,870 --> 00:12:31,380
+Nel pomeriggio del 16 aprile 1985, Aldrich Ames si incamminò direttamente verso il cancello
+
+181
+00:12:31,410 --> 00:12:37,650
+principale dell'Ambasciata sovietica a Washington in pieno giorno, proprio sotto le telecamere
+
+182
+00:12:37,680 --> 00:12:38,908
+di sorveglianza dell'FBI.
+
+183
+00:12:38,938 --> 00:12:42,850
+Poiché il suo incarico ufficiale lo autorizzava a incontrare diplomatici sovietici per tentativi
+
+184
+00:12:42,880 --> 00:12:49,137
+di reclutamento, scommise che una singola visita non avrebbe fatto scattare subito un allarme
+
+185
+00:12:49,167 --> 00:12:49,730
+di spionaggio.
+
+186
+00:12:49,760 --> 00:12:53,650
+All'interno, consegnò alla receptionist una busta sigillata indirizzata al residente
+
+187
+00:12:53,680 --> 00:12:57,860
+del KGB, chiedendo 50.000 dollari.
+
+188
+00:12:58,160 --> 00:13:01,890
+La sua prima busta non conteneva l'elenco completo delle fonti sovietiche dell'America.
+
+189
+00:13:01,920 --> 00:13:08,403
+Invece, secondo il rapporto del 1994 della Commissione Intelligence del Senato, rivelava
+
+190
+00:13:08,433 --> 00:13:11,489
+due o tre casi sovietici già sotto indagine da parte dell'intelligence
+
+191
+00:13:11,519 --> 00:13:16,899
+americana: casi che la CIA sospettava fossero agenti doppi controllati dal KGB.
+
+192
+00:13:17,920 --> 00:13:22,229
+Ma il messaggio conteneva qualcosa di molto più importante: una copia della propria pagina
+
+193
+00:13:22,259 --> 00:13:26,684
+dell'elenco interno della CIA, prova che l'uomo che offriva le informazioni era un alto
+
+194
+00:13:26,714 --> 00:13:31,059
+funzionario interno con accesso ai fascicoli più riservati di Langley.
+
+195
+00:13:31,089 --> 00:13:35,416
+Un mese dopo, il KGB gli pagò 50.000 dollari in contanti.
+
+196
+00:13:35,446 --> 00:13:40,436
+In quel momento, Ames capì di aver fatto un salto nel vuoto.
+
+197
+00:13:40,466 --> 00:13:44,712
+Non appena Mosca avesse agito anche solo su pochi nomi, un'indagine interna sulla fuga
+
+198
+00:13:44,742 --> 00:13:46,545
+di notizie nella sua divisione sarebbe stata inevitabile.
+
+199
+00:13:46,575 --> 00:13:52,823
+Per sopravvivere, decise di rendersi troppo prezioso perché Mosca potesse mai abbandonarlo.
+
+200
+00:13:52,853 --> 00:13:58,016
+Il 13 giugno 1985, Ames avvolse tra i due e i tre chili di dispacci classificati
+
+201
+00:13:58,046 --> 00:14:03,650
+in sacchetti di plastica, li portò fuori dal quartier generale della CIA, attraversò in auto il Potomac
+
+202
+00:14:03,680 --> 00:14:07,530
+e li consegnò al suo contatto sovietico, Sergey Chuvakhin, al Chadwick's di
+
+203
+00:14:07,560 --> 00:14:08,740
+Georgetown.
+
+204
+00:14:10,199 --> 00:14:10,954
+Quella prima
+
+205
+00:14:10,984 --> 00:14:15,912
+grande consegna espose più di dieci fonti di altissimo livello della CIA e dell'FBI.
+
+206
+00:14:15,942 --> 00:14:18,544
+Ma era soltanto l'inizio.
+
+207
+00:14:18,574 --> 00:14:24,288
+Nei nove anni successivi, come Ames stesso ammise poi dichiarandosi colpevole, avrebbe tradito
+
+208
+00:14:24,318 --> 00:14:28,716
+praticamente ogni agente sovietico al servizio dell'intelligence americana e alleata
+
+209
+00:14:28,746 --> 00:14:35,057
+di cui conoscesse l'identità, compromettendo più di cento operazioni di intelligence
+
+210
+00:14:35,087 --> 00:14:35,937
+in totale.
+
+211
+00:14:36,000 --> 00:14:39,730
+Nulla fotografa la surreale doppia vita di Ames meglio del caso di
+
+212
+00:14:39,760 --> 00:14:42,530
+Sergey Fedorenko.
+
+213
+00:14:42,560 --> 00:14:46,954
+Negli anni Settanta, Ames aveva gestito Fedorenko, un esperto sovietico di armi nucleari
+
+214
+00:14:46,984 --> 00:14:51,460
+assegnato alle Nazioni Unite a New York, prima che Fedorenko facesse ritorno a Mosca.
+
+215
+00:14:54,085 --> 00:14:58,442
+Passarono quasi dodici anni senza contatti diretti tra loro, eppure Ames
+
+216
+00:14:58,472 --> 00:15:00,730
+rivelò ugualmente l'identità di Fedorenko al KGB.
+
+217
+00:15:00,760 --> 00:15:06,554
+Ancora più agghiacciante, quando Fedorenko tornò negli Stati Uniti alla fine
+
+218
+00:15:06,584 --> 00:15:10,791
+degli anni Ottanta e iniziò a collaborare con l'FBI, lo stesso Ames fu coinvolto nel
+
+219
+00:15:10,821 --> 00:15:15,970
+processo di interrogatorio e reinsediamento, sedendo dall'altra parte del tavolo come un
+
+220
+00:15:16,000 --> 00:15:19,730
+fidato ufficiale dell'intelligence americana mentre restava segretamente sul libro paga
+
+221
+00:15:19,760 --> 00:15:20,210
+di Mosca.
+
+222
+00:15:20,240 --> 00:15:24,850
+Fedorenko alla fine sopravvisse e si stabilì negli Stati Uniti.
+
+223
+00:15:24,880 --> 00:15:28,100
+Dieci altre fonti sovietiche non ebbero la stessa fortuna.
+
+224
+00:15:28,130 --> 00:15:32,351
+Per proteggere la propria talpa d'oro dentro Langley, il capo del controspionaggio del KGB Victor
+
+225
+00:15:32,381 --> 00:15:38,329
+Cherkashin ordinò a Mosca di scaglionare gli arresti e costruire storie di copertura, facendo
+
+226
+00:15:38,359 --> 00:15:39,686
+apparire ogni perdita accidentale.
+
+227
+00:15:39,716 --> 00:15:44,850
+E quando la CIA trasferì Ames a Roma dal 1986 al 1989, lo spionaggio divenne ancora
+
+228
+00:15:44,880 --> 00:15:46,260
+più sfacciato.
+
+229
+00:15:47,199 --> 00:15:50,876
+Secondo il rapporto della Commissione Intelligence del Senato, il contatto sovietico di Ames
+
+230
+00:15:50,906 --> 00:15:54,600
+lo prelevava in auto e lo portava direttamente dentro il complesso diplomatico sovietico a
+
+231
+00:15:54,630 --> 00:16:00,855
+Roma — con Ames che usava un leggero travestimento per non farsi riconoscere — dove tenevano
+
+232
+00:16:00,885 --> 00:16:04,450
+incontri clandestini di ore e scambiavano dispacci classificati con denaro contante.
+
+233
+00:16:04,480 --> 00:16:10,223
+Nel corso della sua carriera di spia, Mosca pagò ad Aldrich Ames circa 2,5 milioni
+
+234
+00:16:10,253 --> 00:16:18,049
+di dollari tra contanti e bonifici, rendendolo la spia più pagata nella storia del
+
+235
+00:16:18,079 --> 00:16:23,190
+KGB, con ulteriori fondi promessi per la pensione, inclusa la fotografia
+
+236
+00:16:23,220 --> 00:16:27,090
+di una dacia russa in riva al lago.
+
+237
+00:16:27,120 --> 00:16:30,178
+Aveva messo a segno il tradimento più letale nella storia della CIA.
+
+238
+00:16:30,208 --> 00:16:34,579
+E restava una sola cosa in grado di farlo cadere: sé stesso.
+
+239
+00:16:37,274 --> 00:16:42,078
+Se Aldrich Ames avesse vissuto nell'ombra, guidato una vecchia berlina e nascosto i suoi milioni
+
+240
+00:16:42,108 --> 00:16:48,259
+all'estero, avrebbe potuto ritirarsi con la pensione della CIA e morire da uomo libero.
+
+241
+00:16:48,560 --> 00:16:52,356
+Invece, spendeva denaro come se sfidasse la CIA a catturarlo.
+
+242
+00:16:52,386 --> 00:16:57,619
+Tornato da Roma a Washington nel 1989 con uno stipendio statale di circa
+
+243
+00:16:57,649 --> 00:17:03,575
+69.000 dollari l'anno, Ames si presentò a un rogito immobiliare ad Arlington, in Virginia,
+
+244
+00:17:03,605 --> 00:17:08,104
+e comprò una casa da 540.000 dollari in contanti, senza mutuo.
+
+245
+00:17:08,134 --> 00:17:10,899
+Spese 99.000 dollari per ristrutturarla.
+
+246
+00:17:12,160 --> 00:17:17,409
+Sostituì la sua vecchia Honda malconcia con una Jaguar XJ6 rosso cremisi nuova fiammante da 50.000 dollari e
+
+247
+00:17:17,439 --> 00:17:20,227
+la parcheggiò proprio nel parcheggio del quartier generale della CIA.
+
+248
+00:17:20,257 --> 00:17:26,449
+Lui e Rosario accumularono conti sulle carte di credito da 30.000 dollari al mese e bollette telefoniche da 5.000
+
+249
+00:17:26,479 --> 00:17:29,185
+dollari al mese per chiamare la Colombia.
+
+250
+00:17:29,215 --> 00:17:33,832
+Quando in seguito gli agenti dell'FBI perquisirono la loro casa, contarono sessanta borse, più di
+
+251
+00:17:33,862 --> 00:17:40,313
+cinquecento paia di scarpe, 165 confezioni chiuse di collant e sei orologi
+
+252
+00:17:40,343 --> 00:17:40,837
+Rolex.
+
+253
+00:17:40,867 --> 00:17:44,270
+Quando i colleghi chiedevano come un funzionario di medio livello potesse permettersi una Jaguar e una
+
+254
+00:17:44,300 --> 00:17:48,362
+casa da mezzo milione in contanti, Ames faceva spallucce e sosteneva che la famiglia di Rosario in
+
+255
+00:17:48,392 --> 00:17:50,419
+Colombia fosse benestante.
+
+256
+00:17:51,280 --> 00:17:53,810
+Nessuno alla CIA si prese la briga di verificarlo.
+
+257
+00:17:53,840 --> 00:17:58,860
+Ancora più sorprendente: Ames superò due esami della macchina della verità della CIA, uno nel 1986, subito
+
+258
+00:17:58,890 --> 00:18:05,000
+dopo il suo enorme tradimento, e un altro nel 1991, quando già guidava la
+
+259
+00:18:05,030 --> 00:18:05,757
+Jaguar per andare al lavoro.
+
+260
+00:18:05,787 --> 00:18:12,085
+Secondo il rapporto del 1994 della Commissione Intelligence del Senato, il poligrafo del 1991
+
+261
+00:18:12,115 --> 00:18:14,797
+registrò effettivamente reazioni ingannevoli quando gli esaminatori chiesero se fosse stato avvicinato da un
+
+262
+00:18:14,827 --> 00:18:17,028
+servizio di intelligence straniero.
+
+263
+00:18:17,058 --> 00:18:23,810
+Invece di segnalare l'anomalia, l'esaminatore lasciò che Ames giustificasse i picchi con stress
+
+264
+00:18:23,840 --> 00:18:28,505
+personale e ansia finanziaria, concludendo che si fosse semplicemente "tolto un peso
+
+265
+00:18:28,535 --> 00:18:34,305
+dal petto" e descrivendolo come "brillante e diretto" nel rapporto del 1986, pur
+
+266
+00:18:34,335 --> 00:18:43,333
+avendo entrambi gli esami del 1986 e del 1991 registrato reazioni ingannevoli. Anni dopo,
+
+267
+00:18:43,363 --> 00:18:48,780
+quando gli chiesero come avesse ingannato due volte la macchina della verità, Ames sorrise: "Non c'è nessuna
+
+268
+00:18:48,810 --> 00:18:49,260
+magia particolare.
+
+269
+00:18:49,290 --> 00:18:55,274
+È la sicurezza di sé a fare la differenza, insieme a un rapporto amichevole con l'esaminatore." Il
+
+270
+00:18:55,304 --> 00:19:01,054
+consiglio stesso del KGB era stato altrettanto semplice: fare una bella dormita e rilassarsi.
+
+271
+00:19:01,084 --> 00:19:03,395
+Funzionò due volte.
+
+272
+00:19:03,425 --> 00:19:08,762
+Nel 1991, tuttavia, un piccolo e ostinato gruppo di investigatori si rifiutò di accettare ancora la
+
+273
+00:19:08,792 --> 00:19:11,380
+teoria della violazione tecnica.
+
+274
+00:19:12,480 --> 00:19:17,606
+La CIA e l'FBI formarono una discreta squadra di cinque persone a caccia della talpa, guidata dalla veterana
+
+275
+00:19:17,636 --> 00:19:23,810
+del controspionaggio Jeanne Vertefeuille, affiancata da Sandra Grimes, Paul
+
+276
+00:19:23,840 --> 00:19:28,411
+Redmond, Diana Worthen e dall'investigatore finanziario dell'Ufficio Sicurezza della CIA Dan
+
+277
+00:19:28,441 --> 00:19:28,891
+Payne.
+
+278
+00:19:28,921 --> 00:19:33,540
+Invece di inseguire teorie, costruirono una matrice generale.
+
+279
+00:19:33,773 --> 00:19:40,029
+Nell'agosto 1991, la squadra congiunta CIA-FBI incrociò le operazioni compromesse del
+
+280
+00:19:40,059 --> 00:19:47,623
+1985 e 1986 con i 198 dipendenti dell'agenzia che vi avevano accesso.
+
+281
+00:19:47,653 --> 00:19:51,671
+Affidandosi a un meticoloso giudizio investigativo piuttosto che a una semplice formula
+
+282
+00:19:51,701 --> 00:19:55,460
+meccanica, ridussero quella lista a ventinove sospetti prioritari.
+
+283
+00:19:57,039 --> 00:19:59,997
+E quasi in cima a quella lista figurava proprio Aldrich Ames.
+
+284
+00:20:00,027 --> 00:20:04,988
+Poi Sandra Grimes esaminò i registri finanziari di Ames e trovò la prova schiacciante che
+
+285
+00:20:05,018 --> 00:20:07,780
+squarciò un mistero durato otto anni.
+
+286
+00:20:08,960 --> 00:20:12,899
+Ripetutamente, gli investigatori scoprirono che gli incontri di Ames con diplomatici sovietici
+
+287
+00:20:12,929 --> 00:20:17,083
+erano seguiti da inspiegabili versamenti in contanti, spesso il giorno lavorativo
+
+288
+00:20:17,113 --> 00:20:22,930
+successivo, suddivisi con cura in quote appena inferiori a 10.000 dollari per evitare di far scattare
+
+289
+00:20:22,960 --> 00:20:24,511
+le leggi federali sulle segnalazioni bancarie.
+
+290
+00:20:24,541 --> 00:20:26,745
+Lo schema era inequivocabile.
+
+291
+00:20:26,775 --> 00:20:32,100
+Nella primavera del 1993, la CIA passò silenziosamente il caso all'FBI.
+
+292
+00:20:33,520 --> 00:20:34,621
+Il 12 maggio
+
+293
+00:20:34,651 --> 00:20:40,352
+1993, l'FBI avviò un'indagine di spionaggio su vasta scala denominata Operazione
+
+294
+00:20:40,382 --> 00:20:43,570
+Nightmover.
+
+295
+00:20:43,600 --> 00:20:47,960
+Per i nove mesi successivi, gli agenti federali vissero nell'ombra di Aldrich Ames.
+
+296
+00:20:47,990 --> 00:20:50,323
+Piazzarono un localizzatore satellitare all'interno della sua Jaguar.
+
+297
+00:20:50,353 --> 00:20:53,889
+Intercettarono il telefono di casa e nascosero microfoni in miniatura nelle
+
+298
+00:20:53,919 --> 00:21:00,210
+pareti, registrando Rosario mentre lo rimproverava al telefono di stare attento ai suoi depositi
+
+299
+00:21:00,240 --> 00:21:00,690
+in contanti.
+
+300
+00:21:00,720 --> 00:21:05,625
+Col favore delle tenebre, gli specialisti dell'FBI entrarono nella sua casa di Arlington mentre era
+
+301
+00:21:05,655 --> 00:21:10,769
+assente e copiarono il suo computer personale, scoprendo file crittografati pieni di
+
+302
+00:21:10,799 --> 00:21:13,619
+appunti classificati destinati all'intelligence russa.
+
+303
+00:21:13,649 --> 00:21:17,857
+Ogni settimana, gli agenti si intrufolavano persino nel suo vialetto nel cuore della notte per scambiare
+
+304
+00:21:17,887 --> 00:21:20,419
+i suoi sacchi della spazzatura sul marciapiede.
+
+305
+00:21:22,320 --> 00:21:26,222
+Rovistando tra i rifiuti di cucina, estrassero nastri di stampante usati che recavano ancora
+
+306
+00:21:26,252 --> 00:21:31,380
+le deboli tracce d'inchiostro di messaggi segreti per Mosca, e un biglietto strappato
+
+307
+00:21:31,919 --> 00:21:34,950
+che faceva riferimento a un incontro clandestino a Bogotà, in Colombia.
+
+308
+00:21:34,980 --> 00:21:41,085
+Poi, nell'ottobre 1993, gli agenti dell'FBI notarono un singolo segno orizzontale di gesso bianco su
+
+309
+00:21:41,115 --> 00:21:42,284
+una comune cassetta postale blu delle
+
+310
+00:21:42,314 --> 00:21:48,297
+poste americane all'angolo tra la 37ª e R Street a Washington, D.C.
+
+311
+00:21:48,327 --> 00:21:52,274
+Gli agenti non lo avevano colto sul fatto mentre lo tracciava, ma incrociando gli spostamenti
+
+312
+00:21:52,304 --> 00:21:57,498
+di Ames con i file recuperati dal suo computer di casa, lo collegarono direttamente al
+
+313
+00:21:57,528 --> 00:22:01,597
+luogo del segnale: il codice prestabilito per comunicare all'intelligence russa che era pronto
+
+314
+00:22:01,627 --> 00:22:04,143
+per un incontro faccia a faccia a Bogotà.
+
+315
+00:22:04,173 --> 00:22:11,570
+Settimane dopo, le squadre dell'FBI lo seguirono in volo verso la Colombia per incontrare il suo referente russo.
+
+316
+00:22:11,600 --> 00:22:13,157
+La trappola era scattata.
+
+317
+00:22:13,187 --> 00:22:17,860
+Nel febbraio 1994, l'FBI finì il tempo a disposizione.
+
+318
+00:22:18,400 --> 00:22:22,290
+Ames sarebbe dovuto partire per Mosca per una conferenza ufficiale della CIA proprio il giorno
+
+319
+00:22:22,320 --> 00:22:22,811
+seguente.
+
+320
+00:22:22,841 --> 00:22:27,779
+Se il suo aereo avesse lasciato lo spazio aereo americano, i russi non lo avrebbero mai lasciato tornare.
+
+321
+00:22:29,760 --> 00:22:34,861
+La mattina del 21 febbraio 1994, Festa dei Presidenti, il superiore di Ames chiamò a casa
+
+322
+00:22:34,891 --> 00:22:38,483
+sua con un pretesto studiato nei dettagli, dicendogli che era atteso in ufficio
+
+323
+00:22:38,513 --> 00:22:40,580
+per una riunione d'emergenza.
+
+324
+00:22:41,919 --> 00:22:46,353
+Pochi minuti dopo, Aldrich Ames uscì in retromarcia dal vialetto con la sua Jaguar rossa.
+
+325
+00:22:46,383 --> 00:22:50,820
+Due isolati più avanti, auto civetta dell'FBI gli bloccarono la strada.
+
+326
+00:22:52,320 --> 00:22:54,498
+Gli agenti circondarono l'auto con le armi spianate.
+
+327
+00:22:54,528 --> 00:22:58,815
+Mentre lo tiravano fuori e gli stringevano le manette, Ames li guardò dritto negli
+
+328
+00:22:58,845 --> 00:23:02,180
+occhi e disse: "State commettendo un grave errore!
+
+329
+00:23:02,640 --> 00:23:07,563
+Avete preso l'uomo sbagliato!" Nello stesso identico istante, gli agenti dell'FBI bussarono alla
+
+330
+00:23:07,593 --> 00:23:15,083
+porta d'ingresso della sua casa da 540.000 dollari e informarono Rosario in spagnolo che anche lei
+
+331
+00:23:15,113 --> 00:23:16,529
+era in arresto.
+
+332
+00:23:16,559 --> 00:23:21,981
+Due mesi dopo, il 28 aprile 1994, Aldrich Ames si dichiarò colpevole di spionaggio ed
+
+333
+00:23:22,011 --> 00:23:26,736
+evasione fiscale in cambio di una pena ridotta a cinque anni per sua moglie.
+
+334
+00:23:26,766 --> 00:23:30,980
+Fu condannato all'ergastolo senza possibilità di libertà condizionale.
+
+335
+00:23:32,720 --> 00:23:38,503
+Il 5 gennaio 2026, Aldrich Ames è morto all'interno dell'Istituto Penitenziario Federale
+
+336
+00:23:38,533 --> 00:23:45,620
+di Cumberland, nel Maryland, all'età di 84 anni, oltre trentun anni dopo il suo
+
+337
+00:23:45,650 --> 00:23:46,280
+arresto.
+
+338
+00:23:46,310 --> 00:23:51,159
+L'inchiesta del 1994 della Commissione Intelligence del Senato costrinse la CIA a riscrivere le proprie
+
+339
+00:23:51,189 --> 00:23:57,623
+regole: dichiarazioni finanziarie obbligatorie, rigorose riforme del poligrafo e un
+
+340
+00:23:57,653 --> 00:24:01,649
+ponte permanente tra il controspionaggio della CIA e quello dell'FBI.
+
+341
+00:24:01,679 --> 00:24:07,300
+Perché la lezione più agghiacciante del caso Ames non riguardava quanto fosse astuto il traditore.
+
+342
+00:24:07,437 --> 00:24:09,629
+Riguardava quanto fosse ordinario.
+
+343
+00:24:09,659 --> 00:24:13,787
+Aldrich Ames non ingannò l'agenzia di intelligence più potente del mondo con
+
+344
+00:24:13,817 --> 00:24:15,460
+i dispositivi alla James Bond.
+
+345
+00:24:17,360 --> 00:24:21,570
+La beffò per nove anni perché una burocrazia d'élite si rifiutò di credere che uno
+
+346
+00:24:21,600 --> 00:24:28,612
+dei suoi alti ufficiali potesse tradirla, ignorando una casa da 540.000 dollari in contanti, una
+
+347
+00:24:28,642 --> 00:24:33,330
+Jaguar nel parcheggio della sede e due macchine della verità con segnali d'allarme, mentre dieci delle sue
+
+348
+00:24:33,360 --> 00:24:35,985
+fonti più coraggiose pagavano con la vita.
+
+349
+00:24:36,015 --> 00:24:41,632
+Eppure, quello di Aldrich Ames non fu il primo caso in cui un singolo infiltrato mandò in frantumi
+
+350
+00:24:41,662 --> 00:24:44,995
+un'operazione multimilionaria della CIA contro Mosca.
+
+351
+00:24:45,025 --> 00:24:51,113
+Quarant'anni prima, la CIA scavò un gigantesco tunnel segreto fin sotto la Berlino Est
+
+352
+00:24:51,143 --> 00:24:55,242
+sovietica, salvo scoprire in seguito che il KGB ne era a conoscenza prima ancora che la prima
+
+353
+00:24:55,272 --> 00:24:56,582
+badilata toccasse terra.
+
+354
+00:24:56,612 --> 00:25:01,620
+Clicca qui per guardare la storia completa e desecretata dell'Operazione Gold.
