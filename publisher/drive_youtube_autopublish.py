@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Google Drive -> @OmittedHQ YouTube Private Auto-Publisher (for mamad3011/Pooyanfp).
 
 Watches Google Drive folder `OmittedHQ-AutoPublish` (ID: 1iRE_U6ruq6CgVw_RKMIV-KxcOpug8ojY)
@@ -491,6 +491,86 @@ def prepare_inline_meta(raw_meta: Dict[str, Any], work_dir: Path, job: Dict[str,
     return prepared_path
 
 
+def fetch_github_raw(rel_path: str, ref: str = "main", repo: str = "mamad3011/Pooyanfp") -> bytes:
+    """Fetch a raw file from GitHub (works for both private and public repos using GITHUB_TOKEN)."""
+    clean_path = rel_path.strip().lstrip("/")
+    local_candidate = BASE_DIR / clean_path
+    if local_candidate.exists() and local_candidate.is_file():
+        return local_candidate.read_bytes()
+    url = f"https://api.github.com/repos/{repo}/contents/{clean_path}?ref={ref or 'main'}"
+    headers = {
+        "Accept": "application/vnd.github.raw",
+        "User-Agent": "pooyanfp-drive-youtube/1.0",
+    }
+    gh_token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    if gh_token:
+        headers["Authorization"] = f"Bearer {gh_token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return resp.read()
+
+
+def prepare_github_bundle(bundle_github_path: str, commit: str, work_dir: Path, job: Dict[str, Any]) -> Path:
+    """Prepare prepared_meta.json + Slot 1 thumbnail directly from a GitHub repo bundle path.
+
+    By default skips raw captions during initial upload (`upload_captions_on_init=False`) so
+    initial upload only spends ~1,650 quota units (video + thumbnail) and Antigravity can
+    run 0.000s ASR forced-alignment once YouTube generates en:asr.
+    """
+    ref = (commit or "main").strip()
+    bpath = bundle_github_path.strip().strip("/")
+    meta_bytes = fetch_github_raw(f"{bpath}/meta.json", ref=ref)
+    raw_meta = json.loads(meta_bytes.decode("utf-8"))
+
+    thumb_choice = str(job.get("thumbnail_choice") or "A").strip().upper()
+    idx_map = {"A": 0, "B": 1, "C": 2}
+    thumb_rel: Optional[str] = None
+    ab_thumbs = raw_meta.get("ab_thumbnails") or []
+    thumbs_abc = raw_meta.get("thumbnails_abc") or {}
+    if thumb_choice in thumbs_abc:
+        thumb_rel = str(thumbs_abc[thumb_choice])
+    elif isinstance(ab_thumbs, list) and ab_thumbs:
+        t_idx = idx_map.get(thumb_choice, 0)
+        thumb_rel = str(ab_thumbs[t_idx if t_idx < len(ab_thumbs) else 0])
+
+    thumb_file: Optional[Path] = None
+    if thumb_rel:
+        raw_thumb_path = work_dir / "thumb_raw.jpg"
+        try:
+            raw_thumb_path.write_bytes(fetch_github_raw(thumb_rel, ref=ref))
+            thumb_file = ensure_thumbnail_under_2mb(raw_thumb_path, work_dir / "thumbnail_yt_ready.jpg")
+            print(f"  [gh-bundle] Loaded thumbnail: {thumb_rel}", flush=True)
+        except Exception as exc:
+            print(f"  [gh-bundle] Thumbnail fetch warning ({thumb_rel}): {exc}", file=sys.stderr, flush=True)
+
+    allow_schedule = bool(job.get("allow_schedule", False))
+    prepared: Dict[str, Any] = {
+        "title": job.get("title_override") or raw_meta.get("title"),
+        "description": raw_meta.get("description", ""),
+        "tags": raw_meta.get("tags", []),
+        "categoryId": str(raw_meta.get("categoryId") or "27"),
+        "defaultLanguage": raw_meta.get("defaultLanguage", "en"),
+        "defaultAudioLanguage": raw_meta.get("defaultAudioLanguage", "en"),
+        "privacy": "private",
+        "madeForKids": bool(raw_meta.get("madeForKids", False)),
+    }
+    if allow_schedule and (raw_meta.get("publishAt") or raw_meta.get("scheduled_publish_utc")):
+        prepared["publishAt"] = raw_meta.get("publishAt") or raw_meta.get("scheduled_publish_utc")
+    if thumb_file is not None:
+        prepared["thumbnail"] = str(thumb_file.resolve())
+    playlist_id = job.get("playlist_id") or raw_meta.get("playlistId")
+    if playlist_id:
+        prepared["playlistId"] = playlist_id
+
+    prepared_path = work_dir / "prepared_meta.json"
+    prepared_path.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"  [gh-bundle] Prepared meta from {bpath}@{ref[:8]} | title={prepared['title']!r} | privacy=private | captions=deferred_for_asr",
+        flush=True,
+    )
+    return prepared_path
+
+
 def run_youtube_cmd(args_list: List[str]) -> str:
     cmd = ["node", str(YOUTUBE_MJS), *args_list]
     print(f"  [yt] Running: {' '.join(cmd)}", flush=True)
@@ -500,7 +580,8 @@ def run_youtube_cmd(args_list: List[str]) -> str:
     if proc.stderr:
         print(proc.stderr, file=sys.stderr, flush=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"youtube.mjs {args_list[0]} exited with {proc.returncode}")
+        detail = (proc.stderr or proc.stdout or "").strip()[-240:]
+        raise RuntimeError(f"youtube.mjs {args_list[0]} exited with {proc.returncode}: {detail}")
     return proc.stdout
 
 
@@ -764,7 +845,8 @@ def run_youtube_upload(video_path: Path, meta_path: Path) -> Dict[str, Any]:
     if proc.stderr:
         print(proc.stderr, file=sys.stderr, flush=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"youtube.mjs upload exited with {proc.returncode}")
+        detail = (proc.stderr or proc.stdout or "").strip()[-240:]
+        raise RuntimeError(f"youtube.mjs upload exited with {proc.returncode}: {detail}")
 
     # Parse final JSON object printed by youtube.mjs ({id, url, privacy})
     m = re.search(r"\{\s*\"id\"\s*:\s*\"([^\"]+)\".*?\"url\"\s*:\s*\"([^\"]+)\".*?\}", proc.stdout, re.S)
@@ -918,11 +1000,20 @@ def main() -> None:
                 vid_id = found["id"]
 
         video_parts: List[Dict[str, Any]] = []
-        parts_prefix = (job.get("video_parts_prefix") or "").strip()
-        expected_parts = int(job.get("video_parts_count") or 0)
+        parts_prefix = (job.get("video_parts_prefix") or job.get("parts_prefix") or "").strip()
+        expected_parts = int(job.get("video_parts_count") or job.get("part_count") or 0)
         if not vid_id:
             if not parts_prefix and job.get("video_file_name"):
                 parts_prefix = f"{job['video_file_name']}.part"
+            if not parts_prefix and job.get("episode_id"):
+                ep_prefix = str(job["episode_id"]).strip()
+                ep_candidates = [
+                    f["name"]
+                    for f in drive.files.values()
+                    if f["name"].startswith(ep_prefix) and ".part" in f["name"]
+                ]
+                if ep_candidates:
+                    parts_prefix = sorted(ep_candidates)[0].split(".part")[0] + ".part"
             if parts_prefix:
                 found_parts = drive.find_parts_by_prefix(parts_prefix)
                 if found_parts and (expected_parts <= 0 or len(found_parts) >= expected_parts):
@@ -937,7 +1028,7 @@ def main() -> None:
                                 "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                 "state": "waiting_for_chunks",
                                 "message": msg,
-                                "job_id": job.get("job_id"),
+                                "job_id": job.get("job_id") or job.get("episode_id"),
                             },
                             ensure_ascii=False,
                             indent=2,
@@ -946,14 +1037,16 @@ def main() -> None:
                     continue
 
         inline_meta = job.get("meta") if isinstance(job.get("meta"), dict) else None
+        gh_bundle_path = (job.get("bundle_github_path") or "").strip()
+        gh_bundle_commit = (job.get("commit") or "main").strip()
         bnd_id = (job.get("bundle_file_id") or "").strip()
         if not bnd_id and job.get("bundle_file_name"):
             found = drive.find_by_name_anywhere(job["bundle_file_name"])
             if found:
                 bnd_id = found["id"]
 
-        if (not vid_id and not video_parts) or (not bnd_id and not inline_meta):
-            msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, video_parts={len(video_parts)}, bundle_id={bool(bnd_id)}, inline_meta={bool(inline_meta)})."
+        if (not vid_id and not video_parts) or (not bnd_id and not inline_meta and not gh_bundle_path):
+            msg = f"Waiting for missing Drive files (video_id={bool(vid_id)}, video_parts={len(video_parts)}, bundle_id={bool(bnd_id)}, gh_bundle={bool(gh_bundle_path)}, inline_meta={bool(inline_meta)})."
             print(f"[drive-yt] {msg}", flush=True)
             drive.write_text(
                 "upload_status.json",
@@ -962,7 +1055,7 @@ def main() -> None:
                         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                         "state": "waiting_for_files",
                         "message": msg,
-                        "job_id": job.get("job_id"),
+                        "job_id": job.get("job_id") or job.get("episode_id"),
                     },
                     ensure_ascii=False,
                     indent=2,
@@ -971,13 +1064,35 @@ def main() -> None:
             continue
 
         video_key = vid_id if vid_id else f"parts:{parts_prefix}:{len(video_parts)}"
-        meta_key = bnd_id if bnd_id else f"inline:{job.get('job_id', 'short')}"
+        meta_key = bnd_id if bnd_id else (f"gh:{gh_bundle_path}@{gh_bundle_commit}" if gh_bundle_path else f"inline:{job.get('job_id', 'short')}")
         dedupe_key = f"{video_key}:{meta_key}"
         if dedupe_key in done_keys and not args.video_drive_id:
             print(f"[drive-yt] Already uploaded ({dedupe_key}) — skipping duplicate.", flush=True)
             continue
 
         now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # Pre-flight 1-unit YouTube quota check before downloading 100+ Drive chunks!
+        if not args.dry_run:
+            try:
+                run_youtube_json(["whoami"])
+            except Exception as qexc:
+                if "quotaExceeded" in str(qexc) or "quota" in str(qexc).lower():
+                    print(f"[drive-yt] YouTube daily quota exhausted — keeping job pending until 08:00 UTC reset.", flush=True)
+                    drive.write_text(
+                        "upload_status.json",
+                        json.dumps(
+                            {
+                                "updated_utc": now_utc,
+                                "state": "waiting_for_quota_reset",
+                                "job_id": job.get("job_id") or job.get("episode_id"),
+                                "message": "YouTube daily 10,000-unit quota exhausted; will auto-retry cleanly after 08:00 UTC (11:30 AM Tehran).",
+                            },
+                            ensure_ascii=False,
+                            indent=2,
+                        ) + "\n",
+                    )
+                    continue
+
         try:
             with tempfile.TemporaryDirectory() as td:
                 work = Path(td)
@@ -985,9 +1100,22 @@ def main() -> None:
                     vpath = drive.download_to_path(vid_id, work / "video.mp4")
                 else:
                     vpath = drive.download_and_join_parts(video_parts, work / "video.mp4")
+                    expected_sha = (job.get("sha256") or job.get("video_sha256") or "").strip().lower()
+                    if expected_sha:
+                        import hashlib
+                        h = hashlib.sha256()
+                        with vpath.open("rb") as fh:
+                            for blk in iter(lambda: fh.read(1024 * 1024), b""):
+                                h.update(blk)
+                        got_sha = h.hexdigest().lower()
+                        if got_sha != expected_sha:
+                            raise RuntimeError(f"Joined MP4 SHA-256 mismatch: expected {expected_sha[:16]} got {got_sha[:16]}")
+                        print(f"  [parts] SHA-256 verified OK ({got_sha[:16]}...)", flush=True)
                 if bnd_id:
                     bpath = drive.download_to_path(bnd_id, work / "bundle.zip")
                     mpath = prepare_bundle(bpath, work, job)
+                elif gh_bundle_path:
+                    mpath = prepare_github_bundle(gh_bundle_path, gh_bundle_commit, work, job)
                 else:
                     mpath = prepare_inline_meta(inline_meta, work, job, drive=drive)
 
@@ -1055,17 +1183,33 @@ def main() -> None:
             print(f"[drive-yt] SUCCESS -> {res.get('url')} (private)", flush=True)
         except Exception as exc:
             err_msg = f"{type(exc).__name__}: {str(exc)[:300]}"
-            print(f"[drive-yt] ERROR on {job.get('job_id')}: {err_msg}", file=sys.stderr, flush=True)
-            job["status"] = "error"
-            job["error"] = err_msg
-            drive.write_text(
-                "upload_status.json",
-                json.dumps(
-                    {"updated_utc": now_utc, "state": "error", "job_id": job.get("job_id"), "error": err_msg},
-                    ensure_ascii=False,
-                    indent=2,
-                ) + "\n",
-            )
+            print(f"[drive-yt] ERROR on {job.get('job_id') or job.get('episode_id')}: {err_msg}", file=sys.stderr, flush=True)
+            if "quotaExceeded" in err_msg or "quota" in err_msg.lower():
+                job["status"] = "pending"
+                drive.write_text(
+                    "upload_status.json",
+                    json.dumps(
+                        {
+                            "updated_utc": now_utc,
+                            "state": "waiting_for_quota_reset",
+                            "job_id": job.get("job_id") or job.get("episode_id"),
+                            "error": err_msg,
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    ) + "\n",
+                )
+            else:
+                job["status"] = "error"
+                job["error"] = err_msg
+                drive.write_text(
+                    "upload_status.json",
+                    json.dumps(
+                        {"updated_utc": now_utc, "state": "error", "job_id": job.get("job_id") or job.get("episode_id"), "error": err_msg},
+                        ensure_ascii=False,
+                        indent=2,
+                    ) + "\n",
+                )
 
     if any_uploaded:
         git_commit_log(f"chore: record auto-uploaded @OmittedHQ video(s) ({last_record.get('youtube_video_id') if last_record else 'batch'})")

@@ -1,4 +1,4 @@
-name: YouTube Auto-Publish from Google Drive (Neon Bridge · Personal 10k Quota)
+﻿name: YouTube Auto-Publish from Google Drive (Neon Bridge · Personal 10k Quota)
 
 on:
   schedule:
@@ -85,6 +85,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ARGS=""
           [ -n "${{ inputs.video_drive_id }}" ] && ARGS="$ARGS --video-drive-id ${{ inputs.video_drive_id }}"
