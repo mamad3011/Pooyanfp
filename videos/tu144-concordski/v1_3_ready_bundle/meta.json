@@ -1,0 +1,79 @@
+{
+  "episode_id": "OmittedHQ_Ep5_Tu144_Concordski",
+  "version": "v1_3",
+  "title": "Why the Soviet Concorde Flew Only 55 Times",
+  "ab_titles": [
+    "Why the Soviet Concorde Flew Only 55 Times",
+    "The Soviet Concorde: Why Flying First Wasn't Enough",
+    "The Tu-144: Spies, Speed, and a Failed Airliner"
+  ],
+  "ab_thumbnails": [
+    "videos/tu144-concordski/thumbnails/Ep5_SLOT1_TWIN_TARMAC_1973_1280x720.jpg",
+    "videos/tu144-concordski/thumbnails/Ep5_SLOT2_TU144_PARIS_SKY_1973_1280x720.jpg",
+    "videos/tu144-concordski/thumbnails/Ep5_SLOT3_BLUEPRINT_VS_TAILFIN_1280x720.jpg"
+  ],
+  "description": "One of these supersonic jets flew for twenty-seven years. The twin parked beside it vanished after fifty-five passenger flights.\n\nAt the 1973 Paris Air Show, Western journalists dubbed the Soviet Tupolev Tu-144 \"Concordski\"—convinced Moscow had simply copied Concorde. Yet the real archive tells a far more complex engineering and espionage story: the Tu-144 was roughly 10% larger, built with its own double-delta wing and retractable forward canards, and actually beat Concorde into the air by sixty-one days. So how did a superpower tap Western technology, win the race to Mach 2 first, and still fail to turn its flagship into a reliable commercial airliner—before NASA paid to fly it again decades later?\n\nCHAPTERS\n00:00 The Twin That Vanished After 55 Flights\n01:18 The 1963 Decree & Spy Networks in France\n06:59 New Year's Eve 1968 & The Engine Dilemma\n12:26 15:29 Over Le Bourget: The 1973 Mystery\n17:13 Fast Prototype, Fragile Airliner (55 Flights)\n21:53 Reborn Under the NASA Logo (Tu-144LL)\n\nPRIMARY SOURCES & ARCHIVES\n- Tupolev Official Technical History (PAO Tupolev — 55 passenger flights, 3,284 passengers, 3,260 km Moscow–Alma-Ata corridor, 1976 Tu-144D RD-36-51A 6,200 km test)\n- NASA History: NASA's Contributions to Aeronautics, Vol. 2 & Dryden/Langley Tu-144LL High-Speed Research Archive (1996–1999)\n- Le Monde Archive (July 30, 1974 — Official Joint Franco-Soviet Inquiry Statement; March 23, 1977 — DST Espionage Ring Report)\n- Musée de l'Air et de l'Espace (Le Bourget 1973 16mm Archival Record — 15:29 timestamp)\n- CIA Studies in Intelligence (1984, FOIA Doc 0000620493) — \"Soviet Supersonic: A Technopolitical Disaster\"\n\nARCHIVAL FILM & AUDIO CREDITS\nHistorical archival footage sourced from the U.S. National Archives (NARA) and Internet Archive public domain collections.\nSound effects and music from Alvana Audio (CC0-1.0) — https://github.com/seyedpouramir/alvana-audio\n\nWatch next — The 1983 NATO war game Moscow mistook for a real nuclear strike: Able Archer 83.\n\n#ColdWar #AviationHistory #Tu144 #Concorde #Declassified #Documentary #OmittedHQ",
+  "pinned_comment": "Be honest: after seeing the real 1974 inquiry and engineering record, what really killed the Tu-144?\nA) Kremlin politics forcing an immature airliner into service years before the RD-36-51A engines were ready\nB) The 15:29 Paris Air Show disaster destroying international confidence overnight\n\nDrop A or B below — and tell us which declassified Cold War engineering mystery you want investigated next.",
+  "tags": [
+    "Tu-144",
+    "Concordski",
+    "Soviet Concorde",
+    "Tupolev Tu-144",
+    "Concorde vs Tu-144",
+    "1973 Paris Air Show",
+    "Le Bourget 1973",
+    "Cold War aviation",
+    "Cold War espionage",
+    "supersonic airliner",
+    "NASA Tu-144LL",
+    "aviation documentary",
+    "declassified history",
+    "engineering documentary",
+    "OmittedHQ"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "private",
+  "scheduled_publish_tehran": "2027-01-05T22:30:00+03:30",
+  "scheduled_publish_utc": "2027-01-05T19:00:00Z",
+  "altered_content": false,
+  "playlists": [
+    "Declassified",
+    "Full Declassified Documentaries — Start Here"
+  ],
+  "end_screen_target": {
+    "video_id": "NPDdklZ6itA",
+    "title": "Episode 4 — Able Archer 83",
+    "window_sec": [
+      1486,
+      1506
+    ]
+  },
+  "chapters": [
+    {
+      "time": "00:00",
+      "title": "The Twin That Vanished After 55 Flights"
+    },
+    {
+      "time": "01:18",
+      "title": "The 1963 Decree & Spy Networks in France"
+    },
+    {
+      "time": "06:59",
+      "title": "New Year's Eve 1968 & The Engine Dilemma"
+    },
+    {
+      "time": "12:26",
+      "title": "15:29 Over Le Bourget: The 1973 Mystery"
+    },
+    {
+      "time": "17:13",
+      "title": "Fast Prototype, Fragile Airliner (55 Flights)"
+    },
+    {
+      "time": "21:53",
+      "title": "Reborn Under the NASA Logo (Tu-144LL)"
+    }
+  ]
+}

@@ -1,0 +1,1803 @@
+1
+00:00:00,000 --> 00:00:03,736
+L'un de ces supersoniques
+a volé pendant 27 ans.
+
+2
+00:00:03,736 --> 00:00:08,219
+Son jumeau garé à côté a disparu
+après 55 vols commerciaux.
+
+3
+00:00:08,219 --> 00:00:13,450
+Tous deux étaient nez à nez sur le tarmac
+du salon du Bourget en 1973.
+
+4
+00:00:13,450 --> 00:00:15,347
+Même nez effilé basculant.
+
+5
+00:00:15,347 --> 00:00:17,588
+Même silhouette delta de Mach 2.
+
+6
+00:00:17,588 --> 00:00:21,497
+Les journalistes occidentaux ont jeté
+un œil à l'appareil soviétique et
+
+7
+00:00:21,497 --> 00:00:25,980
+l'ont surnommé « Concordski », convaincus
+que Moscou avait copié les plans.
+
+8
+00:00:25,980 --> 00:00:29,774
+Mais la vérité est bien plus étrange
+qu'une simple histoire de plagiat.
+
+9
+00:00:29,774 --> 00:00:34,660
+Le Tupolev Tu-144 n'était pas qu'un clone :
+il était environ dix pour cent plus grand
+
+10
+00:00:34,660 --> 00:00:37,009
+que Concorde, doté d'une autre voilure
+
+11
+00:00:37,009 --> 00:00:40,120
+et de ses propres innovations
+aérodynamiques audacieuses.
+
+12
+00:00:40,120 --> 00:00:44,086
+Et sur le tableau de la Guerre froide,
+Moscou n'a pas fini deuxième.
+
+13
+00:00:44,086 --> 00:00:45,581
+Ils ont remporté la course.
+
+14
+00:00:45,581 --> 00:00:50,351
+L'Union soviétique a fait voler un avion
+supersonique 61 jours avant Concorde.
+
+15
+00:00:50,351 --> 00:00:52,823
+Ils ont franchi le mur du son les premiers.
+
+16
+00:00:52,823 --> 00:00:54,892
+Ils ont atteint Mach 2 les premiers.
+
+17
+00:00:54,892 --> 00:00:57,987
+Pourtant, quelques mois après
+ses débuts commerciaux,
+
+18
+00:00:57,987 --> 00:01:00,640
+l'avion qui avait battu l'Ouest ne pouvait
+
+19
+00:01:00,640 --> 00:01:03,600
+même pas être confié à des commandants
+de ligne : seuls des pilotes d'essai
+
+20
+00:01:03,600 --> 00:01:06,560
+de l'usine avaient le droit
+de le commander.
+
+21
+00:01:06,560 --> 00:01:11,676
+Comment une superpuissance a-t-elle pu
+espionner l'Ouest, atteindre Mach 2 d'abord
+
+22
+00:01:11,676 --> 00:01:16,849
+et échouer à bâtir un appareil viable
+pour l'exploitation quotidienne ?
+
+23
+00:01:18,249 --> 00:01:23,241
+Chaque triomphe et chaque compromis
+du Tupolev Tu-144 a commencé par
+
+24
+00:01:23,241 --> 00:01:28,911
+un calendrier politique fixé à Moscou
+le 16 juillet 1963.
+
+25
+00:01:28,911 --> 00:01:33,595
+Ce jour-là, le Conseil des ministres
+soviétique ordonne directement au
+
+26
+00:01:33,595 --> 00:01:38,649
+concepteur Andreï Tupolev et à son fils
+Alexeï, au bureau d'études OKB-156 :
+
+27
+00:01:38,649 --> 00:01:41,688
+construire un supersonique civil
+
+28
+00:01:41,688 --> 00:01:44,997
+capable de croiser à 2 500 km/h
+
+29
+00:01:44,997 --> 00:01:47,836
+avec 100 passagers sur environ
+
+30
+00:01:47,836 --> 00:01:51,284
+4 000 kilomètres sans escale.
+
+31
+00:01:51,284 --> 00:01:56,214
+Le décret impose un délai impitoyable :
+le premier prototype volant devait
+
+32
+00:01:56,214 --> 00:02:00,282
+décoller avant la fin
+de l'année 1968.
+
+33
+00:02:00,282 --> 00:02:03,144
+Pour les ingénieurs réunis autour
+
+34
+00:02:03,144 --> 00:02:06,075
+des planches à dessin,
+la physique semblait redoutable.
+
+35
+00:02:06,075 --> 00:02:10,883
+Voler à deux fois la vitesse du son est
+un champ de bataille thermique impitoyable.
+
+36
+00:02:10,883 --> 00:02:15,896
+À Mach 2, le frottement de l'air chauffe
+la peau en aluminium au-delà de
+
+37
+00:02:15,896 --> 00:02:19,326
+120 degrés Celsius, obligeant
+les concepteurs à
+
+38
+00:02:19,326 --> 00:02:23,914
+utiliser le carburant comme puits de
+chaleur mobile pour éviter la surchauffe
+
+39
+00:02:23,914 --> 00:02:26,907
+de la cabine, de l'hydraulique
+et de l'électronique.
+
+40
+00:02:26,907 --> 00:02:31,468
+Chaque joint de structure se dilate en vol
+et se contracte à l'atterrissage.
+
+41
+00:02:31,468 --> 00:02:36,583
+Et une aile assez fine pour fendre
+proprement le cône de choc supersonique
+
+42
+00:02:36,583 --> 00:02:41,822
+devient redoutablement délicate
+en approche vers la piste.
+
+43
+00:02:41,822 --> 00:02:45,273
+Le Royaume-Uni et la France
+avaient déjà compris qu'aucun
+
+44
+00:02:45,273 --> 00:02:49,280
+pays européen ne pouvait
+résoudre ce défi seul.
+
+45
+00:02:49,280 --> 00:02:54,703
+En novembre 1962, ils unissent la
+British Aircraft Corporation et Sud-
+
+46
+00:02:54,703 --> 00:03:00,188
+Aviation, mobilisant des milliards et des
+milliers de spécialistes pour Concorde.
+
+47
+00:03:00,188 --> 00:03:05,550
+Moscou ordonne à Tupolev d'égaler les deux
+nations seul — et de décoller avant elles.
+
+48
+00:03:05,550 --> 00:03:07,831
+Enfin… pas tout à fait seul.
+
+49
+00:03:07,831 --> 00:03:12,022
+Au sein de la Première Direction générale
+du KGB siégeait la Direction T —
+
+50
+00:03:12,022 --> 00:03:17,199
+une branche entièrement dédiée au
+renseignement scientifique et technique.
+
+51
+00:03:17,199 --> 00:03:22,245
+Ses officiers, la Ligne X,
+travaillaient avec le GRU, le renseignement
+
+52
+00:03:22,245 --> 00:03:23,949
+militaire, avec une priorité
+
+53
+00:03:23,949 --> 00:03:27,553
+implacable : repérer les percées
+occidentales issues d'une décennie
+
+54
+00:03:27,553 --> 00:03:32,155
+d'essais, collecter les données techniques
+et les envoyer à Moscou pour
+
+55
+00:03:32,155 --> 00:03:36,428
+raccourcir drastiquement les délais
+de développement soviétiques.
+
+56
+00:03:36,428 --> 00:03:41,975
+Au milieu des années 1960, la France était
+un terrain majeur d'espionnage industriel.
+
+57
+00:03:41,975 --> 00:03:46,742
+Le président Charles de Gaulle menait
+une politique étrangère indépendante —
+
+58
+00:03:46,742 --> 00:03:49,987
+culminant en 1966 avec le retrait
+
+59
+00:03:49,987 --> 00:03:54,948
+français du commandement militaire
+intégré de l'OTAN — ouvrant davantage
+
+60
+00:03:54,948 --> 00:03:58,123
+d'échanges commerciaux et diplomatiques
+entre Paris et Moscou.
+
+61
+00:03:58,123 --> 00:04:00,372
+Au cœur du bureau parisien
+
+62
+00:04:00,372 --> 00:04:03,916
+d'Aeroflot siégeait son représentant
+supérieur : Sergueï Pavlov.
+
+63
+00:04:03,916 --> 00:04:08,970
+Pour le contre-espionnage français, la DST,
+Pavlov ne vendait pas que des billets :
+
+64
+00:04:08,970 --> 00:04:12,483
+il collectait des renseignements
+sur Concorde.
+
+65
+00:04:12,483 --> 00:04:15,827
+Des bulletins américains déclassifiés
+
+66
+00:04:15,827 --> 00:04:18,215
+de l'époque confirment que
+les agences occidentales
+
+67
+00:04:18,215 --> 00:04:23,515
+suivaient de près l'intérêt intense de
+Moscou pour l'avancement de Concorde.
+
+68
+00:04:24,515 --> 00:04:29,245
+En février 1965, les autorités
+françaises passent à l'action.
+
+69
+00:04:29,245 --> 00:04:33,711
+Selon des documentaires ultérieurs,
+dont Supersonic Spies de PBS NOVA,
+
+70
+00:04:33,711 --> 00:04:35,820
+la DST arrête Pavlov à Paris
+
+71
+00:04:35,820 --> 00:04:39,231
+en possession de documents techniques
+sur le train d'atterrissage, les freins
+
+72
+00:04:39,231 --> 00:04:43,815
+et la cellule de Concorde — après lui
+avoir soi-disant glissé un faux lot
+
+73
+00:04:43,815 --> 00:04:48,399
+de caoutchouc de pneu en leurre
+pour confirmer ses contacts.
+
+74
+00:04:48,399 --> 00:04:53,596
+La France expulse aussitôt Pavlov vers
+Moscou, sans nuire à sa carrière :
+
+75
+00:04:53,596 --> 00:04:57,859
+il deviendra vice-ministre soviétique
+de l'Aviation civile.
+
+76
+00:04:57,859 --> 00:05:01,012
+Mais l'expulsion de Pavlov
+n'était qu'un chapitre d'une
+
+77
+00:05:01,012 --> 00:05:04,107
+bataille de renseignement bien
+plus vaste en France.
+
+78
+00:05:04,107 --> 00:05:08,908
+Douze ans plus tard, le 23 mars 1977,
+le quotidien français
+
+79
+00:05:08,908 --> 00:05:12,399
+Le Monde révèle que la DST
+
+80
+00:05:12,399 --> 00:05:16,473
+a démantelé un réseau d'espionnage de
+cinq personnes mené par Serge Fabiew —
+
+81
+00:05:16,473 --> 00:05:20,108
+un Français né en Yougoslavie,
+opérant clandestinement en France.
+
+82
+00:05:20,108 --> 00:05:24,791
+Selon les enquêteurs cités par Le Monde,
+le réseau Fabiew avait ciblé
+
+83
+00:05:24,791 --> 00:05:28,225
+la technologie aéronautique française,
+des installations militaires et
+
+84
+00:05:28,225 --> 00:05:33,199
+des dossiers liés à l'OTAN durant des
+années de collecte discrète avant
+
+85
+00:05:33,199 --> 00:05:35,466
+son arrestation en mars 1977.
+
+86
+00:05:35,466 --> 00:05:40,663
+Ici, la rigueur historique prime : distinguer
+les faits établis des légendes de Guerre
+
+87
+00:05:40,663 --> 00:05:44,050
+froide rend cette histoire
+bien plus fascinante.
+
+88
+00:05:44,050 --> 00:05:48,663
+Il existe des preuves solides de réseaux
+d'espionnage industriel soviétiques
+
+89
+00:05:48,663 --> 00:05:53,218
+actifs en France et collectant des
+éléments techniques liés à Concorde.
+
+90
+00:05:53,218 --> 00:05:58,240
+En revanche, les archives ne confirment pas
+la caricature selon laquelle Moscou
+
+91
+00:05:58,240 --> 00:06:03,496
+aurait volé un jeu complet de plans pour
+photocopier l'avion franco-britannique.
+
+92
+00:06:03,496 --> 00:06:06,637
+La physique aérodynamique a imposé
+
+93
+00:06:06,637 --> 00:06:09,393
+aux deux équipes des formes voisines :
+un fuselage effilé,
+
+94
+00:06:09,393 --> 00:06:14,124
+une aile delta et un nez basculant
+pour la visibilité à l'atterrissage.
+
+95
+00:06:14,124 --> 00:06:17,243
+Même les études historiques de la NASA
+
+96
+00:06:17,243 --> 00:06:20,489
+soulignent que le Tu-144 était un avion
+soviétique indépendant — environ
+
+97
+00:06:20,489 --> 00:06:25,284
+dix pour cent plus grand que Concorde,
+avec une voilure, des moteurs
+
+98
+00:06:25,284 --> 00:06:27,555
+et des gouvernes fondamentalement différents.
+
+99
+00:06:27,555 --> 00:06:31,817
+L'espionnage n'a pas offert à Moscou
+un avion prêt à voler.
+
+100
+00:06:31,817 --> 00:06:34,251
+Il a fourni à Tupolev de précieux
+raccourcis et des
+
+101
+00:06:34,251 --> 00:06:37,774
+points de repère, aidant les ingénieurs
+à comprimer cinq années
+
+102
+00:06:37,774 --> 00:06:41,920
+de travail acharné en une course
+contre le calendrier.
+
+103
+00:06:41,920 --> 00:06:44,664
+Mais gagner la course au premier vol
+
+104
+00:06:44,664 --> 00:06:47,467
+prouve seulement qu'un prototype
+peut quitter le sol.
+
+105
+00:06:47,467 --> 00:06:50,227
+Et le réveillon du Nouvel An 1968,
+
+106
+00:06:50,227 --> 00:06:53,307
+caché dans les nacelles moteur
+de l'élégante flèche blanche
+
+107
+00:06:53,307 --> 00:06:58,329
+de Tupolev, un compromis allait hanter
+le programme toute la décennie.
+
+108
+00:06:59,729 --> 00:07:02,944
+31 décembre 1968.
+
+109
+00:07:02,944 --> 00:07:07,457
+Le tout dernier jour accordé par
+le décret du Kremlin de 1963.
+
+110
+00:07:07,457 --> 00:07:11,413
+Au centre d'essais de Joukovski,
+au sud-est de Moscou,
+
+111
+00:07:11,413 --> 00:07:16,606
+le prototype 68001 tourne au ralenti
+dans le brouillard glacé de l'hiver.
+
+112
+00:07:16,606 --> 00:07:22,294
+Dans le cockpit, le pilote d'essai Edouard
+Elian pousse les quatre manettes.
+
+113
+00:07:22,294 --> 00:07:26,188
+L'aiguille blanche accélère
+sur le béton, effectue sa rotation
+
+114
+00:07:26,188 --> 00:07:29,527
+et s'élève dans le ciel gris russe.
+
+115
+00:07:29,527 --> 00:07:34,720
+38 minutes plus tard, Elian ramène
+le prototype sain et sauf au sol.
+
+116
+00:07:34,720 --> 00:07:38,491
+Moscou célèbre une victoire
+de propagande éclatante.
+
+117
+00:07:38,491 --> 00:07:43,931
+L'URSS a fait voler un transport
+supersonique civil 61 jours avant
+
+118
+00:07:43,931 --> 00:07:46,988
+le décollage du prototype Concorde 001
+
+119
+00:07:46,988 --> 00:07:50,113
+à Toulouse, le 2 mars 1969.
+
+120
+00:07:50,113 --> 00:07:53,575
+En juin 1969, le Tu-144
+franchit Mach 1.
+
+121
+00:07:53,575 --> 00:07:56,852
+En mai 1970, il devient le premier
+
+122
+00:07:56,852 --> 00:08:00,375
+avion commercial de l'histoire
+à atteindre Mach 2.
+
+123
+00:08:00,375 --> 00:08:03,776
+À la une de la Pravda, la course à
+l'espace semblait se répéter
+
+124
+00:08:03,776 --> 00:08:07,794
+dans l'aviation civile.
+
+125
+00:08:07,794 --> 00:08:12,616
+Dans les hangars de l'OKB-156, les
+ingénieurs affrontaient une dure réalité.
+
+126
+00:08:12,616 --> 00:08:18,242
+Le plus grand obstacle au vol supersonique
+n'était pas l'aluminium, mais la propulsion.
+
+127
+00:08:18,242 --> 00:08:22,817
+Concorde reposait sur le moteur franco-
+britannique Rolls-Royce/Snecma Olympus
+
+128
+00:08:22,817 --> 00:08:25,278
+593 : un turboréacteur couplé à
+
+129
+00:08:25,278 --> 00:08:28,628
+des entrées d'air sophistiquées
+à géométrie variable.
+
+130
+00:08:28,628 --> 00:08:34,253
+Concorde allumait sa postcombustion au
+décollage et pour passer le mur du son,
+
+131
+00:08:34,253 --> 00:08:37,776
+puis la coupait totalement — maintenant
+Mach 2 à sec, en
+
+132
+00:08:37,776 --> 00:08:40,621
+croisière appelée supercroisière.
+
+133
+00:08:41,621 --> 00:08:46,370
+Pour tenir le délai de 1968, Tupolev
+dut s'appuyer sur la famille
+
+134
+00:08:46,370 --> 00:08:50,676
+de turboréacteurs à faible taux de dilution
+Kouznetsov NK-144.
+
+135
+00:08:50,676 --> 00:08:55,754
+Ils offraient une puissance brute, mais
+sur la série initiale — le Tu-144S
+
+136
+00:08:55,754 --> 00:08:59,478
+équipé des NK-144A — maintenir Mach 2
+exigeait l'usage constant
+
+137
+00:08:59,478 --> 00:09:04,215
+de la postcombustion, dévorant le carburant
+et réduisant l'autonomie
+
+138
+00:09:04,215 --> 00:09:08,343
+bien en deçà de l'objectif
+des 4 000 kilomètres.
+
+139
+00:09:08,343 --> 00:09:12,142
+En toute justice, les ingénieurs
+soviétiques n'ont pas simplement
+
+140
+00:09:12,142 --> 00:09:15,498
+abandonné face au problème moteur.
+
+141
+00:09:15,498 --> 00:09:18,981
+En parallèle, le bureau Kolesov conçoit
+un turboréacteur bien plus
+
+142
+00:09:18,981 --> 00:09:23,187
+efficace — le RD-36-51A — monté sur
+
+143
+00:09:23,187 --> 00:09:24,870
+la version améliorée Tu-144D.
+
+144
+00:09:24,870 --> 00:09:29,644
+Avec ces nouveaux moteurs, le Tu-144D
+pouvait réellement tenir la supercroisière
+
+145
+00:09:29,644 --> 00:09:32,849
+sans postcombustion ; les archives
+Tupolev documentent un vol d'essai
+
+146
+00:09:32,849 --> 00:09:38,288
+de 1976 couvrant 6 200 kilomètres
+
+147
+00:09:38,288 --> 00:09:39,941
+avec cinq tonnes de charge utile.
+
+148
+00:09:39,941 --> 00:09:42,157
+La correction technique fonctionnait.
+
+149
+00:09:42,157 --> 00:09:46,589
+Elle arrivait juste des années trop tard
+pour sauver le programme commercial.
+
+150
+00:09:46,589 --> 00:09:49,502
+Et les moteurs n'étaient que
+la moitié de la bataille.
+
+151
+00:09:49,502 --> 00:09:53,872
+Maintenir Mach 2 transforme
+l'atmosphère même en four.
+
+152
+00:09:53,872 --> 00:09:57,013
+Le frottement de l'air stratosphérique
+chauffe le fuselage en aluminium
+
+153
+00:09:57,013 --> 00:10:00,014
+au-delà de 100 degrés Celsius,
+provoquant une dilatation physique
+
+154
+00:10:00,014 --> 00:10:03,067
+de toute la cellule de
+
+155
+00:10:03,067 --> 00:10:06,536
+plusieurs centimètres en croisière.
+
+156
+00:10:06,536 --> 00:10:11,614
+Pour supporter cette charge thermique
+sans cuire la cabine ni l'hydraulique,
+
+157
+00:10:11,614 --> 00:10:16,091
+un supersonique transforme son carburant
+en puits de chaleur mobile —
+
+158
+00:10:16,091 --> 00:10:18,630
+pompant le kérosène en continu
+
+159
+00:10:18,630 --> 00:10:23,536
+entre les réservoirs avant et arrière
+pour absorber la chaleur et équilibrer
+
+160
+00:10:23,536 --> 00:10:26,561
+le centre de gravité quand la portance
+recule au-delà
+
+161
+00:10:26,561 --> 00:10:29,585
+de la vitesse du son.
+
+162
+00:10:29,585 --> 00:10:32,689
+Dans le même temps, des rampes mobiles
+doivent ralentir l'air à Mach 2
+
+163
+00:10:32,689 --> 00:10:36,551
+jusqu'en subsonique en quelques
+millisecondes avant le compresseur,
+
+164
+00:10:36,551 --> 00:10:41,240
+car une seule onde de choc mal calculée
+
+165
+00:10:41,240 --> 00:10:44,909
+peut faire décrocher un moteur
+instantanément.
+
+166
+00:10:44,909 --> 00:10:50,046
+Telle est la dure réalité derrière le mythe
+de l'espionnage : un agent peut
+
+167
+00:10:50,046 --> 00:10:52,444
+photographier un plan sur un bureau,
+
+168
+00:10:52,444 --> 00:10:57,520
+mais pas dérober dix ans de logiciels
+d'entrées d'air, de tolérances
+
+169
+00:10:57,520 --> 00:11:01,310
+métallurgiques ou de contrôle qualité.
+
+170
+00:11:01,310 --> 00:11:06,931
+Parallèlement, transformer le prototype
+68001 en Tu-144S de série
+
+171
+00:11:06,931 --> 00:11:08,782
+a imposé une refonte complète.
+
+172
+00:11:08,782 --> 00:11:12,248
+Les ingénieurs allongent le fuselage,
+redessinent l'aile double-delta
+
+173
+00:11:12,248 --> 00:11:15,367
+et séparent les quatre moteurs
+
+174
+00:11:15,367 --> 00:11:21,066
+d'un tunnel ventral en deux nacelles
+doubles sous les ailes.
+
+175
+00:11:21,066 --> 00:11:26,016
+Pour maîtriser les approches rapides,
+Tupolev adopte sa signature visuelle
+
+176
+00:11:26,016 --> 00:11:29,678
+incomparable : une paire de plans canards
+rétractables —
+
+177
+00:11:29,678 --> 00:11:34,715
+surnommés la « moustache » — déployés
+derrière le cockpit pour créer
+
+178
+00:11:34,715 --> 00:11:37,846
+portance et contrôle à basse vitesse.
+
+179
+00:11:37,846 --> 00:11:41,013
+Et sans inverseurs de poussée sur la série,
+l'appareil de cent tonnes
+
+180
+00:11:41,013 --> 00:11:44,938
+dépendait fortement à l'atterrissage
+
+181
+00:11:44,938 --> 00:11:48,659
+de grands parachutes de freinage
+déployés derrière le fuselage
+
+182
+00:11:48,659 --> 00:11:51,967
+pour raccourcir sa distance de roulage.
+
+183
+00:11:51,967 --> 00:11:55,048
+Au printemps 1973, Moscou
+
+184
+00:11:55,048 --> 00:11:57,919
+veut montrer son fleuron remanié
+
+185
+00:11:57,919 --> 00:12:02,669
+aux acheteurs et à la presse mondiale
+au 30e salon du Bourget.
+
+186
+00:12:02,669 --> 00:12:05,470
+Le dimanche 3 juin, 250 000
+
+187
+00:12:05,470 --> 00:12:08,621
+spectateurs s'amassent au Bourget pour
+
+188
+00:12:08,621 --> 00:12:14,447
+voir Concorde et le Tu-144 évoluer
+successivement dans le ciel clair.
+
+189
+00:12:14,447 --> 00:12:19,322
+À 15 h 29, le vol censé prouver
+la domination soviétique
+
+190
+00:12:19,322 --> 00:12:25,148
+allait s'achever sur l'un des mystères
+les plus débattus de l'aviation.
+
+191
+00:12:26,548 --> 00:12:29,645
+Dimanche 3 juin 1973.
+
+192
+00:12:29,645 --> 00:12:32,561
+Aéroport du Bourget, au nord de Paris.
+
+193
+00:12:32,561 --> 00:12:34,322
+Concorde vole le premier.
+
+194
+00:12:34,322 --> 00:12:36,930
+Le pilote d'essai français Jean Franchi
+
+195
+00:12:36,930 --> 00:12:40,274
+exécute une démonstration fluide et
+maîtrisée : virages propres,
+
+196
+00:12:40,274 --> 00:12:45,133
+passage lent posé et montée régulière
+au-dessus de la campagne.
+
+197
+00:12:45,133 --> 00:12:46,651
+La foule applaudit.
+
+198
+00:12:46,651 --> 00:12:51,893
+Quelques minutes plus tard, l'équipage
+soviétique monte dans le SSSR-77102 :
+
+199
+00:12:51,893 --> 00:12:54,121
+le chef pilote Mikhaïl Kozlov — Héros
+de l'Union soviétique —
+
+200
+00:12:54,121 --> 00:12:58,917
+avec le copilote Valeri Moltchanov,
+le navigateur Tevlin, le mécanicien
+
+201
+00:12:58,917 --> 00:13:02,806
+Vladimir Benderov et deux spécialistes
+des essais en vol.
+
+202
+00:13:02,806 --> 00:13:07,726
+Des rumeurs circulent vite près des
+pavillons presse : Kozlov voudrait offrir
+
+203
+00:13:07,726 --> 00:13:12,220
+un spectacle inoubliable après
+le passage de Concorde.
+
+204
+00:13:12,220 --> 00:13:15,348
+À 15 h 29 — quinze heures vingt-neuf —
+
+205
+00:13:15,348 --> 00:13:18,476
+le Tu-144 entame sa démonstration.
+
+206
+00:13:18,476 --> 00:13:20,723
+Le premier passage est spectaculaire.
+
+207
+00:13:20,723 --> 00:13:25,824
+Kozlov amène l'immense delta blanc
+bas et lent au-dessus de la piste,
+
+208
+00:13:25,824 --> 00:13:28,427
+train sorti et plans canards
+
+209
+00:13:28,427 --> 00:13:31,898
+déployés, glissant doucement devant
+les tribunes.
+
+210
+00:13:31,898 --> 00:13:34,934
+Puis il pousse les quatre manettes.
+
+211
+00:13:34,934 --> 00:13:40,400
+La postcombustion tonne sur le terrain
+tandis que le Tu-144 cabre brutalement
+
+212
+00:13:40,400 --> 00:13:45,198
+en forte montée, cap au nord
+vers la ville de Goussainville.
+
+213
+00:13:45,198 --> 00:13:46,736
+Puis, sous les yeux d'un quart de
+
+214
+00:13:46,736 --> 00:13:51,150
+million de spectateurs, l'impensable
+se produit.
+
+215
+00:13:51,150 --> 00:13:54,855
+Près du sommet de sa montée,
+le géant blanc se met
+
+216
+00:13:54,855 --> 00:13:59,592
+brusquement à plat — et pique
+violemment du nez vers le sol.
+
+217
+00:13:59,592 --> 00:14:02,872
+Au sol, un cri d'effroi traverse
+le tarmac.
+
+218
+00:14:02,872 --> 00:14:06,820
+Dans le cockpit, l'équipage tire
+fort sur le manche pour redresser
+
+219
+00:14:06,820 --> 00:14:10,646
+le jet de cent tonnes qui plonge
+vers la terre.
+
+220
+00:14:12,146 --> 00:14:16,300
+Les efforts de cette ressource brutale
+dépassent les limites de la structure.
+
+221
+00:14:16,300 --> 00:14:19,049
+L'aile gauche se brise en plein vol.
+
+222
+00:14:19,049 --> 00:14:20,391
+Le carburant s'enflamme.
+
+223
+00:14:20,391 --> 00:14:25,057
+Au-dessus des toits de Goussainville,
+la fierté de l'aviation soviétique
+
+224
+00:14:25,057 --> 00:14:29,275
+se désintègre et s'abat sur
+les quartiers résidentiels.
+
+225
+00:14:29,275 --> 00:14:34,109
+Le communiqué franco-soviétique officiel
+publié l'année suivante recense
+
+226
+00:14:34,109 --> 00:14:38,670
+13 morts — les six membres d'équipage
+et sept personnes
+
+227
+00:14:38,670 --> 00:14:43,625
+au sol — dix blessés graves et
+14 maisons détruites,
+
+228
+00:14:43,625 --> 00:14:48,513
+tandis que de nombreux récits ultérieurs
+citent un bilan total de 14 victimes.
+
+229
+00:14:48,513 --> 00:14:53,626
+Qu'est-ce qui a réellement déclenché
+ce piqué brutal dans le cockpit ?
+
+230
+00:14:53,626 --> 00:14:56,217
+Ici, l'archive primaire est bien plus
+
+231
+00:14:56,217 --> 00:15:00,209
+fascinante — et plus honnête —
+que les rumeurs en ligne.
+
+232
+00:15:00,209 --> 00:15:05,642
+Le 30 juillet 1974, le journal
+Le Monde publie les conclusions
+
+233
+00:15:05,642 --> 00:15:10,883
+officielles de la commission d'enquête
+franco-soviétique.
+
+234
+00:15:10,883 --> 00:15:14,781
+La commission n'a pas retenu
+une cause unique prouvée.
+
+235
+00:15:14,781 --> 00:15:18,757
+Les enquêteurs concluent que la cause
+exacte demeure indéterminée —
+
+236
+00:15:18,757 --> 00:15:23,282
+aucune anomalie structurelle ou système
+n'ayant été prouvée,
+
+237
+00:15:23,282 --> 00:15:26,481
+tout en jugeant le facteur humain
+
+238
+00:15:26,481 --> 00:15:30,376
+comme la catégorie d'explication
+la plus probable.
+
+239
+00:15:30,376 --> 00:15:35,809
+Pourtant, le communiqué avance deux
+hypothèses extraordinaires et irrésolues.
+
+240
+00:15:35,809 --> 00:15:41,689
+Premièrement : un avion de reconnaissance
+Mirage IIIR de l'Armée de l'air volait
+
+241
+00:15:41,689 --> 00:15:44,304
+effectivement tout près durant le show
+
+242
+00:15:44,304 --> 00:15:47,697
+pour photographier les étonnants
+plans canards du Tu-144.
+
+243
+00:15:47,697 --> 00:15:52,306
+Si la commission écarte tout danger réel
+de collision en vol, les enquêteurs
+
+244
+00:15:52,306 --> 00:15:55,814
+notent explicitement que le pilote
+soviétique a pu être surpris
+
+245
+00:15:55,814 --> 00:15:59,014
+par l'apparition soudaine du chasseur
+
+246
+00:15:59,014 --> 00:16:02,909
+et réagir par une manœuvre
+d'évitement brutale.
+
+247
+00:16:02,909 --> 00:16:07,807
+Deuxièmement, ils évoquent l'hypothèse
+qu'un responsable d'essais présent
+
+248
+00:16:07,807 --> 00:16:12,432
+dans le cockpit — non attaché
+et tenant peut-être une caméra —
+
+249
+00:16:12,432 --> 00:16:17,768
+ait été déséquilibré lors du changement
+d'assiette, gênant brièvement
+
+250
+00:16:17,768 --> 00:16:21,188
+les commandes du pilote.
+
+251
+00:16:21,188 --> 00:16:25,854
+Point crucial : la commission déclare
+ouvertement qu'aucune preuve matérielle
+
+252
+00:16:25,854 --> 00:16:29,625
+ne permet de confirmer ou d'infirmer
+l'hypothèse de la caméra.
+
+253
+00:16:29,625 --> 00:16:33,073
+Ces deux pistes — ainsi que la pression
+pour surpasser Concorde par un vol
+
+254
+00:16:33,073 --> 00:16:35,888
+plus agressif — restent des pièces
+
+255
+00:16:35,888 --> 00:16:40,554
+d'une énigme irrésolue
+de la Guerre froide.
+
+256
+00:16:40,554 --> 00:16:43,782
+Pour des enquêtes sur la Guerre froide
+
+257
+00:16:43,782 --> 00:16:47,009
+bâties à partir d'archives primaires,
+abonnez-vous.
+
+258
+00:16:47,009 --> 00:16:52,889
+Le Bourget brise tout espoir réaliste
+de vendre le Tu-144 à l'Ouest.
+
+259
+00:16:52,889 --> 00:16:58,514
+Mais annuler le fleuron supersonique de
+Moscou était politiquement impossible.
+
+260
+00:16:58,514 --> 00:17:01,294
+Quatre ans plus tard, le Kremlin impose
+quand même sa mise en service —
+
+261
+00:17:01,294 --> 00:17:05,672
+créant une exploitation si singulière
+
+262
+00:17:05,672 --> 00:17:09,174
+que les commandants ordinaires d'Aeroflot
+
+263
+00:17:09,174 --> 00:17:12,255
+n'étaient pas autorisés
+à la commander.
+
+264
+00:17:13,655 --> 00:17:18,546
+Faire voler un prototype supersonique une
+fois devant les caméras est un défi.
+
+265
+00:17:18,546 --> 00:17:21,097
+En faire une ligne aérienne rentable,
+régulière et quotidienne
+
+266
+00:17:21,097 --> 00:17:24,438
+en est un tout autre.
+
+267
+00:17:24,438 --> 00:17:28,831
+Le 26 décembre 1975, Aeroflot lance
+discrètement l'exploitation
+
+268
+00:17:28,831 --> 00:17:32,275
+commerciale du Tu-144 — sans passagers,
+mais avec du courrier et du fret
+
+269
+00:17:32,275 --> 00:17:34,782
+survolant les terres entre
+
+270
+00:17:34,782 --> 00:17:37,778
+Moscou et Alma-Ata,
+au Kazakhstan soviétique.
+
+271
+00:17:37,778 --> 00:17:40,279
+Regardez la géographie de ce choix.
+
+272
+00:17:40,279 --> 00:17:44,902
+Là où Concorde reliait Londres et Paris à
+New York au-dessus de l'océan,
+
+273
+00:17:44,902 --> 00:17:48,339
+Aeroflot confine le Tu-144 à un seul
+couloir intérieur de 3 260 kilomètres
+
+274
+00:17:48,339 --> 00:17:52,400
+à travers l'immense steppe kazakhe,
+
+275
+00:17:52,400 --> 00:17:55,048
+peu peuplée — où les bangs soniques
+
+276
+00:17:55,048 --> 00:17:58,344
+et les postcombustions dérangeaient
+peu au sol.
+
+277
+00:17:58,344 --> 00:18:00,557
+Enfin, le 1er novembre 1977 —
+
+278
+00:18:00,557 --> 00:18:03,569
+choisi pour le 60e anniversaire
+
+279
+00:18:03,569 --> 00:18:06,477
+de la révolution bolchevique —
+
+280
+00:18:06,477 --> 00:18:09,627
+le vol Aeroflot 499 ouvre
+aux passagers payants.
+
+281
+00:18:09,627 --> 00:18:14,194
+Le billet coûte environ 83 roubles —
+un tiers de plus qu'un vol subsonique,
+
+282
+00:18:14,194 --> 00:18:16,297
+bien que fortement subventionné
+
+283
+00:18:16,297 --> 00:18:20,801
+par l'État — réduisant le trajet à
+
+284
+00:18:20,801 --> 00:18:23,023
+1 h 59 à 17 000 mètres d'altitude.
+
+285
+00:18:23,023 --> 00:18:25,052
+Mais derrière le prestige du caviar
+
+286
+00:18:25,052 --> 00:18:28,248
+et des boissons fraîches, les études
+historiques de la NASA
+
+287
+00:18:28,248 --> 00:18:32,806
+révèlent combien le Tu-144 restait
+loin d'un avion de ligne normal.
+
+288
+00:18:32,806 --> 00:18:37,475
+Sur tout le programme passagers,
+seuls deux exemplaires de série
+
+289
+00:18:37,475 --> 00:18:41,977
+furent affectés à la ligne,
+selon un rythme hebdomadaire strict.
+
+290
+00:18:41,977 --> 00:18:46,568
+Plus révélateur encore : les commandants
+classiques d'Aeroflot ne furent jamais
+
+291
+00:18:46,568 --> 00:18:49,370
+habilités à commander ces vols —
+
+292
+00:18:49,370 --> 00:18:54,039
+les pilotes d'essai de Tupolev devaient
+prendre le siège gauche à chaque rotation.
+
+293
+00:18:54,039 --> 00:18:56,768
+En cabine, les passagers et observateurs
+occidentaux rapportent
+
+294
+00:18:56,768 --> 00:19:00,042
+un vacarme incessant.
+
+295
+00:19:00,042 --> 00:19:04,244
+Avec les postcombustions du Tu-144S
+et les puissantes unités de refroidissement
+
+296
+00:19:04,244 --> 00:19:06,612
+poussées à fond contre la chaleur
+
+297
+00:19:06,612 --> 00:19:09,157
+de Mach 2, les voyageurs
+
+298
+00:19:09,157 --> 00:19:13,577
+voisins peinaient à s'entendre et se
+passaient des notes écrites
+
+299
+00:19:13,577 --> 00:19:17,939
+dans l'allée tandis que les parois
+vibraient en vol.
+
+300
+00:19:17,939 --> 00:19:20,941
+Pendant ce temps, maintenir deux jets
+
+301
+00:19:20,941 --> 00:19:24,276
+en vol chaque semaine épuisait
+les équipes de maintenance.
+
+302
+00:19:25,276 --> 00:19:30,007
+Une analyse de la CIA publiée en 1984
+dans Studies in Intelligence —
+
+303
+00:19:30,007 --> 00:19:34,929
+« Supersonique soviétique : un désastre
+technopolitique » — résume
+
+304
+00:19:34,929 --> 00:19:37,039
+la contradiction profonde :
+
+305
+00:19:37,039 --> 00:19:42,079
+la pression politique pour battre l'Ouest
+avait précipité la mise en service
+
+306
+00:19:42,079 --> 00:19:45,891
+avant la maturité des systèmes, du
+carburant et de la fiabilité.
+
+307
+00:19:45,891 --> 00:19:50,421
+Des récits ultérieurs notent même que des
+responsables soviétiques ont sondé
+
+308
+00:19:50,421 --> 00:19:54,562
+en secret des firmes britanniques pour
+fournir des commandes moteur
+
+309
+00:19:54,562 --> 00:19:58,966
+et une isolation de cabine capables
+de stabiliser la flotte —
+
+310
+00:19:58,966 --> 00:20:03,111
+des demandes bloquées par les embargos
+de la Guerre froide.
+
+311
+00:20:03,111 --> 00:20:05,112
+Puis vient le coup de grâce.
+
+312
+00:20:05,112 --> 00:20:08,540
+Le 23 mai 1978, Tupolev teste en vol
+
+313
+00:20:08,540 --> 00:20:11,902
+le Tu-144D amélioré — équipé
+
+314
+00:20:11,902 --> 00:20:15,531
+des nouveaux moteurs Kolesov RD-36-51A,
+censés apporter enfin
+
+315
+00:20:15,531 --> 00:20:18,633
+la vraie supercroisière
+long-courrier.
+
+316
+00:20:18,633 --> 00:20:23,908
+Près d'Iegorievsk, au sud-est de Moscou,
+une conduite de carburant haute pression
+
+317
+00:20:23,908 --> 00:20:27,970
+rompt dans l'aile et déverse des tonnes
+de kérosène dans la structure.
+
+318
+00:20:27,970 --> 00:20:29,850
+Le feu se déclare en vol.
+
+319
+00:20:29,850 --> 00:20:34,276
+Les moteurs s'éteignent un à un tandis
+qu'une fumée épaisse envahit le cockpit.
+
+320
+00:20:34,276 --> 00:20:38,805
+Le vétéran Edouard Elian — l'homme même
+qui avait porté le prototype 68001
+
+321
+00:20:38,805 --> 00:20:41,431
+vers la gloire dix ans plus tôt —
+
+322
+00:20:41,431 --> 00:20:46,732
+pose l'appareil en feu sur le ventre
+
+323
+00:20:46,732 --> 00:20:47,858
+dans un champ dégagé.
+
+324
+00:20:47,858 --> 00:20:52,223
+Six des huit membres d'équipage
+s'échappent vivants de l'épave ;
+
+325
+00:20:52,223 --> 00:20:56,043
+deux mécaniciens à l'arrière périssent.
+
+326
+00:20:56,043 --> 00:21:00,772
+Fin mai et début juin 1978 —
+quelques jours après le crash
+
+327
+00:21:00,772 --> 00:21:06,169
+d'Iegorievsk — Aeroflot met fin
+au service passagers.
+
+328
+00:21:06,169 --> 00:21:10,998
+Selon l'histoire technique officielle de
+Tupolev, l'ère passagers n'aura duré
+
+329
+00:21:10,998 --> 00:21:15,506
+que sept mois à peine : 55 vols réguliers
+
+330
+00:21:15,506 --> 00:21:20,522
+sur un total de 102 rotations commerciales
+et postales, transportant exactement
+
+331
+00:21:20,522 --> 00:21:23,388
+3 284 passagers.
+
+332
+00:21:23,388 --> 00:21:27,754
+Concorde, à l'inverse, continuera
+de voler 27 ans et
+
+333
+00:21:27,754 --> 00:21:32,119
+transportera environ 2,5 millions
+de personnes sur l'Atlantique.
+
+334
+00:21:32,119 --> 00:21:34,923
+Cinq ans plus tard, Moscou arrête
+
+335
+00:21:34,923 --> 00:21:38,061
+tout le programme Tu-144
+par décret.
+
+336
+00:21:38,061 --> 00:21:43,089
+Personne au Kremlin n'aurait imaginé
+que 13 ans après le remorquage
+
+337
+00:21:43,089 --> 00:21:45,701
+de ces jets immobilisés vers des parkings
+russes déserts,
+
+338
+00:21:45,701 --> 00:21:50,988
+l'agence prête à payer des dizaines de
+millions pour en faire revoler un
+
+339
+00:21:50,988 --> 00:21:52,310
+serait la NASA.
+
+340
+00:21:53,710 --> 00:21:57,867
+Le 1er juillet 1983, le Conseil des
+ministres soviétique signe
+
+341
+00:21:57,867 --> 00:22:01,467
+le décret 461-169, mettant fin
+
+342
+00:22:01,467 --> 00:22:04,319
+officiellement au programme Tu-144.
+
+343
+00:22:04,319 --> 00:22:09,158
+La plupart des 16 cellules construites
+sont garées à l'écart à Joukovski,
+
+344
+00:22:09,158 --> 00:22:14,246
+cédées à des musées ou ferraillées.
+
+345
+00:22:14,246 --> 00:22:19,023
+Mais l'histoire refuse d'en rester là
+sur un simple constat d'échec.
+
+346
+00:22:19,023 --> 00:22:24,359
+Au milieu des années 1990, après la chute
+de l'URSS, la NASA et un consortium
+
+347
+00:22:24,359 --> 00:22:26,984
+aéronautique américain mené par Boeing
+
+348
+00:22:26,984 --> 00:22:31,494
+étudient une nouvelle génération
+d'avions civils supersoniques.
+
+349
+00:22:31,494 --> 00:22:36,953
+Il leur faut un véritable appareil Mach 2
+à l'échelle 1 pour mesurer échauffement,
+
+350
+00:22:36,953 --> 00:22:42,475
+vibrations, couche limite et acoustique
+en vol réel.
+
+351
+00:22:42,475 --> 00:22:46,880
+Concorde est accaparé par ses lignes
+atlantiques et bien trop coûteux
+
+352
+00:22:46,880 --> 00:22:50,478
+pour être retiré du service.
+
+353
+00:22:50,478 --> 00:22:52,526
+La NASA se tourne donc vers Moscou.
+
+354
+00:22:52,526 --> 00:22:55,627
+Entre novembre 1996 et avril 1999,
+
+355
+00:22:55,627 --> 00:22:59,537
+Washington finance la transformation
+
+356
+00:22:59,537 --> 00:23:03,290
+du Tu-144D numéro 77114
+en laboratoire volant :
+
+357
+00:23:03,290 --> 00:23:07,044
+le Tu-144LL — Liotnaïa Laboratoria.
+
+358
+00:23:07,044 --> 00:23:12,150
+Doté de quatre énormes réacteurs NK-321
+issus du bombardier stratégique
+
+359
+00:23:12,150 --> 00:23:15,730
+Tu-160 et équipé de centaines de
+
+360
+00:23:15,730 --> 00:23:20,680
+capteurs américains, le jet ressuscité
+décolle au-dessus de Joukovski
+
+361
+00:23:20,680 --> 00:23:23,423
+pour le programme High-Speed Research
+de la NASA.
+
+362
+00:23:23,423 --> 00:23:28,296
+En septembre 1998, l'histoire offre
+sa plus belle ironie de Guerre froide :
+
+363
+00:23:28,296 --> 00:23:33,168
+les pilotes de la NASA Robert Rivers
+(Langley) et Gordon Fullerton (Dryden) —
+
+364
+00:23:33,168 --> 00:23:37,196
+un ancien commandant de la navette —
+
+365
+00:23:37,196 --> 00:23:42,277
+montent dans le cockpit avec des équipages
+russes et pilotent eux-mêmes l'ancien
+
+366
+00:23:42,277 --> 00:23:47,293
+fleuron soviétique à Mach 2 pour évaluer
+son comportement, ses vibrations,
+
+367
+00:23:47,293 --> 00:23:50,225
+l'échauffement de sa peau
+et son acoustique.
+
+368
+00:23:50,225 --> 00:23:55,030
+En 27 vols de recherche, l'appareil
+jadis moqué dans la presse occidentale
+
+369
+00:23:55,030 --> 00:23:59,966
+comme une pâle copie livre des données
+réelles inestimables
+
+370
+00:23:59,966 --> 00:24:04,991
+que les souffleries américaines ne pouvaient
+reproduire, avant d'atterrir pour
+
+371
+00:24:04,991 --> 00:24:09,024
+la toute dernière fois
+le 14 avril 1999.
+
+372
+00:24:09,024 --> 00:24:12,622
+En fin de compte, le Tu-144 n'a pas échoué
+par manque de talent des ingénieurs
+
+373
+00:24:12,622 --> 00:24:17,958
+soviétiques — ni parce qu'ils auraient
+simplement copié des plans.
+
+374
+00:24:17,958 --> 00:24:23,541
+Il a échoué parce que gagner une course
+politique au premier vol diffère
+
+375
+00:24:23,541 --> 00:24:26,899
+radicalement de bâtir un transport
+économique et fiable,
+
+376
+00:24:26,899 --> 00:24:29,435
+capable de voler chaque jour.
+
+377
+00:24:29,435 --> 00:24:32,786
+Voler en premier n'équivaut jamais
+à être prêt.
+
+378
+00:24:32,786 --> 00:24:35,143
+Le dossier officiel s'arrête ici.
+
+379
+00:24:35,143 --> 00:24:36,632
+C'était Omitted.
+
+380
+00:24:36,632 --> 00:24:42,092
+L'année même où Moscou signe ce décret
+de 1983 fermant le programme
+
+381
+00:24:42,092 --> 00:24:47,614
+Tu-144, le renseignement soviétique
+surveille une autre opération en Europe.
+
+382
+00:24:47,614 --> 00:24:53,198
+Cette fois, ils ne chassent plus des plans :
+ils craignent qu'un exercice de l'OTAN
+
+383
+00:24:53,198 --> 00:24:57,603
+de cinq jours ne soit le compte à rebours
+d'une vraie frappe nucléaire.
+
+384
+00:24:57,603 --> 00:25:01,759
+Pour découvrir jusqu'où les deux blocs
+sont allés en novembre 1983,
+
+385
+00:25:01,759 --> 00:25:05,668
+cliquez ici pour voir
+Able Archer 83.
