@@ -227,21 +227,21 @@ On February 1, 1965, the DST made its move.
 
 [SFX: Sudden car door slam, camera shutter clicking rapidly.]
 
-Agents intercepted Pavlov at a Paris railway terminus. Inside his possession, they discovered highly sensitive technical drawings: detailed schematics of the Concorde’s landing gear assembly, braking mechanisms, and structural airframe metallurgy, handed over by a paid contact within the French aerospace supply chain.
+Agents intercepted Pavlov at a Paris restaurant, La Flambée. Inside his possession, they discovered highly sensitive technical drawings: detailed schematics of the Concorde’s landing gear assembly, braking mechanisms, and structural airframe metallurgy, handed over by a paid contact within the French aerospace supply chain.
 
 [PAUSE 1.4s]
 
-Pavlov was immediately declared *persona non grata* and expelled from France on an outbound flight to Moscow within forty-eight hours.
+Pavlov was immediately declared *persona non grata* and expelled from France on an outbound flight to Moscow within forty-eight hours—though his career in the USSR hardly suffered, eventually rising to Deputy Minister of Civil Aviation.
 
 [PAUSE 1.0s]
 
-Yet his expulsion was merely the surface of the operation.
+Yet his expulsion was merely the surface of Soviet intelligence efforts.
 
 [VISUAL: Archival 35mm photograph of Soviet engineer Sergei Fabiew, sitting in a Paris cafe, 1970s.]
 
-Following France's 1966 pivot and the ensuing diplomatic thaw, French authorities unmasked a far deeper Line X operation led by Sergei Fabiew, a Soviet-born engineer living undercover in Paris.
+Following France's 1966 pivot and the ensuing diplomatic thaw, French authorities later unmasked a far deeper network run for Soviet military intelligence—the GRU—by Sergei Fabiew, a Soviet-born engineer living undercover in Paris.
 
-Before his network was finally rolled up in 1977, Fabiew’s ring had systematically collected thousands of pages of Concorde technical reports, structural stress profiles, and aerodynamic blueprints from insiders at Sud Aviation's Toulouse plant.
+Before French DST agents finally arrested him at Orly Airport in March 1977, Fabiew’s ring had systematically collected thousands of pages of Concorde technical reports, structural stress profiles, and aerodynamic blueprints from insiders at Sud Aviation's Toulouse plant.
 
 [PAUSE 1.5s]
 
