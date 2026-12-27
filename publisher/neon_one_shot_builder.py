@@ -75,6 +75,20 @@ def normalize_shot(shot, out_ts, fps=24, crf=19):
             "drawtext=text='RECONSTRUCTION':x=54:y=46:fontsize=20:fontcolor=white"
         )
 
+    # Auto-unify modern atmospheric stock with subtle 35mm film grain (zero dark vignette!)
+    src_low = str(shot.get("source", "")).lower()
+    if any(k in src_low for k in ("pixabay", "pexels", "coverr", "mixkit")) and shot.get("apply_film_grain", True):
+        vf_parts.append("noise=alls=4:allf=t")
+
+    # Auto-burn BBC/Nature-style Credibility Tag capsule in top-right safe corner when specified
+    ctag = str(shot.get("credibility_tag", "") or "").strip()
+    if ctag and shot.get("bake_credibility_tag", True) and "DIAGRAM" not in vtype:
+        safe_ctag = ctag.replace("\\", "").replace("'", "").replace(":", " -")
+        vf_parts.append(
+            f"drawtext=text='{safe_ctag}':x=w-tw-56:y=40:fontsize=20:fontcolor=white:"
+            f"box=1:boxcolor=black@0.68:boxborderw=10"
+        )
+
     vf = ",".join(vf_parts)
 
     # Loop input gently if a source clip is slightly shorter than exact_dur (never freezes — uses stream_loop)

@@ -342,6 +342,52 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
         )
     })
 
+    # 19. GATE_19_REAL_HISTORICAL_ARCHIVE_QUOTA (v4.7 — blocks 100% Pixabay/stock masquerading as archival!)
+    if mode == "youtube" and total > 0:
+        stock_tokens = ("pixabay", "pexels", "coverr", "mixkit", "atmo_", "_px", "stock_")
+        hist_tokens = (
+            "ia_", "nara", "dod", "fedflix", "ntis", "archive", "wikimedia", "commons",
+            "nasa", "loc_", "reagan", "usaf", "navy", "army", "cia", "fbi", "british",
+            "pathe", "ina_", "ba_", "bundesarchiv", "prelinger", "arch_"
+        )
+        hist_count = 0
+        stock_count = 0
+        reel_last_t = {}
+        reel_spacing_hits = []
+        for s in shots:
+            vtype = str(s.get("visual_type", "")).upper()
+            if vtype != "REAL_ARCHIVAL_VIDEO":
+                continue
+            src_str = str(s.get("source", "")).lower()
+            fn_str = os.path.basename(str(s.get("file_path", ""))).lower()
+            combo = f"{src_str} {fn_str}"
+            is_stock = any(tok in combo for tok in stock_tokens)
+            is_hist = (not is_stock) and any(tok in combo for tok in hist_tokens)
+            if is_stock:
+                stock_count += 1
+            elif is_hist:
+                hist_count += 1
+                # Enforce >=40s spacing between cuts from the exact same archival source reel
+                if src_str and (src_str.startswith(("ia_", "nara", "dod", "fedflix", "ntis")) and len(src_str) >= 6):
+                    t_cur = float(s.get("start_sec", 0.0))
+                    if src_str in reel_last_t and (t_cur - reel_last_t[src_str]) < 39.5:
+                        reel_spacing_hits.append(f"{s['shot_id']}({src_str},dt={t_cur - reel_last_t[src_str]:.1f}s)")
+                    reel_last_t[src_str] = t_cur
+
+        hist_pct = 100.0 * hist_count / total
+        stock_pct = 100.0 * stock_count / total
+        gate19_ok = (hist_pct >= 60.0 and stock_pct <= 35.0 and len(reel_spacing_hits) == 0)
+        results.append({
+            "check": "GATE_19_REAL_HISTORICAL_ARCHIVE_QUOTA",
+            "pass": gate19_ok,
+            "detail": (
+                f"historical_archive={hist_count}/{total} ({hist_pct:.1f}%, req>=60%), "
+                f"modern_stock={stock_count}/{total} ({stock_pct:.1f}%, req<=35%), "
+                f"same_reel_<40s={len(reel_spacing_hits)}"
+                + (f" {reel_spacing_hits[:3]}" if reel_spacing_hits else "")
+            )
+        })
+
     return results, shots, total_dur
 
 
@@ -616,6 +662,50 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
         "pass": (a_st is not None and av_delta <= sync_tol),
         "detail": f"video={v_dur:.3f}s, audio={a_dur:.3f}s, delta={av_delta:.3f}s (<={sync_tol}s)"
     })
+
+    # 20. GATE_20_DIAGRAM_MOTION_AND_DIVERSITY (v4.7 — blocks static slides & copy-pasted flat PowerPoint templates!)
+    if mode == "youtube" and shots:
+        diag_shots = [s for s in shots if "DIAGRAM" in str(s.get("visual_type", "")).upper()]
+        if diag_shots:
+            static_diags = []
+            diag_hashes = []
+            with tempfile.TemporaryDirectory() as dtmp:
+                for ds in diag_shots:
+                    st_t = float(ds.get("start_sec", 0.0))
+                    dur_t = max(1.0, float(ds.get("duration_sec", 4.0)))
+                    t1 = st_t + min(0.5, dur_t * 0.15)
+                    t2 = st_t + dur_t * 0.5
+                    t3 = st_t + max(dur_t - 0.5, dur_t * 0.85)
+                    f1, f2, f3 = [os.path.join(dtmp, f"{ds['shot_id']}_{k}.jpg") for k in (1, 2, 3)]
+                    for ts, fp in ((t1, f1), (t2, f2), (t3, f3)):
+                        run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                                 "-ss", f"{ts:.3f}", "-i", mp4_path, "-frames:v", "1", "-vf", "scale=320:180", fp])
+                    if all(os.path.exists(fp) for fp in (f1, f2, f3)):
+                        im1 = Image.open(f1).convert("L")
+                        im2 = Image.open(f2).convert("L")
+                        im3 = Image.open(f3).convert("L")
+                        b1, b2, b3 = list(im1.getdata()), list(im2.getdata()), list(im3.getdata())
+                        diff12 = sum(abs(a - b) for a, b in zip(b1, b2)) / len(b1)
+                        diff23 = sum(abs(a - b) for a, b in zip(b2, b3)) / len(b2)
+                        if max(diff12, diff23) < 1.2:
+                            static_diags.append(f"{ds['shot_id']}(diff={max(diff12, diff23):.2f})")
+                        diag_hashes.append((ds["shot_id"], dhash_img(im2)))
+            # Detect identical flat PowerPoint template clusters (Hamming <= 10 across >=4 diagrams)
+            clone_pairs = 0
+            for i in range(len(diag_hashes)):
+                for j in range(i + 1, len(diag_hashes)):
+                    if hamming(diag_hashes[i][1], diag_hashes[j][1]) <= 10:
+                        clone_pairs += 1
+            gate20_ok = (len(static_diags) == 0 and clone_pairs < 4)
+            results.append({
+                "check": "GATE_20_DIAGRAM_MOTION_AND_DIVERSITY",
+                "pass": gate20_ok,
+                "detail": (
+                    f"diagrams={len(diag_shots)}, static={len(static_diags)}, template_clone_pairs={clone_pairs}(<4)"
+                    + (f" static={static_diags[:3]}" if static_diags else "")
+                )
+            })
+
     return results, v_dur
 
 
@@ -680,7 +770,7 @@ def main():
     passed = all(r["pass"] for r in all_results) and len(all_results) > 0
     verdict = ("PRECHECK_PASSED" if passed else "PRECHECK_REJECTED") if args.precheck else ("GATE_PASSED" if passed else "GATE_REJECTED")
     report = {
-        "engine": "pooyanfp_master_gate_v4.6",
+        "engine": "pooyanfp_master_gate_v4.7",
         "mode": args.mode,
         "precheck": args.precheck,
         "verdict": verdict,
@@ -689,7 +779,7 @@ def main():
         "checks": all_results,
     }
 
-    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.6 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
+    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.7 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
     for r in all_results:
         status = "PASS" if r["pass"] else "FAIL"
         print(f"  [{status}] {r['check']:36s} -> {r['detail']}")
