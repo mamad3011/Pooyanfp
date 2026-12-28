@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Google Drive -> @OmittedHQ YouTube Private Auto-Publisher (for mamad3011/Pooyanfp).
 
 Watches Google Drive folder `OmittedHQ-AutoPublish` (ID: 1iRE_U6ruq6CgVw_RKMIV-KxcOpug8ojY)

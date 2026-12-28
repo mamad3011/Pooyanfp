@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 POOYANFP VIDEO STUDIO — UNIFIED MASTER QC & HARD-GATE ENGINE (v4.0)
 Mechanical, zero-trust, exit-code-1 enforcement for ALL Pooyanfp Studio locks:

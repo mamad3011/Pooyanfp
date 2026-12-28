@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // NFP Publisher · YouTube — our own connection to the YouTube Data API v3 (no Composio, our own Google Cloud quota).
 // Runs in GitHub Actions (.github/workflows/youtube.yml); secrets come from the repository's Actions secrets:
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (setup: publisher/SETUP-FA.md)
