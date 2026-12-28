@@ -352,19 +352,21 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
         )
         hist_count = 0
         stock_count = 0
+        stock_times = []
         reel_last_t = {}
         reel_spacing_hits = []
         for s in shots:
             vtype = str(s.get("visual_type", "")).upper()
-            if vtype != "REAL_ARCHIVAL_VIDEO":
+            if vtype not in ("REAL_ARCHIVAL_VIDEO", "STOCK_ATMOSPHERIC", "MODERN_STOCK", "STOCK_BROLL"):
                 continue
             src_str = str(s.get("source", "")).lower()
             fn_str = os.path.basename(str(s.get("file_path", ""))).lower()
             combo = f"{src_str} {fn_str}"
-            is_stock = any(tok in combo for tok in stock_tokens)
+            is_stock = any(tok in combo for tok in stock_tokens) or ("STOCK" in vtype)
             is_hist = (not is_stock) and any(tok in combo for tok in hist_tokens)
             if is_stock:
                 stock_count += 1
+                stock_times.append(float(s.get("start_sec", 0.0)))
             elif is_hist:
                 hist_count += 1
                 # Enforce >=40s spacing between cuts from the exact same archival source reel
@@ -374,15 +376,25 @@ def audit_shotlist(shotlist_path, mode="youtube", spoiler_terms=None, reveal_sec
                         reel_spacing_hits.append(f"{s['shot_id']}({src_str},dt={t_cur - reel_last_t[src_str]:.1f}s)")
                     reel_last_t[src_str] = t_cur
 
+        stock_times.sort()
+        max_stock_2min = 0
+        worst_stock_t = 0.0
+        for st_t in stock_times:
+            cnt = sum(1 for t2 in stock_times if st_t <= t2 < st_t + 120.0)
+            if cnt > max_stock_2min:
+                max_stock_2min = cnt
+                worst_stock_t = st_t
+
         hist_pct = 100.0 * hist_count / total
         stock_pct = 100.0 * stock_count / total
-        gate19_ok = (hist_pct >= 60.0 and stock_pct <= 35.0 and len(reel_spacing_hits) == 0)
+        gate19_ok = (hist_pct >= 60.0 and stock_pct <= 35.0 and len(reel_spacing_hits) == 0 and max_stock_2min <= 3)
         results.append({
             "check": "GATE_19_REAL_HISTORICAL_ARCHIVE_QUOTA",
             "pass": gate19_ok,
             "detail": (
                 f"historical_archive={hist_count}/{total} ({hist_pct:.1f}%, req>=60%), "
                 f"modern_stock={stock_count}/{total} ({stock_pct:.1f}%, req<=35%), "
+                f"max_stock_per_2min={max_stock_2min}(<=3@{int(worst_stock_t//60):02d}:{int(worst_stock_t%60):02d}), "
                 f"same_reel_<40s={len(reel_spacing_hits)}"
                 + (f" {reel_spacing_hits[:3]}" if reel_spacing_hits else "")
             )
@@ -778,26 +790,36 @@ def audit_diagram_sync_and_semantics(shots, en_srt_path=None):
     if not shots:
         return results
 
-    # GATE_23: Ban obviously off-topic / modern slop / watermarked filenames across ALL shots
+    # GATE_23: Ban off-topic/modern slop/generic filler filenames AND block stock clips masquerading as REAL_ARCHIVAL_VIDEO!
     BANNED_CLIP_PATTERNS = re.compile(
         r"(venice|milk_bottle|escalator|coffee_shop|modern_cafe|smartphone|iphone|space_shuttle|"
         r"sports_car|lamborghini|ferrari|yacht|beach_party|talking_head|pf_watermark|_pf\d+|"
-        r"cspan|tiktok|capcut|shutterstock|getty|istock|alamy|hi_vis|modern_skyscraper)",
+        r"cspan|tiktok|capcut|shutterstock|getty|istock|alamy|hi_vis|modern_skyscraper|"
+        r"pixabay_blueprint|pexels_blueprint|compass|construction|building_plan|"
+        r"pixabay_archive_map|pexels_archive_map|pixabay_ocean_atmo|pexels_ocean_atmo|"
+        r"beach_sunset|wedding|kitchen|office_worker|typing_hands|stock_chart)",
         re.IGNORECASE,
     )
+    STOCK_PREFIXES = ("pixabay", "pexels", "mixkit", "coverr")
     bad_files = []
+    mislabeled_stock = []
     for s in shots:
         fp = str(s.get("file_path") or "")
+        src = str(s.get("source") or "").lower()
         bn = os.path.basename(fp)
+        bn_l = bn.lower()
+        vtype = str(s.get("visual_type") or "").upper()
         if BANNED_CLIP_PATTERNS.search(bn):
             bad_files.append(f"{s.get('shot_id')}:{bn}")
+        if (any(bn_l.startswith(p) or src.startswith(p) for p in STOCK_PREFIXES)) and vtype == "REAL_ARCHIVAL_VIDEO":
+            mislabeled_stock.append(f"{s.get('shot_id')}:{bn}")
     results.append({
         "check": "GATE_23_SEMANTIC_SHOT_RELEVANCE",
-        "pass": (len(bad_files) == 0),
+        "pass": (len(bad_files) == 0 and len(mislabeled_stock) == 0),
         "detail": (
-            f"0 banned/off-topic/watermarked clips across {len(shots)} shots"
-            if not bad_files
-            else f"BANNED_CLIPS({len(bad_files)}): {bad_files[:5]}"
+            f"0 banned/off-topic clips & 0 mislabeled stock across {len(shots)} shots"
+            if (not bad_files and not mislabeled_stock)
+            else f"BANNED_CLIPS({len(bad_files)}): {bad_files[:5]} | MISLABELED_STOCK_AS_ARCHIVAL({len(mislabeled_stock)}): {mislabeled_stock[:5]}"
         )
     })
 
@@ -876,7 +898,7 @@ def audit_diagram_sync_and_semantics(shots, en_srt_path=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.8")
+    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.9")
     ap.add_argument("--mode", choices=["youtube", "reels"], default="youtube")
     ap.add_argument("--precheck", action="store_true", help="Fast pre-render gate check (no MP4 required)")
     ap.add_argument("--mp4", help="Final rendered MP4 path")
@@ -945,7 +967,7 @@ def main():
     passed = all(r["pass"] for r in all_results) and len(all_results) > 0
     verdict = ("PRECHECK_PASSED" if passed else "PRECHECK_REJECTED") if args.precheck else ("GATE_PASSED" if passed else "GATE_REJECTED")
     report = {
-        "engine": "pooyanfp_master_gate_v4.8",
+        "engine": "pooyanfp_master_gate_v4.9",
         "mode": args.mode,
         "precheck": args.precheck,
         "verdict": verdict,
@@ -954,7 +976,7 @@ def main():
         "checks": all_results,
     }
 
-    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.8 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
+    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.9 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
     for r in all_results:
         status = "PASS" if r["pass"] else "FAIL"
         print(f"  [{status}] {r['check']:36s} -> {r['detail']}")
