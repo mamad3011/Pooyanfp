@@ -1,0 +1,1451 @@
+1
+00:00:00,080 --> 00:00:06,390
+Nel novembre del 1983, la NATO simulò una guerra nucleare.
+
+2
+00:00:06,400 --> 00:00:10,790
+Mosca potrebbe non aver creduto che fosse una simulazione.
+
+3
+00:00:10,800 --> 00:00:15,110
+Immaginatevi dentro un centro di comando NATO in Europa occidentale,
+
+4
+00:00:15,120 --> 00:00:18,550
+lunedì 7 novembre 1983.
+
+5
+00:00:18,560 --> 00:00:24,150
+Sulla scrivania davanti a voi c'è un faldone spesso con il timbro «Solo esercitazione».
+
+6
+00:00:24,160 --> 00:00:28,310
+Il vostro incarico per i prossimi cinque giorni è eseguire passo dopo passo
+
+7
+00:00:28,320 --> 00:00:32,349
+l'esatta sequenza cifrata necessaria per autorizzare un attacco nucleare.
+
+8
+00:00:32,359 --> 00:00:35,814
+Passare a formati radio cifrati mai usati prima.
+
+9
+00:00:35,824 --> 00:00:41,254
+Esercitarsi a trasferire gli stati maggiori alleati dagli edifici di pace ai quartier generali di guerra alternativi.
+
+10
+00:00:41,264 --> 00:00:46,790
+Attraversare ogni livello di allerta fino alla simulazione di allerta generale.
+
+11
+00:00:46,800 --> 00:00:50,310
+Ogni ufficiale nella vostra stanza sa che è un'esercitazione:
+
+12
+00:00:50,320 --> 00:00:56,837
+la manovra annuale di comando della NATO chiamata Able Archer 83.
+
+13
+00:00:56,847 --> 00:01:00,229
+Mille miglia più a est, a Mosca, lo scenario appare del tutto diverso.
+
+14
+00:01:00,239 --> 00:01:04,373
+Gli ufficiali dell'intelligence sovietica non hanno il vostro faldone «Solo esercitazione».
+
+15
+00:01:04,383 --> 00:01:07,819
+Monitorano l'Europa attraverso la propria rete segreta di preallarme:
+
+16
+00:01:07,829 --> 00:01:12,766
+un sistema costruito per cogliere l'istante esatto in cui gli Stati Uniti
+
+17
+00:01:12,766 --> 00:01:17,483
+mascherano un primo attacco a sorpresa dietro una manovra militare di routine.
+
+18
+00:01:17,493 --> 00:01:21,270
+E in quei cinque giorni gelidi del novembre 1983...
+
+19
+00:01:21,280 --> 00:01:27,510
+i segnali dall'Europa occidentale cominciano a combaciare con lo scenario peggiore di Mosca.
+
+20
+00:01:27,520 --> 00:01:32,069
+Per capire come un'esercitazione NATO di cinque giorni abbia spinto funzionari
+
+21
+00:01:32,079 --> 00:01:35,830
+americani e sovietici verso ciò che una successiva indagine della Casa Bianca definì
+
+22
+00:01:35,840 --> 00:01:41,833
+«il dito sul grilletto», riavvolgiamo il nastro di due anni e mezzo.
+
+23
+00:01:41,843 --> 00:01:41,993
+25 maggio 1981.
+
+24
+00:01:42,003 --> 00:01:47,867
+In una conferenza a porte chiuse del KGB a Mosca, il presidente Jurij Andropov affida
+
+25
+00:01:47,867 --> 00:01:51,349
+un mandato diretto e segretissimo agli alti ufficiali dell'intelligence.
+
+26
+00:01:51,360 --> 00:01:55,403
+Secondo la valutazione di Andropov, la nuova amministrazione Reagan non si limita più
+
+27
+00:01:55,413 --> 00:01:58,870
+a contenere Mosca: potrebbe stare preparando il terreno per un
+
+28
+00:01:58,880 --> 00:02:01,350
+improvviso primo attacco nucleare disarmante.
+
+29
+00:02:01,360 --> 00:02:05,350
+Secondo i resoconti della Stasi tedesco-orientale su quella riunione del maggio 1981,
+
+30
+00:02:05,360 --> 00:02:09,910
+desecretati dopo la Guerra fredda, la richiesta centrale di Andropov si riduceva
+
+31
+00:02:09,920 --> 00:02:14,309
+a poche parole: «non consentire alcuna sorpresa».
+
+32
+00:02:14,319 --> 00:02:18,309
+Il programma di preallarme avviato da Andropov si chiama Operazione RYAN,
+
+33
+00:02:18,319 --> 00:02:21,137
+acronimo russo di Attacco Missilistico Nucleare.
+
+34
+00:02:21,147 --> 00:02:27,030
+Diventa la più vasta campagna di raccolta d'intelligence in tempo di pace della storia sovietica.
+
+35
+00:02:27,040 --> 00:02:30,790
+Trecento posizioni del KGB vengono destinate a sostenere l'operazione, coordinate
+
+36
+00:02:30,800 --> 00:02:34,869
+da una divisione dedicata di cinquanta ufficiali a Mosca, incaricata di analizzare
+
+37
+00:02:34,879 --> 00:02:37,750
+gli indicatori di allarme ventiquattr'ore su ventiquattro.
+
+38
+00:02:37,760 --> 00:02:42,470
+All'inizio del 1982, le stazioni d'intelligence sovietiche nelle capitali occidentali —
+
+39
+00:02:42,480 --> 00:02:46,336
+Londra, Washington, Bonn, Parigi e Roma —
+
+40
+00:02:46,346 --> 00:02:50,630
+ricevono l'ordine di trattare l'Operazione RYAN come priorità assoluta.
+
+41
+00:02:50,640 --> 00:02:55,350
+L'Operazione RYAN era profondamente diversa dallo spionaggio tradizionale della Guerra fredda.
+
+42
+00:02:55,360 --> 00:03:03,190
+Gli agenti comuni cercavano segreti concreti: specifiche dei sonar dei sottomarini, frequenze radar dei caccia o tabelle cifrate.
+
+43
+00:03:03,200 --> 00:03:07,066
+Agli ufficiali di RYAN fu ordinato di cercare qualcosa di molto più difficile da interpretare:
+
+44
+00:03:07,076 --> 00:03:11,840
+i sottili sintomi iniziali di un conto alla rovescia imminente.
+
+45
+00:03:11,840 --> 00:03:17,898
+Nel febbraio 1983, il Centro di Mosca trasmise un'ampia direttiva cifrata
+
+46
+00:03:17,908 --> 00:03:18,976
+top secret alla sua residenza di Londra —
+
+47
+00:03:18,986 --> 00:03:25,110
+un documento poi fatto uscire di nascosto e pubblicato dall'ex ufficiale del KGB Oleg Gordievskij.
+
+48
+00:03:25,120 --> 00:03:28,869
+Gli ufficiali avevano l'ordine di tracciare gli spostamenti esatti degli alti
+
+49
+00:03:28,879 --> 00:03:32,524
+dirigenti politici e militari occidentali.
+
+50
+00:03:32,534 --> 00:03:36,390
+Osservare i turni di guardia e i cambi di prontezza nelle basi americane e britanniche.
+
+51
+00:03:36,400 --> 00:03:42,949
+Verificare se gli ospedali stessero accumulando silenziosamente plasma o aumentando i compensi per i donatori di sangue.
+
+52
+00:03:42,959 --> 00:03:49,589
+Monitorare i mattatoi per rilevare picchi improvvisi nella lavorazione della carne destinata alle truppe mobilitate.
+
+53
+00:03:49,599 --> 00:03:53,990
+Persino passare in auto davanti ai ministeri della Difesa dopo il tramonto, contando quante
+
+54
+00:03:54,000 --> 00:03:57,910
+finestre restassero illuminate fino a tarda notte.
+
+55
+00:03:57,920 --> 00:04:02,670
+Persino i più stretti alleati di Mosca nello spionaggio dubitavano del metodo.
+
+56
+00:04:02,680 --> 00:04:07,302
+Markus Wolf, il veterano capo del servizio d'intelligence estero della Germania Est,
+
+57
+00:04:07,312 --> 00:04:11,270
+l'HVA, scrisse poi con scetticismo nelle sue memorie sui tentativi sovietici
+
+58
+00:04:11,280 --> 00:04:15,766
+di inserire indizi sparsi in rigidi modelli informatici, avvertendo che lo zelo
+
+59
+00:04:15,776 --> 00:04:19,990
+burocratico rischiava di soffocare il più elementare buon senso militare.
+
+60
+00:04:20,000 --> 00:04:25,310
+Perché l'Operazione RYAN aveva un punto cieco strutturale integrato nei suoi stessi incentivi.
+
+61
+00:04:25,320 --> 00:04:29,430
+Quando una gerarchia rigida ordina a centinaia di ufficiali di dimostrare che
+
+62
+00:04:29,440 --> 00:04:30,422
+un attacco segreto è imminente...
+
+63
+00:04:30,432 --> 00:04:34,390
+la pressione di carriera spinge ogni stazione nella stessa direzione.
+
+64
+00:04:34,400 --> 00:04:39,618
+Nessuno fa carriera telegrafando a Mosca: «Non sta succedendo nulla».
+
+65
+00:04:39,628 --> 00:04:41,829
+I normali turni notturni possono sembrare sale di guerra.
+
+66
+00:04:41,839 --> 00:04:45,430
+Ordinarie riunioni amministrative possono sembrare consigli di crisi.
+
+67
+00:04:45,440 --> 00:04:49,909
+Sotto sufficiente pressione, quasi ogni ombra comincia a somigliare a una minaccia.
+
+68
+00:04:49,919 --> 00:04:54,421
+Nell'autunno del 1983, quella rete di preallarme operava
+
+69
+00:04:54,431 --> 00:04:57,110
+nel cuore di un anno straordinariamente instabile.
+
+70
+00:04:57,120 --> 00:05:00,630
+Dopo la morte di Leonid Brežnev, Jurij Andropov non era più
+
+71
+00:05:00,640 --> 00:05:02,240
+soltanto il capo del KGB —
+
+72
+00:05:02,240 --> 00:05:06,629
+era Segretario Generale, guida suprema dell'Unione Sovietica.
+
+73
+00:05:06,639 --> 00:05:11,286
+E dal punto di vista del Cremlino, il 1983 appariva profondamente minaccioso.
+
+74
+00:05:11,296 --> 00:05:16,710
+A marzo, il presidente Ronald Reagan definì pubblicamente l'Unione Sovietica un «impero del male».
+
+75
+00:05:16,720 --> 00:05:20,710
+Due settimane dopo, Reagan svelò l'Iniziativa di Difesa Strategica —
+
+76
+00:05:20,720 --> 00:05:24,550
+un progetto di scudo antimissile spaziale che i pianificatori sovietici temevano potesse un
+
+77
+00:05:24,560 --> 00:05:28,756
+giorno neutralizzare la rappresaglia sovietica dopo un primo attacco americano.
+
+78
+00:05:28,766 --> 00:05:32,850
+Sul terreno in Germania Ovest, la NATO si preparava a schierare i nuovi
+
+79
+00:05:32,860 --> 00:05:34,246
+missili balistici americani Pershing II —
+
+80
+00:05:34,256 --> 00:05:38,989
+armi rapide e precisissime, capaci di colpire bersagli critici nella
+
+81
+00:05:38,999 --> 00:05:42,629
+parte occidentale dell'Unione Sovietica in circa otto-dieci minuti, riducendo il tempo
+
+82
+00:05:42,639 --> 00:05:45,830
+di preallarme a un margine quasi nullo.
+
+83
+00:05:45,840 --> 00:05:50,430
+Intanto, lungo i confini dello spazio aereo e delle acque costiere sovietiche, aerei
+
+84
+00:05:50,440 --> 00:05:55,029
+e gruppi d'attacco navali statunitensi conducevano aggressive operazioni di ricognizione —
+
+85
+00:05:55,039 --> 00:06:00,378
+voli di guerra psicologica per testare la copertura radar e i tempi di risposta sovietici.
+
+86
+00:06:00,388 --> 00:06:05,282
+Come descrisse in seguito un ex funzionario statunitense: «Uno squadrone
+
+87
+00:06:05,292 --> 00:06:09,630
+volava dritto verso lo spazio aereo sovietico, gli altri radar si accendevano
+
+88
+00:06:09,640 --> 00:06:11,007
+e le unità entravano in stato di allerta.
+
+89
+00:06:11,017 --> 00:06:17,189
+Poi, all'ultimo minuto, lo squadrone virava e rientrava alla base».
+
+90
+00:06:17,199 --> 00:06:20,870
+Poi arrivò il 1° settembre 1983.
+
+91
+00:06:20,880 --> 00:06:23,989
+Un aereo di linea civile sudcoreano —
+
+92
+00:06:23,999 --> 00:06:25,670
+il volo Korean Air Lines 007 —
+
+93
+00:06:25,680 --> 00:06:31,921
+sconfinò in profondità nello spazio aereo sovietico proibito vicino alla Kamčatka e all'isola di Sachalin durante la notte.
+
+94
+00:06:31,931 --> 00:06:36,603
+Scambiando il velivolo per un aereo da ricognizione americano, un intercettore sovietico
+
+95
+00:06:36,613 --> 00:06:37,883
+Su-15 lo abbatté.
+
+96
+00:06:37,893 --> 00:06:41,029
+Tutte le 269 persone a bordo persero la vita.
+
+97
+00:06:41,039 --> 00:06:46,230
+I contatti diplomatici tra Washington e Mosca si congelarono al livello più basso
+
+98
+00:06:46,240 --> 00:06:49,590
+dalla crisi dei missili di Cuba di ventun anni prima.
+
+99
+00:06:49,600 --> 00:06:53,350
+Appena due settimane prima dell'inizio di Able Archer, scoppiarono due crisi
+
+100
+00:06:53,360 --> 00:06:55,350
+non correlate agli antipodi del pianeta.
+
+101
+00:06:55,360 --> 00:06:58,550
+Il 23 ottobre, un devastante attentato con camion bomba colpì la caserma dei
+
+102
+00:06:58,560 --> 00:07:05,670
+Marines americani a Beirut, spingendo le basi statunitensi nel mondo a rafforzare subito la sicurezza fisica.
+
+103
+00:07:05,680 --> 00:07:09,670
+Quarantotto ore dopo, il 25 ottobre, gli Stati Uniti invasero
+
+104
+00:07:09,680 --> 00:07:12,550
+l'isola caraibica di Grenada — membro del Commonwealth britannico.
+
+105
+00:07:12,560 --> 00:07:17,349
+Poiché Washington non aveva dato quasi alcun preavviso a Londra, il traffico
+
+106
+00:07:17,359 --> 00:07:20,950
+cifrato urgente tra la Casa Bianca e Downing Street schizzò alle stelle nella notte.
+
+107
+00:07:20,960 --> 00:07:25,414
+Per i funzionari di Washington, Beirut e Grenada erano emergenze regionali distinte.
+
+108
+00:07:25,424 --> 00:07:30,102
+Attraverso la lente dell'Operazione RYAN a Mosca, la maggiore sicurezza nelle basi
+
+109
+00:07:30,112 --> 00:07:35,375
+americane unita a un'improvvisa impennata di dispacci segretissimi tra Washington e Londra
+
+110
+00:07:35,375 --> 00:07:38,889
+somigliava in modo inquietante agli indicatori iniziali di un conto alla rovescia.
+
+111
+00:07:38,899 --> 00:07:43,878
+Ogni autunno, la NATO conduceva un vasto insieme di manovre militari coordinate
+
+112
+00:07:43,888 --> 00:07:46,549
+in tutta l'Europa occidentale, chiamato Autumn Forge.
+
+113
+00:07:46,559 --> 00:07:48,825
+Nel 1983, il dispiegamento fu enorme.
+
+114
+00:07:48,835 --> 00:07:51,635
+Subito prima di Able Archer si svolse Reforger —
+
+115
+00:07:51,645 --> 00:07:52,710
+Ritorno delle forze in Germania —
+
+116
+00:07:52,720 --> 00:07:57,110
+un ponte aereo transatlantico che trasferì 19.000 soldati americani in Europa
+
+117
+00:07:57,120 --> 00:08:00,097
+con circa 170 voli in silenzio radio.
+
+118
+00:08:00,107 --> 00:08:05,083
+Subito dopo Reforger arrivava il culmine nucleare simulato di Autumn Forge:
+
+119
+00:08:05,093 --> 00:08:10,518
+Able Archer 83, diretto dal Comando Supremo delle Potenze Alleate in Europa —
+
+120
+00:08:10,528 --> 00:08:12,790
+SHAPE — a Casteau, in Belgio.
+
+121
+00:08:12,800 --> 00:08:17,589
+Per oltre trent'anni, tuttavia, persino la storiografia tradizionale sbagliò un
+
+122
+00:08:17,599 --> 00:08:20,230
+dettaglio fondamentale di Able Archer.
+
+123
+00:08:20,240 --> 00:08:24,469
+Per decenni i testi hanno ripetuto che l'esercitazione durò dieci giorni, dal
+
+124
+00:08:24,479 --> 00:08:27,039
+2 all'11 novembre.
+
+125
+00:08:27,039 --> 00:08:31,253
+Quella cronologia è emersa con precisione solo dopo che il National Security
+
+126
+00:08:31,263 --> 00:08:35,829
+Archive ha ottenuto un rapporto post-operazione coevo della Settima Divisione Aerea
+
+127
+00:08:35,839 --> 00:08:38,469
+dell'Aeronautica statunitense tramite la legge sulla libertà d'informazione (FOIA).
+
+128
+00:08:38,479 --> 00:08:42,902
+Sebbene lo scenario fittizio retrodatasse la crisi politica immaginaria al 2
+
+129
+00:08:42,912 --> 00:08:47,336
+novembre, l'esercitazione attiva di Able Archer 83 durò in realtà
+
+130
+00:08:47,346 --> 00:08:52,101
+cinque giorni — iniziando lunedì 7 novembre, con le procedure simulate di rilascio
+
+131
+00:08:52,111 --> 00:08:55,430
+nucleare al culmine tra l'8 e il 10 novembre.
+
+132
+00:08:55,440 --> 00:08:59,269
+Quella data d'inizio aveva un enorme peso simbolico a Mosca.
+
+133
+00:08:59,279 --> 00:09:01,829
+Il 7 novembre era il Giorno della Rivoluzione —
+
+134
+00:09:01,839 --> 00:09:05,670
+l'anniversario della Rivoluzione bolscevica, una delle ricorrenze più importanti
+
+135
+00:09:05,680 --> 00:09:07,750
+del calendario sovietico.
+
+136
+00:09:07,760 --> 00:09:11,829
+Nella pianificazione militare della Guerra fredda di entrambi i blocchi, le grandi festività
+
+137
+00:09:11,839 --> 00:09:16,149
+erano considerate periodi di maggiore vulnerabilità, in cui i leader politici erano
+
+138
+00:09:16,159 --> 00:09:19,243
+distratti e il personale di turno era ridotto.
+
+139
+00:09:19,253 --> 00:09:24,219
+E il 7 novembre 1983, un'inconfondibile crisi personale incombeva
+
+140
+00:09:24,229 --> 00:09:25,829
+sullo stesso Cremlino.
+
+141
+00:09:25,839 --> 00:09:29,750
+Per la prima volta da quando aveva preso il potere, il Segretario Generale Jurij Andropov
+
+142
+00:09:29,760 --> 00:09:34,240
+non comparve sul Mausoleo di Lenin sulla Piazza Rossa per la parata annuale.
+
+143
+00:09:34,240 --> 00:09:38,389
+Era ricoverato con un'insufficienza renale grave, ormai allo stremo e lontano
+
+144
+00:09:38,399 --> 00:09:43,110
+dagli sguardi — lasciando una dirigenza sovietica rigida e ansiosa a operare senza
+
+145
+00:09:43,120 --> 00:09:46,310
+una guida in salute al timone.
+
+146
+00:09:46,320 --> 00:09:51,638
+Se Able Archer 83 si fosse limitata a ripetere il copione consueto degli autunni
+
+147
+00:09:51,648 --> 00:09:56,537
+precedenti, gli osservatori sovietici l'avrebbero forse archiviata come teatro prevedibile.
+
+148
+00:09:56,547 --> 00:10:02,470
+Invece, i pianificatori della NATO resero l'edizione del 1983 nettamente più realistica.
+
+149
+00:10:02,480 --> 00:10:06,710
+Settimane prima, oltre cinquanta ufficiali di stato maggiore della NATO avevano seguito
+
+150
+00:10:06,720 --> 00:10:11,430
+un addestramento speciale per praticare le nuove procedure di rilascio delle armi nucleari.
+
+151
+00:10:11,440 --> 00:10:16,470
+In quei cinque giorni, i quartier generali alleati passarono metodicamente attraverso ogni
+
+152
+00:10:16,480 --> 00:10:20,069
+fase di allerta, salendo fino alla simulazione di Allerta Generale —
+
+153
+00:10:20,079 --> 00:10:22,790
+l'equivalente NATO del DEFCON 1.
+
+154
+00:10:22,800 --> 00:10:28,870
+I team di comando simularono il trasferimento dai quartier generali permanenti di guerra a quelli alternativi.
+
+155
+00:10:28,880 --> 00:10:33,590
+Nel copione dell'esercitazione — che contrapponeva le forze NATO «Blu» a una
+
+156
+00:10:33,600 --> 00:10:35,829
+fittizia invasione «Arancione» dell'Europa occidentale —
+
+157
+00:10:35,839 --> 00:10:42,710
+i comandanti seguirono la catena politica formale per richiedere l'autorizzazione nucleare da Washington e Londra.
+
+158
+00:10:42,720 --> 00:10:47,769
+Gli alti funzionari statunitensi tennero deliberatamente fuori dalla partecipazione dal vivo
+
+159
+00:10:47,779 --> 00:10:52,550
+il presidente Reagan e il vicepresidente George H. W. Bush per evitare di provocare Mosca.
+
+160
+00:10:52,560 --> 00:10:57,430
+Eppure, poiché la NATO introdusse al contempo nuovi formati di messaggi cifrati e
+
+161
+00:10:57,440 --> 00:11:02,710
+periodi di deliberato silenzio radio, l'intelligence dei segnali sovietica in ascolto dall'esterno
+
+162
+00:11:02,720 --> 00:11:07,190
+vide procedure sorprendentemente simili a preparativi di guerra reali.
+
+163
+00:11:07,200 --> 00:11:12,310
+I documenti desecretati hanno inoltre smentito la rassicurante tesi del dopoguerra secondo cui Able Archer
+
+164
+00:11:12,320 --> 00:11:13,909
+non uscì mai dalle sale riunioni.
+
+165
+00:11:13,919 --> 00:11:19,269
+Mentre gli ufficiali nei comandi lavoravano sui faldoni «Solo esercitazione», i documenti FOIA confermano
+
+166
+00:11:19,279 --> 00:11:22,651
+che unità sul campo in Germania Ovest —
+
+167
+00:11:23,232 --> 00:11:24,886
+vicino a Ulma, Schwäbisch Gmünd e Heilbronn —
+
+168
+00:11:24,896 --> 00:11:28,470
+portarono sistemi missilistici privi di testate fuori dalle caserme verso siti boschivi di dispersione,
+
+169
+00:11:28,480 --> 00:11:31,670
+scortati da convogli di sicurezza realistici.
+
+170
+00:11:31,680 --> 00:11:37,030
+Per gli ufficiali NATO nell'esercitazione, il realismo aveva uno scopo chiaro in tempo
+
+171
+00:11:37,040 --> 00:11:40,854
+di pace: le procedure d'emergenza sono inutili se non vengono mai testate sotto pressione.
+
+172
+00:11:40,864 --> 00:11:45,390
+Per chi osservava da dietro la Cortina di Ferro, era difficile distinguere
+
+173
+00:11:45,400 --> 00:11:46,922
+il realismo dalla mobilitazione.
+
+174
+00:11:46,932 --> 00:11:54,790
+E Mosca aveva un proprio amaro precedente per diffidare delle manovre al confine.
+
+175
+00:11:54,800 --> 00:11:58,790
+Quindici anni prima, nell'agosto 1968, la stessa Unione Sovietica
+
+176
+00:11:58,800 --> 00:12:05,070
+aveva usato grandi esercitazioni del Patto di Varsavia come copertura operativa per
+
+177
+00:12:05,080 --> 00:12:07,110
+la propria invasione della Cecoslovacchia.
+
+178
+00:12:07,120 --> 00:12:11,600
+Nell'esperienza del Cremlino, un gioco di guerra non era necessariamente la prova
+
+179
+00:12:11,610 --> 00:12:13,750
+che la pace fosse al sicuro.
+
+180
+00:12:13,760 --> 00:12:16,710
+Poteva anche essere un camuffamento.
+
+181
+00:12:16,720 --> 00:12:21,818
+A metà di quei cinque giorni tesi, il quadro d'intelligence si divide in
+
+182
+00:12:21,828 --> 00:12:26,069
+due stanze — e due spie che trasmettono rapporti urgenti in direzioni
+
+183
+00:12:26,079 --> 00:12:29,590
+opposte attraverso la Cortina di Ferro.
+
+184
+00:12:29,600 --> 00:12:35,464
+La prima stanza si trova dentro l'ambasciata sovietica a Londra, su Kensington Palace Gardens.
+
+185
+00:12:35,474 --> 00:12:39,509
+Dietro una scrivania nella residenza del KGB siede un alto ufficiale
+
+186
+00:12:39,519 --> 00:12:42,326
+dell'intelligence sovietica di nome Oleg Gordievskij.
+
+187
+00:12:42,336 --> 00:12:47,387
+Mosca affida a Gordievskij il traffico cifrato più sensibile della stazione e
+
+188
+00:12:47,397 --> 00:12:50,880
+si prepara a nominarlo capo ad interim del KGB in Gran Bretagna.
+
+189
+00:12:50,880 --> 00:12:55,003
+Ciò che Mosca non sa è che dal 1974 Gordievskij
+
+190
+00:12:55,013 --> 00:13:00,791
+passa segretamente i segreti del KGB direttamente all'intelligence britannica —
+
+191
+00:13:00,801 --> 00:13:03,430
+l'MI6 — con il nome in codice Sunbeam.
+
+192
+00:13:03,440 --> 00:13:05,705
+Intorno all'8 o al 9 novembre —
+
+193
+00:13:05,705 --> 00:13:09,030
+proprio mentre Able Archer raggiungeva la fase simulata di rilascio nucleare —
+
+194
+00:13:09,040 --> 00:13:15,386
+Gordievskij raccontò in seguito di aver ricevuto un telegramma lampo urgente dal quartier generale del KGB a Mosca.
+
+195
+00:13:15,386 --> 00:13:18,255
+Qui è fondamentale attenersi con rigore alle fonti storiche.
+
+196
+00:13:18,265 --> 00:13:22,363
+Ancora oggi, nessun testo d'archivio originale di quel telegramma lampo dell'8
+
+197
+00:13:22,373 --> 00:13:26,230
+o 9 novembre è mai stato reso pubblico da Mosca.
+
+198
+00:13:26,240 --> 00:13:30,566
+Il National Security Archive sottolinea esplicitamente questa lacuna, che resta
+
+199
+00:13:30,576 --> 00:13:36,932
+uno dei motivi per cui gli storici dibattono ancora l'esatta formulazione degli ordini interni del Centro di Mosca.
+
+200
+00:13:36,942 --> 00:13:40,949
+Ciò che gli archivi occidentali confermano sono i rapporti urgenti di Gordievskij all'MI6
+
+201
+00:13:40,959 --> 00:13:44,170
+— e l'allarme che scatenarono a Londra e Washington.
+
+202
+00:13:44,180 --> 00:13:50,069
+Secondo Gordievskij, il Centro di Mosca non stava trattando Able Archer come una routine della NATO.
+
+203
+00:13:50,079 --> 00:13:55,868
+Il quartier generale ordinava con urgenza alle residenze occidentali di verificare se le basi americane
+
+204
+00:13:55,878 --> 00:13:57,670
+fossero passate a un reale stato di allerta da combattimento —
+
+205
+00:13:57,680 --> 00:14:01,830
+cercando di capire se fosse davvero iniziato un conto alla rovescia occidentale.
+
+206
+00:14:01,840 --> 00:14:06,939
+Per inchieste desecretate sulla Guerra fredda basate sugli archivi primari, iscrivetevi al canale.
+
+207
+00:14:06,949 --> 00:14:11,670
+Duecento miglia a est oltre la Manica si trova la seconda
+
+208
+00:14:11,680 --> 00:14:14,230
+stanza — dentro il quartier generale della NATO a Bruxelles.
+
+209
+00:14:14,240 --> 00:14:20,069
+Nella Direzione Economica della NATO lavora un riservato analista tedesco-occidentale di nome Rainer Rupp.
+
+210
+00:14:20,079 --> 00:14:24,274
+Per i colleghi a Bruxelles, Rupp è un funzionario fidato con
+
+211
+00:14:24,274 --> 00:14:26,550
+accesso ai documenti segretissimi «Cosmic Top Secret» dell'Alleanza.
+
+212
+00:14:26,560 --> 00:14:30,870
+Per il servizio d'intelligence di Markus Wolf a Berlino Est, Rupp è una
+
+213
+00:14:30,880 --> 00:14:35,750
+delle talpe più preziose della Guerra fredda — nome in codice Agente Topaz.
+
+214
+00:14:35,760 --> 00:14:41,323
+L'ironia che si consuma in Europa quella settimana sembra impossibile da inventare.
+
+215
+00:14:41,333 --> 00:14:45,110
+A Londra, la talpa britannica dentro il KGB —
+
+216
+00:14:45,120 --> 00:14:48,923
+Gordievskij — avvertiva l'Occidente che Mosca appariva sinceramente allarmata.
+
+217
+00:14:48,933 --> 00:14:53,310
+Nello stesso identico momento a Bruxelles, la talpa tedesco-orientale dentro
+
+218
+00:14:53,320 --> 00:14:57,110
+la NATO — Rupp — riceveva richieste angosciate dai suoi superiori
+
+219
+00:14:57,120 --> 00:15:01,670
+che gli chiedevano se la NATO si stesse mobilitando segretamente per la guerra.
+
+220
+00:15:01,680 --> 00:15:06,230
+Verificando il reale assetto della NATO dall'interno dell'edificio, Rupp cifrò una
+
+221
+00:15:06,240 --> 00:15:09,256
+trasmissione lampo urgente verso Berlino Est.
+
+222
+00:15:09,266 --> 00:15:14,389
+La sua valutazione era chiara: la NATO non si stava mobilitando.
+
+223
+00:15:14,399 --> 00:15:18,914
+Able Archer 83 era strettamente un'esercitazione.
+
+224
+00:15:18,914 --> 00:15:21,750
+Ciononostante, in interviste successive —
+
+225
+00:15:21,760 --> 00:15:23,670
+incluso un documentario del 2015 —
+
+226
+00:15:23,680 --> 00:15:28,150
+Rupp ricordò che i suoi referenti tedesco-orientali gli dissero che «i russi
+
+227
+00:15:28,160 --> 00:15:32,870
+sono davvero spaventati», descrivendo una dirigenza sovietica timorosa che Able Archer potesse
+
+228
+00:15:32,880 --> 00:15:37,110
+servire da copertura per un attacco reale nonostante i suoi stessi rapporti rassicuranti.
+
+229
+00:15:37,120 --> 00:15:41,509
+Persino con un agente di alto livello dentro il quartier generale NATO che segnalava che
+
+230
+00:15:41,519 --> 00:15:48,657
+l'esercitazione era finta, l'ansia istituzionale a Mosca si rivelò incredibilmente difficile da spegnere.
+
+231
+00:15:48,667 --> 00:15:53,142
+Mentre le spie si scambiavano silenziosi avvertimenti tra Londra e Bruxelles, i monitor militari
+
+232
+00:15:53,152 --> 00:15:59,509
+della NATO in Germania Ovest iniziarono a rilevare movimenti concreti e insoliti oltre il confine intertedesco.
+
+233
+00:15:59,519 --> 00:16:05,269
+Documenti d'intelligence desecretati hanno poi registrato una vasta anomalia tra il 4
+
+234
+00:16:05,279 --> 00:16:08,310
+e il 10 novembre: un improvviso stop operativo —
+
+235
+00:16:08,320 --> 00:16:13,110
+la sospensione delle normali operazioni di volo dell'aviazione sovietica nell'intero
+
+236
+00:16:13,120 --> 00:16:16,790
+teatro, lasciando in aria quasi solo voli di ricognizione d'intelligence.
+
+237
+00:16:16,800 --> 00:16:21,777
+All'inizio, quella pausa sembrava confondersi con il calendario festivo del Giorno della Rivoluzione.
+
+238
+00:16:21,787 --> 00:16:25,814
+Poi arrivarono le intercettazioni militari che scossero i comandanti aerei occidentali.
+
+239
+00:16:25,824 --> 00:16:31,030
+Secondo il rapporto del 1990 del Comitato consultivo presidenziale per l'intelligence estera
+
+240
+00:16:31,040 --> 00:16:36,230
+e relativi fascicoli coevi, le armate aeree sovietiche in Germania Est e
+
+241
+00:16:36,240 --> 00:16:39,269
+Polonia furono messe in stato di allerta elevata.
+
+242
+00:16:39,279 --> 00:16:45,010
+Ricostruzioni storiche che citano direttive dell'aviazione sovietica descrivono il comandante
+
+243
+00:16:45,020 --> 00:16:48,043
+maresciallo Pavel Kutachov mentre ordinava alle divisioni di cacciabombardieri —
+
+244
+00:16:48,053 --> 00:16:51,670
+incluse unità della Quarta Armata Aerea sovietica in Polonia e
+
+245
+00:16:51,680 --> 00:16:53,749
+reggimenti d'attacco in Germania Est —
+
+246
+00:16:53,759 --> 00:16:59,600
+di passare a prontezza elevata, con uno squadrone per reggimento armato di ordigni
+
+247
+00:16:59,600 --> 00:17:02,950
+nucleari in allerta a trenta minuti, nota come Prontezza 3.
+
+248
+00:17:02,960 --> 00:17:08,710
+Quei rapporti grezzi arrivarono alla base aerea di Ramstein, in Germania Ovest,
+
+249
+00:17:08,720 --> 00:17:11,510
+sulla scrivania del maggior generale Leonard Perroots —
+
+250
+00:17:11,520 --> 00:17:13,750
+vice capo di stato maggiore per l'intelligence
+
+251
+00:17:13,760 --> 00:17:16,390
+dell'Aeronautica statunitense in Europa.
+
+252
+00:17:16,400 --> 00:17:21,760
+Considerate il dilemma di Perroots e del suo superiore, il comandante in capo
+
+253
+00:17:21,760 --> 00:17:22,356
+dell'USAFE, generale Billy Minter.
+
+254
+00:17:22,366 --> 00:17:27,429
+La NATO è a metà di un'esercitazione simulata di rilascio nucleare.
+
+255
+00:17:27,439 --> 00:17:31,669
+Appena oltre il confine, le unità aeree sovietiche hanno cambiato bruscamente assetto
+
+256
+00:17:31,679 --> 00:17:34,289
+passando a una maggiore prontezza da combattimento.
+
+257
+00:17:34,299 --> 00:17:40,150
+Secondo la dottrina militare convenzionale, la scelta burocratica sicura è ovvia: raccomandare
+
+258
+00:17:40,160 --> 00:17:44,549
+di alzare i livelli di allerta reali americani per rispondere, proteggendo le basi NATO da
+
+259
+00:17:44,559 --> 00:17:46,710
+una possibile mossa a sorpresa.
+
+260
+00:17:46,720 --> 00:17:51,542
+Eppure, provate a immaginare cosa sarebbe successo minuti dopo aver alzato quell'allerta.
+
+261
+00:17:51,552 --> 00:17:57,510
+Se gli osservatori sovietici dell'Operazione RYAN temevano già che Able
+
+262
+00:17:57,520 --> 00:18:02,230
+Archer mascherasse un attacco imminente, vedere vere basi americane non simulate in tutta
+
+263
+00:18:02,240 --> 00:18:07,558
+Europa passare a un livello reale di allerta bellica sarebbe potuto apparire come la conferma.
+
+264
+00:18:07,568 --> 00:18:12,230
+Una classica spirale a specchio — in cui nessuna delle due parti cerca la guerra, ma
+
+265
+00:18:12,240 --> 00:18:17,350
+le precauzioni difensive di entrambi spingono l'avversario sempre più vicino al baratro.
+
+266
+00:18:17,360 --> 00:18:21,750
+Il maggior generale Perroots soppesò l'intelligence che aveva davanti...
+
+267
+00:18:21,760 --> 00:18:24,769
+e consigliò al generale Billy Minter di mantenere la calma —
+
+268
+00:18:24,779 --> 00:18:29,679
+raccomandando che le forze statunitensi lasciassero invariati i propri livelli di allerta reali.
+
+269
+00:18:30,426 --> 00:18:31,982
+Minter acconsentì.
+
+270
+00:18:31,992 --> 00:18:36,230
+Sette anni dopo, quando il Comitato consultivo presidenziale per l'intelligence estera valutò
+
+271
+00:18:36,240 --> 00:18:41,110
+quanto accaduto a Ramstein, il suo rapporto riservato elogiò la loro moderazione —
+
+272
+00:18:41,120 --> 00:18:44,470
+ma denunciò una falla gravissima nell'intelligence americana.
+
+273
+00:18:44,480 --> 00:18:48,870
+Nelle parole esatte del comitato: «questi ufficiali agirono correttamente per
+
+274
+00:18:48,880 --> 00:18:53,750
+istinto, non grazie a direttive informate, poiché negli anni precedenti ad
+
+275
+00:18:53,760 --> 00:18:56,570
+Able Archer non avevano ricevuto alcuna indicazione sul possibile
+
+276
+00:18:56,580 --> 00:19:01,909
+significato degli evidenti cambiamenti nel pensiero militare e politico sovietico».
+
+277
+00:19:01,919 --> 00:19:05,630
+Perroots non dimenticò mai quanto fosse stato sottile quel margine.
+
+278
+00:19:05,640 --> 00:19:07,830
+Sei anni dopo, nel gennaio 1989 —
+
+279
+00:19:07,840 --> 00:19:11,909
+ormai promosso generale di corpo d'armata a tre stelle e in procinto di lasciare la direzione
+
+280
+00:19:11,919 --> 00:19:14,230
+dell'Agenzia d'Intelligence della Difesa —
+
+281
+00:19:14,240 --> 00:19:19,686
+Perroots scrisse un'appendice riservata di fine mandato avvertendo che l'intelligence americana non aveva
+
+282
+00:19:19,696 --> 00:19:24,750
+compreso quanto pericolosamente Mosca avesse reagito ad Able Archer 83.
+
+283
+00:19:24,760 --> 00:19:27,749
+Quel promemoria di congedo contribuì a spingere la Casa Bianca ad avviare una
+
+284
+00:19:27,759 --> 00:19:33,282
+revisione completa da tutte le fonti della psicosi di guerra del 1983.
+
+285
+00:19:33,282 --> 00:19:37,686
+Venerdì 11 novembre 1983, Able Archer 83 si concluse come previsto.
+
+286
+00:19:37,696 --> 00:19:41,590
+Gli stati maggiori della NATO chiusero i loro faldoni «Solo esercitazione».
+
+287
+00:19:41,600 --> 00:19:46,630
+In Germania Est e in Polonia, le unità aeree sovietiche rientrarono silenziosamente dall'allerta.
+
+288
+00:19:46,640 --> 00:19:52,859
+Nessun missile partì; nessuna sirena suonò su Berlino, Londra o Mosca.
+
+289
+00:19:52,869 --> 00:19:57,693
+Per quasi tutti sulla Terra, fu un normale, grigio venerdì di novembre.
+
+290
+00:19:57,703 --> 00:20:03,631
+A porte chiuse, le ripercussioni d'intelligence durarono per anni.
+
+291
+00:20:03,641 --> 00:20:07,887
+I registri desecretati del Ministero della Difesa britannico mostrano che nel marzo
+
+292
+00:20:07,897 --> 00:20:16,150
+1984 il Comitato congiunto d'intelligence documentò «una reazione sovietica senza precedenti ad Able Archer 83».
+
+293
+00:20:16,160 --> 00:20:20,390
+Il primo ministro Margaret Thatcher incaricò i suoi ministri di studiare come
+
+294
+00:20:20,400 --> 00:20:24,230
+l'Occidente potesse ridurre il rischio di un errore di calcolo sovietico ed esortò
+
+295
+00:20:24,240 --> 00:20:28,710
+Washington a prendere sul serio i timori di Mosca.
+
+296
+00:20:28,720 --> 00:20:33,590
+A Washington, il presidente Ronald Reagan stava già facendo i conti in prima persona
+
+297
+00:20:33,600 --> 00:20:36,950
+con l'enormità di una guerra nucleare.
+
+298
+00:20:36,960 --> 00:20:39,590
+Venerdì 18 novembre 1983 —
+
+299
+00:20:39,600 --> 00:20:42,230
+una settimana dopo la fine di Able Archer —
+
+300
+00:20:42,240 --> 00:20:46,081
+Reagan trascorse un pomeriggio nella Situation Room della Casa Bianca con
+
+301
+00:20:46,081 --> 00:20:49,990
+il segretario alla Difesa Caspar Weinberger e il capo degli stati maggiori riuniti, generale John Vessey,
+
+302
+00:20:50,000 --> 00:20:54,390
+per un briefing completo sul piano di guerra nucleare americano.
+
+303
+00:20:54,400 --> 00:21:00,550
+Quella sera, Reagan annotò due passaggi straordinari nel suo diario ufficiale della Casa Bianca.
+
+304
+00:21:00,560 --> 00:21:04,670
+Riflettendo sul briefing nella Situation Room, scrisse: «È un pensiero
+
+305
+00:21:04,680 --> 00:21:06,710
+che fa riflettere: ci viene detto che la distruzione sarebbe
+
+306
+00:21:06,720 --> 00:21:09,630
+più grande di qualsiasi cosa il mondo abbia mai visto.
+
+307
+00:21:09,640 --> 00:21:12,230
+Ne sono uscito ancora più convinto che dobbiamo
+
+308
+00:21:12,240 --> 00:21:16,950
+trovare il modo di ottenere limitazioni e riduzioni degli armamenti».
+
+309
+00:21:16,960 --> 00:21:20,950
+E in precedenza, nella stessa pagina del 18 novembre, dopo aver parlato con
+
+310
+00:21:20,960 --> 00:21:26,229
+il segretario di Stato George Shultz di aprire canali migliori con Mosca, Reagan scrisse:
+
+311
+00:21:26,239 --> 00:21:30,497
+«Sento che i sovietici sono così ossessionati dalla difesa, così paranoici all'idea
+
+312
+00:21:30,507 --> 00:21:33,830
+di essere attaccati che, senza essere in alcun modo morbidi con loro,
+
+313
+00:21:33,840 --> 00:21:36,312
+dovremmo dirgli che qui nessuno ha alcuna
+
+314
+00:21:36,322 --> 00:21:38,321
+intenzione di fare una cosa simile.
+
+315
+00:21:38,331 --> 00:21:42,710
+Che diavolo hanno che qualcuno possa volere?».
+
+316
+00:21:42,720 --> 00:21:46,270
+Eppure il dibattito su quanto il mondo sia andato davvero vicino al baratro
+
+317
+00:21:46,280 --> 00:21:49,830
+nel novembre 1983 non si è chiuso negli anni Ottanta —
+
+318
+00:21:49,840 --> 00:21:51,830
+e divide ancora oggi gli storici.
+
+319
+00:21:51,840 --> 00:21:59,480
+Nel maggio 1984, la stima speciale dell'intelligence della CIA SNIE 11-10-84
+
+320
+00:21:59,840 --> 00:22:02,502
+— redatta soprattutto dall'analista senior Fritz Ermarth —
+
+321
+00:22:02,512 --> 00:22:07,563
+ridimensionò l'allarme, giudicando che Mosca non si aspettasse davvero un
+
+322
+00:22:07,573 --> 00:22:11,677
+attacco imminente e stesse piuttosto «ingigantendo il pericolo di guerra» come
+
+323
+00:22:11,687 --> 00:22:15,919
+propaganda politica per dividere la NATO sullo schieramento dei Pershing II.
+
+324
+00:22:15,919 --> 00:22:19,909
+Già all'inizio di quella primavera, Reagan aveva chiesto in privato all'ambasciatore
+
+325
+00:22:19,919 --> 00:22:24,230
+statunitense a Mosca Arthur Hartman se i leader sovietici temessero davvero Washington,
+
+326
+00:22:24,240 --> 00:22:27,600
+o se quella retorica fosse soprattutto propaganda.
+
+327
+00:22:27,675 --> 00:22:33,350
+Sei anni dopo, il 15 febbraio 1990, il Comitato consultivo presidenziale
+
+328
+00:22:33,360 --> 00:22:37,510
+per l'intelligence estera giunse a una conclusione ben più cupa nel suo
+
+329
+00:22:37,520 --> 00:22:40,470
+rapporto segreto al presidente George H. W.
+
+330
+00:22:40,480 --> 00:22:43,710
+Bush, intitolato La «psicosi di guerra» sovietica —
+
+331
+00:22:43,720 --> 00:22:48,470
+infine desecretato nell'ottobre 2015 dopo una battaglia FOIA durata dodici anni
+
+332
+00:22:48,480 --> 00:22:49,190
+dal National Security Archive.
+
+333
+00:22:49,200 --> 00:22:52,789
+Il comitato concluse che c'erano pochi dubbi sul fatto che i sovietici fossero rimasti
+
+334
+00:22:52,799 --> 00:22:57,734
+sinceramente allarmati da Able Archer, avvertendo che gli Stati Uniti «potrebbero
+
+335
+00:22:57,744 --> 00:23:00,870
+aver messo involontariamente i rapporti con l'Unione Sovietica con il dito
+
+336
+00:23:00,880 --> 00:23:06,905
+sul grilletto», e condannando l'«errore particolarmente grave» di Washington: «presumere che,
+
+337
+00:23:06,915 --> 00:23:10,390
+poiché noi sappiamo che gli Stati Uniti non scateneranno la Terza
+
+338
+00:23:10,400 --> 00:23:14,294
+Guerra Mondiale, anche i prossimi leader del Cremlino lo crederanno».
+
+339
+00:23:14,304 --> 00:23:18,389
+Ancora oggi, gli studiosi continuano a mettere alla prova entrambi i lati degli archivi.
+
+340
+00:23:18,399 --> 00:23:22,470
+In un importante studio del 2020 sul Journal of Cold War
+
+341
+00:23:22,480 --> 00:23:26,789
+Studies intitolato «La psicosi di guerra che non ci fu», lo storico della Duke University Simon
+
+342
+00:23:26,799 --> 00:23:31,350
+Miles ha esaminato documenti del Blocco orientale appena aperti, sostenendo che l'Operazione
+
+343
+00:23:31,360 --> 00:23:35,110
+RYAN fosse ben lontana dall'essere pienamente operativa nel 1983 —
+
+344
+00:23:35,120 --> 00:23:39,909
+e che il monitoraggio interno del Patto di Varsavia su Able Archer rimase molto
+
+345
+00:23:39,919 --> 00:23:42,229
+più calmo di quanto sostenuto dalle ricostruzioni occidentali.
+
+346
+00:23:42,239 --> 00:23:46,679
+Altri storici e archivisti, citando il rapporto del PFIAB, lo stop
+
+347
+00:23:46,679 --> 00:23:50,950
+dell'aviazione sovietica e gli avvertimenti di Gordievskij, ribattono che persino un sistema
+
+348
+00:23:50,960 --> 00:23:56,710
+di preallarme imperfetto e incompleto dentro una dirigenza paranoica comporta un rischio inaccettabile di errore di calcolo.
+
+349
+00:23:56,720 --> 00:24:00,869
+Durante Able Archer 83 non fu sparato un solo colpo.
+
+350
+00:24:00,879 --> 00:24:04,549
+Eppure, che Mosca fosse a un passo dal panico o soltanto sul filo della tensione,
+
+351
+00:24:04,559 --> 00:24:08,750
+quei cinque giorni di novembre dimostrarono quanto sottile possa diventare la linea tra
+
+352
+00:24:08,760 --> 00:24:11,350
+un'esercitazione di routine e una crisi reale quando due
+
+353
+00:24:11,360 --> 00:24:14,149
+superpotenze si muovono al buio.
+
+354
+00:24:14,159 --> 00:24:19,190
+E la spia che contribuì ad avvertire Londra e Washington pagò un prezzo indimenticabile.
+
+355
+00:24:19,200 --> 00:24:25,097
+Due anni dopo, nel 1985, Oleg Gordievskij fu richiamato bruscamente
+
+356
+00:24:25,097 --> 00:24:29,269
+a Mosca con il pretesto di una falsa promozione e riuscì a fuggire a malapena oltre il
+
+357
+00:24:29,279 --> 00:24:33,003
+confine finlandese nascosto nel bagagliaio di un'auto diplomatica britannica
+
+358
+00:24:33,013 --> 00:24:39,750
+— perché un traditore dentro il quartier generale della CIA aveva bruciato le fonti occidentali a Mosca.
+
+359
+00:24:39,760 --> 00:24:44,481
+Qui si chiude il fascicolo ufficiale. Questo è Omitted.
+
+360
+00:24:44,491 --> 00:24:49,316
+Per scoprire come un ufficiale di medio livello della CIA con uno stipendio di 69.000 dollari
+
+361
+00:24:49,326 --> 00:24:51,579
+l'anno tradì la rete di spie americane in Unione Sovietica —
+
+362
+00:24:51,589 --> 00:24:55,830
+e comprò in contanti una casa da mezzo milione di dollari e una Jaguar rosso cremisi
+
+363
+00:24:55,840 --> 00:24:58,600
+— cliccate proprio qui.

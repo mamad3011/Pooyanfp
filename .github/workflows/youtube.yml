@@ -28,6 +28,7 @@ jobs:
           sparse-checkout: |
             publisher
             docs/repack
+            videos/**/*.srt
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v5
         with:

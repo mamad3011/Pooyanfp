@@ -1,0 +1,1451 @@
+1
+00:00:00,080 --> 00:00:06,390
+Kasım 1983'te NATO, bir nükleer savaşın provasını yaptı.
+
+2
+00:00:06,400 --> 00:00:10,790
+Moskova bunun bir prova olduğuna inanmamış olabilir.
+
+3
+00:00:10,800 --> 00:00:15,110
+Kendinizi Batı Avrupa'daki bir NATO komuta merkezinde hayal edin:
+
+4
+00:00:15,120 --> 00:00:18,550
+7 Kasım 1983, Pazartesi.
+
+5
+00:00:18,560 --> 00:00:24,150
+Önünüzdeki masada üzerinde «Yalnızca Tatbikat» damgası bulunan kalın bir dosya duruyor.
+
+6
+00:00:24,160 --> 00:00:28,310
+Önümüzdeki beş gün boyunca göreviniz, bir nükleer saldırıya yetki vermek için
+
+7
+00:00:28,320 --> 00:00:32,349
+gereken şifreli prosedür zincirini adım adım uygulamak.
+
+8
+00:00:32,359 --> 00:00:35,814
+Alışılmadık şifreli telsiz formatlarına geçmek.
+
+9
+00:00:35,824 --> 00:00:41,254
+Müttefik karargâh personelini kalıcı barış binalarından yedek savaş karargâhlarına kaydırma provası yapmak.
+
+10
+00:00:41,264 --> 00:00:46,790
+Simüle edilmiş genel alarma kadar her alarm seviyesinden tek tek geçmek.
+
+11
+00:00:46,800 --> 00:00:50,310
+Odanızdaki her subay bunun bir tatbikat olduğunu biliyor:
+
+12
+00:00:50,320 --> 00:00:56,837
+Able Archer 83 adlı yıllık NATO komuta tatbikatı.
+
+13
+00:00:56,847 --> 00:01:00,229
+Bin mil doğuda, Moskova'da ise manzara çok farklı görünüyor.
+
+14
+00:01:00,239 --> 00:01:04,373
+Sovyet istihbarat subaylarının elinde sizin «Yalnızca Tatbikat» dosyanız yok.
+
+15
+00:01:04,383 --> 00:01:07,819
+Avrupa'yı kendi gizli erken uyarı ağları üzerinden izliyorlar:
+
+16
+00:01:07,829 --> 00:01:12,766
+Amerika Birleşik Devletleri'nin rutin bir askerî manevranın ardına
+
+17
+00:01:12,766 --> 00:01:17,483
+sürpriz bir ilk saldırıyı gizlediği anı yakalamak için kurulmuş bir sistem.
+
+18
+00:01:17,493 --> 00:01:21,270
+Ve Kasım 1983'ün o beş dondurucu günü boyunca...
+
+19
+00:01:21,280 --> 00:01:27,510
+Batı Avrupa'dan gelen sinyaller Moskova'nın en karanlık senaryosuyla örtüşmeye başlıyor.
+
+20
+00:01:27,520 --> 00:01:32,069
+Beş günlük bir NATO tatbikatının Amerikalı ve Sovyet yetkilileri,
+
+21
+00:01:32,079 --> 00:01:35,830
+sonraki bir Beyaz Saray soruşturmasının «kıl payı tetikte» diye tanımladığı
+
+22
+00:01:35,840 --> 00:01:41,833
+noktaya nasıl ittiğini anlamak için iki buçuk yıl geriye saralım.
+
+23
+00:01:41,843 --> 00:01:41,993
+25 Mayıs 1981.
+
+24
+00:01:42,003 --> 00:01:47,867
+Moskova'da kapalı kapılar ardında yapılan bir KGB konferansında Başkan Yuri Andropov,
+
+25
+00:01:47,867 --> 00:01:51,349
+kıdemli istihbarat subaylarına açık ve çok gizli bir talimat veriyor.
+
+26
+00:01:51,360 --> 00:01:55,403
+Andropov'un değerlendirmesine göre yeni Reagan yönetimi artık yalnızca
+
+27
+00:01:55,413 --> 00:01:58,870
+Moskova'yı çevrelemekle kalmıyor; ani ve silahsızlandırıcı bir
+
+28
+00:01:58,880 --> 00:02:01,350
+nükleer ilk saldırının zeminini hazırlıyor olabilir.
+
+29
+00:02:01,360 --> 00:02:05,350
+Soğuk Savaş sonrası gizliliği kaldırılan Doğu Alman Stasi özetlerine göre,
+
+30
+00:02:05,360 --> 00:02:09,910
+Mayıs 1981'deki o toplantıda Andropov'un temel talebi tek bir emirde
+
+31
+00:02:09,920 --> 00:02:14,309
+özetleniyordu: «Hiçbir sürprize izin vermeyin.»
+
+32
+00:02:14,319 --> 00:02:18,309
+Andropov'un başlattığı erken uyarı programının adı RYAN Operasyonu'dur:
+
+33
+00:02:18,319 --> 00:02:21,137
+Rusça «Nükleer Füze Saldırısı» ifadesinin kısaltması.
+
+34
+00:02:21,147 --> 00:02:27,030
+Bu program, Sovyet tarihinin barış dönemindeki en büyük istihbarat toplama seferberliğine dönüşür.
+
+35
+00:02:27,040 --> 00:02:30,790
+Çalışmayı desteklemek üzere üç yüz KGB kadrosu ayrılır; merkezinde ise
+
+36
+00:02:30,800 --> 00:02:34,869
+Moskova'da uyarı göstergelerini gece gündüz işlemekle görevli,
+
+37
+00:02:34,879 --> 00:02:37,750
+elli subaydan oluşan özel bir birim yer alır.
+
+38
+00:02:37,760 --> 00:02:42,470
+1982 başlarına gelindiğinde, Batı başkentlerindeki Sovyet istihbarat istasyonlarına —
+
+39
+00:02:42,480 --> 00:02:46,336
+Londra, Washington, Bonn, Paris ve Roma'ya —
+
+40
+00:02:46,346 --> 00:02:50,630
+RYAN Operasyonu'nu en üst öncelik olarak ele almaları emredilir.
+
+41
+00:02:50,640 --> 00:02:55,350
+RYAN Operasyonu, geleneksel Soğuk Savaş casusluğundan keskin biçimde ayrılıyordu.
+
+42
+00:02:55,360 --> 00:03:03,190
+Sıradan ajanlar somut sırların peşindeydi: denizaltı sonar özellikleri, savaş uçağı radar frekansları ya da şifre tabloları.
+
+43
+00:03:03,200 --> 00:03:07,066
+RYAN subaylarına ise yorumlaması çok daha zor bir şeyi aramaları emredildi:
+
+44
+00:03:07,076 --> 00:03:11,840
+yaklaşan bir geri sayımın ince, erken belirtilerini.
+
+45
+00:03:11,840 --> 00:03:17,898
+Şubat 1983'te Moskova Merkezi, Londra rezidansına kapsamlı ve çok gizli
+
+46
+00:03:17,908 --> 00:03:18,976
+bir şifreli direktif gönderdi —
+
+47
+00:03:18,986 --> 00:03:25,110
+eski KGB mensubu Oleg Gordiyevski tarafından sonradan gizlice dışarı çıkarılıp yayımlanan bir belge.
+
+48
+00:03:25,120 --> 00:03:28,869
+Subaylara, üst düzey Batılı siyasi ve askerî liderlerin
+
+49
+00:03:28,879 --> 00:03:32,524
+tam olarak nerede bulunduğunu izlemeleri emredilmişti.
+
+50
+00:03:32,534 --> 00:03:36,390
+Amerikan ve İngiliz üslerindeki nöbet değişimlerini ve hazırlık seviyesi kaymalarını takip etmek.
+
+51
+00:03:36,400 --> 00:03:42,949
+Hastanelerin gizlice kan plazması stoklayıp stoklamadığını veya kan bağışçılarına yapılan ödemeleri artırıp artırmadığını kontrol etmek.
+
+52
+00:03:42,959 --> 00:03:49,589
+Seferber edilen birlikleri beslemek için mezbahalarda ani et işleme artışları olup olmadığını izlemek.
+
+53
+00:03:49,599 --> 00:03:53,990
+Hatta hava karardıktan sonra savunma bakanlıklarının önünden arabayla geçip,
+
+54
+00:03:54,000 --> 00:03:57,910
+gecenin geç saatlerine kadar kaç ofis penceresinin ışığının yandığını saymak.
+
+55
+00:03:57,920 --> 00:04:02,670
+Moskova'nın en yakın casusluk müttefikleri bile bu yöntemden şüphe ediyordu.
+
+56
+00:04:02,680 --> 00:04:07,302
+Doğu Almanya dış istihbarat servisi HVA'nın kıdemli şefi Markus Wolf,
+
+57
+00:04:07,312 --> 00:04:11,270
+anılarında Sovyetlerin dağınık ipuçlarını katı bilgisayar modellerine
+
+58
+00:04:11,280 --> 00:04:15,766
+doldurma çabalarından küçümsemeyle söz ederek, bürokratik işgüzarlığın
+
+59
+00:04:15,776 --> 00:04:19,990
+temel askerî sağduyuyu boğma riski taşıdığı uyarısında bulundu.
+
+60
+00:04:20,000 --> 00:04:25,310
+Çünkü RYAN Operasyonu, kendi teşvik yapısının içine gömülü yapısal bir kör nokta taşıyordu.
+
+61
+00:04:25,320 --> 00:04:29,430
+Katı bir hiyerarşi yüzlerce subaya gizli bir saldırının
+
+62
+00:04:29,440 --> 00:04:30,422
+yaklaştığını kanıtlamasını emrettiğinde...
+
+63
+00:04:30,432 --> 00:04:34,390
+kariyer baskısı her istasyonu tek bir yöne iter.
+
+64
+00:04:34,400 --> 00:04:39,618
+Hiç kimse Moskova'ya «Hiçbir şey olmuyor» diye telgraf çekerek terfi edemez.
+
+65
+00:04:39,628 --> 00:04:41,829
+Rutin gece vardiyaları savaş odalarına benzeyebilir.
+
+66
+00:04:41,839 --> 00:04:45,430
+Sıradan idari toplantılar kriz konseyleri gibi görünebilir.
+
+67
+00:04:45,440 --> 00:04:49,909
+Yeterli baskı altında, neredeyse her gölge bir tehdide benzemeye başlar.
+
+68
+00:04:49,919 --> 00:04:54,421
+1983 sonbaharına gelindiğinde, bu erken uyarı ağı
+
+69
+00:04:54,431 --> 00:04:57,110
+olağanüstü çalkantılı bir yılın ortasında çalışıyordu.
+
+70
+00:04:57,120 --> 00:05:00,630
+Leonid Brejnev'in ölümünün ardından Yuri Andropov artık yalnızca
+
+71
+00:05:00,640 --> 00:05:02,240
+KGB'nin başı değildi —
+
+72
+00:05:02,240 --> 00:05:06,629
+Genel Sekreter, yani Sovyetler Birliği'nin en üst lideriydi.
+
+73
+00:05:06,639 --> 00:05:11,286
+Ve Kremlin'in penceresinden bakıldığında 1983 son derece uğursuz görünüyordu.
+
+74
+00:05:11,296 --> 00:05:16,710
+Mart ayında Başkan Ronald Reagan, Sovyetler Birliği'ni açıkça «şer imparatorluğu» ilan etti.
+
+75
+00:05:16,720 --> 00:05:20,710
+İki hafta sonra Reagan, Stratejik Savunma Girişimi'ni açıkladı —
+
+76
+00:05:20,720 --> 00:05:24,550
+Sovyet planlamacıların, bir gün Amerikan ilk saldırısının ardından Sovyet misillemesini
+
+77
+00:05:24,560 --> 00:05:28,756
+etkisiz hâle getirebileceğinden korktuğu uzay tabanlı bir füze kalkanı projesi.
+
+78
+00:05:28,766 --> 00:05:32,850
+Batı Almanya'da sahada ise NATO, yeni Amerikan Pershing II
+
+79
+00:05:32,860 --> 00:05:34,246
+balistik füzelerini konuşlandırmaya hazırlanıyordu —
+
+80
+00:05:34,256 --> 00:05:38,989
+Sovyetler Birliği'nin batısındaki kritik hedeflere yaklaşık sekiz ila on dakikada
+
+81
+00:05:38,999 --> 00:05:42,629
+ulaşabilen, uyarı süresini bıçak sırtına indiren
+
+82
+00:05:42,639 --> 00:05:45,830
+hızlı ve yüksek isabetli silahlar.
+
+83
+00:05:45,840 --> 00:05:50,430
+Bu sırada Sovyet hava sahası ve kıyı sularının sınırlarında ABD
+
+84
+00:05:50,440 --> 00:05:55,029
+uçakları ve deniz görev grupları agresif yoklama harekâtları yürütüyordu —
+
+85
+00:05:55,039 --> 00:06:00,378
+Sovyet radar kapsama alanını ve tepki hızını test eden psikolojik harp uçuşları.
+
+86
+00:06:00,388 --> 00:06:05,282
+Eski bir ABD yetkilisinin sonradan anlattığı gibi: «Bir filo
+
+87
+00:06:05,292 --> 00:06:09,630
+doğrudan Sovyet hava sahasına doğru uçar, diğer radarlar devreye girer
+
+88
+00:06:09,640 --> 00:06:11,007
+ve birlikler alarma geçerdi.
+
+89
+00:06:11,017 --> 00:06:17,189
+Ardından son anda filo yön değiştirip üssüne dönerdi.»
+
+90
+00:06:17,199 --> 00:06:20,870
+Derken 1 Eylül 1983 geldi.
+
+91
+00:06:20,880 --> 00:06:23,989
+Güney Koreli sivil bir yolcu uçağı —
+
+92
+00:06:23,999 --> 00:06:25,670
+Korean Air Lines'ın 007 sefer sayılı uçağı —
+
+93
+00:06:25,680 --> 00:06:31,921
+gece vakti Kamçatka ve Sahalin Adası yakınlarında yasaklı Sovyet hava sahasının derinliklerine saptı.
+
+94
+00:06:31,931 --> 00:06:36,603
+Uçağı bir Amerikan keşif uçağı sanan Sovyet Su-15
+
+95
+00:06:36,613 --> 00:06:37,883
+önleme uçağı onu vurup düşürdü.
+
+96
+00:06:37,893 --> 00:06:41,029
+Uçaktaki 269 kişinin tamamı hayatını kaybetti.
+
+97
+00:06:41,039 --> 00:06:46,230
+Washington ile Moskova arasındaki diplomatik temaslar, yirmi bir yıl önceki
+
+98
+00:06:46,240 --> 00:06:49,590
+Küba Füze Krizi'nden bu yana en düşük seviyesine inerek dondu.
+
+99
+00:06:49,600 --> 00:06:53,350
+Able Archer başlamadan yalnızca iki hafta önce, dünyanın iki ayrı
+
+100
+00:06:53,360 --> 00:06:55,350
+ucunda birbiriyle ilgisiz iki kriz patlak verdi.
+
+101
+00:06:55,360 --> 00:06:58,550
+23 Ekim'de Beyrut'taki ABD Deniz Piyadeleri kışlasını vuran yıkıcı
+
+102
+00:06:58,560 --> 00:07:05,670
+kamyon bombası saldırısı, dünya genelindeki Amerikan üslerinde fiziksel güvenliğin derhâl sıkılaştırılmasına yol açtı.
+
+103
+00:07:05,680 --> 00:07:09,670
+Kırk sekiz saat sonra, 25 Ekim'de Amerika Birleşik Devletleri,
+
+104
+00:07:09,680 --> 00:07:12,550
+İngiliz Milletler Topluluğu üyesi Karayip adası Grenada'yı işgal etti.
+
+105
+00:07:12,560 --> 00:07:17,349
+Washington, Londra'ya neredeyse hiç önceden haber vermediği için Beyaz Saray ile
+
+106
+00:07:17,359 --> 00:07:20,950
+Downing Street arasındaki acil şifreli trafik bir gecede tavan yaptı.
+
+107
+00:07:20,960 --> 00:07:25,414
+Washington'daki yetkililer için Beyrut ve Grenada ayrı bölgesel acil durumlardı.
+
+108
+00:07:25,424 --> 00:07:30,102
+Moskova'da RYAN Operasyonu'nun merceğinden bakıldığında ise sıkılaşan ABD
+
+109
+00:07:30,112 --> 00:07:35,375
+üs güvenliği ile Washington-Londra hattındaki ani çok gizli telgraf artışı,
+
+110
+00:07:35,375 --> 00:07:38,889
+bir geri sayımın açılış göstergelerine ürkütücü derecede benziyordu.
+
+111
+00:07:38,899 --> 00:07:43,878
+Her sonbahar NATO, Batı Avrupa genelinde Autumn Forge adı verilen
+
+112
+00:07:43,888 --> 00:07:46,549
+devasa bir koordineli askerî manevralar şemsiyesi yürütüyordu.
+
+113
+00:07:46,559 --> 00:07:48,825
+1983'te yığınak muazzamdı.
+
+114
+00:07:48,835 --> 00:07:51,635
+Able Archer'ın hemen öncesinde Reforger vardı —
+
+115
+00:07:51,645 --> 00:07:52,710
+Kuvvetlerin Almanya'ya Dönüşü —
+
+116
+00:07:52,720 --> 00:07:57,110
+yaklaşık 170 telsiz sessizliği uçuşuyla 19.000 Amerikan askerini
+
+117
+00:07:57,120 --> 00:08:00,097
+Avrupa'ya taşıyan transatlantik bir hava köprüsü.
+
+118
+00:08:00,107 --> 00:08:05,083
+Reforger'ın hemen ardından Autumn Forge'un simüle edilmiş nükleer zirvesi geliyordu:
+
+119
+00:08:05,093 --> 00:08:10,518
+Belçika'nın Casteau kentindeki Avrupa Müttefik Kuvvetleri Yüksek Karargâhı —
+
+120
+00:08:10,528 --> 00:08:12,790
+SHAPE — tarafından yönetilen Able Archer 83.
+
+121
+00:08:12,800 --> 00:08:17,589
+Ancak otuz yılı aşkın süre boyunca ana akım tarih kitapları bile
+
+122
+00:08:17,599 --> 00:08:20,230
+Able Archer'ın çok önemli bir ayrıntısını yanlış aktardı.
+
+123
+00:08:20,240 --> 00:08:24,469
+Onlarca yıl boyunca kaynaklar tatbikatın 2 Kasım'dan 11 Kasım'a
+
+124
+00:08:24,479 --> 00:08:27,039
+kadar on gün sürdüğünü tekrarladı.
+
+125
+00:08:27,039 --> 00:08:31,253
+Bu takvim, ancak Ulusal Güvenlik Arşivi'nin Bilgi Edinme Özgürlüğü Yasası
+
+126
+00:08:31,263 --> 00:08:35,829
+kapsamında ABD Hava Kuvvetleri 7. Hava Tümeni'nin dönemine ait
+
+127
+00:08:35,839 --> 00:08:38,469
+bir tatbikat sonrası raporunu elde etmesiyle netlik kazandı.
+
+128
+00:08:38,479 --> 00:08:42,902
+Tatbikat senaryosu kurgusal siyasi krizi 2 Kasım'a geri çekmiş olsa da,
+
+129
+00:08:42,912 --> 00:08:47,336
+Able Archer 83'ün fiilî tatbikatı aslında beş gün sürdü —
+
+130
+00:08:47,346 --> 00:08:52,101
+7 Kasım Pazartesi başlayıp, simüle edilmiş nükleer salım prosedürlerinin
+
+131
+00:08:52,111 --> 00:08:55,430
+8 ile 10 Kasım arasında zirveye çıkmasıyla devam etti.
+
+132
+00:08:55,440 --> 00:08:59,269
+Bu başlangıç tarihi Moskova'da muazzam bir sembolik ağırlık taşıyordu.
+
+133
+00:08:59,279 --> 00:09:01,829
+7 Kasım, Devrim Günü'ydü —
+
+134
+00:09:01,839 --> 00:09:05,670
+Sovyet takviminin en önemli bayramlarından biri olan
+
+135
+00:09:05,680 --> 00:09:07,750
+Bolşevik Devrimi'nin yıl dönümü.
+
+136
+00:09:07,760 --> 00:09:11,829
+Soğuk Savaş'ta her iki tarafın askerî planlamasında da büyük ulusal bayramlar,
+
+137
+00:09:11,839 --> 00:09:16,149
+siyasi liderlerin dikkatinin dağıldığı ve rutin nöbet kadrolarının
+
+138
+00:09:16,159 --> 00:09:19,243
+seyreldiği yüksek kırılganlık dönemleri olarak görülüyordu.
+
+139
+00:09:19,253 --> 00:09:24,219
+Ve 7 Kasım 1983'te bizzat Kremlin'in üzerinde inkâr edilemez
+
+140
+00:09:24,229 --> 00:09:25,829
+kişisel bir kriz dolaşıyordu.
+
+141
+00:09:25,839 --> 00:09:29,750
+İktidara gelişinden bu yana ilk kez Genel Sekreter Yuri Andropov,
+
+142
+00:09:29,760 --> 00:09:34,240
+yıllık geçit töreni için Kızıl Meydan'daki Lenin Mozolesi'nin üstünde görünmedi.
+
+143
+00:09:34,240 --> 00:09:38,389
+Böbrek yetmezliği nedeniyle hastanedeydi; ağır hastaydı ve gözlerden
+
+144
+00:09:38,399 --> 00:09:43,110
+yavaşça çekiliyordu — katı ve kaygılı Sovyet yönetimini dümenin başında
+
+145
+00:09:43,120 --> 00:09:46,310
+sağlıklı bir lider olmadan bırakarak.
+
+146
+00:09:46,320 --> 00:09:51,638
+Able Archer 83 yalnızca önceki sonbaharların rutin senaryosunu tekrarlamış
+
+147
+00:09:51,648 --> 00:09:56,537
+olsaydı, Sovyet gözlemciler bunu öngörülebilir bir gösteri diye rafa kaldırabilirdi.
+
+148
+00:09:56,547 --> 00:10:02,470
+Oysa NATO planlamacıları 1983 sürümünü belirgin biçimde daha gerçekçi hâle getirdi.
+
+149
+00:10:02,480 --> 00:10:06,710
+Haftalar öncesinden elliden fazla NATO kurmay subayı, güncellenmiş
+
+150
+00:10:06,720 --> 00:10:11,430
+nükleer silah salım prosedürlerini uygulamak üzere özel eğitim almıştı.
+
+151
+00:10:11,440 --> 00:10:16,470
+O beş gün boyunca müttefik karargâhlar her alarm aşamasından
+
+152
+00:10:16,480 --> 00:10:20,069
+sistemli biçimde geçerek simüle edilmiş Genel Alarm'a kadar tırmandı —
+
+153
+00:10:20,079 --> 00:10:22,790
+NATO'nun DEFCON 1 karşılığına.
+
+154
+00:10:22,800 --> 00:10:28,870
+Komuta ekipleri Kalıcı Savaş Karargâhlarından Yedek Savaş Karargâhlarına taşınma provası yaptı.
+
+155
+00:10:28,880 --> 00:10:33,590
+NATO «Mavi» kuvvetlerini Batı Avrupa'ya yönelik kurgusal bir
+
+156
+00:10:33,600 --> 00:10:35,829
+«Turuncu» işgaline karşı koyan tatbikat senaryosu içinde komutanlar,
+
+157
+00:10:35,839 --> 00:10:42,710
+Washington ve Londra'dan nükleer yetki talep eden resmî siyasi zinciri adım adım uyguladı.
+
+158
+00:10:42,720 --> 00:10:47,769
+Üst düzey ABD yetkilileri, Moskova'yı kışkırtmamak için Başkan Reagan ile
+
+159
+00:10:47,779 --> 00:10:52,550
+Başkan Yardımcısı George H. W. Bush'u canlı katılımdan bilinçli olarak uzak tuttu.
+
+160
+00:10:52,560 --> 00:10:57,430
+Yine de NATO aynı anda yeni şifreli mesaj formatları ve kasıtlı telsiz
+
+161
+00:10:57,440 --> 00:11:02,710
+sessizliği dönemleri başlattığından, dışarıdan dinleme yapan Sovyet sinyal istihbaratı,
+
+162
+00:11:02,720 --> 00:11:07,190
+savaş zamanı hazırlıklarına çarpıcı biçimde benzeyen prosedürler gördü.
+
+163
+00:11:07,200 --> 00:11:12,310
+Gizliliği kaldırılan kayıtlar, Able Archer'ın toplantı odasından hiç çıkmadığı
+
+164
+00:11:12,320 --> 00:11:13,909
+yönündeki rahatlatıcı savaş sonrası iddiayı da çürüttü.
+
+165
+00:11:13,919 --> 00:11:19,269
+Karargâh subayları «Yalnızca Tatbikat» dosyalarıyla çalışırken, FOIA belgeleri
+
+166
+00:11:19,279 --> 00:11:22,651
+Batı Almanya'daki saha birliklerinin —
+
+167
+00:11:23,232 --> 00:11:24,886
+Ulm, Schwäbisch Gmünd ve Heilbronn yakınlarında —
+
+168
+00:11:24,896 --> 00:11:28,470
+savaş başlığı taşımayan füze sistemlerini kışlalardan ormanlık dağılma alanlarına çıkardığını,
+
+169
+00:11:28,480 --> 00:11:31,670
+gerçekçi güvenlik konvoylarının onlara eşlik ettiğini doğruladı.
+
+170
+00:11:31,680 --> 00:11:37,030
+Tatbikat içindeki NATO subayları için gerçekçilik barış zamanında net bir amaca
+
+171
+00:11:37,040 --> 00:11:40,854
+hizmet ediyordu: acil durum prosedürleri baskı altında test edilmezse işe yaramaz.
+
+172
+00:11:40,864 --> 00:11:45,390
+Demir Perde'nin ardında izleyen gözlemciler içinse gerçekçiliği
+
+173
+00:11:45,400 --> 00:11:46,922
+seferberlikten ayırt etmek zordu.
+
+174
+00:11:46,932 --> 00:11:54,790
+Üstelik Moskova'nın sınırdaki manevralara güvenmemek için kendi acı bir emsali vardı.
+
+175
+00:11:54,800 --> 00:11:58,790
+On beş yıl önce, Ağustos 1968'de bizzat Sovyetler Birliği,
+
+176
+00:11:58,800 --> 00:12:05,070
+Çekoslovakya işgalini operasyonel olarak gizlemek için büyük çaplı
+
+177
+00:12:05,080 --> 00:12:07,110
+Varşova Paktı askerî tatbikatlarını paravan olarak kullanmıştı.
+
+178
+00:12:07,120 --> 00:12:11,600
+Kremlin'in tecrübesine göre bir savaş oyunu, barışın güvende olduğunun
+
+179
+00:12:11,610 --> 00:12:13,750
+kanıtı olmak zorunda değildi.
+
+180
+00:12:13,760 --> 00:12:16,710
+Aynı zamanda bir kamuflaj da olabilirdi.
+
+181
+00:12:16,720 --> 00:12:21,818
+O beş gergin günün ortasında istihbarat tablosu iki odaya —
+
+182
+00:12:21,828 --> 00:12:26,069
+ve Demir Perde boyunca zıt yönlere acil raporlar geçiren
+
+183
+00:12:26,079 --> 00:12:29,590
+iki casusa — bölünür.
+
+184
+00:12:29,600 --> 00:12:35,464
+İlk oda, Londra'da Kensington Palace Gardens'taki Sovyet Büyükelçiliği'nin içindedir.
+
+185
+00:12:35,474 --> 00:12:39,509
+KGB rezidansındaki bir masanın ardında Oleg Gordiyevski adlı
+
+186
+00:12:39,519 --> 00:12:42,326
+kıdemli bir Sovyet istihbarat subayı oturmaktadır.
+
+187
+00:12:42,336 --> 00:12:47,387
+Moskova, istasyonun en hassas şifreli trafiğini Gordiyevski'ye emanet etmekte
+
+188
+00:12:47,397 --> 00:12:50,880
+ve onu Britanya'daki geçici KGB istasyon şefi yapmaya hazırlanmaktadır.
+
+189
+00:12:50,880 --> 00:12:55,003
+Moskova'nın bilmediği şey, Gordiyevski'nin 1974'ten beri KGB sırlarını
+
+190
+00:12:55,013 --> 00:13:00,791
+gizlice doğrudan İngiliz istihbaratına —
+
+191
+00:13:00,801 --> 00:13:03,430
+MI6'ya — Sunbeam kod adıyla aktardığıdır.
+
+192
+00:13:03,440 --> 00:13:05,705
+8 veya 9 Kasım civarında —
+
+193
+00:13:05,705 --> 00:13:09,030
+tam da Able Archer simüle edilmiş nükleer salım aşamasına ulaşmışken —
+
+194
+00:13:09,040 --> 00:13:15,386
+Gordiyevski sonradan Moskova'daki KGB merkezinden acil bir flaş telgraf aldığını anlattı.
+
+195
+00:13:15,386 --> 00:13:18,255
+Tarihsel kayıtlara titizlikle bağlı kalmak burada büyük önem taşır.
+
+196
+00:13:18,265 --> 00:13:22,363
+Bugüne kadar 8 ya da 9 Kasım tarihli o flaş telgrafın orijinal
+
+197
+00:13:22,373 --> 00:13:26,230
+arşiv metni Moskova tarafından hiçbir zaman kamuoyuna açıklanmadı.
+
+198
+00:13:26,240 --> 00:13:30,566
+Ulusal Güvenlik Arşivi bu boşluğu özellikle vurgular; bu da tarihçilerin
+
+199
+00:13:30,576 --> 00:13:36,932
+Moskova Merkezi'nin iç emirlerindeki kesin ifadeleri hâlâ tartışmasının bir nedenidir.
+
+200
+00:13:36,942 --> 00:13:40,949
+Batı arşivlerinin doğruladığı şey ise Gordiyevski'nin MI6'ya geçtiği acil raporlar
+
+201
+00:13:40,959 --> 00:13:44,170
+— ve bunların Londra ile Washington'da çaldığı alarm zilleridir.
+
+202
+00:13:44,180 --> 00:13:50,069
+Gordiyevski'ye göre Moskova Merkezi, Able Archer'ı rutin bir NATO gövde gösterisi olarak görmüyordu.
+
+203
+00:13:50,079 --> 00:13:55,868
+Merkez, Batı'daki rezidanslara Amerikan üslerinin gerçek savaş alarmına geçip
+
+204
+00:13:55,878 --> 00:13:57,670
+geçmediğini acilen kontrol etmeleri talimatını veriyordu —
+
+205
+00:13:57,680 --> 00:14:01,830
+Batı kaynaklı bir geri sayımın gerçekten başlayıp başlamadığını anlamaya çalışarak.
+
+206
+00:14:01,840 --> 00:14:06,939
+Doğrudan birincil arşivlerden hazırlanan gizliliği kalkmış Soğuk Savaş dosyaları için abone olun.
+
+207
+00:14:06,949 --> 00:14:11,670
+Manş Denizi'nin iki yüz mil doğusunda ise ikinci oda yer alır —
+
+208
+00:14:11,680 --> 00:14:14,230
+Brüksel'deki NATO karargâhının içinde.
+
+209
+00:14:14,240 --> 00:14:20,069
+NATO'nun Ekonomi Direktörlüğü'nde Rainer Rupp adlı sessiz bir Batı Alman analist çalışmaktadır.
+
+210
+00:14:20,079 --> 00:14:24,274
+Brüksel'deki meslektaşları için Rupp, İttifak'ın en üst düzey gizli
+
+211
+00:14:24,274 --> 00:14:26,550
+«Cosmic Top Secret» belgelerine erişimi olan güvenilir bir görevlidir.
+
+212
+00:14:26,560 --> 00:14:30,870
+Doğu Berlin'deki Markus Wolf'un istihbarat servisi içinse Rupp, Soğuk Savaş'ın
+
+213
+00:14:30,880 --> 00:14:35,750
+en kıymetli köstebeklerinden biridir — kod adı Ajan Topaz.
+
+214
+00:14:35,760 --> 00:14:41,323
+O hafta Avrupa genelinde yaşanan ironiyi senaryo olarak yazmak bile neredeyse imkânsızdır.
+
+215
+00:14:41,333 --> 00:14:45,110
+Londra'da, Britanya'nın KGB içindeki köstebeği —
+
+216
+00:14:45,120 --> 00:14:48,923
+Gordiyevski — Batı'yı Moskova'nın gerçekten alarma geçtiği konusunda uyarıyordu.
+
+217
+00:14:48,933 --> 00:14:53,310
+Aynı anda Brüksel'de, Doğu Almanya'nın NATO içindeki köstebeği —
+
+218
+00:14:53,320 --> 00:14:57,110
+Rupp — yöneticilerinden gelen ve NATO'nun gizlice savaşa
+
+219
+00:14:57,120 --> 00:15:01,670
+seferber olup olmadığını soran kaygılı sorguları yanıtlıyordu.
+
+220
+00:15:01,680 --> 00:15:06,230
+Binanın içinden NATO'nun gerçek durumunu kontrol eden Rupp, Doğu Berlin'e
+
+221
+00:15:06,240 --> 00:15:09,256
+acil ve şifreli bir hızlı yayın mesajı gönderdi.
+
+222
+00:15:09,266 --> 00:15:14,389
+Değerlendirmesi netti: NATO seferber olmuyordu.
+
+223
+00:15:14,399 --> 00:15:18,914
+Able Archer 83 kesinlikle bir tatbikattı.
+
+224
+00:15:18,914 --> 00:15:21,750
+Buna rağmen, sonraki röportajlarında —
+
+225
+00:15:21,760 --> 00:15:23,670
+2015 yapımı bir belgesel anlatımı da dâhil —
+
+226
+00:15:23,680 --> 00:15:28,150
+Rupp, Doğu Alman yöneticilerinin kendisine «Ruslar gerçekten
+
+227
+00:15:28,160 --> 00:15:32,870
+çok korkuyor» dediğini hatırlattı; kendi rahatlatıcı raporlarına rağmen Sovyet
+
+228
+00:15:32,880 --> 00:15:37,110
+yönetiminin Able Archer'ın gerçek bir saldırıyı örtbas etmesinden endişe duyduğunu aktardı.
+
+229
+00:15:37,120 --> 00:15:41,509
+NATO karargâhının içindeki üst düzey bir ajan tatbikatın sahte olduğunu
+
+230
+00:15:41,519 --> 00:15:48,657
+bildirse bile, Moskova'daki kurumsal kaygıyı kapatmak olağanüstü zor çıktı.
+
+231
+00:15:48,667 --> 00:15:53,142
+Casuslar Londra ile Brüksel'de sessiz uyarılar iletirken, Batı Almanya'daki
+
+232
+00:15:53,152 --> 00:15:59,509
+NATO askerî gözlemcileri iki Almanya sınırının ötesinde somut ve olağan dışı hareketler izlemeye başladı.
+
+233
+00:15:59,519 --> 00:16:05,269
+Gizliliği kaldırılan istihbarat kayıtları, sonradan 4 Kasım ile 10 Kasım
+
+234
+00:16:05,279 --> 00:16:08,310
+arasında kapsamlı bir anormalliği belgeledi: ani bir «uçuş durdurma» —
+
+235
+00:16:08,320 --> 00:16:13,110
+harekât alanının tamamında rutin Sovyet hava kuvvetleri uçuşlarının askıya alınması;
+
+236
+00:16:13,120 --> 00:16:16,790
+havada neredeyse yalnızca istihbarat keşif uçuşlarının bırakılması.
+
+237
+00:16:16,800 --> 00:16:21,777
+Başlangıçta bu duraklama, Devrim Günü etrafındaki tatil programıyla karışmış gibi göründü.
+
+238
+00:16:21,787 --> 00:16:25,814
+Ardından Batılı hava komutanlarını huzursuz eden askerî dinleme kayıtları geldi.
+
+239
+00:16:25,824 --> 00:16:31,030
+1990 tarihli Başkanlık Dış İstihbarat Danışma Kurulu raporuna ve
+
+240
+00:16:31,040 --> 00:16:36,230
+ilgili dönem dosyalarına göre, Doğu Almanya ve Polonya'daki Sovyet
+
+241
+00:16:36,240 --> 00:16:39,269
+hava orduları yüksek alarm durumuna geçirildi.
+
+242
+00:16:39,279 --> 00:16:45,010
+Sovyet hava kuvvetleri direktiflerine dayanan tarihî anlatılar, Hava Kuvvetleri Komutanı
+
+243
+00:16:45,020 --> 00:16:48,043
+Mareşal Pavel Kutahov'un avcı-bombardıman tümenlerine —
+
+244
+00:16:48,053 --> 00:16:51,670
+Polonya'daki Sovyet Dördüncü Hava Ordusu birlikleri ile
+
+245
+00:16:51,680 --> 00:16:53,749
+Doğu Almanya'daki taarruz alayları dâhil —
+
+246
+00:16:53,759 --> 00:16:59,600
+yüksek hazırlık emri verdiğini; her alaydan bir filonun nükleer mühimmat yüklü hâlde
+
+247
+00:16:59,600 --> 00:17:02,950
+Hazırlık 3 olarak bilinen otuz dakikalık alarm konumuna alındığını aktarır.
+
+248
+00:17:02,960 --> 00:17:08,710
+Bu ham raporlar Batı Almanya'daki Ramstein Hava Üssü'ne,
+
+249
+00:17:08,720 --> 00:17:11,510
+Tümgeneral Leonard Perroots'un masasına düştü —
+
+250
+00:17:11,520 --> 00:17:13,750
+Avrupa'daki ABD Hava Kuvvetleri'nin
+
+251
+00:17:13,760 --> 00:17:16,390
+İstihbarattan Sorumlu Kurmay Başkan Yardımcısı.
+
+252
+00:17:16,400 --> 00:17:21,760
+Perroots ile üstü, USAFE Başkomutanı Orgeneral Billy Minter'ın
+
+253
+00:17:21,760 --> 00:17:22,356
+karşı karşıya olduğu ikilemi düşünün.
+
+254
+00:17:22,366 --> 00:17:27,429
+NATO, simüle edilmiş bir nükleer salım tatbikatının tam ortasında.
+
+255
+00:17:27,439 --> 00:17:31,669
+Sınırın hemen ötesinde Sovyet hava birlikleri operasyonlarını aniden değiştirip
+
+256
+00:17:31,679 --> 00:17:34,289
+yüksek muharebe hazırlığına geçmiş durumda.
+
+257
+00:17:34,299 --> 00:17:40,150
+Geleneksel askerî doktrine göre bürokratik açıdan güvenli hamle bellidir: olası bir
+
+258
+00:17:40,160 --> 00:17:44,549
+sürpriz hamleye karşı NATO üslerini korumak için gerçek Amerikan alarm seviyelerini
+
+259
+00:17:44,559 --> 00:17:46,710
+aynı ölçüde yükseltmeyi önermek.
+
+260
+00:17:46,720 --> 00:17:51,542
+Yine de o alarmı yükselttikten dakikalar sonra nelerin yaşanabileceğini düşünün.
+
+261
+00:17:51,552 --> 00:17:57,510
+RYAN Operasyonu altındaki Sovyet gözlemciler Able Archer'ın yaklaşan bir saldırıyı
+
+262
+00:17:57,520 --> 00:18:02,230
+gizlediğinden zaten endişe ediyorsa, Avrupa genelindeki gerçek ve simüle edilmemiş
+
+263
+00:18:02,240 --> 00:18:07,558
+Amerikan üslerinin daha yüksek bir savaş alarmına geçtiğini görmek doğrulama gibi görünebilirdi.
+
+264
+00:18:07,568 --> 00:18:12,230
+Klasik bir ayna sarmalı — iki taraf da savaş istemezken,
+
+265
+00:18:12,240 --> 00:18:17,350
+her ikisinin savunma önlemlerinin rakipleri uçuruma daha da yaklaştırdığı bir kısır döngü.
+
+266
+00:18:17,360 --> 00:18:21,750
+Tümgeneral Perroots önündeki istihbaratı tarttı...
+
+267
+00:18:21,760 --> 00:18:24,769
+ve Orgeneral Billy Minter'a sakin kalmasını tavsiye etti —
+
+268
+00:18:24,779 --> 00:18:29,679
+ABD kuvvetlerinin gerçek dünyadaki alarm seviyelerini değiştirmemesini önererek.
+
+269
+00:18:30,426 --> 00:18:31,982
+Minter kabul etti.
+
+270
+00:18:31,992 --> 00:18:36,230
+Yedi yıl sonra Başkanlık Dış İstihbarat Danışma Kurulu Ramstein'da
+
+271
+00:18:36,240 --> 00:18:41,110
+yaşananları değerlendirdiğinde, gizli raporu onların bu itidalini övdü —
+
+272
+00:18:41,120 --> 00:18:44,470
+ama Amerikan istihbaratındaki çarpıcı bir kusuru da ortaya çıkardı.
+
+273
+00:18:44,480 --> 00:18:48,870
+Kurulun tam ifadeleriyle: «Bu yetkililer bilinçli bir yönlendirmeyle değil,
+
+274
+00:18:48,880 --> 00:18:53,750
+içgüdüleriyle doğru hareket ettiler; zira Able Archer'a giden yıllarda
+
+275
+00:18:53,760 --> 00:18:56,570
+Sovyet askerî ve siyasi düşüncesindeki görünür değişikliklerin olası
+
+276
+00:18:56,580 --> 00:19:01,909
+önemine dair hiçbir rehberlik almamışlardı.»
+
+277
+00:19:01,919 --> 00:19:05,630
+Perroots o payın ne kadar dar hissettirdiğini hiç unutmadı.
+
+278
+00:19:05,640 --> 00:19:07,830
+Altı yıl sonra, Ocak 1989'da —
+
+279
+00:19:07,840 --> 00:19:11,909
+artık üç yıldızlı Korgeneral rütbesine terfi etmiş ve Savunma İstihbarat
+
+280
+00:19:11,919 --> 00:19:14,230
+Ajansı Direktörü olarak emekliye ayrılırken —
+
+281
+00:19:14,240 --> 00:19:19,686
+Perroots, Amerikan istihbaratının Moskova'nın Able Archer 83'e ne kadar tehlikeli
+
+282
+00:19:19,696 --> 00:19:24,750
+tepki verdiğini kavrayamadığı uyarısını yapan gizli bir görev sonu eki yazdı.
+
+283
+00:19:24,760 --> 00:19:27,749
+Bu emeklilik notu, Beyaz Saray'ın 1983 savaş korkusuna ilişkin
+
+284
+00:19:27,759 --> 00:19:33,282
+tüm kaynakları kapsayan tam bir inceleme başlatmasına önayak oldu.
+
+285
+00:19:33,282 --> 00:19:37,686
+11 Kasım 1983 Cuma günü Able Archer 83 planlandığı gibi sona erdi.
+
+286
+00:19:37,696 --> 00:19:41,590
+NATO karargâhları «Yalnızca Tatbikat» dosyalarını kapattı.
+
+287
+00:19:41,600 --> 00:19:46,630
+Doğu Almanya ve Polonya boyunca Sovyet hava birlikleri sessizce alarmdan çıktı.
+
+288
+00:19:46,640 --> 00:19:52,859
+Tek bir füze fırlatılmadı; Berlin, Londra ya da Moskova semalarında sirenler çalmadı.
+
+289
+00:19:52,869 --> 00:19:57,693
+Dünya üzerindeki neredeyse herkes için sıradan, gri bir Kasım Cumasıydı.
+
+290
+00:19:57,703 --> 00:20:03,631
+Kapalı kapılar ardında ise istihbarat yansımaları yıllarca sürdü.
+
+291
+00:20:03,641 --> 00:20:07,887
+Gizliliği kaldırılan İngiltere Savunma Bakanlığı kayıtları, Mart 1984'te
+
+292
+00:20:07,897 --> 00:20:16,150
+Birleşik İstihbarat Komitesi'nin «Able Archer 83'e yönelik eşi görülmemiş bir Sovyet tepkisi» belgelediğini gösteriyor.
+
+293
+00:20:16,160 --> 00:20:20,390
+Başbakan Margaret Thatcher, bakanlarına Batı'nın bir Sovyet yanlış hesaplama
+
+294
+00:20:20,400 --> 00:20:24,230
+riskini nasıl azaltabileceğini inceleme talimatı verdi ve
+
+295
+00:20:24,240 --> 00:20:28,710
+Washington'u Moskova'nın korkularını ciddiye almaya çağırdı.
+
+296
+00:20:28,720 --> 00:20:33,590
+Washington'da Başkan Ronald Reagan, nükleer savaşın akıl almaz
+
+297
+00:20:33,600 --> 00:20:36,950
+boyutlarıyla zaten bizzat yüzleşiyordu.
+
+298
+00:20:36,960 --> 00:20:39,590
+18 Kasım 1983 Cuma günü —
+
+299
+00:20:39,600 --> 00:20:42,230
+Able Archer bittikten bir hafta sonra —
+
+300
+00:20:42,240 --> 00:20:46,081
+Reagan, Savunma Bakanı Caspar Weinberger ve Genelkurmay Başkanı
+
+301
+00:20:46,081 --> 00:20:49,990
+Orgeneral John Vessey ile Beyaz Saray Durum Odası'nda
+
+302
+00:20:50,000 --> 00:20:54,390
+Amerika'nın nükleer savaş planına dair kapsamlı bir brifingde bir öğleden sonra geçirdi.
+
+303
+00:20:54,400 --> 00:21:00,550
+O akşam Reagan, resmî Beyaz Saray günlüğüne iki dikkat çekici pasaj yazdı.
+
+304
+00:21:00,560 --> 00:21:04,670
+Durum Odası brifingi üzerine düşünerek şöyle yazdı: «İnsanı sarsan
+
+305
+00:21:04,680 --> 00:21:06,710
+bir düşünce — bize yıkımın dünyanın şimdiye kadar gördüğü
+
+306
+00:21:06,720 --> 00:21:09,630
+her şeyden daha büyük olacağı söyleniyor.
+
+307
+00:21:09,640 --> 00:21:12,230
+Silahların sınırlandırılması ve azaltılması için bir yol bulmamız
+
+308
+00:21:12,240 --> 00:21:16,950
+gerektiğine olan inancım daha da güçlenmiş olarak ayrıldım.»
+
+309
+00:21:16,960 --> 00:21:20,950
+Aynı 18 Kasım günlüğünün daha önceki satırlarında ise Dışişleri Bakanı
+
+310
+00:21:20,960 --> 00:21:26,229
+George Shultz ile Moskova'ya daha iyi kanallar açmayı konuştuktan sonra Reagan şöyle yazdı:
+
+311
+00:21:26,239 --> 00:21:30,497
+«Sovyetlerin savunma konusunda o kadar takıntılı, saldırıya uğrama konusunda
+
+312
+00:21:30,507 --> 00:21:33,830
+o kadar paranoyak olduklarını hissediyorum ki, onlara karşı hiçbir şekilde
+
+313
+00:21:33,840 --> 00:21:36,312
+yumuşak davranmadan, burada kimsenin böyle bir şey yapmaya
+
+314
+00:21:36,322 --> 00:21:38,321
+niyeti olmadığını söylemeliyiz.
+
+315
+00:21:38,331 --> 00:21:42,710
+Allah aşkına, kimin isteyeceği neyleri var ki?»
+
+316
+00:21:42,720 --> 00:21:46,270
+Yine de Kasım 1983'te dünyanın uçuruma gerçekte ne kadar yaklaştığına
+
+317
+00:21:46,280 --> 00:21:49,830
+dair tartışma seksenlerde sona ermedi —
+
+318
+00:21:49,840 --> 00:21:51,830
+ve bugün hâlâ tarihçileri ikiye bölüyor.
+
+319
+00:21:51,840 --> 00:21:59,480
+Mayıs 1984'te, ağırlıklı olarak kıdemli analist Fritz Ermarth'ın kaleme aldığı
+
+320
+00:21:59,840 --> 00:22:02,502
+CIA Özel Ulusal İstihbarat Tahmini SNIE 11-10-84,
+
+321
+00:22:02,512 --> 00:22:07,563
+korkuyu küçümsedi; Moskova'nın gerçekten yakın bir saldırı beklemediğini
+
+322
+00:22:07,573 --> 00:22:11,677
+ve Pershing II konuşlandırmaları konusunda NATO'yu bölmek için siyasi propaganda
+
+323
+00:22:11,687 --> 00:22:15,919
+olarak «savaş tehlikesini büyük ölçüde abarttığını» değerlendirdi.
+
+324
+00:22:15,919 --> 00:22:19,909
+O baharın başlarında Reagan bile, Moskova'daki ABD Büyükelçisi
+
+325
+00:22:19,919 --> 00:22:24,230
+Arthur Hartman'a özel olarak Sovyet liderlerinin Washington'dan gerçekten korkup korkmadığını,
+
+326
+00:22:24,240 --> 00:22:27,600
+yoksa bu söylemin çoğunlukla propaganda mı olduğunu sormuştu.
+
+327
+00:22:27,675 --> 00:22:33,350
+Altı yıl sonra, 15 Şubat 1990'da Başkanlık Dış İstihbarat
+
+328
+00:22:33,360 --> 00:22:37,510
+Danışma Kurulu, Başkan George H. W. Bush'a sunduğu
+
+329
+00:22:37,520 --> 00:22:40,470
+«Sovyet Savaş Korkusu» başlıklı gizli raporunda
+
+330
+00:22:40,480 --> 00:22:43,710
+çok daha karanlık bir sonuca ulaştı —
+
+331
+00:22:43,720 --> 00:22:48,470
+Ulusal Güvenlik Arşivi'nin on iki yıllık FOIA mücadelesinin ardından
+
+332
+00:22:48,480 --> 00:22:49,190
+nihayet Ekim 2015'te gizliliği kaldırılan rapor.
+
+333
+00:22:49,200 --> 00:22:52,789
+Kurul, Sovyetlerin Able Archer'dan gerçekten alarma geçtiğine neredeyse hiç şüphe
+
+334
+00:22:52,799 --> 00:22:57,734
+olmadığı sonucuna vardı; ABD'nin «farkında olmadan Sovyetler Birliği ile
+
+335
+00:22:57,744 --> 00:23:00,870
+ilişkilerimizi kıl payı tetiğe yerleştirmiş olabileceği» uyarısında bulundu
+
+336
+00:23:00,880 --> 00:23:06,905
+ve Washington'un şu «son derece vahim hatasını» kınadı: «ABD'nin Üçüncü
+
+337
+00:23:06,915 --> 00:23:10,390
+Dünya Savaşı'nı başlatmayacağını biz bildiğimiz için Kremlin'deki bir sonraki
+
+338
+00:23:10,400 --> 00:23:14,294
+liderlerin de buna inanacağını varsaymak.»
+
+339
+00:23:14,304 --> 00:23:18,389
+Bugün bile akademisyenler arşivlerin her iki tarafını test etmeyi sürdürüyor.
+
+340
+00:23:18,399 --> 00:23:22,470
+Journal of Cold War Studies dergisinde 2020'de yayımlanan ve
+
+341
+00:23:22,480 --> 00:23:26,789
+«Olmayan Savaş Korkusu» başlığını taşıyan çığır açıcı çalışmada Duke Üniversitesi tarihçisi
+
+342
+00:23:26,799 --> 00:23:31,350
+Simon Miles, yeni açılan Doğu Bloku kayıtlarını inceleyerek RYAN Operasyonu'nun
+
+343
+00:23:31,360 --> 00:23:35,110
+1983'te tam faaliyete geçmekten çok uzak olduğunu —
+
+344
+00:23:35,120 --> 00:23:39,909
+ve Varşova Paktı'nın Able Archer'a yönelik iç takibinin Batılı geriye dönük
+
+345
+00:23:39,919 --> 00:23:42,229
+anlatıların iddia ettiğinden çok daha sakin kaldığını savundu.
+
+346
+00:23:42,239 --> 00:23:46,679
+PFIAB raporuna, Sovyet hava uçuşlarının durdurulmasına ve Gordiyevski'nin uyarılarına
+
+347
+00:23:46,679 --> 00:23:50,950
+işaret eden diğer tarihçiler ve arşivciler ise paranoyak bir liderlik içindeki
+
+348
+00:23:50,960 --> 00:23:56,710
+yarım yamalak ve kusurlu bir uyarı sisteminin bile kabul edilemez bir yanlış hesaplama riski taşıdığını vurguluyor.
+
+349
+00:23:56,720 --> 00:24:00,869
+Able Archer 83 sırasında tek bir kurşun bile sıkılmadı.
+
+350
+00:24:00,879 --> 00:24:04,549
+Yine de Moskova ister paniğin eşiğinde ister yalnızca gerginlik sınırında olsun,
+
+351
+00:24:04,559 --> 00:24:08,750
+Kasım ayındaki o beş gün, iki süper güç karanlıkta hareket ederken
+
+352
+00:24:08,760 --> 00:24:11,350
+rutin bir tatbikat ile gerçek bir kriz arasındaki çizginin
+
+353
+00:24:11,360 --> 00:24:14,149
+ne kadar incelebileceğini kanıtladı.
+
+354
+00:24:14,159 --> 00:24:19,190
+Londra ve Washington'u uyarmaya yardım eden casus ise unutulmaz bir bedel ödedi.
+
+355
+00:24:19,200 --> 00:24:25,097
+İki yıl sonra, 1985'te Oleg Gordiyevski sahte bir terfi bahanesiyle aniden
+
+356
+00:24:25,097 --> 00:24:29,269
+Moskova'ya geri çağrıldı ve bir İngiliz diplomatik aracının bagajında
+
+357
+00:24:29,279 --> 00:24:33,003
+saklanarak Finlandiya sınırından kıl payı kaçabildi —
+
+358
+00:24:33,013 --> 00:24:39,750
+çünkü CIA karargâhının içindeki bir hain, Moskova'daki Batılı kaynakları ele vermişti.
+
+359
+00:24:39,760 --> 00:24:44,481
+Resmî kayıt burada sona eriyor. Burası Omitted.
+
+360
+00:24:44,491 --> 00:24:49,316
+Yılda 69.000 dolar kazanan orta düzey bir CIA subayının Amerika'nın
+
+361
+00:24:49,326 --> 00:24:51,579
+Sovyet casus ağını nasıl ihanetle çökerttiğini —
+
+362
+00:24:51,589 --> 00:24:55,830
+ve yarım milyon dolarlık bir ev ile koyu kırmızı bir Jaguar'ı nakit parayla nasıl aldığını görmek için
+
+363
+00:24:55,840 --> 00:24:58,600
+— hemen buraya tıklayın.
