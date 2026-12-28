@@ -184,6 +184,7 @@ class DriveHelper:
         return res["data"]["results"][0]["response"]
 
     def _list_all_pages(self, q: str, step: str, max_pages: int = 15) -> List[Dict[str, Any]]:
+        import time as _time
         out: List[Dict[str, Any]] = []
         tok: Optional[str] = None
         for page_i in range(max_pages):
@@ -194,8 +195,17 @@ class DriveHelper:
             }
             if tok:
                 args["pageToken"] = tok
-            resp = self._exec("GOOGLEDRIVE_FIND_FILE", args, f"{step}_P{page_i+1}")
+            resp: Dict[str, Any] = {}
+            for attempt in range(4):
+                resp = self._exec("GOOGLEDRIVE_FIND_FILE", args, f"{step}_P{page_i+1}")
+                if resp.get("successful"):
+                    break
+                err_s = str(resp.get("error") or resp)[:180]
+                wait_s = 3 * (attempt + 1)
+                print(f"  [drive-yt] {step}_P{page_i+1} retry {attempt+1}/4 after {wait_s}s: {err_s}", flush=True)
+                _time.sleep(wait_s)
             if not resp.get("successful"):
+                print(f"  [drive-yt] {step}_P{page_i+1} FAILED: {str(resp.get('error') or resp)[:240]}", flush=True)
                 break
             data = resp.get("data") or {}
             out.extend(data.get("files") or [])
