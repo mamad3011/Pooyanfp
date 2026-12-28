@@ -150,5 +150,15 @@
       "privacy": "private",
       "uploaded_utc": "2026-12-28T14:32:41Z"
     }
+  ],
+  "uploads": [
+    {
+      "dedupe_key": "parts:OmittedHQ_Ep6_Dead_Hand_v1_2_MASTER_1080p.mp4.part:128:gh:videos/dead-hand-perimeter/v1_1_ready_bundle@5a1dc955",
+      "episode_id": "OmittedHQ_Ep6_Dead_Hand_Perimeter_v1_2",
+      "video_id": "3bCSizRO6YY",
+      "url": "https://youtu.be/3bCSizRO6YY",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-28T15:01:19Z"
+    }
   ]
 }
