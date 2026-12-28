@@ -148,10 +148,18 @@ async function thumbBulk(dir) {
   const files = fs.readdirSync(dir)
     .filter((f) => /\.(jpg|jpeg|png)$/i.test(f))
     .sort();
+  let ok = 0, skipped = 0;
   for (const f of files) {
     const videoId = path.parse(f).name;
-    await thumb(videoId, path.join(dir, f));
+    try {
+      await thumb(videoId, path.join(dir, f));
+      ok++;
+    } catch (e) {
+      console.warn(`⚠ SKIPPED thumbnail ${videoId} (${e.message || e})`);
+      skipped++;
+    }
   }
+  console.log(`thumbbulk summary: ok=${ok}, skipped=${skipped}`);
 }
 
 async function captionBulk(videoId, dir) {
