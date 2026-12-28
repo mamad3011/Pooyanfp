@@ -149,6 +149,16 @@
       "youtube_url": "https://youtu.be/cRuYcOcuttM",
       "privacy": "private",
       "uploaded_utc": "2026-12-28T14:32:41Z"
+    },
+    {
+      "dedupe_key": "parts:OmittedHQ_Ep6_Dead_Hand_v1_2_MASTER_1080p.mp4.part:128:gh:videos/dead-hand-perimeter/v1_1_ready_bundle@5a1dc955",
+      "job_id": null,
+      "video_file_id": "parts:OmittedHQ_Ep6_Dead_Hand_v1_2_MASTER_1080p.mp4.part:128",
+      "bundle_file_id": "inline_meta",
+      "youtube_video_id": "ENZFcwDZnDs",
+      "youtube_url": "https://youtu.be/ENZFcwDZnDs",
+      "privacy": "private",
+      "uploaded_utc": "2026-12-28T17:14:43Z"
     }
   ],
   "uploads": [
