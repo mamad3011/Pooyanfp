@@ -706,7 +706,7 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
                         diff23 = sum(abs(a - b) for a, b in zip(b2, b3)) / len(b2)
                         if max(diff12, diff23) < 1.2:
                             static_diags.append(f"{ds['shot_id']}(diff={max(diff12, diff23):.2f})")
-                        diag_hashes.append((ds["shot_id"], dhash_img(im2)))
+                        diag_hashes.append((ds["shot_id"], dhash(im2)))
                     # GATE_22_DIAGRAM_FRAME_INTEGRITY (v4.8 — catches edge clipping & giant solid opaque rectangle glitches!)
                     if os.path.exists(fmid_hi):
                         im_hi = Image.open(fmid_hi).convert("RGB")
