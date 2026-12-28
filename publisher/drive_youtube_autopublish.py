@@ -1010,11 +1010,16 @@ def main() -> None:
                 vid_id = found["id"]
 
         video_parts: List[Dict[str, Any]] = []
-        parts_prefix = (job.get("video_parts_prefix") or job.get("parts_prefix") or "").strip()
+        parts_prefix = (
+            job.get("video_parts_prefix")
+            or job.get("parts_prefix")
+            or job.get("part_prefix")
+            or ""
+        ).strip()
         expected_parts = int(job.get("video_parts_count") or job.get("part_count") or 0)
         if not vid_id:
-            if not parts_prefix and job.get("video_file_name"):
-                parts_prefix = f"{job['video_file_name']}.part"
+            if not parts_prefix and (job.get("video_file_name") or job.get("mp4_filename")):
+                parts_prefix = f"{job.get('video_file_name') or job.get('mp4_filename')}.part"
             if not parts_prefix and job.get("episode_id"):
                 ep_prefix = str(job["episode_id"]).strip()
                 ep_candidates = [
@@ -1048,7 +1053,7 @@ def main() -> None:
 
         inline_meta = job.get("meta") if isinstance(job.get("meta"), dict) else None
         gh_bundle_path = (job.get("bundle_github_path") or "").strip()
-        gh_bundle_commit = (job.get("commit") or "main").strip()
+        gh_bundle_commit = (job.get("commit") or job.get("bundle_github_commit") or "main").strip()
         bnd_id = (job.get("bundle_file_id") or "").strip()
         if not bnd_id and job.get("bundle_file_name"):
             found = drive.find_by_name_anywhere(job["bundle_file_name"])
@@ -1110,7 +1115,7 @@ def main() -> None:
                     vpath = drive.download_to_path(vid_id, work / "video.mp4")
                 else:
                     vpath = drive.download_and_join_parts(video_parts, work / "video.mp4")
-                    expected_sha = (job.get("sha256") or job.get("video_sha256") or "").strip().lower()
+                    expected_sha = (job.get("sha256") or job.get("video_sha256") or job.get("expected_sha256") or "").strip().lower()
                     if expected_sha:
                         import hashlib
                         h = hashlib.sha256()
