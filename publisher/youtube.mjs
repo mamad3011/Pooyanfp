@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // NFP Publisher · YouTube — our own connection to the YouTube Data API v3 (no Composio, our own Google Cloud quota).
 // Runs in GitHub Actions (.github/workflows/youtube.yml); secrets come from the repository's Actions secrets:
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (setup: publisher/SETUP-FA.md)
@@ -142,6 +142,17 @@ async function captionGet(videoId, lang = "en", kind = "asr") {
 }
 const CAPTION_PRIORITY = ["en", "fa", "es", "pt-BR", "de", "fr", "hi", "id", "ar", "ru", "ja", "ko", "it", "tr", "zh-Hans"];
 const capRank = (lang) => { const i = CAPTION_PRIORITY.indexOf(lang); return i >= 0 ? i : 99; };
+
+async function thumbBulk(dir) {
+  need(dir);
+  const files = fs.readdirSync(dir)
+    .filter((f) => /\.(jpg|jpeg|png)$/i.test(f))
+    .sort();
+  for (const f of files) {
+    const videoId = path.parse(f).name;
+    await thumb(videoId, path.join(dir, f));
+  }
+}
 
 async function captionBulk(videoId, dir) {
   need(dir);
@@ -509,6 +520,7 @@ const run = {
   captiondel: () => captionDel(rest[0], rest[1]),
   captionget: () => captionGet(rest[0], rest[1] || "en", rest[2] || "asr"),
   captionbulk: () => captionBulk(rest[0], rest[1]),
+  thumbbulk: () => thumbBulk(rest[0]),
   playlist: () => addToPlaylist(rest[0], rest[1]), privacy: () => privacy(rest[0], rest[1]),
   comments: () => comments(+rest[0] || 30), reply: () => reply(rest[0], rest[1]), comment: () => comment(rest[0], rest[1]),
 }[cmd];
