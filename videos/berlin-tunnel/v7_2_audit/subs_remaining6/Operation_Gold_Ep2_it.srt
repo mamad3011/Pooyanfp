@@ -1,0 +1,867 @@
+1
+00:00:00,000 --> 00:00:14,074
+Immaginate di stare accovacciati in una minuscola camera verticale, con appena sessantanove centimetri di terra tra tre cavi sovietici attivi e una trafficata autostrada di Berlino Est, ascoltando le gomme dei camion rombare proprio sopra la vostra testa.
+
+2
+00:00:14,074 --> 00:00:22,204
+In superficie, appena oltre il confine nel settore americano, sembrava un normale magazzino radar statunitense.
+
+3
+00:00:22,204 --> 00:00:31,056
+Sotto terra, però, la CIA e l'intelligence britannica avevano scavato in segreto un tunnel d'acciaio lungo quattrocento metri dritto in territorio sovietico.
+
+4
+00:00:31,056 --> 00:00:37,333
+Per undici mesi e undici giorni, centinaia di registratori a nastro Ampex rimasero accesi giorno e notte.
+
+5
+00:00:37,333 --> 00:00:47,593
+Catturarono cinquantamila bobine di comunicazioni militari sovietiche: venticinque tonnellate di segreti estratti direttamente dai cavi di Mosca.
+
+6
+00:00:47,593 --> 00:00:54,241
+Sarebbe diventato uno dei colpi di spionaggio più audaci dell'intera Guerra Fredda.
+
+7
+00:00:54,241 --> 00:00:57,148
+C'era solo un problema.
+
+8
+00:00:57,148 --> 00:01:02,204
+Il KGB sapeva dell'esistenza del tunnel prima ancora che il primo colpo di pala toccasse il terreno.
+
+9
+00:01:02,204 --> 00:01:11,389
+E il motivo per cui Mosca lasciò che l'America continuasse ad ascoltare per quasi un anno intero è molto più strano — e molto più spietato — del tunnel stesso.
+
+10
+00:01:12,500 --> 00:01:25,167
+Per capire perché Washington fu disposta a spendere 6,7 milioni di dollari scavando nella sabbia gelata di Berlino, bisogna capire quanto fosse davvero cieco l'Occidente nel 1951.
+
+11
+00:01:25,167 --> 00:01:30,815
+Sei anni dopo la fine della Seconda guerra mondiale, l'Europa era divisa in due.
+
+12
+00:01:30,815 --> 00:01:40,704
+Sul versante orientale erano schierate centinaia di migliaia di soldati dell'Armata Rossa sovietica, migliaia di carri armati e basi aeree avanzate puntate direttamente contro l'Europa occidentale.
+
+13
+00:01:40,704 --> 00:01:50,889
+E a Washington e Londra gli analisti avevano un incubo terrificante: un'offensiva sovietica a sorpresa in grado di raggiungere il Reno prima ancora che la NATO finisse di mobilitarsi.
+
+14
+00:01:50,889 --> 00:01:53,167
+Il problema era semplice.
+
+15
+00:01:53,167 --> 00:01:56,278
+I sovietici erano paranoici riguardo alla radio.
+
+16
+00:01:56,278 --> 00:02:07,444
+Quando Mosca inviava ordini sensibili al suo quartier generale militare in Germania Est, li trasmetteva raramente via etere, dove le stazioni d'ascolto occidentali avrebbero potuto intercettarli.
+
+17
+00:02:07,444 --> 00:02:16,722
+Quei messaggi viaggiavano invece sottoterra, attraverso spessi cavi telefonici e telegrafici in rame corazzato sepolti sotto le strade di Berlino Est.
+
+18
+00:02:16,722 --> 00:02:21,741
+Solo che un uomo aveva già dimostrato che quei cavi potevano essere violati.
+
+19
+00:02:21,741 --> 00:02:24,259
+Si chiamava Peter Lunn.
+
+20
+00:02:24,259 --> 00:02:31,241
+Nel 1948, Lunn era un ufficiale dell'MI6 di stanza a Vienna, un'altra città divisa in quattro zone di occupazione alleate.
+
+21
+00:02:31,241 --> 00:02:35,037
+Lunn notò un dettaglio che tutti gli altri avevano ignorato.
+
+22
+00:02:35,037 --> 00:02:40,574
+I cavi telefonici sotterranei di Vienna erano stati posati molto prima che esistesse la Guerra Fredda.
+
+23
+00:02:40,574 --> 00:02:43,556
+Non tenevano conto dei confini politici.
+
+24
+00:02:43,556 --> 00:02:50,241
+Alcune delle linee militari sovietiche più importanti passavano a una distanza stuzzicante dal settore britannico.
+
+25
+00:02:50,241 --> 00:02:54,167
+Così Lunn escogitò una soluzione assurdamente britannica.
+
+26
+00:02:54,167 --> 00:03:01,167
+L'MI6 acquistò un piccolo negozio ai margini della zona britannica e aprì una bottega di importazione di Harris Tweed.
+
+27
+00:03:01,167 --> 00:03:10,796
+Al piano di sopra, i commessi vendevano cortesemente cappotti di lana scozzese ai clienti viennesi — e, ironia della sorte, l'attività divenne così redditizia da ripagarsi quasi da sola.
+
+28
+00:03:10,796 --> 00:03:20,574
+Al piano di sotto, dietro una parete in cemento armato della cantina, sei genieri reali scavarono silenziosamente un tunnel di ventuno metri dritto fino ai cavi di giunzione sovietici.
+
+29
+00:03:20,574 --> 00:03:23,185
+La chiamarono Operazione Silver.
+
+30
+00:03:23,185 --> 00:03:32,389
+Per anni l'MI6 rimase nascosto sotto le strade di Vienna, ad ascoltare i comandanti sovietici parlare come se nessuno al mondo potesse sentirli.
+
+31
+00:03:32,389 --> 00:03:44,241
+Quando i funzionari della CIA scoprirono cosa erano riusciti a fare i britannici in Austria, a Washington esplose immediatamente una domanda: se ha funzionato a Vienna, possiamo farlo anche a Berlino?
+
+32
+00:03:44,241 --> 00:03:48,481
+Perché Berlino non era semplicemente un'altra città divisa.
+
+33
+00:03:48,481 --> 00:03:57,907
+Secondo la storia interna declassificata della stessa CIA, Berlino era — citazione testuale — «seconda solo a Mosca» come centro nevralgico del traffico militare e d'intelligence sovietico.
+
+34
+00:03:57,907 --> 00:04:08,741
+Tutte le principali linee che collegavano il quartier generale dell'Armata Rossa a Karlshorst con Mosca, Varsavia e gli aeroporti sovietici in tutta la Germania Est passavano attraverso la rete telefonica prebellica della città.
+
+35
+00:04:08,741 --> 00:04:10,519
+C'era solo un ostacolo.
+
+36
+00:04:10,519 --> 00:04:18,556
+Per intercettare un cavo, bisogna prima sapere quale cavo trasporta i gioielli della corona — ed esattamente dove si trova sepolto nel fango.
+
+37
+00:04:18,556 --> 00:04:28,648
+Il primo indizio arrivò da una fonte inaspettata: scienziati tedeschi che erano stati portati in Unione Sovietica dopo la Seconda guerra mondiale e stavano finalmente tornando a casa.
+
+38
+00:04:28,648 --> 00:04:36,019
+Durante gli interrogatori rivelarono che Mosca aveva introdotto un nuovo sistema di segretezza vocale sulle sue linee telefoniche militari fisse.
+
+39
+00:04:36,019 --> 00:04:51,963
+I primi tentativi segreti di intercettare frammenti di quei segnali durarono sei mesi — e produssero in totale meno di due ore di audio utilizzabile, per lo più spezzoni interrotti di due o tre minuti, con la registrazione più lunga che raggiungeva a stento i ventinove minuti.
+
+40
+00:04:51,963 --> 00:04:56,630
+Se l'Occidente voleva il quadro reale, dei frammenti non bastavano.
+
+41
+00:04:56,630 --> 00:04:58,907
+Serviva un'intercettazione permanente.
+
+42
+00:04:58,907 --> 00:05:05,963
+A partire dalla fine del 1951, la CIA gestì una rete di agenti fin dentro l'ufficio delle Poste e Telecomunicazioni di Berlino Est.
+
+43
+00:05:05,963 --> 00:05:10,870
+Pezzo dopo pezzo, i progetti vennero contrabbandati oltre il confine tra i settori.
+
+44
+00:05:10,870 --> 00:05:22,815
+Entro marzo 1952 gli analisti a Washington avevano individuato il bersaglio definitivo: tre cavi dorsali principali sepolti lungo una trafficata arteria di Berlino Est chiamata Schönefelder Chaussee.
+
+45
+00:05:22,815 --> 00:05:34,296
+Quei tre cavi contenevano duecentosettantatré coppie di fili metallici, in grado di trasportare fino a milleduecento canali vocali e telegrafici distinti contemporaneamente.
+
+46
+00:05:34,296 --> 00:05:36,111
+Dritti a Mosca.
+
+47
+00:05:36,111 --> 00:05:39,685
+Dritti al quartier generale del KGB a Karlshorst.
+
+48
+00:05:39,685 --> 00:05:51,574
+E proprio lì, lungo il margine meridionale del settore americano in un quartiere polveroso chiamato Rudow, quei tre cavi sovietici passavano a meno di quattrocento metri dal territorio statunitense.
+
+49
+00:05:51,574 --> 00:05:57,667
+Se vi appassionano le inchieste declassificate sulla Guerra Fredda basate su documenti originali, iscrivetevi al canale.
+
+50
+00:05:57,667 --> 00:06:09,444
+Nel dicembre 1953 i vertici della CIA e dell'MI6 si sedettero in un silenzioso ufficio rivestito in legno al numero 2 di Carlton Gardens, a Londra, per decidere se questo piano folle potesse davvero essere realizzato.
+
+51
+00:06:09,444 --> 00:06:16,519
+L'americano alla guida dell'iniziativa era William King Harvey, capo stazione della CIA a Berlino.
+
+52
+00:06:16,519 --> 00:06:20,593
+Harvey era diverso da chiunque altro nell'agenzia.
+
+53
+00:06:20,593 --> 00:06:39,500
+Mentre la maggior parte dei primi ufficiali della CIA erano eleganti avvocati della Ivy League, Harvey era un ex agente dell'FBI originario dell'Indiana, noto per bere pesante, parlare senza filtri e — come ricordarono in seguito i colleghi — portare un revolver in una fondina ascellare sotto la giacca attillata, persino nei raffinati salotti britannici.
+
+54
+00:06:39,500 --> 00:06:49,722
+Dall'altro lato del tavolo, in quella silenziosa stanza londinese, sedeva un ufficiale dell'MI6 dalla voce pacata e impeccabilmente cortese, intento a redigere in silenzio il verbale ufficiale della riunione.
+
+55
+00:06:49,722 --> 00:07:11,315
+E mentre Bill Harvey stendeva i progetti del tunnel di spionaggio più ambizioso della storia, nessuno in quella stanza sapeva che uno degli uomini seduti proprio a quel tavolo stava per consegnare l'intero piano direttamente a Mosca — e che per sette anni nessuno in Occidente avrebbe scoperto chi fosse.
+
+56
+00:07:12,796 --> 00:07:18,037
+Tornato a Berlino, Bill Harvey non aveva idea che la sua operazione fosse già compromessa.
+
+57
+00:07:18,037 --> 00:07:21,963
+Tutto ciò che vedeva era un incubo ingegneristico.
+
+58
+00:07:21,963 --> 00:07:32,315
+Il sito che scelse a Rudow era una squallida distesa di macerie postbelliche: una remota baraccopoli abusiva costruita dai profughi fuggiti dalla zona della Germania Est.
+
+59
+00:07:32,315 --> 00:07:37,000
+Si trovava esattamente di fronte a una postazione di confine tedesco-orientale.
+
+60
+00:07:37,000 --> 00:07:56,889
+In base all'accordo segreto di Londra, il lavoro fu diviso nettamente a metà: gli americani avrebbero acquistato il terreno, costruito la struttura di copertura e scavato la galleria principale di quattrocento metri; i britannici avrebbero realizzato la camera verticale finale, intercettato i cavi e riportato il segnale grezzo fino agli apparati di registrazione.
+
+61
+00:07:56,889 --> 00:08:06,778
+Dal giorno in cui iniziarono i lavori, le guardie di confine sovietiche e tedesco-orientali rimasero sul lato est con il binocolo incollato al tetto del complesso americano.
+
+62
+00:08:06,778 --> 00:08:22,907
+Come annotò in seguito con asciutta ironia la stessa storia declassificata della CIA, la vista dei soldati sovietici letteralmente in piedi sopra il tunnel nascosto mentre puntavano il binocolo sul tetto del magazzino offrì «notevole divertimento» alle squadre che sudavano là sotto.
+
+63
+00:08:22,907 --> 00:08:29,704
+Ogni camion in arrivo, ogni gru in movimento, ogni cumulo di terra veniva osservato.
+
+64
+00:08:29,704 --> 00:08:48,389
+Questo creò il primo problema impossibile: come si fa a scavare in segreto un tunnel lungo quasi cinque campi da football — spostando tremilacento tonnellate di sabbia berlinese, circa duecento camion con cassone ribaltabile pieni di terra — quando le guardie nemiche tengono d'occhio il cancello principale ventiquattr'ore su ventiquattro?
+
+65
+00:08:48,389 --> 00:08:56,407
+Se porti via tremila tonnellate di terra con i camion, i sovietici capiscono subito che stai scavando sottoterra.
+
+66
+00:08:56,407 --> 00:09:08,407
+Per settimane gli ingegneri della CIA discussero soluzioni assurde, finché qualcuno non scherzò: «Perché non scaviamo semplicemente una buca e ci mettiamo dentro la terra?» Nessuno rise a lungo, perché era geniale.
+
+67
+00:09:08,407 --> 00:09:16,759
+La CIA annunciò che stava costruendo un nuovissimo magazzino radar e per le comunicazioni dell'esercito statunitense proprio accanto al confine.
+
+68
+00:09:16,759 --> 00:09:28,000
+Per farlo sembrare del tutto legittimo, assunsero normali imprese edili della Germania Ovest affinché costruissero un enorme magazzino a un solo piano con un seminterrato insolitamente profondo e cavernoso.
+
+69
+00:09:28,000 --> 00:09:37,111
+Le guardie tedesco-orientali guardarono scavare il seminterrato in pieno giorno, videro issare le antenne radar sul tetto e non sospettarono nulla.
+
+70
+00:09:37,111 --> 00:09:42,722
+Entro il 17 agosto 1954 le ditte tedesche furono liquidate e accompagnate fuori.
+
+71
+00:09:42,722 --> 00:09:48,296
+Attorno al perimetro si chiusero recinzioni metalliche di massima sicurezza.
+
+72
+00:09:48,296 --> 00:10:04,074
+E dentro quel magazzino la CIA introdusse in silenzio centoventicinque tonnellate di rivestimenti curvi in acciaio prefabbricato per tunnel, spediti direttamente dagli Stati Uniti — più una squadra selezionata del Genio militare dell'esercito americano.
+
+73
+00:10:04,074 --> 00:10:14,000
+Il direttore della CIA Allen Dulles si era recato personalmente dal capo di stato maggiore dell'esercito, il generale Matthew Ridgway, per chiedere il miglior ufficiale esperto di gallerie delle forze armate.
+
+74
+00:10:14,000 --> 00:10:16,444
+Gli mandarono il tenente colonnello Leslie M.
+
+75
+00:10:16,444 --> 00:10:23,778
+Gross, l'unico ufficiale disponibile in tutto il Corpo del Genio con una reale esperienza nello scavo di tunnel.
+
+76
+00:10:23,778 --> 00:10:32,130
+Il 28 agosto 1954 Gross e i suoi uomini aprirono un varco nella parete del seminterrato e iniziarono a scavare verso est, dritti verso il settore sovietico.
+
+77
+00:10:32,130 --> 00:10:35,796
+E la geografia non lasciava quasi alcun margine d'errore.
+
+78
+00:10:35,796 --> 00:10:49,574
+Prima che si muovesse una sola pala, i topografi della CIA dovettero far passare con estrema cura il tracciato del tunnel tra una falda acquifera poco profonda e un vicino cimitero, il tutto senza GPS, guida laser o moderne talpe meccaniche.
+
+79
+00:10:49,574 --> 00:10:58,593
+Ogni singolo centimetro guadagnato in avanti veniva tracciato a mano con bussole, fili a piombo e calcoli topografici manuali dentro un tubo buio e angusto.
+
+80
+00:10:58,593 --> 00:11:15,278
+Se gli ingegneri del colonnello Gross fossero andati fuori rotta anche solo di una frazione di grado lungo quei quattrocento metri, l'intera galleria avrebbe mancato la stretta trincea dei cavi sotto Schönefelder Chaussee, trasformando una scommessa da 6,7 milioni di dollari in un inutile buco nella sabbia.
+
+81
+00:11:15,278 --> 00:11:17,593
+Tutto doveva avvenire in silenzio.
+
+82
+00:11:17,593 --> 00:11:18,778
+Niente dinamite.
+
+83
+00:11:18,778 --> 00:11:22,833
+Niente martelli pneumatici rumorosi che potessero far vibrare il terreno sabbioso.
+
+84
+00:11:22,833 --> 00:11:37,556
+Ogni volta che una pattuglia di guardia camminava sopra di loro, gli uomini laggiù dovevano trattenere il respiro e restare immobili con la pala in mano, ascoltando lo scricchiolio flebile degli stivali sulla ghiaia appena pochi metri sopra il rivestimento d'acciaio.
+
+85
+00:11:37,556 --> 00:11:45,815
+Gli uomini lavoravano a mano in turni angusti, consolidando ogni tratto con piastre imbullonate d'acciaio del diametro di due metri.
+
+86
+00:11:45,815 --> 00:12:04,167
+Posarono binari di legno lungo il pavimento del tunnel e usarono un carrello elevatore elettrico modificato e silenziosissimo che trainava rimorchi gommati per riportare la sabbia nel seminterrato del magazzino, riempiendo le stanze vuote dal pavimento al soffitto con tremilacento tonnellate di terra nascosta.
+
+87
+00:12:04,167 --> 00:12:07,259
+Poi, dopo un mese, colpì il disastro.
+
+88
+00:12:07,259 --> 00:12:15,796
+Proprio lungo il percorso della galleria, sotto la sabbia, si nascondeva una vecchia fossa settica sotterranea e una sacca d'acqua in pressione.
+
+89
+00:12:15,796 --> 00:12:20,667
+Quando gli scavatori la sfondarono, acqua putrida si riversò nella galleria.
+
+90
+00:12:20,667 --> 00:12:27,278
+Per giorni l'intero progetto da 6,7 milioni di dollari rimase sull'orlo del collasso.
+
+91
+00:12:27,278 --> 00:12:36,130
+Dovettero far arrivare d'urgenza pompe ad alta potenza e insonorizzarle, affinché il rumore non arrivasse alle guardie di confine di pattuglia pochi metri più in alto.
+
+92
+00:12:36,130 --> 00:12:38,481
+E poi arrivò l'inverno.
+
+93
+00:12:38,481 --> 00:12:45,981
+All'interno del tunnel gli ingegneri stavano installando armadi di amplificatori a valvole, trasformatori e apparecchiature elettriche.
+
+94
+00:12:45,981 --> 00:12:49,222
+Quelle valvole termoioniche generavano un calore enorme.
+
+95
+00:12:49,222 --> 00:13:09,037
+Nel gelido inverno berlinese del 1954, gli ingegneri di Bill Harvey si resero conto di un dettaglio agghiacciante: se l'aria calda del tunnel avesse riscaldato il sottile strato di terreno soprastante, avrebbe sciolto la neve in superficie lungo una linea dritta come una lama di rasoio, lunga quattrocento metri, puntata direttamente dal magazzino radar americano verso Berlino Est.
+
+96
+00:13:09,037 --> 00:13:13,759
+Sarebbe stata una freccia al neon luminosa disegnata nella neve sciolta.
+
+97
+00:13:13,759 --> 00:13:25,815
+Così la CIA progettò un complesso impianto di climatizzazione e barriera al vapore all'interno del magazzino, pompando aria raffreddata con precisione attraverso condotti fino al fronte di scavo del tunnel.
+
+98
+00:13:25,815 --> 00:13:36,037
+I termometri venivano controllati ventiquattr'ore su ventiquattro, mantenendo la camera sotterranea abbastanza fredda da far restare gelata la neve proprio sopra di essa.
+
+99
+00:13:36,037 --> 00:13:45,500
+A pochi metri di distanza oltre il confine, i comandanti sovietici continuavano a parlare su quegli stessi cavi come se nessuno al mondo stesse ascoltando.
+
+100
+00:13:45,500 --> 00:14:00,111
+Entro il 28 febbraio 1955 — dopo sei estenuanti mesi di scavo silenzioso — la squadra del colonnello Gross raggiunse l'obiettivo esatto: quattrocentocinquanta metri dal magazzino, direttamente sotto Schönefelder Chaussee.
+
+101
+00:14:00,111 --> 00:14:06,019
+Prima ancora di toccare i cavi sovietici, costruirono due ultime linee di difesa.
+
+102
+00:14:06,019 --> 00:14:19,722
+Primo, proprio nel punto in cui il tunnel attraversava il confine Est-Ovest, piazzarono cariche da demolizione lungo il rivestimento d'acciaio, sufficienti a far crollare l'intera galleria se le truppe sovietiche avessero mai tentato di fare irruzione nel complesso americano.
+
+103
+00:14:19,722 --> 00:14:27,352
+Secondo, a quattordici metri dall'estremità orientale, sigillarono il tunnel con una pesante porta anti-uomo in acciaio e cemento.
+
+104
+00:14:27,352 --> 00:14:44,241
+E sul lato rivolto verso i sovietici, con lettere chiare e inequivocabili, la squadra di Bill Harvey dipinse un severo avvertimento in tedesco e in russo: «Ingresso vietato per ordine del Generale Comandante.» Ora arrivava il momento che terrorizzava ogni ingegnere del progetto.
+
+105
+00:14:44,241 --> 00:15:02,759
+Il 10 marzo 1955 gli specialisti britannici dell'MI6 presero in carico il pozzo verticale finale, spingendo lentamente verso l'alto, centimetro dopo centimetro, una minuscola camera d'intercettazione in legno e acciaio, finché esposero tre spessi cavi rivestiti in piombo situati a soli sessantanove centimetri sotto il rombo dei camion sovietici.
+
+106
+00:15:02,759 --> 00:15:05,611
+E c'era un'insidia mortale.
+
+107
+00:15:05,611 --> 00:15:10,444
+Quei cavi sovietici erano pressurizzati con gas azoto per tenere lontana l'umidità.
+
+108
+00:15:10,444 --> 00:15:23,370
+Se il tecnico britannico avesse inciso male la guaina di piombo provocando un improvviso calo di pressione, gli allarmi si sarebbero messi immediatamente a suonare nel quartier generale sovietico delle telecomunicazioni.
+
+109
+00:15:25,037 --> 00:15:36,222
+L'uomo a cui fu affidato quel compito impossibile era John Wyke, un veterano ufficiale tecnico dell'MI6 che si era già fatto le ossa sotto Peter Lunn nei tunnel di Vienna.
+
+110
+00:15:36,222 --> 00:15:58,185
+Alle sue spalle c'erano John Taylor e una squadra di ingegneri delle Poste britanniche al lavoro negli angusti e sovraffollati seminterrati vittoriani di Dollis Hill, a nord di Londra, dove avevano costruito su misura amplificatori di isolamento miniaturizzati progettati per prelevare segnali elettrici microscopici senza lasciare traccia sulla linea.
+
+111
+00:15:58,185 --> 00:16:06,000
+Dentro quei soffocanti seminterrati vittoriani di Dollis Hill, gli ingegneri di Taylor lavoravano nella massima segretezza.
+
+112
+00:16:06,000 --> 00:16:14,926
+Ogni singolo circuito doveva essere saldato e calibrato a mano affinché assorbisse praticamente zero carico elettrico dalla linea sovietica.
+
+113
+00:16:14,926 --> 00:16:29,019
+Se un amplificatore avesse causato anche solo un calo microscopico di tensione o un lieve fruscio nella cornetta di un colonnello russo, i tecnici sovietici avrebbero tracciato l'anomalia dritta fino a Schönefelder Chaussee.
+
+114
+00:16:29,019 --> 00:16:48,111
+Come ricordò in seguito lo scienziato dell'intelligence britannica Peter Wright, quei seminterrati erano bui, affollati e del tutto inadatti a una delle operazioni tecniche più delicate del ventesimo secolo — eppure da quella cantina angusta uscì una tecnologia avanti anni rispetto ai suoi tempi.
+
+115
+00:16:48,111 --> 00:16:55,667
+L'11 maggio 1955 Wyke salì nella minuscola camera d'intercettazione verticale sotto Schönefelder Chaussee.
+
+116
+00:16:55,667 --> 00:17:00,944
+Sopra la sua testa automobili e convogli militari facevano tremare la terra.
+
+117
+00:17:00,944 --> 00:17:09,981
+Non aveva spazio per stare dritto, aveva appena la luce sufficiente per distinguere le coppie di rame luccicanti e nessun margine per un errore della mano.
+
+118
+00:17:09,981 --> 00:17:19,315
+Con cura e lentezza esasperante forò la guaina di piombo, bilanciò la pressione dell'azoto e collegò la prima derivazione.
+
+119
+00:17:19,315 --> 00:17:20,963
+Trattenne il respiro.
+
+120
+00:17:20,963 --> 00:17:24,611
+Le lancette di controllo tremarono — e si stabilizzarono.
+
+121
+00:17:24,611 --> 00:17:27,481
+Nessun allarme sovietico scattò.
+
+122
+00:17:27,481 --> 00:17:32,148
+Dieci giorni dopo, il 21 maggio, intercettarono il secondo cavo.
+
+123
+00:17:32,148 --> 00:17:34,444
+Il 2 agosto, il terzo.
+
+124
+00:17:34,444 --> 00:17:43,185
+Laggiù, nel seminterrato del magazzino americano, centinaia di registratori magnetici Ampex presero vita contemporaneamente.
+
+125
+00:17:43,185 --> 00:17:46,833
+La fame di quella stanza era sbalorditiva.
+
+126
+00:17:46,833 --> 00:18:01,519
+Secondo gli storici dell'intelligence, i vertici dello spionaggio temettero brevemente che acquistare abbastanza nastro magnetico vergine per alimentare il tunnel di Berlino potesse alterare visibilmente l'intero mercato mondiale dei nastri di registrazione.
+
+127
+00:18:01,519 --> 00:18:16,667
+Attraverso quei tre cavi, il tunnel registrava ininterrottamente una media di ventotto circuiti telegrafici e centoventuno circuiti vocali nello stesso momento, con picchi di circa cinquecento canali attivi.
+
+128
+00:18:16,667 --> 00:18:21,537
+Eppure, settimana dopo settimana, Mosca non spense mai le linee.
+
+129
+00:18:21,537 --> 00:18:24,222
+Non un solo cavo fu tagliato.
+
+130
+00:18:24,222 --> 00:18:27,574
+Non un solo circuito cadde nel silenzio.
+
+131
+00:18:27,574 --> 00:18:36,481
+Le cifre contenute nel rapporto di produzione declassificato della CIA sono quasi impossibili da immaginare finché non le si colloca in una stanza reale.
+
+132
+00:18:36,481 --> 00:18:46,630
+In undici mesi e undici giorni il tunnel di Berlino consumò circa cinquantamila bobine di nastro magnetico: venticinque tonnellate di registrazioni.
+
+133
+00:18:46,630 --> 00:18:53,407
+Ogni singolo giorno le sole linee telegrafiche producevano milleduecento metri di carta per telescrivente.
+
+134
+00:18:53,407 --> 00:19:08,741
+Il rapporto stesso della CIA calcolò che, stampando in forma di libro il solo traffico telegrafico giornaliero, si sarebbe riempita un'intera stanza larga tre metri, lunga quattro metri e mezzo e alta due metri e quaranta — stipata dal pavimento al soffitto.
+
+135
+00:19:08,741 --> 00:19:27,852
+Ogni settimana aerei militari statunitensi portavano casse di nastri grezzi fuori da Berlino Ovest verso due centri di elaborazione segreti: uno a Londra, con trecentodiciassette linguisti e analisti al suo apice, e uno a Washington, con altri trecentocinquanta.
+
+136
+00:19:27,852 --> 00:19:36,019
+All'interno di quelle stanze senza finestre a Londra e a Washington, l'atmosfera era elettrica — ed estenuante.
+
+137
+00:19:36,019 --> 00:19:54,796
+Centinaia di linguisti russofoni sedevano spalla a spalla in lunghe file, con pesanti cuffie in bachelite strette sulle orecchie per turni di otto ore, riavvolgendo continuamente bobine gracchianti per cogliere una singola sigla di unità o le coordinate di un aeroporto sussurrate.
+
+138
+00:19:54,796 --> 00:20:09,500
+Ogni analista portava lo stesso peso taciuto: se l'Armata Rossa avesse mai deciso di avanzare a ovest verso il Reno, il primissimo segnale d'allarme poteva essere sepolto proprio nella bobina che stava girando davanti ai suoi occhi.
+
+139
+00:20:09,500 --> 00:20:20,574
+Eppure da quelle cuffie non uscivano soltanto freddi ordini strategici: usciva la realtà umana cruda e priva di filtri della macchina militare sovietica.
+
+140
+00:20:20,574 --> 00:20:38,389
+Gli analisti ascoltavano ufficiali logistici dell'Armata Rossa frustrati che litigavano per valvole radar rotte, stivali invernali mancanti, carenze di carburante ed esercitazioni finite male, proprio accanto a ordini di battaglia top-secret e allo schieramento di bombardieri a capacità nucleare.
+
+141
+00:20:38,389 --> 00:20:52,889
+Solo a Londra gli analisti trascrissero ventimila bobine vocali sovietiche da due ore — trecentosessantottomila singole conversazioni in russo — oltre a settantacinquemila conversazioni tedesco-orientali.
+
+142
+00:20:52,889 --> 00:21:06,963
+Il flusso di informazioni era talmente schiacciante che, persino dopo la chiusura del tunnel, gli analisti continuarono a tradurre gli arretrati per altri due anni e mezzo, fino al 30 settembre 1958.
+
+143
+00:21:06,963 --> 00:21:20,389
+In totale, l'Operazione Gold generò millesettecentocinquanta rapporti di intelligence completi e novantamila messaggi tradotti, distribuiti sotto un nome in codice top-secret: REGAL.
+
+144
+00:21:20,389 --> 00:21:25,537
+Ed ecco ciò che contava davvero: quelle informazioni non erano spazzatura.
+
+145
+00:21:25,537 --> 00:21:37,907
+Grazie a quei nastri Washington e Londra mapparono gli aeroporti sovietici, monitorarono le rotazioni delle truppe in Germania Est e verificarono in tempo reale la prontezza dei bombardieri nucleari.
+
+146
+00:21:37,907 --> 00:21:54,870
+Per quasi un anno un tunnel d'acciaio sotto il confine offrì al presidente Eisenhower e ai comandanti occidentali una rara finestra di preallarme dritta sull'Armata Rossa, confermando che Mosca non si stava mobilitando per un'invasione a sorpresa dell'Europa occidentale.
+
+147
+00:21:54,870 --> 00:21:58,056
+Bill Harvey aveva compiuto un miracolo.
+
+148
+00:21:58,056 --> 00:22:05,250
+Finché un violento temporale primaverile non allagò le strade di Berlino Est nell'aprile 1956.
+
+149
+00:22:06,917 --> 00:22:19,630
+Secondo la versione iniziale della stessa CIA, nella notte del 21 aprile 1956 la forte pioggia allagò il terreno lungo Schönefelder Chaussee, provocando interferenze sui cavi militari sovietici.
+
+150
+00:22:19,630 --> 00:22:24,463
+Ricordate bene quella frase: «secondo la CIA». Ci torneremo.
+
+151
+00:22:24,463 --> 00:22:31,611
+Poco dopo mezzanotte le squadre tecniche sovietiche e tedesco-orientali arrivarono per scavare e individuare il guasto.
+
+152
+00:22:31,611 --> 00:22:34,370
+Le loro pale colpirono del legno.
+
+153
+00:22:34,370 --> 00:22:36,074
+Poi del piombo.
+
+154
+00:22:36,074 --> 00:22:46,278
+Poi un ordinato pozzo verticale che scendeva dritto dentro una camera sotterranea illuminata e climatizzata — completa di amplificatori di fabbricazione americana che ronzavano nel buio.
+
+155
+00:22:46,278 --> 00:22:54,648
+All'interno del tunnel i tecnici della CIA rimasero paralizzati quando il suono attutito delle pale sul legno rimbombò lungo la galleria d'acciaio.
+
+156
+00:22:54,648 --> 00:23:00,426
+Pochi istanti dopo udirono voci russe e tedesche proprio sopra la camera d'intercettazione.
+
+157
+00:23:00,426 --> 00:23:06,815
+Era esattamente l'emergenza per cui erano state predisposte le cariche esplosive al confine.
+
+158
+00:23:06,815 --> 00:23:15,056
+Con un solo interruttore gli americani avrebbero potuto far crollare il rivestimento d'acciaio e seppellire le prove sottoterra.
+
+159
+00:23:15,056 --> 00:23:19,333
+Invece, in una frazione di secondo, decisero di non farle brillare.
+
+160
+00:23:19,333 --> 00:23:33,667
+Far esplodere cariche direttamente sotto un'autostrada di Berlino Est avrebbe potuto far sprofondare la strada sopra di loro, rischiare di ferire la squadra di riparazione e scatenare una crisi esplosiva tra superpotenze nel cuore di Berlino divisa.
+
+161
+00:23:33,667 --> 00:23:54,759
+Lavorando in un silenzio frenetico, i tecnici afferrarono i registri più riservati, risalirono rapidamente i quattrocento metri del tubo d'acciaio verso il magazzino americano e sigillarono dietro di sé la pesante porta blindata in acciaio e cemento — lasciando la squadra sovietica a fissare dall'alto una camera di spionaggio vuota, ronzante e climatizzata.
+
+162
+00:23:54,759 --> 00:24:00,111
+Nel giro di poche ore Mosca trasformò la scoperta in un circo mediatico globale.
+
+163
+00:24:00,111 --> 00:24:08,519
+I comandanti sovietici invitarono giornalisti occidentali, fotografi e troupe televisive direttamente dentro il tunnel.
+
+164
+00:24:08,519 --> 00:24:40,204
+Posarono accanto agli armadi di registrazione americani, mostrarono il cartello di avvertimento della stessa CIA e denunciarono Washington alla stampa mondiale per aver commesso — citazione testuale — «una violazione delle norme del diritto internazionale» e «un atto da gangster». A Washington la linea ufficiale documentata nei file della CIA fu una smentita secca — eppure sulla stampa internazionale quelle fotografie si ritorsero contro Mosca, facendo apparire l'intelligence americana e britannica come maghi della tecnologia capaci di beffare i sovietici proprio sotto il loro naso.
+
+165
+00:24:40,204 --> 00:24:47,241
+Due mesi dopo una revisione interna della CIA chiuse ufficialmente il caso sulle cause della perdita del tunnel.
+
+166
+00:24:47,241 --> 00:24:56,593
+La conclusione era rassicurante e ordinata: «la perdita di questa fonte fu puramente il risultato di circostanze sfortunate». Maltempo.
+
+167
+00:24:56,593 --> 00:24:58,648
+Una normale riparazione di un cavo.
+
+168
+00:24:58,648 --> 00:25:00,630
+Pura sfortuna.
+
+169
+00:25:00,630 --> 00:25:04,519
+Quasi tutti a Washington accettarono quel verdetto.
+
+170
+00:25:04,519 --> 00:25:06,741
+Tranne Bill Harvey.
+
+171
+00:25:06,741 --> 00:25:09,333
+Harvey era uno scettico per natura.
+
+172
+00:25:09,333 --> 00:25:12,741
+Qualcosa in quella tempistica lo tormentava.
+
+173
+00:25:12,741 --> 00:25:25,630
+La squadra di riparazione sovietica non aveva vagato lungo Schönefelder Chaussee cercando a caso una giunzione bagnata: aveva scavato dritta sul punto esatto della camera d'intercettazione al primo tentativo.
+
+174
+00:25:25,630 --> 00:25:40,759
+Cinque anni dopo, nel 1961, un disertore dell'intelligence polacca con nome in codice Sniper — un alto ufficiale di nome Michał Goleniewski — consegnò all'Occidente una bomba: c'era una talpa di alto livello del KGB annidata dentro l'MI6 britannico.
+
+175
+00:25:40,759 --> 00:25:52,907
+Quando il controspionaggio britannico ricondusse la fuga alle riunioni e ai documenti esatti compromessi negli anni Cinquanta, ogni pista portò a un unico ufficiale fidato e dalla voce pacata.
+
+176
+00:25:52,907 --> 00:25:54,889
+George Blake.
+
+177
+00:25:54,889 --> 00:26:05,926
+Anni prima, mentre prestava servizio come diplomatico britannico a Seul durante la guerra di Corea, Blake era stato catturato e detenuto per tre anni in un campo di internamento nordcoreano.
+
+178
+00:26:05,926 --> 00:26:12,556
+Da qualche parte dentro quel campo, in silenzio e in modo totale, la fedeltà di George Blake si ribaltò.
+
+179
+00:26:12,556 --> 00:26:21,833
+Quando tornò a Londra nel 1953 fu accolto come un eroe — e gli fu affidata una scrivania nella sezione segretissima delle operazioni tecniche dell'MI6.
+
+180
+00:26:21,833 --> 00:26:31,148
+Il che significava che quando Bill Harvey volò a Londra nel dicembre 1953 per proporre il tunnel di Berlino, George Blake non era soltanto presente nella stanza.
+
+181
+00:26:31,148 --> 00:26:34,444
+Era l'uomo che scriveva il verbale.
+
+182
+00:26:34,444 --> 00:26:50,333
+Prima ancora che il colonnello Gross spedisse una sola tonnellata di acciaio a Berlino, prima ancora che il magazzino radar avesse un tetto, George Blake aveva già fotografato i piani e li aveva passati al suo referente del KGB a Londra.
+
+183
+00:26:51,815 --> 00:26:59,315
+E quella rivelazione costrinse la CIA ad affrontare il paradosso più agghiacciante dell'intera Guerra Fredda.
+
+184
+00:26:59,315 --> 00:27:05,944
+Se il KGB sapeva dell'Operazione Gold prima ancora che iniziassero i lavori, perché non la fermò?
+
+185
+00:27:05,944 --> 00:27:18,315
+Perché Mosca lasciò funzionare i registratori americani e britannici per undici mesi e undici giorni, aspirando trecentosessantottomila conversazioni militari sovietiche?
+
+186
+00:27:18,315 --> 00:27:23,259
+La risposta rivela con quanta spietatezza il KGB giocasse sulla lunga distanza.
+
+187
+00:27:23,259 --> 00:27:39,037
+Se i sovietici avessero fatto irruzione nel tunnel di Berlino nel 1955 — o avessero dirottato improvvisamente i loro cavi militari prima che l'intercettazione diventasse operativa — Bill Harvey e l'MI6 avrebbero capito immediatamente che il progetto era stato tradito dall'interno.
+
+188
+00:27:39,037 --> 00:27:44,296
+Solo una cerchia ristrettissima a Londra e Washington conosceva PBJOINTLY.
+
+189
+00:27:44,296 --> 00:27:49,815
+La caccia alla talpa si sarebbe stretta attorno a George Blake nel giro di poche settimane.
+
+190
+00:27:49,815 --> 00:27:53,444
+Così il KGB fece un calcolo gelido.
+
+191
+00:27:53,444 --> 00:28:04,444
+Per proteggere una sola talpa viva dentro il quartier generale dell'MI6, il KGB non avvertì nemmeno i propri comandanti dell'Armata Rossa in Germania Est che le loro linee erano intercettate.
+
+192
+00:28:04,444 --> 00:28:24,130
+Secondo le indagini declassificate successive e gli storici dell'intelligence, Mosca sacrificò consapevolmente quasi un anno di reali comunicazioni militari sovietiche — e mise in scena la scoperta «accidentale» durante il temporale dell'aprile 1956 solo dopo che George Blake era stato trasferito al sicuro lontano dall'ufficio del tunnel di Berlino.
+
+193
+00:28:24,130 --> 00:28:27,759
+Ricordate la versione iniziale della CIA?
+
+194
+00:28:27,759 --> 00:28:30,926
+«Circostanze sfortunate.» Maltempo.
+
+195
+00:28:30,926 --> 00:28:32,870
+Sfortuna.
+
+196
+00:28:32,870 --> 00:28:34,796
+Non era né l'una né l'altra cosa.
+
+197
+00:28:34,796 --> 00:28:37,722
+La pioggia era soltanto la scusa.
+
+198
+00:28:37,722 --> 00:28:46,759
+Quando le autorità britanniche arrestarono Blake nel 1961 e lo condannarono a quarantadue anni di carcere, l'onda d'urto attraversò Langley.
+
+199
+00:28:46,759 --> 00:28:59,037
+Ogni analista si trovò davanti alla stessa domanda ossessiva: Mosca aveva usato l'Operazione Gold come una gigantesca trappola di disinformazione, riversando bugie scritte a tavolino direttamente nei registratori americani?
+
+200
+00:28:59,037 --> 00:29:07,537
+Secondo la successiva verifica della CIA — e gli storici dell'intelligence che hanno studiato i documenti declassificati — la risposta fu no.
+
+201
+00:29:07,537 --> 00:29:12,981
+L'intelligence falsa è pulita, teatrale e concentrata su grandi bluff.
+
+202
+00:29:12,981 --> 00:29:24,704
+Le cinquantamila bobine di Berlino erano invece caotiche, banali e dolorosamente reali: ufficiali che litigavano per gomme di camion mancanti, radar guasti e comuni problemi logistici.
+
+203
+00:29:24,704 --> 00:29:37,370
+Poiché il KGB si rifiutò di avvertire il proprio esercito pur di mantenere Blake operativo nell'MI6, la stragrande maggioranza delle informazioni ottenute dall'America nel tunnel era del tutto autentica.
+
+204
+00:29:37,370 --> 00:29:43,315
+Nello strano gioco di specchi dello spionaggio, entrambe le parti vinsero — ed entrambe persero.
+
+205
+00:29:43,315 --> 00:29:47,722
+La CIA ottenne venticinque tonnellate di veri segreti sovietici.
+
+206
+00:29:47,722 --> 00:29:55,259
+E il KGB tenne George Blake dentro l'MI6 abbastanza a lungo da tradire centinaia di agenti occidentali oltre la Cortina di Ferro.
+
+207
+00:29:55,259 --> 00:29:59,148
+I sovietici si fidavano dei loro cavi sepolti.
+
+208
+00:29:59,148 --> 00:30:01,926
+La CIA si fidava della sua stanza sigillata.
+
+209
+00:30:01,926 --> 00:30:06,426
+E ciò che fece davvero trapelare tutto fu un uomo seduto al suo interno.
+
+210
+00:30:06,426 --> 00:30:11,519
+E i funzionari britannici sottovalutarono George Blake un'ultima volta.
+
+211
+00:30:11,519 --> 00:30:36,389
+Cinque anni dopo l'inizio della sua condanna a quarantadue anni, in una nebbiosa notte d'ottobre del 1966, Blake spezzò una sbarra arrugginita della finestra nella prigione londinese di Wormwood Scrubs, scavalcò il muro di cinta alto sei metri con una scala di corda fatta in casa e fu portato clandestinamente dentro un camper attraverso la Manica — riapparendo a Mosca come un eroe decorato del KGB, dove visse fino all'età di novantotto anni.
+
+212
+00:30:36,389 --> 00:30:56,000
+Oggi una sezione preservata di sette metri del tunnel d'acciaio di Bill Harvey riposa silenziosamente all'interno del Museo degli Alleati di Berlino — con un altro anello esposto all'International Spy Museum di Washington — reliquia di un'epoca in cui le superpotenze combattevano intere guerre nell'ombra a pochi metri sotto una comune strada di città.
+
+213
+00:30:56,000 --> 00:30:58,407
+I documenti ufficiali finiscono qui.
+
+214
+00:30:58,407 --> 00:30:59,944
+Questo è Omitted.
+
+215
+00:30:59,944 --> 00:31:03,519
+L'Operazione Gold scese sotto una città.
+
+216
+00:31:03,519 --> 00:31:12,000
+Quasi vent'anni dopo, la CIA si spinse a quasi cinque chilometri di profondità sotto l'oceano Pacifico per rubare un sottomarino sovietico affondato.
+
+217
+00:31:12,000 --> 00:31:12,875
+Quella storia è proprio qui.

@@ -1,0 +1,867 @@
+1
+00:00:00,000 --> 00:00:14,074
+Üç aktif Sovyet kablosu ile işlek bir Doğu Berlin otoyolu arasında yalnızca altmış dokuz santimetre toprak bulunan daracık, dikey bir hücrede çömelmiş olduğunuzu; kamyon lastiklerinin tam başınızın üzerinde gümbürdediğini dinlediğinizi hayal edin.
+
+2
+00:00:14,074 --> 00:00:22,204
+Yüzeyde, sınırın hemen karşısındaki Amerikan bölgesinde sıradan bir ABD radar deposu gibi görünüyordu.
+
+3
+00:00:22,204 --> 00:00:31,056
+Altında ise CIA ve İngiliz istihbaratı gizlice Sovyet topraklarının içine doğru dört yüz metrelik bir çelik tünel kazmıştı.
+
+4
+00:00:31,056 --> 00:00:37,333
+On bir ay on bir gün boyunca yüzlerce Ampex teyp kayıt cihazı gece gündüz çalıştı.
+
+5
+00:00:37,333 --> 00:00:47,593
+Doğrudan Moskova'nın kendi kablolarından çekilen elli bin makara Sovyet askerî iletişimini — yani yirmi beş tonluk sırrı — kaydettiler.
+
+6
+00:00:47,593 --> 00:00:54,241
+Bu, tüm Soğuk Savaş döneminin en cüretkâr istihbarat operasyonlarından biri olacaktı.
+
+7
+00:00:54,241 --> 00:00:57,148
+Tek bir sorun vardı.
+
+8
+00:00:57,148 --> 00:01:02,204
+KGB, toprağa ilk kürek vurulmadan önce tüneli zaten biliyordu.
+
+9
+00:01:02,204 --> 00:01:11,389
+Ve Moskova'nın Amerika'nın neredeyse tam bir yıl boyunca dinlemeye devam etmesine izin vermesinin nedeni, tünelin kendisinden çok daha tuhaf — ve çok daha soğukkanlıydı.
+
+10
+00:01:12,500 --> 00:01:25,167
+Washington'un dondurucu Berlin kumunda kazı yapmak için neden 6,7 milyon dolar harcamaya razı olduğunu anlamak için, Batı'nın 1951'de aslında ne kadar kör olduğunu anlamanız gerekir.
+
+11
+00:01:25,167 --> 00:01:30,815
+İkinci Dünya Savaşı'nın bitiminden altı yıl sonra Avrupa tam ortasından ikiye bölünmüştü.
+
+12
+00:01:30,815 --> 00:01:40,704
+Doğu tarafında yüz binlerce Sovyet Kızıl Ordu askeri, binlerce tank ve doğrudan Batı Avrupa'ya doğrultulmuş ileri hava üsleri konuşlanmıştı.
+
+13
+00:01:40,704 --> 00:01:50,889
+Washington ve Londra'daki analistlerin korkunç bir kâbusu vardı: NATO seferberliğini bile tamamlayamadan Ren Nehri'ne ulaşabilecek sürpriz bir Sovyet saldırısı.
+
+14
+00:01:50,889 --> 00:01:53,167
+Sorun basitti.
+
+15
+00:01:53,167 --> 00:01:56,278
+Sovyetler telsiz konusunda paranoyaktı.
+
+16
+00:01:56,278 --> 00:02:07,444
+Moskova, Doğu Almanya'daki askerî karargâhına hassas emirler gönderirken bunları Batılı dinleme istasyonlarının yakalayabileceği telsiz dalgaları üzerinden nadiren yayınlardı.
+
+17
+00:02:07,444 --> 00:02:16,722
+Bunun yerine mesajlar yeraltından — Doğu Berlin sokaklarının altına gömülü kalın, zırhlı bakır telefon ve telgraf kabloları üzerinden — ilerlerdi.
+
+18
+00:02:16,722 --> 00:02:21,741
+Ancak bir adam o kabloların da dinlenebileceğini çoktan kanıtlamıştı.
+
+19
+00:02:21,741 --> 00:02:24,259
+Adı Peter Lunn'du.
+
+20
+00:02:24,259 --> 00:02:31,241
+1948'de Lunn, dört Müttefik işgal bölgesine bölünmüş bir başka şehir olan Viyana'da görevli bir MI6 subayıydı.
+
+21
+00:02:31,241 --> 00:02:35,037
+Lunn, herkesin gözden kaçırdığı bir şeyi fark etti.
+
+22
+00:02:35,037 --> 00:02:40,574
+Viyana'nın yeraltı telefon kabloları, Soğuk Savaş başlamadan çok önce döşenmişti.
+
+23
+00:02:40,574 --> 00:02:43,556
+Siyasi sınırları umursamıyorlardı.
+
+24
+00:02:43,556 --> 00:02:50,241
+En önemli Sovyet askerî hatlarından bazıları İngiliz bölgesinin kışkırtıcı derecede yakınından geçiyordu.
+
+25
+00:02:50,241 --> 00:02:54,167
+Lunn da absürt derecede İngiliz bir çözüm buldu.
+
+26
+00:02:54,167 --> 00:03:01,167
+MI6, İngiliz bölgesinin sınırında küçük bir dükkân satın aldı ve bir Harris Tweed ithalat mağazası açtı.
+
+27
+00:03:01,167 --> 00:03:10,796
+Yukarıda tezgahtarlar Viyanalı müşterilere nazikçe İskoç yün paltolar satıyordu — işin ironisi, mağaza o kadar kârlı hâle geldi ki neredeyse kendi masrafını çıkardı.
+
+28
+00:03:10,796 --> 00:03:20,574
+Aşağıda ise güçlendirilmiş beton mahzen duvarının arkasında altı Kraliyet İstihkâm askeri sessizce Sovyet bağlantı kablolarına doğru yirmi bir metrelik bir tünel kazdı.
+
+29
+00:03:20,574 --> 00:03:23,185
+Buna Gümüş Operasyonu adını verdiler.
+
+30
+00:03:23,185 --> 00:03:32,389
+Yıllar boyunca MI6, Viyana sokaklarının altında sessizce bekleyip Sovyet komutanların dünyada kimsenin duymadığını sanarak konuşmalarını dinledi.
+
+31
+00:03:32,389 --> 00:03:44,241
+CIA subayları İngilizlerin Avusturya'da ne başardığını öğrendiğinde Washington'daki masada hemen tek bir soru patladı: Viyana'da işe yaradıysa Berlin'de de yapabilir miyiz?
+
+32
+00:03:44,241 --> 00:03:48,481
+Çünkü Berlin sıradan bir bölünmüş şehir değildi.
+
+33
+00:03:48,481 --> 00:03:57,907
+CIA'in gizliliği kaldırılmış kendi tarihçesine göre Berlin, Sovyet askerî ve istihbarat trafiğinin sinir merkezi olarak — aynen aktarıyoruz — "Moskova'dan sonra ikinci sıradaydı."
+
+34
+00:03:57,907 --> 00:04:08,741
+Karlshorst'taki Kızıl Ordu karargâhını Moskova'ya, Varşova'ya ve Doğu Almanya'daki Sovyet hava üslerine bağlayan her ana hat, şehrin savaş öncesi telefon şebekesinden geçiyordu.
+
+35
+00:04:08,741 --> 00:04:10,519
+Tek bir engel vardı.
+
+36
+00:04:10,519 --> 00:04:18,556
+Bir kabloya sızmak için önce hangi kablonun en değerli bilgileri taşıdığını ve çamurun altında tam olarak nerede yattığını bilmeniz gerekir.
+
+37
+00:04:18,556 --> 00:04:28,648
+İlk ipucu beklenmedik bir kaynaktan geldi: İkinci Dünya Savaşı'ndan sonra Sovyetler Birliği'ne götürülüp sonunda evlerine dönen Alman bilim insanlarından.
+
+38
+00:04:28,648 --> 00:04:36,019
+Sorgulamalar sırasında, Moskova'nın askerî sabit hatlarına yeni bir ses gizleme sistemi yerleştirdiğini açıkladılar.
+
+39
+00:04:36,019 --> 00:04:51,963
+O sinyallerden parçalar yakalamaya yönelik ilk gizli girişimler altı ay sürdü ve toplamda iki saatten az kullanılabilir ses verdi; çoğu iki üç dakikalık kopuk parçalardı ve en uzun tek kayıt zar zor yirmi dokuz dakikaya ulaşıyordu.
+
+40
+00:04:51,963 --> 00:04:56,630
+Batı gerçek tabloyu görmek istiyorsa kırıntılar yetmezdi.
+
+41
+00:04:56,630 --> 00:04:58,907
+Kalıcı bir dinleme hattına ihtiyaçları vardı.
+
+42
+00:04:58,907 --> 00:05:05,963
+1951 sonlarından itibaren CIA, Doğu Berlin'in Posta ve Telekomünikasyon dairesinin derinliklerinde bir ajan ağı kurdu.
+
+43
+00:05:05,963 --> 00:05:10,870
+Planlar parça parça sektör sınırından kaçırıldı.
+
+44
+00:05:10,870 --> 00:05:22,815
+Mart 1952'ye gelindiğinde Washington'daki analistler nihai hedefi saptamıştı: Doğu Berlin'de Schönefelder Chaussee adlı işlek bir otoyolun altına gömülü üç ana gövde kablosu.
+
+45
+00:05:22,815 --> 00:05:34,296
+Bu üç kablo, aynı anda bin iki yüze kadar ayrı ses ve telgraf kanalını taşıyabilen iki yüz yetmiş üç metal tel çifti barındırıyordu.
+
+46
+00:05:34,296 --> 00:05:36,111
+Doğrudan Moskova'ya.
+
+47
+00:05:36,111 --> 00:05:39,685
+Doğrudan Karlshorst'taki KGB karargâhına.
+
+48
+00:05:39,685 --> 00:05:51,574
+Ve tam orada, Amerikan sektörünün güney ucundaki Rudow adlı tozlu bir mahallede, bu üç Sovyet kablosu ABD topraklarına dört yüz metreden daha yakın bir noktadan geçiyordu.
+
+49
+00:05:51,574 --> 00:05:57,667
+Birincil belgelere dayanan gizliliği kaldırılmış Soğuk Savaş araştırmalarını seviyorsanız abone olun.
+
+50
+00:05:57,667 --> 00:06:09,444
+Aralık 1953'te CIA ve MI6 şefleri, Londra'daki 2 Carlton Gardens adresindeki sessiz, ahşap kaplı bir ofiste toplanarak bu çılgın planın gerçekten inşa edilip edilemeyeceğine karar verdiler.
+
+51
+00:06:09,444 --> 00:06:16,519
+Girişime öncülük eden Amerikalı, CIA'in Berlin İstasyon Şefi William King Harvey'di.
+
+52
+00:06:16,519 --> 00:06:20,593
+Harvey teşkilattaki herkesten farklıydı.
+
+53
+00:06:20,593 --> 00:06:39,500
+İlk dönem CIA subaylarının çoğu seçkin Ivy League avukatlarıyken, Harvey Indiana'dan gelme eski bir FBI ajanıydı; ağır içki içmesi, dobra konuşması ve meslektaşlarının daha sonra hatırladığı gibi nazik İngiliz salonlarında bile dar ceketinin altında omuz kılıfında bir tabanca taşımasıyla tanınırdı.
+
+54
+00:06:39,500 --> 00:06:49,722
+Londra'daki o sessiz odada masanın karşı tarafında yumuşak sesli, kusursuz derecede kibar bir İngiliz MI6 subayı oturuyor ve sessizce toplantının resmî tutanağını tutuyordu.
+
+55
+00:06:49,722 --> 00:07:11,315
+Bill Harvey tarihin en iddialı casus tünelinin planlarını masaya yayarken, odadaki hiç kimse o masadaki adamlardan birinin tüm planı doğrudan Moskova'ya teslim etmek üzere olduğunu ve yedi yıl boyunca Batı'da kimsenin onun kim olduğunu anlayamayacağını bilmiyordu.
+
+56
+00:07:12,796 --> 00:07:18,037
+Berlin'e dönen Bill Harvey'nin operasyonunun çoktan açığa çıktığından haberi yoktu.
+
+57
+00:07:18,037 --> 00:07:21,963
+Tek gördüğü bir mühendislik kâbusuydu.
+
+58
+00:07:21,963 --> 00:07:32,315
+Rudow'da seçtiği alan savaş sonrası molozlarla dolu kasvetli bir araziydi; Doğu Alman bölgesinden kaçan mültecilerin kurduğu ücra bir gecekondu mahallesiydi.
+
+59
+00:07:32,315 --> 00:07:37,000
+Tam bir Doğu Alman sınır karakolunun karşısındaydı.
+
+60
+00:07:37,000 --> 00:07:56,889
+Gizli Londra anlaşması uyarınca iş tam ortadan bölündü: Amerikalılar araziyi satın alacak, örtü tesisini inşa edecek ve dört yüz metrelik ana tüneli kazacaktı; İngilizler ise son dikey hücreyi kazacak, kablolara sızacak ve ham sinyali kayıt raflarına geri iletecekti.
+
+61
+00:07:56,889 --> 00:08:06,778
+İnşaatın başladığı günden itibaren Sovyet ve Doğu Alman sınır muhafızları doğu tarafında durup dürbünlerini Amerikan tesisinin çatısına kilitlediler.
+
+62
+00:08:06,778 --> 00:08:22,907
+CIA'in gizliliği kaldırılmış tarihçesinde daha sonra kuru bir mizahla belirtildiği gibi, Sovyet muhafızların tam gizli tünelin üzerinde durup dürbünlerini deponun çatısına doğrultması aşağıda ter döken ekiplere "büyük bir eğlence" sağlıyordu.
+
+63
+00:08:22,907 --> 00:08:29,704
+Gelen her kamyon, hareket eden her vinç, her toprak yığını izleniyordu.
+
+64
+00:08:29,704 --> 00:08:48,389
+Bu da ilk imkânsız sorunu doğurdu: Düşman muhafızlar ön kapınızı yirmi dört saat izlerken, neredeyse beş futbol sahası uzunluğunda bir tüneli — yaklaşık iki yüz damperli kamyon dolusu toprak olan üç bin yüz ton Berlin kumunu yerinden oynatarak — gizlice nasıl kazarsınız?
+
+65
+00:08:48,389 --> 00:08:56,407
+Üç bin ton toprağı damperli kamyonlarla dışarı taşırsanız Sovyetler yeraltında kazı yaptığınızı hemen anlar.
+
+66
+00:08:56,407 --> 00:09:08,407
+Haftalar boyunca CIA mühendisleri çılgın çözümler tartıştı; ta ki biri sonunda şakayla karışık "Neden bir çukur kazıp toprağı içine koymuyoruz?" diyene kadar. Kimse uzun süre gülmedi; çünkü fikir dâhiyaneydi.
+
+67
+00:09:08,407 --> 00:09:16,759
+CIA, sınırın hemen yanında yepyeni bir ABD Ordusu radar ve iletişim deposu inşa ettiğini duyurdu.
+
+68
+00:09:16,759 --> 00:09:28,000
+Tamamen meşru görünmesi için, alışılmadık derecede derin ve geniş bir bodrumu olan devasa, tek katlı bir depo inşa etmeleri için sıradan Batı Alman müteahhitlerle anlaştılar.
+
+69
+00:09:28,000 --> 00:09:37,111
+Doğu Alman muhafızlar bodrumun güpegündüz kazılmasını izlediler, radar antenlerinin çatıya dikildiğini gördüler ve hiçbir şeyden şüphelenmediler.
+
+70
+00:09:37,111 --> 00:09:42,722
+17 Ağustos 1954'te Alman müteahhitlerin ödemeleri yapıldı ve dışarı çıkarıldılar.
+
+71
+00:09:42,722 --> 00:09:48,296
+Tesisin etrafındaki yüksek güvenlikli tel örgüler kapandı.
+
+72
+00:09:48,296 --> 00:10:04,074
+Ve deponun içine CIA sessizce ABD'den gemiyle getirilen yüz yirmi beş ton prefabrik kavisli çelik tünel kaplamasını — ve ABD Ordusu İstihkâm Sınıfı'ndan özenle seçilmiş bir ekibi — yerleştirdi.
+
+73
+00:10:04,074 --> 00:10:14,000
+CIA Direktörü Allen Dulles, ordudaki en iyi tünel subayını istemek için bizzat Ordu Genelkurmay Başkanı General Matthew Ridgway'e gitmişti.
+
+74
+00:10:14,000 --> 00:10:16,444
+Ona Yarbay Leslie M.
+
+75
+00:10:16,444 --> 00:10:23,778
+Gross'u gönderdiler — tüm İstihkâm Sınıfı'nda gerçek tünel deneyimine sahip müsait tek subayı.
+
+76
+00:10:23,778 --> 00:10:32,130
+28 Ağustos 1954'te Gross ve ekibi bodrum duvarını kırarak doğrudan Sovyet sektörüne, doğuya doğru kazmaya başladı.
+
+77
+00:10:32,130 --> 00:10:35,796
+Ve coğrafya hata payını neredeyse sıfıra indiriyordu.
+
+78
+00:10:35,796 --> 00:10:49,574
+Tek bir kürek bile hareket etmeden önce CIA haritacıları tünelin rotasını sığ bir yeraltı su tablası ile yakındaki bir mezarlık arasından dikkatlice geçirmek zorundaydı — üstelik GPS, lazer kılavuzluk veya modern tünel açma makineleri olmadan.
+
+79
+00:10:49,574 --> 00:10:58,593
+İlerlenen her santimetre karanlık, dar bir borunun içinde pusulalar, şaküller ve elle yapılan ölçüm hesaplarıyla çizildi.
+
+80
+00:10:58,593 --> 00:11:15,278
+Albay Gross'un mühendisleri dört yüz metre boyunca tek bir derecenin kesri kadar bile sapmış olsaydı, tüm tünel Schönefelder Chaussee altındaki dar kablo kanalını ıskalar ve 6,7 milyon dolarlık kumarı kumda işe yaramaz bir deliğe dönüştürürdü.
+
+81
+00:11:15,278 --> 00:11:17,593
+Her şey sessiz olmak zorundaydı.
+
+82
+00:11:17,593 --> 00:11:18,778
+Dinamit yoktu.
+
+83
+00:11:18,778 --> 00:11:22,833
+Kumlu toprağı titretebilecek gürültülü havalı çekiçler yoktu.
+
+84
+00:11:22,833 --> 00:11:37,556
+Üstteki zemine ne zaman bir devriye çıksa, aşağıdakiler nefeslerini tutup kürekleriyle donakalırdı; çelik kaplamanın sadece birkaç metre üzerindeki çakılda ezilen çizmelerin cılız sesini dinlerlerdi.
+
+85
+00:11:37,556 --> 00:11:45,815
+Adamlar dar vardiyalarda elle çalıştı ve her bir bölümü iki metre çapında cıvatalı çelik kaplama plakalarıyla destekledi.
+
+86
+00:11:45,815 --> 00:12:04,167
+Tünel tabanına ahşap raylar döşediler ve kumu deponun bodrumuna geri taşımak için lastik tekerlekli römorklar çeken, fısıltı kadar sessiz dönüştürülmüş bir elektrikli forklift kullandılar; boş odaları yerden tavana üç bin yüz ton gizli toprakla doldurdular.
+
+87
+00:12:04,167 --> 00:12:07,259
+Sonra, birinci ayda felaket vurdu.
+
+88
+00:12:07,259 --> 00:12:15,796
+Tünelin tam yolu üzerinde, kumlu toprağın altında gizli bir fosseptik çukuru ve basınçlı su cebi vardı.
+
+89
+00:12:15,796 --> 00:12:20,667
+Kazıcılar orayı deldiğinde tünelin içine pis su doldu.
+
+90
+00:12:20,667 --> 00:12:27,278
+Günlerce 6,7 milyon dolarlık tüm proje çöküşün eşiğinde sallandı.
+
+91
+00:12:27,278 --> 00:12:36,130
+Yüksek güçlü pompalar aceleyle getirildi ve sesin birkaç metre yukarıda devriye gezen sınır muhafızlarına ulaşmaması için yalıtıldı.
+
+92
+00:12:36,130 --> 00:12:38,481
+Ve ardından kış geldi.
+
+93
+00:12:38,481 --> 00:12:45,981
+Tünelin içinde mühendisler vakum tüplü amplifikatör rafları, transformatörler ve elektrik ekipmanları kuruyordu.
+
+94
+00:12:45,981 --> 00:12:49,222
+O vakum tüpleri muazzam bir ısı yayıyordu.
+
+95
+00:12:49,222 --> 00:13:09,037
+1954'ün dondurucu Berlin kışında Bill Harvey'nin mühendisleri ürpertici bir gerçeği fark etti: Tünel içindeki sıcak hava üstteki sığ toprağı ısıtırsa, yüzeydeki karı Amerikan radar deposundan doğrudan Doğu Berlin'e uzanan dört yüz metrelik jilet gibi düz bir çizgi hâlinde eritecekti.
+
+96
+00:13:09,037 --> 00:13:13,759
+Erimiş karda çizilmiş parlayan bir neon ok gibi olacaktı.
+
+97
+00:13:13,759 --> 00:13:25,815
+Bu yüzden CIA deponun içine gelişmiş bir klima ve buhar bariyeri sistemi kurdu; hassas biçimde soğutulmuş havayı kanallar boyunca tünelin en ucuna kadar pompaladı.
+
+98
+00:13:25,815 --> 00:13:36,037
+Sıcaklık göstergeleri yirmi dört saat izlendi; yeraltı odası tam üzerindeki kar donmuş kalacak kadar serin tutuldu.
+
+99
+00:13:36,037 --> 00:13:45,500
+Sınırın yalnızca birkaç metre ötesinde Sovyet komutanlar, dünyada kimse dinlemiyormuş gibi tam da o kablolar üzerinden konuşmaya devam ediyordu.
+
+100
+00:13:45,500 --> 00:14:00,111
+28 Şubat 1955'te — altı yorucu ay süren sessiz kazının ardından — Albay Gross'un ekibi tam hedefine ulaştı: Depodan dört yüz elli metre ötede, doğrudan Schönefelder Chaussee'nin altı.
+
+101
+00:14:00,111 --> 00:14:06,019
+Sovyet kablolarına dokunmadan önce bile son iki savunma hattı inşa ettiler.
+
+102
+00:14:06,019 --> 00:14:19,722
+İlki, tünelin Doğu-Batı sınırını geçtiği noktaya çelik kaplama boyunca patlayıcılar yerleştirdiler; Sovyet birlikleri Amerikan tesisine baskın yapmaya kalkışırsa tüm tüneli çökertecek kadar güçlüydü.
+
+103
+00:14:19,722 --> 00:14:27,352
+İkincisi, doğu ucundan on dört metre geride, tüneli ağır bir çelik ve beton güvenlik kapısıyla mühürlediler.
+
+104
+00:14:27,352 --> 00:14:44,241
+Ve o kapının Sovyetlere bakan yüzüne Bill Harvey'nin ekibi Almanca ve Rusça olarak net, tartışmasız harflerle sert bir uyarı yazdı: "Komutan Generalin Emriyle Giriş Yasaktır." Şimdi projedeki her mühendisi dehşete düşüren an gelmişti.
+
+105
+00:14:44,241 --> 00:15:02,759
+10 Mart 1955'te İngiliz MI6 uzmanları son dikey şaftı devraldı; ahşap ve çelikten yapılma minik bir dinleme hücresini santim santim yukarı kaldırarak Sovyet kamyonlarının gümbürtüsünün yalnızca altmış dokuz santimetre altındaki üç kalın kurşun kaplı kabloyu açığa çıkardılar.
+
+106
+00:15:02,759 --> 00:15:05,611
+Ve ölümcül bir tuzak vardı.
+
+107
+00:15:05,611 --> 00:15:10,444
+Bu Sovyet kabloları nemi dışarıda tutmak için azot gazıyla basınçlandırılmıştı.
+
+108
+00:15:10,444 --> 00:15:23,370
+İngiliz teknisyen kurşun kılıfı yanlış çizer ve ani bir gaz basıncı düşüşüne yol açarsa, Sovyet telekomünikasyon karargâhında alarmlar anında çalmaya başlardı.
+
+109
+00:15:25,037 --> 00:15:36,222
+O imkânsız görevin verildiği adam, Viyana tünellerinde Peter Lunn'un emrinde zaten pişmiş kıdemli MI6 teknik subayı John Wyke'tı.
+
+110
+00:15:36,222 --> 00:15:58,185
+Arkasında ise Kuzey Londra'daki Dollis Hill'in daracık, aşırı kalabalık Viktorya dönemi bodrum odalarında çalışan John Taylor ve İngiliz Posta İdaresi mühendislerinden oluşan bir ekip vardı; hat üzerinde iz bırakmadan mikroskobik elektrik sinyallerini çekmek üzere özel minyatür izolasyon amplifikatörleri geliştirmişlerdi.
+
+111
+00:15:58,185 --> 00:16:06,000
+Dollis Hill'in o sıkışık Viktorya dönemi bodrum odalarında Taylor'ın mühendisleri ağır bir gizlilik altında çalıştı.
+
+112
+00:16:06,000 --> 00:16:14,926
+Her bir devre, Sovyet hattından neredeyse sıfır elektrik yükü çekecek biçimde elle lehimlenip kalibre edilmeliydi.
+
+113
+00:16:14,926 --> 00:16:29,019
+Bir amplifikatör voltajda mikroskobik bir düşüşe ya da bir Rus albayın ahizesinde hafif bir parazit cızırtısına neden olsaydı, Sovyet sinyal teknisyenleri anormalliğin izini sürerek doğrudan Schönefelder Chaussee'ye ulaşırdı.
+
+114
+00:16:29,019 --> 00:16:48,111
+İngiliz istihbarat bilim insanı Peter Wright'ın daha sonra hatırladığı gibi, o bodrum odaları karanlıktı, kalabalıktı ve yirminci yüzyılın en hassas teknik operasyonlarından biri için tamamen elverişsizdi — yine de o dar mahzenden çağının çok ötesinde bir donanım çıktı.
+
+115
+00:16:48,111 --> 00:16:55,667
+11 Mayıs 1955'te Wyke, Schönefelder Chaussee altındaki minik dikey dinleme hücresine tırmandı.
+
+116
+00:16:55,667 --> 00:17:00,944
+Başının üstünde otomobiller ve askerî konvoylar toprağı sarsıyordu.
+
+117
+00:17:00,944 --> 00:17:09,981
+Doğrulup ayakta duracak yeri yoktu; parıldayan bakır tel çiftlerini görecek kadar zar zor ışık vardı ve elinin kayması için sıfır tolerans.
+
+118
+00:17:09,981 --> 00:17:19,315
+Dikkatlice, ıstırap verecek kadar yavaş bir şekilde kurşun kılıfı deldi, azot basıncını dengeledi ve ilk bağlantıyı yaptı.
+
+119
+00:17:19,315 --> 00:17:20,963
+Nefesini tuttu.
+
+120
+00:17:20,963 --> 00:17:24,611
+İzleme ibreleri titredi — ve sabit kaldı.
+
+121
+00:17:24,611 --> 00:17:27,481
+Hiçbir Sovyet alarmı çalmadı.
+
+122
+00:17:27,481 --> 00:17:32,148
+On gün sonra, 21 Mayıs'ta ikinci kabloya sızdılar.
+
+123
+00:17:32,148 --> 00:17:34,444
+2 Ağustos'ta da üçüncüye.
+
+124
+00:17:34,444 --> 00:17:43,185
+Aşağıda, Amerikan deposunun bodrumunda yüzlerce Ampex manyetik teyp kayıt cihazı aynı anda gürleyerek çalışmaya başladı.
+
+125
+00:17:43,185 --> 00:17:46,833
+O odanın iştahı akıl almazdı.
+
+126
+00:17:46,833 --> 00:18:01,519
+İstihbarat tarihçilerine göre üst düzey casus şefleri bir ara Berlin Tüneli'ni beslemek için yeterince boş manyetik bant satın almanın tüm dünya kayıt bandı piyasasını fark edilir biçimde sarsacağından endişe etti.
+
+127
+00:18:01,519 --> 00:18:16,667
+Bu üç kablo üzerinden tünel aynı anda ortalama yirmi sekiz telgraf ve yüz yirmi bir ses hattını kesintisiz kaydediyordu; en yoğun anlarda aktif kanal sayısı yaklaşık beş yüze ulaşıyordu.
+
+128
+00:18:16,667 --> 00:18:21,537
+Yine de haftalar geçtikçe Moskova hatları hiç kapatmadı.
+
+129
+00:18:21,537 --> 00:18:24,222
+Tek bir kablo bile kesilmedi.
+
+130
+00:18:24,222 --> 00:18:27,574
+Tek bir devre bile kararmadı.
+
+131
+00:18:27,574 --> 00:18:36,481
+CIA'in gizliliği kaldırılmış üretim raporundaki rakamları gerçek bir odaya koymadan gözde canlandırmak neredeyse imkânsızdır.
+
+132
+00:18:36,481 --> 00:18:46,630
+On bir ay on bir gün boyunca Berlin Tüneli yaklaşık elli bin makara manyetik bant — yani yirmi beş tonluk kayıt — tüketti.
+
+133
+00:18:46,630 --> 00:18:53,407
+Her gün yalnızca telgraf hatları bin iki yüz metre teleks kâğıdı üretiyordu.
+
+134
+00:18:53,407 --> 00:19:08,741
+CIA'in kendi raporunun hesabına göre sadece günlük teleks trafiğini kitap hâlinde bassanız, üç metre eninde, dört buçuk metre boyunda ve iki buçuk metre yüksekliğindeki bir odayı yerden tavana tıklım tıklım doldururdu.
+
+135
+00:19:08,741 --> 00:19:27,852
+Her hafta ABD askerî uçakları ham bant kasalarını Batı Berlin'den iki gizli işleme merkezine uçuruyordu: Biri en yoğun döneminde üç yüz on yedi dilbilimci ve analistin çalıştığı Londra'da, diğeri ise üç yüz elli kişinin daha görev yaptığı Washington'daydı.
+
+136
+00:19:27,852 --> 00:19:36,019
+Londra ve Washington'daki o penceresiz işleme odalarında atmosfer hem heyecan verici hem de yıpratıcıydı.
+
+137
+00:19:36,019 --> 00:19:54,796
+Yüzlerce Rusça bilen dilbilimci uzun sıralarda omuz omuza oturuyor, sekiz saatlik vardiyalar boyunca ağır bakalit kulaklıkları kulaklarına sıkıştırıyor ve mırıldanılan tek bir birlik kodunu ya da hava üssü koordinatını yakalamak için cızırtılı makaraları tekrar tekrar geri sarıyordu.
+
+138
+00:19:54,796 --> 00:20:09,500
+Her analist aynı dile getirilmeyen ağırlığı taşıyordu: Kızıl Ordu bir gün batıya, Ren Nehri'ne yürümeye karar verirse ilk uyarı tam önlerinde dönen o makarada gizli olabilirdi.
+
+139
+00:20:09,500 --> 00:20:20,574
+Oysa kulaklıklardan gelen yalnızca soğuk stratejik emirler değildi; Sovyet askerî makinesinin ham, savunmasız insani gerçekliğiydi.
+
+140
+00:20:20,574 --> 00:20:38,389
+Analistler çok gizli savaş planlarının ve nükleer kapasiteli bombardıman uçaklarının konuşlandırmalarının hemen yanında; bozuk radar tüpleri, eksik kışlık botlar, yakıt darboğazları ve yüzüne gözüne bulaştırılmış tatbikatlar yüzünden tartışan bıkkın Kızıl Ordu ikmal subaylarını dinliyordu.
+
+141
+00:20:38,389 --> 00:20:52,889
+Yalnızca Londra'da analistler ikişer saatlik yirmi bin Sovyet ses makarasını — üç yüz altmış sekiz bin ayrı Rusça konuşmayı — ve ayrıca yetmiş beş bin Doğu Almanca konuşmayı yazıya döktü.
+
+142
+00:20:52,889 --> 00:21:06,963
+İstihbarat seli öylesine bunaltıcıydı ki tünel kapandıktan sonra bile analistler birikmiş kayıtları iki buçuk yıl daha, ta 30 Eylül 1958'e kadar çevirmeye devam etti.
+
+143
+00:21:06,963 --> 00:21:20,389
+Toplamda Altın Operasyonu bin yedi yüz elli tamamlanmış istihbarat raporu ve doksan bin çevrilmiş mesaj üretti; bunlar çok gizli bir kod adı altında dağıtıldı: REGAL.
+
+144
+00:21:20,389 --> 00:21:25,537
+Ve en önemli nokta şuydu: Bu istihbarat çöp değildi.
+
+145
+00:21:25,537 --> 00:21:37,907
+Bu bantlar sayesinde Washington ve Londra Sovyet hava üslerinin haritasını çıkardı, Doğu Almanya'daki birlik rotasyonlarını izledi ve nükleer kapasiteli bombardıman uçaklarının hazırlık durumunu gerçek zamanlı doğruladı.
+
+146
+00:21:37,907 --> 00:21:54,870
+Neredeyse bir yıl boyunca sınırın altındaki çelik tünel, Başkan Eisenhower'a ve Batılı komutanlara Kızıl Ordu'nun içine bakan nadir bir erken uyarı penceresi sundu ve Moskova'nın Batı Avrupa'ya sürpriz bir işgal için seferber olmadığını doğruladı.
+
+147
+00:21:54,870 --> 00:21:58,056
+Bill Harvey bir mucize başarmıştı.
+
+148
+00:21:58,056 --> 00:22:05,250
+Ta ki Nisan 1956'da şiddetli bir bahar yağmuru Doğu Berlin sokaklarını sırılsıklam edene kadar.
+
+149
+00:22:06,917 --> 00:22:19,630
+CIA'in kendi ilk anlatımına göre 21 Nisan 1956 gecesi sağanak yağmur Schönefelder Chaussee boyunca toprağı bastı ve Sovyet askerî kablolarında parazite yol açtı.
+
+150
+00:22:19,630 --> 00:22:24,463
+O ifadeyi unutmayın: "CIA'e göre." Buna geri döneceğiz.
+
+151
+00:22:24,463 --> 00:22:31,611
+Gece yarısından hemen sonra Sovyet ve Doğu Alman sinyal ekipleri arızayı bulmak için kazı yapmaya geldi.
+
+152
+00:22:31,611 --> 00:22:34,370
+Kürekleri ahşaba çarptı.
+
+153
+00:22:34,370 --> 00:22:36,074
+Sonra kurşuna.
+
+154
+00:22:36,074 --> 00:22:46,278
+Sonra da karanlıkta vızıldayan Amerikan yapımı amplifikatörlerle dolu, aydınlık ve klimalı bir yeraltı odasına doğru dimdik inen düzgün bir dikey şafta.
+
+155
+00:22:46,278 --> 00:22:54,648
+Tünelin içindeki CIA teknisyenleri, ahşaba çarpan küreklerin boğuk sesi çelik şaftta yankılanınca donakaldı.
+
+156
+00:22:54,648 --> 00:23:00,426
+Birkaç dakika sonra dinleme hücresinin tam üstünde Rusça ve Almanca sesler duydular.
+
+157
+00:23:00,426 --> 00:23:06,815
+Sınırdaki patlayıcıların tam olarak döşendiği acil durum buydu.
+
+158
+00:23:06,815 --> 00:23:15,056
+Tek bir düğmeyle Amerikalılar çelik kaplamayı çökertebilir ve tüm kanıtları yeraltına gömebilirdi.
+
+159
+00:23:15,056 --> 00:23:19,333
+Bunun yerine saniyelik bir kararla patlatmamayı seçtiler.
+
+160
+00:23:19,333 --> 00:23:33,667
+Bir Doğu Berlin otoyolunun tam altında patlayıcı ateşlemek üstteki yolu çökertebilir, yukarıdaki tamir ekibini yaralama riski taşıyabilir ve bölünmüş Berlin'in kalbinde patlamaya hazır bir süper güç krizini tetikleyebilirdi.
+
+161
+00:23:33,667 --> 00:23:54,759
+Çılgınca bir sessizlik içinde çalışan teknisyenler en hassas kayıt defterlerini kaptı, dört yüz metrelik çelik borudan hızla Amerikan deposuna geri kaçtı ve arkalarından ağır çelik ve beton bölme kapısını mühürledi — Sovyet tamir ekibini boş, vızıldayan ve klimalı bir casus hücresine aşağı doğru bakakalır hâlde bırakarak.
+
+162
+00:23:54,759 --> 00:24:00,111
+Saatler içinde Moskova bu keşfi küresel bir medya sirkine dönüştürdü.
+
+163
+00:24:00,111 --> 00:24:08,519
+Sovyet komutanlar Batılı gazetecileri, fotoğrafçıları ve televizyon ekiplerini doğrudan tünelin içine davet etti.
+
+164
+00:24:08,519 --> 00:24:40,204
+Amerikan teyp raflarının yanında poz verdiler, CIA'in kendi uyarı tabelasını havaya kaldırdılar ve Washington'u dünya basınına — aynen aktarıyoruz — "uluslararası hukuk normlarının ihlali" ve "bir gangsterlik eylemi" işlemekle suçladılar. Washington'da CIA belgelerine geçen resmî tutum kesin bir inkârdı — ancak dünya basınında o fotoğraflar Moskova'nın aleyhine döndü; Amerikan ve İngiliz istihbaratını Sovyetleri burunlarının dibinde alt eden teknoloji sihirbazları gibi gösterdi.
+
+165
+00:24:40,204 --> 00:24:47,241
+İki ay sonra CIA'in kendi iç incelemesi tünelin nasıl kaybedildiği konusundaki dosyayı resmen kapattı.
+
+166
+00:24:47,241 --> 00:24:56,593
+Sonuç rahatlatıcı ve düzenliydi: "Bu kaynağın kaybı tamamen talihsiz koşulların sonucuydu." Kötü hava.
+
+167
+00:24:56,593 --> 00:24:58,648
+Rutin bir kablo tamiri.
+
+168
+00:24:58,648 --> 00:25:00,630
+Katıksız şanssızlık.
+
+169
+00:25:00,630 --> 00:25:04,519
+Washington'da neredeyse herkes bu kararı kabul etti.
+
+170
+00:25:04,519 --> 00:25:06,741
+Bill Harvey hariç.
+
+171
+00:25:06,741 --> 00:25:09,333
+Harvey doğuştan şüpheciydi.
+
+172
+00:25:09,333 --> 00:25:12,741
+Zamanlamayla ilgili bir şey içini kemiriyordu.
+
+173
+00:25:12,741 --> 00:25:25,630
+Sovyet tamir ekibi ıslak bir ek yeri aramak için Schönefelder Chaussee boyunca rastgele dolaşmamıştı; ilk denemede dosdoğru dinleme hücresinin tam üstüne kazmışlardı.
+
+174
+00:25:25,630 --> 00:25:40,759
+Beş yıl sonra, 1961'de, Sniper kod adlı bir Polonya istihbaratı firarisi — Michał Goleniewski adlı kıdemli bir subay — Batı istihbaratına bomba gibi bir bilgi verdi: İngiliz MI6'nın içinde üst düzey bir KGB köstebeği vardı.
+
+175
+00:25:40,759 --> 00:25:52,907
+İngiliz karşı istihbaratı sızıntıyı 1950'lerde açığa çıkan toplantı ve belgelere kadar geriye takip ettiğinde, her iz yumuşak sesli ve güvenilir tek bir subayı işaret etti.
+
+176
+00:25:52,907 --> 00:25:54,889
+George Blake.
+
+177
+00:25:54,889 --> 00:26:05,926
+Yıllar önce Kore Savaşı sırasında Seul'de İngiliz diplomat olarak görev yaparken Blake yakalanmış ve üç yıl boyunca bir Kuzey Kore esir kampında tutulmuştu.
+
+178
+00:26:05,926 --> 00:26:12,556
+O kampın içinde bir yerde, sessizce ve tamamen, George Blake'in sadakati taraf değiştirdi.
+
+179
+00:26:12,556 --> 00:26:21,833
+1953'te Londra'ya döndüğünde bir kahraman gibi karşılandı ve MI6'nın çok gizli teknik operasyonlar şubesinde bir masa verildi.
+
+180
+00:26:21,833 --> 00:26:31,148
+Bu da demek oluyordu ki Bill Harvey Aralık 1953'te Berlin Tüneli'ni sunmak üzere Londra'ya uçtuğunda George Blake sadece odada değildi.
+
+181
+00:26:31,148 --> 00:26:34,444
+Tutanağı tutan adamdı.
+
+182
+00:26:34,444 --> 00:26:50,333
+Albay Gross Berlin'e tek bir ton çelik kaplama göndermeden, radar deposunun çatısı bile yokken George Blake planları çoktan fotoğraflamış ve Londra'daki KGB bağlantı görevlisine ulaştırmıştı.
+
+183
+00:26:51,815 --> 00:26:59,315
+Ve bu keşif CIA'i tüm Soğuk Savaş döneminin en ürpertici paradoksuyla yüzleşmeye zorladı.
+
+184
+00:26:59,315 --> 00:27:05,944
+KGB Altın Operasyonu'nu inşaat başlamadan önce bile biliyorsa neden durdurmadı?
+
+185
+00:27:05,944 --> 00:27:18,315
+Moskova neden Amerikan ve İngiliz kayıt cihazlarının on bir ay on bir gün boyunca çalışıp üç yüz altmış sekiz bin Sovyet askerî konuşmasını süpürmesine izin verdi?
+
+186
+00:27:18,315 --> 00:27:23,259
+Cevap, KGB'nin uzun vadeli oyunu ne kadar acımasızca oynadığını gösteriyor.
+
+187
+00:27:23,259 --> 00:27:39,037
+Sovyetler 1955'te Berlin Tüneli'ne baskın yapmış ya da dinleme devreye girmeden askerî kablolarını aniden başka yöne çevirmiş olsaydı, Bill Harvey ve MI6 projeye içeriden ihanet edildiğini hemen anlardı.
+
+188
+00:27:39,037 --> 00:27:44,296
+Londra ve Washington'da PBJOINTLY'yi yalnızca çok küçük bir çevre biliyordu.
+
+189
+00:27:44,296 --> 00:27:49,815
+Köstebek avı haftalar içinde George Blake'in üzerine kapanırdı.
+
+190
+00:27:49,815 --> 00:27:53,444
+Bu yüzden KGB buz gibi soğuk bir hesap yaptı.
+
+191
+00:27:53,444 --> 00:28:04,444
+MI6 karargâhının içinde yaşayan tek bir köstebeği korumak için KGB, Doğu Almanya'daki kendi Kızıl Ordu komutanlarını bile hatlarının dinlendiği konusunda uyarmadı.
+
+192
+00:28:04,444 --> 00:28:24,130
+Gizliliği kaldırılmış sonraki değerlendirmelere ve istihbarat tarihçilerine göre Moskova, neredeyse bir yıllık gerçek Sovyet askerî iletişimini bilerek feda etti ve Nisan 1956'daki "tesadüfi" yağmur keşfini yalnızca George Blake Berlin Tüneli masasından güvenle başka bir göreve alındıktan sonra sahneledi.
+
+193
+00:28:24,130 --> 00:28:27,759
+CIA'in ilk anlatımını hatırlıyor musunuz?
+
+194
+00:28:27,759 --> 00:28:30,926
+"Talihsiz koşullar." Kötü hava.
+
+195
+00:28:30,926 --> 00:28:32,870
+Şanssızlık.
+
+196
+00:28:32,870 --> 00:28:34,796
+İkisi de değildi.
+
+197
+00:28:34,796 --> 00:28:37,722
+Yağmur sadece bahaneydi.
+
+198
+00:28:37,722 --> 00:28:46,759
+İngiliz makamları 1961'de Blake'i tutuklayıp kırk iki yıl hapis cezasına çarptırdığında Langley'de şok dalgaları patladı.
+
+199
+00:28:46,759 --> 00:28:59,037
+Her analist aynı yakıcı soruyla yüzleşti: Moskova, Altın Operasyonu'nu Amerikan teyp cihazlarına senaryolu yalanlar pompalayan devasa bir dezenformasyon tuzağı olarak mı kullanmıştı?
+
+200
+00:28:59,037 --> 00:29:07,537
+CIA'in daha sonraki denetimine ve gizliliği kaldırılmış belgeleri inceleyen istihbarat tarihçilerine göre cevap hayırdı.
+
+201
+00:29:07,537 --> 00:29:12,981
+Sahte istihbarat temizdir, teatraldir ve büyük blöflere odaklanır.
+
+202
+00:29:12,981 --> 00:29:24,704
+Berlin'den çıkan elli bin makara ise karmaşık, sıradan ve acı verici derecede gerçekti: eksik kamyon lastikleri, bozuk radarlar ve rutin ikmal darboğazları yüzünden tartışan subaylar.
+
+203
+00:29:24,704 --> 00:29:37,370
+KGB, Blake'i MI6 içinde hayatta tutmak için kendi ordusunu bile uyarmayı reddettiğinden, Amerika'nın tünelden elde ettiği istihbaratın çok büyük bölümü tamamen gerçekti.
+
+204
+00:29:37,370 --> 00:29:43,315
+Casusluğun tuhaf aynalar dünyasında iki taraf da kazandı — ve iki taraf da kaybetti.
+
+205
+00:29:43,315 --> 00:29:47,722
+CIA yirmi beş ton gerçek Sovyet sırrı elde etti.
+
+206
+00:29:47,722 --> 00:29:55,259
+KGB ise George Blake'i Demir Perde gerisindeki yüzlerce Batılı ajana ihanet edecek kadar uzun süre MI6 içinde tuttu.
+
+207
+00:29:55,259 --> 00:29:59,148
+Sovyetler gömülü kablolarına güvendi.
+
+208
+00:29:59,148 --> 00:30:01,926
+CIA mühürlü odasına güvendi.
+
+209
+00:30:01,926 --> 00:30:06,426
+Aslında sızan ise o odanın içinde oturan bir adamdı.
+
+210
+00:30:06,426 --> 00:30:11,519
+Ve İngiliz yetkililer George Blake'i son bir kez daha küçümsedi.
+
+211
+00:30:11,519 --> 00:30:36,389
+Kırk iki yıllık cezasının beşinci yılında, 1966'nın sisli bir Ekim gecesinde Blake, Londra'daki Wormwood Scrubs hapishanesinde paslı bir pencere parmaklığını kırdı, ev yapımı bir ip merdivenle altı metrelik çevre duvarını aştı ve bir karavanın içinde Manş Denizi'nden kaçırıldı — madalyalı bir KGB kahramanı olarak Moskova'da ortaya çıktı ve doksan sekiz yaşına kadar orada yaşadı.
+
+212
+00:30:36,389 --> 00:30:56,000
+Bugün Bill Harvey'nin çelik tünelinin korunmuş yedi metrelik bir bölümü Berlin'deki Müttefikler Müzesi'nde sessizce duruyor — bir başka halkası da Washington'daki Uluslararası Casusluk Müzesi'nde sergileniyor — süper güçlerin sıradan bir şehir sokağının yalnızca birkaç metre altında koca gölge savaşları yürüttüğü bir çağın kalıntısı olarak.
+
+213
+00:30:56,000 --> 00:30:58,407
+Resmî kayıtlar burada sona eriyor.
+
+214
+00:30:58,407 --> 00:30:59,944
+Burası Omitted.
+
+215
+00:30:59,944 --> 00:31:03,519
+Altın Operasyonu bir şehrin altına indi.
+
+216
+00:31:03,519 --> 00:31:12,000
+Neredeyse yirmi yıl sonra CIA, batmış bir Sovyet denizaltısını çalmak için Pasifik Okyanusu'nun neredeyse beş kilometre altına indi.
+
+217
+00:31:12,000 --> 00:31:12,875
+O hikâye tam burada.
