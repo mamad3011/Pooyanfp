@@ -1,0 +1,1796 @@
+1
+00:00:00,080 --> 00:00:04,303
+Bu süpersonik jetlerden biri
+27 yıl boyunca uçtu.
+
+2
+00:00:04,308 --> 00:00:10,195
+Yanına park edilen ikizi ise
+55 yolcu uçuşunun ardından kayboldu.
+
+3
+00:00:10,200 --> 00:00:15,184
+İkisi de 1973 Paris Havacılık Fuarı'nda
+burun buruna pistte duruyordu.
+
+4
+00:00:15,189 --> 00:00:16,960
+Aynı aşağı eğilen iğne burun.
+
+5
+00:00:16,960 --> 00:00:18,589
+Aynı Mach 2 delta kanat silüeti.
+
+6
+00:00:18,594 --> 00:00:23,465
+Batılı gazeteciler Sovyet uçağına
+bir kez bakıp ona Concordski
+
+7
+00:00:23,465 --> 00:00:28,927
+adını taktı; Moskova'nın Batı planlarını
+kopyaladığına emindiler.
+
+8
+00:00:28,927 --> 00:00:31,999
+Oysa gerçek, basit bir taklit
+hikâyesinden çok daha tuhaf.
+
+9
+00:00:31,999 --> 00:00:37,469
+Tupolev Tu-144 sıradan bir klon değildi:
+Concorde'dan yaklaşık %10 daha büyüktü;
+
+10
+00:00:37,469 --> 00:00:39,865
+farklı bir kanat geometrisine
+
+11
+00:00:39,865 --> 00:00:43,396
+ve kendine özgü cesur aerodinamik
+buluşlara sahipti.
+
+12
+00:00:43,396 --> 00:00:46,569
+Soğuk Savaş skor tabelasında da
+Moskova ikinci olmadı.
+
+13
+00:00:46,574 --> 00:00:49,779
+Yarışı kazandı.
+
+14
+00:00:49,779 --> 00:00:53,781
+Sovyetler Birliği, Concorde'dan 61 gün önce
+bir süpersonik yolcu uçağı uçurdu.
+
+15
+00:00:53,781 --> 00:00:56,022
+Ses duvarını ilk onlar aştı.
+
+16
+00:00:56,022 --> 00:00:57,062
+Mach 2'ye ilk onlar ulaştı.
+
+17
+00:00:57,067 --> 00:01:00,862
+Yine de ticari hizmete girdikten
+sadece birkaç ay sonra,
+
+18
+00:01:00,862 --> 00:01:03,365
+Batı'yı geçen bu uçak
+
+19
+00:01:03,365 --> 00:01:06,531
+sıradan havayolu kaptanlarına bile
+teslim edilemedi; yalnızca fabrika
+
+20
+00:01:06,536 --> 00:01:08,515
+test pilotlarının onu
+komuta etmesine izin verildi.
+
+21
+00:01:08,520 --> 00:01:13,046
+Bir süper güç, Batı istihbaratına sızıp
+süpersonik uçuşa ilk ulaşmasına rağmen
+
+22
+00:01:13,046 --> 00:01:19,515
+nasıl sıradan ticari seferlere dayanabilen
+bir uçak üretmeyi başaramadı?
+
+23
+00:01:19,520 --> 00:01:25,779
+Tupolev Tu-144'teki her zafer ve her ödün,
+
+24
+00:01:25,779 --> 00:01:31,275
+16 Temmuz 1963'te Moskova'da yazılan tek bir
+siyasi takvimle başladı.
+
+25
+00:01:31,280 --> 00:01:35,955
+O gün Sovyet Bakanlar Kurulu,
+OKB-156 tasarım bürosundaki
+
+26
+00:01:35,960 --> 00:01:43,006
+Baş Tasarımcı Andrey Tupolev ve oğlu
+Aleksey'e doğrudan bir emir verdi:
+
+27
+00:01:43,006 --> 00:01:47,582
+Saatte 2.500 kilometre hızla
+seyredebilen,
+
+28
+00:01:47,582 --> 00:01:47,969
+100 yolcuyu yakıt ikmali yapmadan
+
+29
+00:01:47,974 --> 00:01:51,005
+yaklaşık 4.000 kilometre taşıyabilen
+
+30
+00:01:51,010 --> 00:01:53,280
+sivil bir süpersonik uçak üretin.
+
+31
+00:01:53,280 --> 00:01:57,575
+Kararname acımasız bir süre koydu:
+ilk uçan prototip,
+
+32
+00:01:57,580 --> 00:02:01,274
+1968 sonundan önce
+havalanmak zorundaydı.
+
+33
+00:02:01,279 --> 00:02:03,339
+Tupolev'in çizim masaları etrafında
+
+34
+00:02:03,339 --> 00:02:06,115
+toplanan mühendisler için
+fizik kuralları göz korkutucuydu.
+
+35
+00:02:06,115 --> 00:02:11,061
+Ses hızının iki katıyla uçmak,
+acımasız bir termal savaş alanıdır.
+
+36
+00:02:11,061 --> 00:02:16,065
+Mach 2'de hava sürtünmesi uçağın
+alüminyum kaplamasını 120 °C'nin
+
+37
+00:02:16,070 --> 00:02:19,435
+üzerine çıkarır; bu da tasarımcıları,
+kabin, hidrolik ve elektroniklerin
+
+38
+00:02:19,440 --> 00:02:23,515
+aşırı ısınmasını önlemek için uçağın
+kendi yakıtını hareketli bir ısı emici
+
+39
+00:02:23,520 --> 00:02:26,235
+olarak kullanmaya zorlar.
+
+40
+00:02:26,240 --> 00:02:30,373
+Her yapısal bağlantı uçuşta genleşir
+ve inişte büzülür.
+
+41
+00:02:30,373 --> 00:02:35,255
+Süpersonik şok konisini temizce
+yaracak kadar ince bir kanat,
+
+42
+00:02:35,255 --> 00:02:41,173
+piste yaklaşırken yavaşladığında
+son derece affetmez hâle gelir.
+
+43
+00:02:41,173 --> 00:02:43,274
+İngiltere ve Fransa, hiçbir Avrupa ülkesinin
+
+44
+00:02:43,279 --> 00:02:47,259
+bu sorunu tek başına çözemeyeceğine
+çoktan karar vermişti.
+
+45
+00:02:47,264 --> 00:02:50,802
+Kasım 1962'de British Aircraft Corporation
+ve Sud Aviation'ı birleştirerek
+
+46
+00:02:50,802 --> 00:02:56,186
+Concorde için milyarlarca doları ve
+binlerce uzmanı bir araya getirdiler.
+
+47
+00:02:56,186 --> 00:03:02,918
+Moskova ise Tupolev'e ikisine tek başına
+yetişmesini ve önce havalanmasını emretti.
+
+48
+00:03:02,923 --> 00:03:04,786
+Ya da tamamen tek başına değil.
+
+49
+00:03:04,791 --> 00:03:10,434
+KGB'nin Birinci Ana Müdürlüğü içinde
+T Müdürlüğü yer alıyordu:
+
+50
+00:03:10,440 --> 00:03:15,475
+yalnızca bilimsel ve teknik istihbarata
+adanan özel bir birim.
+
+51
+00:03:15,480 --> 00:03:21,795
+X Hattı diye bilinen görevlileri,
+Sovyet askeri istihbaratı GRU ile
+
+52
+00:03:21,800 --> 00:03:24,158
+tek bir acımasız öncelikle çalıştı:
+
+53
+00:03:24,163 --> 00:03:26,518
+on yıllık deneme-yanılmanın ürünü olan
+
+54
+00:03:26,523 --> 00:03:32,034
+Batılı mühendislik atılımlarını bulmak,
+teknik verileri toplayıp doğrudan Moskova'ya
+
+55
+00:03:32,040 --> 00:03:37,826
+akıtarak Sovyet geliştirme
+sürecini kısaltmak.
+
+56
+00:03:37,831 --> 00:03:42,288
+1960'ların ortasında Fransa, endüstriyel
+istihbarat için başlıca arenaydı.
+
+57
+00:03:42,288 --> 00:03:48,061
+Cumhurbaşkanı Charles de Gaulle
+bağımsız bir dış politika izliyordu;
+
+58
+00:03:48,066 --> 00:03:49,500
+bu süreç 1966'da Fransa'nın
+
+59
+00:03:49,500 --> 00:03:55,595
+NATO'nun entegre askeri komutasından
+çekilmesiyle doruğa ulaştı ve Paris ile
+
+60
+00:03:55,600 --> 00:03:57,215
+Moskova arasındaki ticari ve diplomatik
+trafiği daha da genişletti.
+
+61
+00:03:57,220 --> 00:04:00,834
+Aeroflot'un Paris ofisinin merkezinde
+
+62
+00:04:00,839 --> 00:04:04,755
+kıdemli temsilci
+Sergey Pavlov oturuyordu.
+
+63
+00:04:04,755 --> 00:04:11,350
+Fransız karşı istihbaratı DST'ye göre
+Pavlov yalnızca bilet satmıyor,
+
+64
+00:04:12,188 --> 00:04:14,394
+Concorde hakkında
+istihbarat topluyordu.
+
+65
+00:04:14,399 --> 00:04:17,280
+O döneme ait gizliliği kaldırılmış
+Amerikan istihbarat bültenleri,
+
+66
+00:04:17,285 --> 00:04:19,505
+Batılı teşkilatların Moskova'nın
+
+67
+00:04:19,505 --> 00:04:26,429
+Concorde tasarımına duyduğu yoğun ilgiyi
+yakından izlediğini doğruluyor.
+
+68
+00:04:26,429 --> 00:04:29,420
+Şubat 1965'te Fransız makamları
+Pavlov'a karşı harekete geçti.
+
+69
+00:04:29,425 --> 00:04:35,462
+PBS NOVA'nın Supersonic Spies belgeseli
+dâhil sonraki kayıtlara göre,
+
+70
+00:04:35,467 --> 00:04:37,846
+DST ajanları Pavlov'u Paris'te
+Concorde'un iniş takımları,
+
+71
+00:04:37,851 --> 00:04:42,535
+fren mekanizmaları ve gövde bileşenlerine
+ait teknik belgelerle yakaladı;
+
+72
+00:04:42,540 --> 00:04:47,156
+iddialara göre temaslarını doğrulamak için
+ona önceden işe yaramaz bir parti
+
+73
+00:04:47,156 --> 00:04:51,327
+sahte lastik kauçuğu
+sızdırmışlardı.
+
+74
+00:04:51,332 --> 00:04:57,318
+Fransa Pavlov'u hızla Moskova'ya sınır dışı
+etti; ama kariyeri pek zarar görmedi:
+
+75
+00:04:57,323 --> 00:05:01,280
+daha sonra Sovyet Sivil Havacılık
+Bakan Yardımcısı oldu.
+
+76
+00:05:01,280 --> 00:05:03,842
+Ancak Pavlov'un sınır dışı edilmesi,
+Fransa'daki çok daha geniş bir
+
+77
+00:05:03,842 --> 00:05:05,736
+istihbarat savaşının yalnızca bir bölümüydü.
+
+78
+00:05:05,741 --> 00:05:10,299
+On iki yıl sonra, 23 Mart 1977'de,
+Fransız gazetesi Le Monde,
+
+79
+00:05:10,299 --> 00:05:14,315
+DST karşı istihbaratının
+
+80
+00:05:14,320 --> 00:05:18,864
+Yugoslav doğumlu Fransız vatandaşı
+Serge Fabiew liderliğindeki beş kişilik
+
+81
+00:05:18,864 --> 00:05:21,632
+bir casusluk şebekesini
+çökerttiğini duyurdu.
+
+82
+00:05:21,637 --> 00:05:26,875
+Le Monde'un aktardığı müfettişlere göre
+Fabiew'in ağı yıllar boyunca
+
+83
+00:05:26,880 --> 00:05:30,359
+Fransız havacılık teknolojisini,
+askeri tesisleri ve
+
+84
+00:05:30,359 --> 00:05:35,035
+NATO dosyalarını sessizce hedef almış,
+sonunda Fransız ajanları tarafından
+
+85
+00:05:35,040 --> 00:05:37,555
+Mart 1977'de tutuklanmıştı.
+
+86
+00:05:37,560 --> 00:05:41,525
+Burada entelektüel disiplin önemlidir;
+çünkü kanıtlanmış tarihi Soğuk Savaş
+
+87
+00:05:41,530 --> 00:05:45,101
+efsanelerinden ayırmak bu hikâyeyi
+olağanüstü kılan şeydir.
+
+88
+00:05:45,101 --> 00:05:48,994
+Fransa'da faaliyet gösteren ve Concorde'la
+bağlantılı havacılık belgeleri toplayan
+
+89
+00:05:48,994 --> 00:05:54,327
+Sovyet casusluk şebekelerine dair
+sağlam tarihsel kanıtlar var.
+
+90
+00:05:54,327 --> 00:05:57,580
+Ancak tarihsel kayıtların desteklemediği şey,
+Moskova'nın tüm planları çalıp
+
+91
+00:05:57,584 --> 00:06:02,461
+İngiliz-Fransız jetini birebir
+fotokopi çektiği yönündeki tembel karikatürdür.
+
+92
+00:06:02,461 --> 00:06:06,329
+Aerodinamik fizik, her iki ekibi de
+
+93
+00:06:06,334 --> 00:06:08,474
+benzer dış çözümlere zorladı:
+ince uzun bir gövde,
+
+94
+00:06:08,479 --> 00:06:13,075
+geriye eğimli bir delta kanat ve iniş görüşü
+için aşağı eğilen bir burun.
+
+95
+00:06:13,080 --> 00:06:16,155
+NASA'nın kendi tarihsel çalışmaları bile
+Tu-144'ün bağımsız bir Sovyet uçağı
+
+96
+00:06:16,160 --> 00:06:19,730
+olduğunu vurgular: Concorde'dan
+yaklaşık %10 daha büyük,
+
+97
+00:06:19,735 --> 00:06:23,155
+temelden farklı kanatlara, motor
+yerleşimine ve uçuş kontrol
+
+98
+00:06:23,160 --> 00:06:25,634
+yüzeylerine sahip bir tasarım.
+
+99
+00:06:25,639 --> 00:06:31,439
+Endüstriyel casusluğun Moskova'ya verdiği
+şey bitmiş bir uçak değildi.
+
+100
+00:06:31,439 --> 00:06:33,895
+Tupolev'e değerli kısayollar
+
+101
+00:06:33,900 --> 00:06:36,906
+ve referans noktaları sağladı; Sovyet
+mühendislerin beş yıllık ağır
+
+102
+00:06:36,911 --> 00:06:42,715
+tasarım işini takvimle yarışa
+sığdırmasına yardımcı oldu.
+
+103
+00:06:42,720 --> 00:06:45,395
+Ancak ilk uçuş yarışını kazanmak yalnızca
+bir prototipin yerden kesilebildiğini
+
+104
+00:06:45,400 --> 00:06:48,274
+kanıtlar.
+
+105
+00:06:48,279 --> 00:06:50,754
+Ve 1968 yılbaşı gecesi,
+
+106
+00:06:50,759 --> 00:06:54,435
+Tupolev'in zarif beyaz okunun
+motor yuvalarına gizlenmiş hâlde,
+
+107
+00:06:54,440 --> 00:07:01,394
+programı sonraki on yıl boyunca kovalayacak
+bir ödün yatıyordu.
+
+108
+00:07:01,399 --> 00:07:04,434
+31 Aralık 1968.
+
+109
+00:07:04,439 --> 00:07:08,017
+1963 Kremlin kararnamesinin tanıdığı
+son gün.
+
+110
+00:07:08,017 --> 00:07:12,394
+Moskova'nın güneydoğusundaki Jukovski
+uçuş test merkezinde,
+
+111
+00:07:12,399 --> 00:07:17,786
+68001 numaralı prototip dondurucu kış
+sisi içinde rölantide bekliyor.
+
+112
+00:07:17,791 --> 00:07:23,400
+Kokpitte Baş Test Pilotu Eduard Elyan
+dört gaz kolunu ileri itiyor.
+
+113
+00:07:23,400 --> 00:07:26,938
+Beyaz iğne beton pistte hızlanıyor,
+
+114
+00:07:26,938 --> 00:07:30,672
+temizce burnunu kaldırıp
+gri Rus gökyüzüne tırmanıyor.
+
+115
+00:07:30,672 --> 00:07:36,232
+Otuz sekiz dakika sonra Elyan
+prototipi güvenle yere indiriyor.
+
+116
+00:07:36,232 --> 00:07:40,814
+Moskova tartışmasız bir propaganda
+zaferini kutluyor.
+
+117
+00:07:40,814 --> 00:07:45,952
+Sovyetler Birliği, sivil bir süpersonik
+uçağı Concorde 001 prototipinin
+
+118
+00:07:45,957 --> 00:07:49,693
+2 Mart 1969'da Toulouse'dan
+
+119
+00:07:49,698 --> 00:07:52,474
+havalanmasından 61 gün önce uçurmuş oldu.
+
+120
+00:07:52,479 --> 00:07:54,507
+Haziran 1969'da Tu-144 Mach 1'i aştı.
+
+121
+00:07:54,512 --> 00:07:58,123
+Mayıs 1970'te ise tarihte
+
+122
+00:07:58,123 --> 00:08:01,427
+Mach 2'ye ulaşan ilk ticari
+yolcu uçağı oldu.
+
+123
+00:08:01,427 --> 00:08:05,686
+Pravda'nın manşetlerinde, Soğuk Savaş
+uzay yarışı sivil havacılıkta
+
+124
+00:08:05,686 --> 00:08:09,289
+tekrarlanıyor gibi görünüyordu.
+
+125
+00:08:09,289 --> 00:08:14,688
+Oysa OKB-156 hangarlarında mühendisler
+çok daha sert bir gerçekle yüzleşti.
+
+126
+00:08:14,688 --> 00:08:20,917
+En zor engel alüminyuma şekil vermek
+değil, itki sistemiydi.
+
+127
+00:08:20,917 --> 00:08:26,668
+Concorde, İngiliz-Fransız yapımı
+Rolls-Royce ve Snecma
+
+128
+00:08:26,668 --> 00:08:27,479
+Olympus 593 motorlarına güveniyordu:
+
+129
+00:08:27,484 --> 00:08:31,263
+gelişmiş değişken geometrili hava
+alıklarıyla eşleşen bir turbojet.
+
+130
+00:08:31,268 --> 00:08:36,520
+Concorde kalkışta ve ses duvarını aşarken
+art yakıcılarını ateşliyor,
+
+131
+00:08:36,520 --> 00:08:38,683
+ardından tamamen kapatarak Mach 2'yi
+yalnızca kuru itişle koruyordu:
+
+132
+00:08:38,688 --> 00:08:42,009
+buna süperseyir denir.
+
+133
+00:08:42,009 --> 00:08:48,143
+Kremlin'in 1968 tarihine yetişmek için
+Tupolev, düşük baypaslı
+
+134
+00:08:48,143 --> 00:08:50,683
+Kuznetsov NK-144 turbofan
+ailesine mecbur kaldı.
+
+135
+00:08:50,688 --> 00:08:57,610
+Kaba güçleri vardı ama ilk seri üretim
+uçağı olan NK-144A motorlu
+
+136
+00:08:57,615 --> 00:09:01,615
+Tu-144S'te Mach 2'yi sürdürmek
+
+137
+00:09:01,615 --> 00:09:07,383
+yoğun art yakıcı kullanımı gerektiriyordu;
+bu da yakıtı hızla tüketip menzili
+
+138
+00:09:07,383 --> 00:09:11,472
+4.000 kilometrelik hedefin
+çok altına düşürüyordu.
+
+139
+00:09:11,472 --> 00:09:13,727
+Sovyet mühendislerin hakkını vermek
+
+140
+00:09:13,727 --> 00:09:16,642
+gerekirse, motor sorunundan
+vazgeçmediler.
+
+141
+00:09:16,642 --> 00:09:20,814
+Paralel olarak Kolesov bürosu çok daha
+verimli bir turbojet geliştirdi:
+
+142
+00:09:20,814 --> 00:09:24,146
+güncellenmiş Tu-144D'ye takılan
+
+143
+00:09:24,151 --> 00:09:27,395
+RD-36-51A.
+
+144
+00:09:27,400 --> 00:09:31,675
+Bu yeni motorlarla Tu-144D gerçekten de
+art yakıcı olmadan süperseyir yapabildi;
+
+145
+00:09:31,680 --> 00:09:34,738
+resmi Tupolev kayıtları 1976'daki
+
+146
+00:09:34,738 --> 00:09:37,440
+bir test uçuşunda 5 ton yükle
+6.200 kilometre menzili
+
+147
+00:09:37,440 --> 00:09:41,760
+belgeliyor.
+
+148
+00:09:41,760 --> 00:09:42,601
+Mühendislik çözümü işe yaradı.
+
+149
+00:09:42,601 --> 00:09:45,390
+Sadece ticari programı kurtarmak için
+yıllar sonra yetişti.
+
+150
+00:09:45,395 --> 00:09:48,080
+Üstelik motorlar savaşın sadece yarısıydı.
+
+151
+00:09:48,085 --> 00:09:53,614
+Mach 2'yi sürdürmek atmosferin kendisini
+bir fırına çevirir.
+
+152
+00:09:53,619 --> 00:09:57,739
+İnce stratosfer havasına sürtünme
+
+153
+00:09:57,739 --> 00:09:59,634
+alüminyum gövde kaplamasını 100 °C'nin
+üzerine ısıtarak,
+
+154
+00:09:59,634 --> 00:10:01,932
+tüm uçağın seyir sırasında
+
+155
+00:10:01,932 --> 00:10:03,025
+fiziksel olarak santimetrelerce
+genleşmesine yol açar.
+
+156
+00:10:03,030 --> 00:10:08,465
+Kabini veya hidrolikleri pişirmeden bu
+termal yüke dayanmak için bir süpersonik
+
+157
+00:10:08,465 --> 00:10:12,640
+uçak kendi yakıtını hareketli bir
+ısı emiciye dönüştürmek zorundadır;
+
+158
+00:10:12,645 --> 00:10:15,415
+hem ısıyı emmek hem de ses hızı
+
+159
+00:10:15,415 --> 00:10:19,816
+aşıldığında kaldırma merkezi geriye
+kayarken uçağın ağırlık merkezini
+
+160
+00:10:19,821 --> 00:10:22,952
+dengede tutmak için yakıtı ön ve arka
+
+161
+00:10:22,952 --> 00:10:24,834
+kanat depoları arasında
+sürekli pompalar.
+
+162
+00:10:24,840 --> 00:10:26,789
+Aynı anda otomatik hava alığı rampaları,
+
+163
+00:10:26,789 --> 00:10:31,203
+gelen Mach 2 havasını kompresör
+pallerine ulaşmadan milisaniyeler içinde
+
+164
+00:10:31,208 --> 00:10:34,808
+ses altı hıza düşürmelidir; çünkü
+
+165
+00:10:34,808 --> 00:10:39,180
+tek bir yanlış şok dalgası
+bir motoru anında durdurabilir.
+
+166
+00:10:39,185 --> 00:10:44,974
+Her casusluk efsanesinin ardındaki acı
+gerçek budur: istihbarat ajanları
+
+167
+00:10:44,974 --> 00:10:46,288
+masadaki bir çizimi fotoğraflayabilir,
+
+168
+00:10:46,293 --> 00:10:51,875
+ama on yıllık hassas dijital hava alığı
+yazılımını, metalürji toleranslarını
+
+169
+00:10:51,880 --> 00:10:57,555
+veya endüstriyel kalite kontrolünü
+kaçak yollarla çıkaramaz.
+
+170
+00:10:57,560 --> 00:11:03,954
+Bu arada 68001 prototipini seri üretim
+Tu-144S'e dönüştürmek
+
+171
+00:11:03,959 --> 00:11:05,992
+kapsamlı bir yeniden tasarım gerektirdi.
+
+172
+00:11:05,996 --> 00:11:09,541
+Mühendisler gövdeyi uzattı,
+
+173
+00:11:09,546 --> 00:11:13,504
+çift delta kanadı yeniden şekillendirdi
+ve dört motoru tek bir karın
+
+174
+00:11:13,504 --> 00:11:19,235
+tünelinden ayırıp kanat altında iki
+ayrı çift motor yuvasına böldü.
+
+175
+00:11:19,240 --> 00:11:23,040
+Yüksek iniş hızlarını dizginlemek için
+Tupolev unutulmaz görsel imzasını
+
+176
+00:11:23,040 --> 00:11:28,190
+tanıttı: kokpitin hemen arkasından açılan
+ve düşük hızda ek kaldırma
+
+177
+00:11:28,940 --> 00:11:34,147
+ile kontrol sağlayan,
+«bıyık» lakaplı geri çekilebilir
+
+178
+00:11:34,152 --> 00:11:37,274
+bir çift ön kanart kanatçığı.
+
+179
+00:11:37,279 --> 00:11:39,661
+Seri üretim uçağında ters itki
+sistemi olmadığından,
+
+180
+00:11:39,666 --> 00:11:43,200
+100 tonluk uçağın inişi büyük ölçüde
+
+181
+00:11:43,200 --> 00:11:47,906
+kuyruktan açılan büyük fren
+paraşütlerine dayanıyordu;
+
+182
+00:11:47,911 --> 00:11:51,794
+böylece durma mesafesi kısaltılıyordu.
+
+183
+00:11:51,799 --> 00:11:54,474
+1973 baharında Moskova,
+yeniden tasarlanan amiral gemisini
+
+184
+00:11:54,479 --> 00:11:57,730
+30. Paris Havacılık Fuarı'nda
+
+185
+00:11:57,730 --> 00:12:02,363
+Batılı alıcılara ve dünya basınına
+göstermek için sabırsızlanıyordu.
+
+186
+00:12:02,363 --> 00:12:07,501
+3 Haziran Pazar günü 250.000 izleyici,
+
+187
+00:12:07,506 --> 00:12:10,605
+Concorde ve Tu-144'ü aynı parlak öğleden
+sonra gökyüzünde art arda izlemek için
+
+188
+00:12:10,610 --> 00:12:16,115
+Le Bourget'de toplandı.
+
+189
+00:12:16,120 --> 00:12:20,258
+Saat 15.29'da, Sovyet süpersonik
+üstünlüğünü kanıtlaması gereken uçuş,
+
+190
+00:12:20,258 --> 00:12:28,435
+havacılığın en ateşli tartışılan
+gizemlerinden biriyle son bulacaktı.
+
+191
+00:12:28,440 --> 00:12:31,069
+3 Haziran 1973, Pazar.
+
+192
+00:12:31,074 --> 00:12:34,914
+Paris'in kuzeyindeki
+Le Bourget Havalimanı.
+
+193
+00:12:34,919 --> 00:12:36,580
+İlk önce Concorde uçuyor.
+
+194
+00:12:36,585 --> 00:12:39,272
+Fransız test pilotu Jean Franchi
+zahmetsiz ve ölçülü bir gösteri sunuyor:
+
+195
+00:12:39,272 --> 00:12:43,435
+temiz dönüşler, kusursuz bir
+
+196
+00:12:43,440 --> 00:12:49,769
+düşük hız geçişi ve Fransız kırsalı
+üzerinde dengeli bir tırmanış.
+
+197
+00:12:49,774 --> 00:12:50,024
+Kalabalık alkışlıyor.
+
+198
+00:12:50,029 --> 00:12:56,524
+Dakikalar sonra Sovyet ekibi SSSR-77102'ye
+biniyor: Baş Test Pilotu ve Sovyetler
+
+199
+00:12:57,259 --> 00:12:58,874
+Birliği Kahramanı Mihail Kozlov,
+
+200
+00:12:58,879 --> 00:13:04,263
+yardımcı pilot Valeri Molçanov,
+seyir subayı Tevlin, uçuş mühendisi
+
+201
+00:13:04,263 --> 00:13:07,816
+Vladimir Benderov ve iki uçuş
+test uzmanı.
+
+202
+00:13:07,821 --> 00:13:12,260
+Basın çadırlarında, Kozlov'un Concorde'un
+geçişini izledikten sonra
+
+203
+00:13:12,260 --> 00:13:18,315
+unutulmaz bir gösteri yapmayı planladığı
+söylentileri hızla yayıldı.
+
+204
+00:13:18,320 --> 00:13:19,755
+Saat 15.29'da,
+
+205
+00:13:19,760 --> 00:13:25,408
+Tu-144 gösteri programına başlıyor.
+
+206
+00:13:25,408 --> 00:13:26,367
+Açılış geçişi etkileyici.
+
+207
+00:13:26,372 --> 00:13:31,699
+Kozlov parıldayan beyaz delta uçağı
+pist üzerinde alçak ve yavaş geçiriyor;
+
+208
+00:13:31,699 --> 00:13:33,525
+iniş takımları açık, ön bıyık kanartları
+
+209
+00:13:33,530 --> 00:13:35,689
+uzatılmış hâlde tribünlerin önünden
+yumuşakça süzülüyor.
+
+210
+00:13:35,689 --> 00:13:40,126
+Ardından dört gaz kolunu da ileri itiyor.
+
+211
+00:13:40,131 --> 00:13:44,795
+Tu-144 dik bir tırmanışa geçerken
+art yakıcılar alanda gök gibi gürlüyor,
+
+212
+00:13:44,800 --> 00:13:49,955
+uçak kuzeye, Goussainville
+kasabasına doğru yöneliyor.
+
+213
+00:13:49,955 --> 00:13:50,520
+Tam o sırada, çeyrek milyon
+
+214
+00:13:50,525 --> 00:13:54,332
+izleyicinin gözü önünde bir şeyler
+feci şekilde ters gidiyor.
+
+215
+00:13:54,332 --> 00:13:58,283
+Tırmanışın zirvesine yakın dev beyaz uçak
+
+216
+00:13:58,288 --> 00:14:03,019
+aniden düzleşiyor ve şiddetle
+burnunu aşağı dikerek dalışa geçiyor.
+
+217
+00:14:03,019 --> 00:14:06,329
+Yerde, pist boyunca korku dolu
+nefesler duyuluyor.
+
+218
+00:14:06,329 --> 00:14:08,749
+Kokpitte mürettebat levyeyi var gücüyle
+çekiyor; dalan 100 tonluk jeti
+
+219
+00:14:08,749 --> 00:14:13,195
+tekrar düz uçuşa çıkarmak için
+mücadele ediyor.
+
+220
+00:14:13,200 --> 00:14:18,173
+Ani toplama kuvveti gövdenin
+dayanımını aşıyor.
+
+221
+00:14:18,178 --> 00:14:20,142
+Sol kanat havada kopuyor.
+
+222
+00:14:20,147 --> 00:14:22,995
+Yakıt alev alıyor.
+
+223
+00:14:23,000 --> 00:14:27,491
+Goussainville çatılarının üzerinde
+Sovyet havacılığının gururu
+
+224
+00:14:27,491 --> 00:14:31,955
+parçalanarak aşağıdaki konut
+sokaklarına düşüyor.
+
+225
+00:14:31,960 --> 00:14:36,540
+Ertesi yıl yayımlanan resmi Fransız-Sovyet
+açıklaması 13 can kaybı kaydetti:
+
+226
+00:14:36,544 --> 00:14:42,640
+uçaktaki 6 mürettebatın tamamı
+ve yerde 7 kişi;
+
+227
+00:14:42,640 --> 00:14:47,551
+ayrıca 10 ağır yaralı
+ve yıkılan 14 ev.
+
+228
+00:14:47,556 --> 00:14:52,595
+Sonraki pek çok havacılık tarihi ise
+toplam 14 ölümü kaydediyor.
+
+229
+00:14:52,600 --> 00:14:58,886
+Kokpitin içinde o ani burun aşağı
+dalışı gerçekte ne tetikledi?
+
+230
+00:14:58,891 --> 00:15:01,355
+Burada gerçek birincil arşivler,
+
+231
+00:15:01,360 --> 00:15:05,240
+internetteki söylentilerden çok daha
+ilginç ve çok daha dürüst.
+
+232
+00:15:05,240 --> 00:15:10,288
+30 Temmuz 1974'te Fransız gazetesi
+Le Monde, ortak Fransız-Sovyet
+
+233
+00:15:10,293 --> 00:15:14,719
+soruşturma komisyonunun
+resmi sonuçlarını yayımladı.
+
+234
+00:15:14,719 --> 00:15:17,101
+Komisyon tek bir kanıtlanmış neden
+ilan etmedi.
+
+235
+00:15:17,101 --> 00:15:22,034
+Bunun yerine, kesin nedenin belirsiz
+
+236
+00:15:22,039 --> 00:15:26,770
+kaldığına hükmetti: uçakta belirli bir
+yapısal veya sistem arızası
+
+237
+00:15:27,420 --> 00:15:28,759
+kanıtlanmamıştı; insan faktörü ise
+
+238
+00:15:28,764 --> 00:15:33,675
+en olası açıklama kategorisi
+olarak değerlendirildi.
+
+239
+00:15:33,680 --> 00:15:40,194
+Yine de resmi açıklama olağanüstü
+ve çözülmemiş iki hipotez ortaya koydu.
+
+240
+00:15:40,199 --> 00:15:45,754
+İlki: Fransız Hava Kuvvetleri'ne ait bir
+Dassault Mirage III R keşif uçağı,
+
+241
+00:15:45,759 --> 00:15:48,394
+gösteri sırasında Tu-144'ün sıra dışı
+ön kanartlarını fotoğraflamak için
+
+242
+00:15:48,399 --> 00:15:50,925
+gerçekten de yakında uçuyordu.
+
+243
+00:15:50,925 --> 00:15:55,874
+Komisyon gerçek bir çarpışma tehlikesini
+reddetse de,
+
+244
+00:15:55,880 --> 00:15:58,773
+müfettişler Sovyet pilotun avcı uçağının
+ani belirişinden irkilmiş
+
+245
+00:15:58,778 --> 00:16:01,663
+ve sert bir kaçınma manevrası
+
+246
+00:16:01,668 --> 00:16:05,434
+yapmış olabileceğini
+açıkça belirtti.
+
+247
+00:16:05,439 --> 00:16:09,755
+İkincisi: müfettişler, kokpitteki
+bir uçuş test yetkilisinin —
+
+248
+00:16:09,760 --> 00:16:14,572
+kemeri bağlı olmadan ve belki de elinde
+bir film kamerasıyla —
+
+249
+00:16:14,572 --> 00:16:18,114
+ani açı değişimi sırasında dengesini
+kaybedip kısa süreliğine
+
+250
+00:16:18,120 --> 00:16:20,581
+pilotun kumandalarına müdahale etmiş
+olabileceğini gündeme getirdi.
+
+251
+00:16:20,581 --> 00:16:26,079
+Kritik olan nokta şu: komisyon,
+kamera hipotezini kanıtlayacak
+
+252
+00:16:26,079 --> 00:16:29,874
+veya çürütecek hiçbir fiziksel kanıt
+olmadığını açıkça belirtti.
+
+253
+00:16:29,880 --> 00:16:32,560
+Her iki ihtimal de — Concorde'u gölgede
+bırakma baskısının agresif bir gösteriye
+
+254
+00:16:32,560 --> 00:16:35,691
+yol açtığı yönündeki daha geniş
+
+255
+00:16:36,629 --> 00:16:42,275
+spekülasyonlarla birlikte — çözülmemiş
+bir Soğuk Savaş bilmecesi olmayı sürdürüyor.
+
+256
+00:16:42,280 --> 00:16:44,452
+Doğrudan birincil arşivlerden hazırlanan
+gizliliği kaldırılmış Soğuk Savaş
+
+257
+00:16:44,452 --> 00:16:49,435
+araştırmaları için abone olmayı unutmayın.
+
+258
+00:16:49,440 --> 00:16:55,235
+Le Bourget, Tu-144'ü Batılı havayollarına
+satma şansını tamamen yok etti.
+
+259
+00:16:55,240 --> 00:17:00,330
+Yine de Moskova'nın süpersonik amiral
+gemisini iptal etmek siyaseten imkânsızdı.
+
+260
+00:17:00,330 --> 00:17:03,211
+Bu yüzden dört yıl sonra Kremlin,
+uçağın yolcu hizmetine girmesini
+
+261
+00:17:03,216 --> 00:17:07,714
+yine de emretti ve ortaya o kadar
+tuhaf bir işletme çıktı ki,
+
+262
+00:17:07,720 --> 00:17:11,141
+sıradan Aeroflot kaptanlarının bile
+
+263
+00:17:11,141 --> 00:17:14,834
+uçağı komuta etmesine
+izin verilmiyordu.
+
+264
+00:17:14,840 --> 00:17:19,639
+Bir süpersonik prototipi kameralar önünde
+bir kez uçurmak başka bir zorluktur.
+
+265
+00:17:19,639 --> 00:17:22,297
+Onu ekonomik, tekrarlanabilir ve günlük
+
+266
+00:17:22,297 --> 00:17:25,520
+bir havayolu hizmetine dönüştürmekse
+tamamen başka bir zorluktur.
+
+267
+00:17:25,520 --> 00:17:30,530
+26 Aralık 1975'te Aeroflot,
+Tu-144'ün ticari seferlerini sessizce başlattı:
+
+268
+00:17:30,530 --> 00:17:35,018
+yolcularla değil, Moskova ile Sovyet
+
+269
+00:17:35,023 --> 00:17:38,625
+Kazakistan'ındaki Alma-Ata arasında
+
+270
+00:17:38,630 --> 00:17:40,798
+posta çuvalları ve kargo taşıyarak.
+
+271
+00:17:40,803 --> 00:17:43,024
+Bu seçimin coğrafyasına bakın.
+
+272
+00:17:43,029 --> 00:17:47,317
+Concorde Londra ve Paris'i okyanus aşırı
+New York'a bağlarken, Aeroflot
+
+273
+00:17:47,322 --> 00:17:53,050
+Tu-144'ü uçsuz bucaksız ve seyrek nüfuslu
+
+274
+00:17:53,050 --> 00:17:54,528
+Kazak bozkırı boyunca uzanan
+
+275
+00:17:54,528 --> 00:17:57,020
+3.260 kilometrelik tek bir iç hatta
+yerleştirdi; burada sonik patlamalar ve
+
+276
+00:17:57,020 --> 00:17:59,382
+gürleyen art yakıcılar yerde en az
+rahatsızlığa yol açıyordu.
+
+277
+00:17:59,382 --> 00:18:03,732
+Sonunda, 1 Kasım 1977'de —
+
+278
+00:18:03,737 --> 00:18:05,514
+Bolşevik Devrimi'nin 60. yıldönümüne
+
+279
+00:18:05,519 --> 00:18:08,025
+denk getirilecek şekilde —
+
+280
+00:18:08,025 --> 00:18:10,960
+Aeroflot 499 sefer sayılı uçuş
+ücretli yolculara açıldı.
+
+281
+00:18:10,960 --> 00:18:15,167
+Bir bilet yaklaşık 83 rubleydi;
+standart ses altı koltuktan yaklaşık
+
+282
+00:18:15,172 --> 00:18:16,759
+üçte bir daha pahalı ama yine de
+
+283
+00:18:16,759 --> 00:18:21,635
+devlet tarafından ağır sübvansiyonluydu.
+Yolculuk 17.000 metre irtifada
+
+284
+00:18:21,640 --> 00:18:23,586
+1 saat 59 dakikaya iniyordu.
+
+285
+00:18:23,586 --> 00:18:26,162
+Ancak havyar ve soğuk içeceklerin
+prestijinin ardında,
+
+286
+00:18:26,162 --> 00:18:28,994
+resmi NASA tarihsel çalışmaları Tu-144'ün
+
+287
+00:18:28,999 --> 00:18:33,554
+normal bir yolcu uçağından ne kadar uzak
+kaldığını ortaya koyuyor.
+
+288
+00:18:33,559 --> 00:18:37,235
+Tüm yolcu programı boyunca
+bu hatta yalnızca iki seri üretim
+
+289
+00:18:37,240 --> 00:18:41,977
+uçağı atandı ve sıkı bir haftalık
+takvimle çalıştırıldı.
+
+290
+00:18:41,977 --> 00:18:45,195
+Daha da çarpıcısı, sıradan Aeroflot
+kaptanlarına yolcu uçuşu yetkisi hiç
+
+291
+00:18:45,200 --> 00:18:47,221
+verilmedi: her seferde sol koltukta
+komutan olarak Tupolev'in kendi
+
+292
+00:18:47,221 --> 00:18:51,119
+fabrika test pilotları
+uçmak zorundaydı.
+
+293
+00:18:51,119 --> 00:18:55,043
+Kabin içinde yolcular ve dönemin
+
+294
+00:18:55,048 --> 00:18:59,341
+Batılı gözlemcileri amansız bir gürültü
+stresi bildirdi.
+
+295
+00:18:59,341 --> 00:19:03,120
+Tu-144S'te gövde altında kükreyen
+art yakıcılar ve Mach 2 ısısına karşı
+
+296
+00:19:03,125 --> 00:19:06,030
+tam güç çalışan soğutma üniteleri
+
+297
+00:19:06,030 --> 00:19:08,823
+yüzünden yan yana oturan yolcular
+
+298
+00:19:08,828 --> 00:19:13,298
+birbirini duymakta zorlanıyor,
+kabin parçaları titrerken
+
+299
+00:19:13,298 --> 00:19:18,169
+koridor boyunca el yazısı
+notlar uzatıyorlardı.
+
+300
+00:19:18,169 --> 00:19:22,319
+Bu arada yalnızca iki jeti bile haftada
+
+301
+00:19:22,319 --> 00:19:26,715
+bir uçurmak, Sovyet bakım ekiplerini
+sınırlarına kadar zorluyordu.
+
+302
+00:19:26,720 --> 00:19:30,982
+1984'te CIA'nın Studies in Intelligence
+dergisinde yayımlanan
+
+303
+00:19:30,982 --> 00:19:37,562
+«Sovyet Süpersoniği: Bir Tekno-Politik
+Felaket» başlıklı analiz,
+
+304
+00:19:37,562 --> 00:19:38,962
+derin çelişkiyi özetliyordu:
+
+305
+00:19:38,967 --> 00:19:43,941
+Batı'yı geçmeye yönelik yoğun siyasi baskı,
+alt sistemleri, yakıt kontrolleri
+
+306
+00:19:43,946 --> 00:19:47,704
+ve güvenilirliği olgunlaşmadan bir uçağı
+hizmete sokmuştu.
+
+307
+00:19:47,704 --> 00:19:52,296
+Sonraki tarihsel kaynaklar, Sovyet
+havacılık yetkililerinin filoyu
+
+308
+00:19:52,296 --> 00:19:55,328
+dengelemek için İngiliz şirketlerden
+gelişmiş motor kontrol ve kabin yalıtım
+
+309
+00:19:55,328 --> 00:19:58,625
+bileşenleri alıp alamayacaklarını
+sessizce araştırdığını da belirtir;
+
+310
+00:19:58,625 --> 00:20:04,954
+ancak bu girişimler Soğuk Savaş ihracat
+engellerine çarptı.
+
+311
+00:20:04,959 --> 00:20:07,643
+Ve ardından son darbe geldi.
+
+312
+00:20:07,643 --> 00:20:08,735
+23 Mayıs 1978'de Tupolev,
+
+313
+00:20:08,735 --> 00:20:14,015
+gerçek uzun menzilli süperseyir sağlaması
+beklenen yeni Kolesov RD-36-51A
+
+314
+00:20:14,015 --> 00:20:17,929
+motorlarıyla donatılmış güncellenmiş
+
+315
+00:20:17,929 --> 00:20:22,054
+Tu-144D'yi test ediyordu.
+
+316
+00:20:22,054 --> 00:20:26,580
+Moskova'nın güneydoğusundaki
+Yegoryevsk yakınlarında, kanat içinde
+
+317
+00:20:26,580 --> 00:20:29,809
+yüksek basınçlı bir yakıt hattı patladı
+ve yapıya tonlarca yakıt boşaldı.
+
+318
+00:20:29,814 --> 00:20:31,914
+Uçuş sırasında yangın çıktı.
+
+319
+00:20:31,919 --> 00:20:36,434
+Yoğun duman kokpiti doldururken
+motorlar sırayla durdu.
+
+320
+00:20:36,439 --> 00:20:42,029
+On yıl önce 68001 prototipini zafere
+taşıyan emektar test pilotu
+
+321
+00:20:42,029 --> 00:20:42,328
+Eduard Elyan, yanan uçağı
+
+322
+00:20:42,333 --> 00:20:47,387
+zorlukla kontrol ederek
+
+323
+00:20:47,392 --> 00:20:49,333
+açık bir tarlaya gövde üstü indirdi.
+
+324
+00:20:49,333 --> 00:20:52,824
+Uçaktaki sekiz mürettebattan altısı
+enkazdan sağ kurtuldu;
+
+325
+00:20:52,824 --> 00:20:55,213
+arka kabindeki iki uçuş mühendisi
+hayatını kaybetti.
+
+326
+00:20:55,213 --> 00:21:01,320
+Mayıs sonu ve Haziran 1978 başında —
+Yegoryevsk kazasından günler sonra —
+
+327
+00:21:01,320 --> 00:21:06,075
+Aeroflot, Tu-144 yolcu hizmetini
+sessizce ve kalıcı olarak sonlandırdı.
+
+328
+00:21:06,080 --> 00:21:09,853
+Tupolev'in resmi teknik tarihine göre,
+tüm yolcu dönemi zar zor yedi ay
+
+329
+00:21:09,858 --> 00:21:15,973
+sürmüştü: toplam 102 ticari ve posta
+seferinin yalnızca 55'i
+
+330
+00:21:15,978 --> 00:21:21,377
+tarifeli yolcu uçuşuydu;
+
+331
+00:21:21,382 --> 00:21:21,922
+tam olarak 3.284 yolcu taşınmıştı.
+
+332
+00:21:21,922 --> 00:21:28,145
+Concorde ise aksine 27 yıl boyunca
+
+333
+00:21:28,150 --> 00:21:32,555
+uçmayı sürdürdü ve Atlantik üzerinden
+yaklaşık 2,5 milyon kişi taşıdı.
+
+334
+00:21:32,560 --> 00:21:35,514
+Beş yıl sonra Moskova, bir hükümet
+kararnamesiyle tüm Tu-144 programını
+
+335
+00:21:35,519 --> 00:21:39,915
+sessizce kapattı.
+
+336
+00:21:39,920 --> 00:21:44,395
+Kremlin'de kimse, yere indirilen o
+süpersonik jetlerin boş Rus taksi yollarına
+
+337
+00:21:44,400 --> 00:21:46,874
+çekilmesinden on üç yıl sonra,
+
+338
+00:21:46,880 --> 00:21:52,247
+birini yeniden uçurmak için on milyonlarca
+dolar ödeyecek kurumun
+
+339
+00:21:52,247 --> 00:21:55,634
+NASA olacağını hayal edemezdi.
+
+340
+00:21:55,639 --> 00:21:59,397
+1 Temmuz 1983'te Sovyet Bakanlar Kurulu,
+
+341
+00:21:59,402 --> 00:22:01,205
+461-169 sayılı emri imzalayarak
+
+342
+00:22:01,840 --> 00:22:05,765
+Tu-144 programına resmen son verdi.
+
+343
+00:22:05,765 --> 00:22:11,315
+Üretilen 16 uçuşa elverişli gövdenin çoğu
+Jukovski'nin uzak taksi yollarına
+
+344
+00:22:11,320 --> 00:22:17,234
+park edildi, havacılık müzelerine taşındı
+ya da hurda için söküldü.
+
+345
+00:22:17,240 --> 00:22:23,075
+Ancak tarih bu hikâyenin basit bir
+başarısızlık masalı gibi bitmesine izin vermedi.
+
+346
+00:22:23,080 --> 00:22:28,634
+1990'ların ortasında, Sovyetler Birliği'nin
+çöküşünün ardından NASA ve
+
+347
+00:22:28,634 --> 00:22:29,795
+Boeing liderliğindeki bir Amerikan
+havacılık konsorsiyumu,
+
+348
+00:22:29,800 --> 00:22:33,895
+yeni nesil süpersonik yolcu uçaklarını
+araştırıyordu.
+
+349
+00:22:33,900 --> 00:22:39,008
+Aerodinamik ısınmayı, yapısal titreşimi,
+sınır tabaka hava akışını ve
+
+350
+00:22:39,008 --> 00:22:45,275
+kabin akustiğini gerçek uçuşta ölçecek
+tam ölçekli bir Mach 2 gövdesi lazımdı.
+
+351
+00:22:45,280 --> 00:22:48,585
+Concorde Atlantik'te ücretli yolcu
+taşımakla meşguldü ve tarifelerden
+
+352
+00:22:48,585 --> 00:22:51,885
+çekmek için fazlasıyla pahalıydı.
+
+353
+00:22:51,890 --> 00:22:54,438
+Bu yüzden NASA yüzünü Moskova'ya döndü.
+
+354
+00:22:54,443 --> 00:22:57,919
+Kasım 1996 ile Nisan 1999 arasında
+Washington,
+
+355
+00:22:57,919 --> 00:23:00,602
+77114 seri numaralı Tu-144D'nin
+
+356
+00:23:00,602 --> 00:23:05,501
+uçan bir laboratuvara dönüştürülmesini
+finanse etti:
+
+357
+00:23:05,506 --> 00:23:11,387
+Tu-144LL — Lyotnaya Laboratoriya.
+
+358
+00:23:11,392 --> 00:23:17,684
+Tu-160 stratejik bombardıman uçağından
+türetilen dört devasa Kuznetsov NK-321
+
+359
+00:23:17,689 --> 00:23:19,530
+motoruyla donatılan ve yüzlerce Amerikan
+araştırma sensörüyle kablolanan
+
+360
+00:23:19,530 --> 00:23:25,056
+yeniden doğmuş jet, NASA'nın Yüksek Hız
+Araştırması programı kapsamında
+
+361
+00:23:25,061 --> 00:23:28,556
+Jukovski semalarına yükseldi.
+
+362
+00:23:28,561 --> 00:23:33,093
+Eylül 1998'de tarih, Soğuk Savaş'ın
+en büyük ters köşesini sundu:
+
+363
+00:23:33,093 --> 00:23:37,103
+Langley'den NASA test pilotu Robert Rivers
+ve Dryden'dan Gordon Fullerton —
+
+364
+00:23:37,103 --> 00:23:40,383
+emektar bir Uzay Mekiği komutanı —
+
+365
+00:23:40,388 --> 00:23:44,754
+Rus test ekipleriyle kokpite oturdu
+ve eski Sovyet amiral gemisini
+
+366
+00:23:44,760 --> 00:23:49,194
+bizzat Mach 2'ye çıkararak süpersonik
+kontrolünü, titreşimini,
+
+367
+00:23:49,200 --> 00:23:53,235
+gövde ısınmasını ve kabin akustiğini
+resmen değerlendirdi.
+
+368
+00:23:53,240 --> 00:23:57,760
+27 araştırma uçuşu boyunca, bir zamanlar
+Batı bulvar basınında başarısız bir taklit
+
+369
+00:23:57,760 --> 00:24:02,831
+diye alay edilen uçak, Amerikan rüzgâr
+tünellerinin tek başına üretemeyeceği
+
+370
+00:24:02,831 --> 00:24:06,654
+paha biçilmez tam ölçekli süpersonik veriler
+sağladı ve 14 Nisan 1999'da
+
+371
+00:24:06,654 --> 00:24:11,875
+son kez yere indi.
+
+372
+00:24:11,880 --> 00:24:15,122
+Sonuçta Tu-144, Sovyet mühendisleri
+yeteneksiz olduğu için ya da yalnızca
+
+373
+00:24:15,122 --> 00:24:20,365
+başkasının çizimlerini kopyaladığı için
+başarısız olmadı.
+
+374
+00:24:20,365 --> 00:24:26,066
+İlk uçmak için siyasi bir yarışı kazanmak,
+
+375
+00:24:26,066 --> 00:24:30,038
+her gün uçabilen ekonomik ve güvenilir
+bir ulaşım sistemi kurmaktan
+
+376
+00:24:30,038 --> 00:24:33,019
+temelden farklı olduğu için başarısız oldu.
+
+377
+00:24:33,024 --> 00:24:35,835
+İlk uçmak, asla hazır olmakla
+aynı şey değildir.
+
+378
+00:24:35,840 --> 00:24:39,154
+Resmi kayıtlar burada sona eriyor.
+
+379
+00:24:39,159 --> 00:24:39,409
+Burası Omitted.
+
+380
+00:24:39,414 --> 00:24:43,715
+Moskova'nın Tu-144'ü kapatan 1983
+kararnamesini imzaladığı aynı yıl,
+
+381
+00:24:43,720 --> 00:24:50,320
+Sovyet istihbaratı Avrupa'da başka bir
+Batı operasyonunu izliyordu.
+
+382
+00:24:50,320 --> 00:24:56,011
+Sadece bu kez ticari planların peşinde
+değillerdi; beş günlük bir NATO tatbikatının
+
+383
+00:24:56,016 --> 00:25:00,256
+gerçek bir nükleer saldırının geri sayımı
+olabileceğini sandılar.
+
+384
+00:25:00,256 --> 00:25:04,749
+İki süper gücün Kasım 1983'te ne kadar
+yaklaştığını görmek için
+
+385
+00:25:04,754 --> 00:25:08,159
+Able Archer 83'ü izlemek üzere
+buraya tıklayın.

@@ -89,11 +89,11 @@ async function call(method, url, body, headers = {}, opts = {}) {
 }
 
 // ── pieces
-async function thumb(videoId, file) {
+async function thumb(videoId, file, opts = {}) {
   const buf = fs.readFileSync(need(file));
   const type = /\.png$/i.test(file) ? "image/png" : "image/jpeg";
   if (buf.length > 2 * 1024 * 1024) die(`thumbnail over 2 MB (${(buf.length / 1048576).toFixed(1)} MB): export a JPG`);
-  await call("POST", `${UP}/thumbnails/set?videoId=${videoId}&uploadType=media`, new Uint8Array(buf), { "content-type": type });
+  await call("POST", `${UP}/thumbnails/set?videoId=${videoId}&uploadType=media`, new Uint8Array(buf), { "content-type": type }, opts);
   console.log(`✓ thumbnail ${file}`);
 }
 async function caption(videoId, lang, file, name = lang, opts = {}) {
@@ -152,7 +152,7 @@ async function thumbBulk(dir) {
   for (const f of files) {
     const videoId = path.parse(f).name;
     try {
-      await thumb(videoId, path.join(dir, f));
+      await thumb(videoId, path.join(dir, f), { throwOnError: true });
       ok++;
     } catch (e) {
       console.warn(`⚠ SKIPPED thumbnail ${videoId} (${e.message || e})`);
