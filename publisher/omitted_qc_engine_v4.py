@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 POOYANFP VIDEO STUDIO — UNIFIED MASTER QC & HARD-GATE ENGINE (v4.0)
 Mechanical, zero-trust, exit-code-1 enforcement for ALL Pooyanfp Studio locks:
@@ -665,10 +665,12 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
 
     # 20. GATE_20_DIAGRAM_MOTION_AND_DIVERSITY (v4.7 — blocks static slides & copy-pasted flat PowerPoint templates!)
     if mode == "youtube" and shots:
-        diag_shots = [s for s in shots if "DIAGRAM" in str(s.get("visual_type", "")).upper()]
+        diag_shots = [s for s in shots if "DIAGRAM" in str(s.get("visual_type", "")).upper() or "diag_" in str(s.get("file_path", "")).lower()]
         if diag_shots:
             static_diags = []
             diag_hashes = []
+            edge_clipped_diags = []
+            solid_artifact_diags = []
             with tempfile.TemporaryDirectory() as dtmp:
                 for ds in diag_shots:
                     st_t = float(ds.get("start_sec", 0.0))
@@ -677,9 +679,12 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
                     t2 = st_t + dur_t * 0.5
                     t3 = st_t + max(dur_t - 0.5, dur_t * 0.85)
                     f1, f2, f3 = [os.path.join(dtmp, f"{ds['shot_id']}_{k}.jpg") for k in (1, 2, 3)]
+                    fmid_hi = os.path.join(dtmp, f"{ds['shot_id']}_mid_hi.jpg")
                     for ts, fp in ((t1, f1), (t2, f2), (t3, f3)):
                         run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                                  "-ss", f"{ts:.3f}", "-i", mp4_path, "-frames:v", "1", "-vf", "scale=320:180", fp])
+                    run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                             "-ss", f"{t2:.3f}", "-i", mp4_path, "-frames:v", "1", "-vf", "scale=640:360", fmid_hi])
                     if all(os.path.exists(fp) for fp in (f1, f2, f3)):
                         im1 = Image.open(f1).convert("L")
                         im2 = Image.open(f2).convert("L")
@@ -690,6 +695,54 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
                         if max(diff12, diff23) < 1.2:
                             static_diags.append(f"{ds['shot_id']}(diff={max(diff12, diff23):.2f})")
                         diag_hashes.append((ds["shot_id"], dhash_img(im2)))
+                    # GATE_22_DIAGRAM_FRAME_INTEGRITY (v4.8 — catches edge clipping & giant solid opaque rectangle glitches!)
+                    if os.path.exists(fmid_hi):
+                        im_hi = Image.open(fmid_hi).convert("RGB")
+                        w_hi, h_hi = im_hi.size
+                        px = im_hi.load()
+                        # 1) Edge clipping check along left (x=0..2) & right (x=w-3..w-1) inside HUD content band (y=22%..78%)
+                        y0, y1 = int(h_hi * 0.22), int(h_hi * 0.78)
+                        left_bright = 0
+                        right_bright = 0
+                        band_rows = max(1, y1 - y0)
+                        for y in range(y0, y1):
+                            rL, gL, bL = px[1, y]
+                            rR, gR, bR = px[w_hi - 2, y]
+                            rLi, gLi, bLi = px[8, y]
+                            rRi, gRi, bRi = px[w_hi - 9, y]
+                            # Bright UI box/text color hugging the very screen border (excluding dark/mid-grey desk backgrounds)
+                            lumL = 0.299 * rL + 0.587 * gL + 0.114 * bL
+                            lumR = 0.299 * rR + 0.587 * gR + 0.114 * bR
+                            satL = max(rL, gL, bL) - min(rL, gL, bL)
+                            satR = max(rR, gR, bR) - min(rR, gR, bR)
+                            if (lumL > 155 or (satL > 45 and lumL > 55)) and abs(lumL - (0.299 * rLi + 0.587 * gLi + 0.114 * bLi)) < 30:
+                                left_bright += 1
+                            if (lumR > 155 or (satR > 45 and lumR > 55)) and abs(lumR - (0.299 * rRi + 0.587 * gRi + 0.114 * bRi)) < 30:
+                                right_bright += 1
+                        if left_bright / band_rows > 0.35 or right_bright / band_rows > 0.35:
+                            edge_clipped_diags.append(f"{ds['shot_id']}(L={left_bright/band_rows:.0%},R={right_bright/band_rows:.0%})")
+                        # 2) Giant uniform non-black mid-tone opaque rectangle glitch (e.g. Ep5 v1.2 diag_01/08 blue rectangle)
+                        cell_w, cell_h = 32, 32
+                        flat_mid_cells = 0
+                        total_cells = 0
+                        for cy in range(int(h_hi * 0.18), int(h_hi * 0.72), cell_h):
+                            for cx in range(int(w_hi * 0.10), int(w_hi * 0.90), cell_w):
+                                total_cells += 1
+                                rs, gs, bs = [], [], []
+                                for dy in range(0, cell_h, 4):
+                                    for dx in range(0, cell_w, 4):
+                                        r, g, b = px[min(w_hi - 1, cx + dx), min(h_hi - 1, cy + dy)]
+                                        rs.append(r); gs.append(g); bs.append(b)
+                                mr, mg, mb = sum(rs)/len(rs), sum(gs)/len(gs), sum(bs)/len(bs)
+                                lum = 0.299 * mr + 0.587 * mg + 0.114 * mb
+                                spread = (max(rs) - min(rs)) + (max(gs) - min(gs)) + (max(bs) - min(bs))
+                                sat = max(mr, mg, mb) - min(mr, mg, mb)
+                                # Uniform flat blue/teal/colored rectangle block (not dark background, not subtle vignette)
+                                if 35 <= lum <= 115 and sat >= 14 and spread <= 6:
+                                    flat_mid_cells += 1
+                        if total_cells > 0 and (flat_mid_cells / total_cells) > 0.14:
+                            solid_artifact_diags.append(f"{ds['shot_id']}(flat_block={flat_mid_cells/total_cells:.0%})")
+
             # Detect identical flat PowerPoint template clusters (Hamming <= 10 across >=4 diagrams)
             clone_pairs = 0
             for i in range(len(diag_hashes)):
@@ -705,16 +758,130 @@ def audit_mp4(mp4_path, shots=None, mode="youtube"):
                     + (f" static={static_diags[:3]}" if static_diags else "")
                 )
             })
+            gate22_ok = (len(edge_clipped_diags) == 0 and len(solid_artifact_diags) == 0)
+            results.append({
+                "check": "GATE_22_DIAGRAM_FRAME_INTEGRITY",
+                "pass": gate22_ok,
+                "detail": (
+                    f"diagrams={len(diag_shots)}, edge_clipped=0, solid_block_artifacts=0"
+                    if gate22_ok
+                    else f"clipped={edge_clipped_diags[:4]} artifacts={solid_artifact_diags[:4]}"
+                )
+            })
 
     return results, v_dur
 
 
+def audit_diagram_sync_and_semantics(shots, en_srt_path=None):
+    """v4.8 GATE_21 (Diagram-to-SRT Narration Sync) + GATE_23 (Semantic Shot Relevance & Anti-Slop Filename Lock)."""
+    results = []
+    if not shots:
+        return results
+
+    # GATE_23: Ban obviously off-topic / modern slop / watermarked filenames across ALL shots
+    BANNED_CLIP_PATTERNS = re.compile(
+        r"(venice|milk_bottle|escalator|coffee_shop|modern_cafe|smartphone|iphone|space_shuttle|"
+        r"sports_car|lamborghini|ferrari|yacht|beach_party|talking_head|pf_watermark|_pf\d+|"
+        r"cspan|tiktok|capcut|shutterstock|getty|istock|alamy|hi_vis|modern_skyscraper)",
+        re.IGNORECASE,
+    )
+    bad_files = []
+    for s in shots:
+        fp = str(s.get("file_path") or "")
+        bn = os.path.basename(fp)
+        if BANNED_CLIP_PATTERNS.search(bn):
+            bad_files.append(f"{s.get('shot_id')}:{bn}")
+    results.append({
+        "check": "GATE_23_SEMANTIC_SHOT_RELEVANCE",
+        "pass": (len(bad_files) == 0),
+        "detail": (
+            f"0 banned/off-topic/watermarked clips across {len(shots)} shots"
+            if not bad_files
+            else f"BANNED_CLIPS({len(bad_files)}): {bad_files[:5]}"
+        )
+    })
+
+    # GATE_21: Cross-check every 3D diagram's placement against actual spoken en.srt lines (+/- 18s window)
+    if en_srt_path and os.path.exists(en_srt_path):
+        def _parse_ts(ts):
+            h, m, sm = ts.strip().split(":")
+            sec, ms = sm.split(",")
+            return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000.0
+
+        raw = open(en_srt_path, encoding="utf-8-sig", errors="replace").read().replace("\r\n", "\n")
+        cues = []
+        for blk in re.split(r"\n\s*\n", raw.strip()):
+            ls = blk.splitlines()
+            if len(ls) >= 3 and "-->" in ls[1]:
+                st, en = [_parse_ts(x) for x in ls[1].split("-->")]
+                cues.append((st, en, " ".join(ls[2:]).lower()))
+
+        STOP = {
+            "the", "and", "for", "with", "that", "this", "from", "into", "over", "under", "about",
+            "were", "was", "are", "not", "but", "all", "its", "their", "they", "them", "have", "had",
+            "diag", "diagram", "graphic", "illustrative", "conceptual", "reconstruction", "verified",
+            "record", "map", "chart", "timeline", "compare", "comparison", "cutaway", "blueprint",
+            "satellite", "3d", "mp4", "path", "route", "matrix", "dashboard", "showing", "tilted",
+            "nasa", "blue", "marble", "split", "screen", "historical", "official", "archive", "Soviet",
+            "soviet", "cold", "war", "ussr", "moscow", "russian", "russia", "american", "united", "states",
+        }
+        # Expanded domain synonyms so e.g. 'canards' matches 'canard/moustache', 'chutes' matches 'parachute', 'timeline_race' matches 'sixty-one/march/december'
+        SYN = {
+            "wireframe": {"clone", "larger", "geometry", "wing", "concorde", "tupolev", "delta"},
+            "espionage": {"spy", "spies", "intelligence", "line", "kgb", "gru", "pavlov", "fabiew", "dst"},
+            "race": {"sixty-one", "before", "maiden", "first", "december", "march", "toulouse", "1968", "1969", "1974", "decree"},
+            "engine": {"engine", "engines", "olympus", "afterburner", "supercruise", "nk", "kolesov", "propulsion", "thrust"},
+            "canards": {"canard", "canards", "moustache", "parachute", "parachutes", "landing", "retractable", "braking"},
+            "chutes": {"parachute", "parachutes", "braking", "landing", "canards", "moustache"},
+            "bourget": {"bourget", "fifteen", "twenty-nine", "kozlov", "climb", "goussainville", "runway", "demonstration"},
+            "inquiry": {"commission", "undetermined", "monde", "mirage", "camera", "hypotheses", "hypothesis", "investigators"},
+            "alma": {"alma", "ata", "kazakh", "steppe", "domodedovo", "rubles", "three", "thousand", "two", "hundred", "sixty"},
+            "ops": {"fifty-five", "passenger", "passengers", "seven", "months", "two", "million", "test", "pilots", "ended"},
+            "tu144ll": {"laboratory", "seventy-seven", "three-twenty-one", "rivers", "fullerton", "twenty-seven", "research", "dryden"},
+        }
+
+        diag_shots = [s for s in shots if "DIAGRAM" in str(s.get("visual_type", "")).upper() or "diag_" in str(s.get("file_path", "")).lower()]
+        desynced = []
+        for ds in diag_shots:
+            t0 = float(ds.get("start_sec", 0.0))
+            t1 = t0 + float(ds.get("duration_sec", 6.0))
+            # Extract tokens from filename stem + narration_sync_cue
+            stem = os.path.splitext(os.path.basename(str(ds.get("file_path") or "")))[0].lower()
+            cue_hint = str(ds.get("narration_sync_cue") or "").lower()
+            raw_toks = set(re.findall(r"[a-z0-9]{3,}", stem.replace("_", " ") + " " + cue_hint))
+            kw = set()
+            for t in raw_toks:
+                if t not in STOP and not re.match(r"^(d\d+|s\d+|diag\d*|\d+)$", t):
+                    kw.add(t)
+                    if t in SYN:
+                        kw |= SYN[t]
+            if not kw:
+                continue
+            win_text = " ".join(c[2] for c in cues if c[1] >= (t0 - 18.0) and c[0] <= (t1 + 18.0))
+            win_toks = set(re.findall(r"[a-z0-9-]+", win_text))
+            hits = {k for k in kw if k in win_toks or k in win_text}
+            if len(hits) < 2:
+                desynced.append(f"{ds.get('shot_id')}@{int(t0//60):02d}:{int(t0%60):02d}({stem},hits={len(hits)})")
+
+        results.append({
+            "check": "GATE_21_DIAGRAM_NARRATION_SYNC",
+            "pass": (len(desynced) == 0),
+            "detail": (
+                f"all {len(diag_shots)} diagrams synced within +/-18s of spoken en.srt cues"
+                if not desynced
+                else f"DESYNCED_DIAGRAMS({len(desynced)}/{len(diag_shots)}): {desynced[:6]}"
+            )
+        })
+    return results
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.6")
+    ap = argparse.ArgumentParser(description="Pooyanfp Video Studio Unified Master Gate Engine v4.8")
     ap.add_argument("--mode", choices=["youtube", "reels"], default="youtube")
     ap.add_argument("--precheck", action="store_true", help="Fast pre-render gate check (no MP4 required)")
     ap.add_argument("--mp4", help="Final rendered MP4 path")
     ap.add_argument("--shotlist", help="Shotlist JSON path")
+    ap.add_argument("--en-srt", help="Optional English SRT path for GATE_21 diagram-to-narration sync lock (auto-detected if omitted)")
     ap.add_argument("--subs-zip", help="Multi-language subtitles ZIP path")
     ap.add_argument("--min-langs", type=int, default=15, help="Minimum required subtitle languages (8 or 15; default 15 for youtube)")
     ap.add_argument("--min-duration", type=float, default=None, help="Hard minimum duration in sec (default 900s for youtube; set 1380 for 25-min docs)")
@@ -743,6 +910,14 @@ def main():
             required_diagrams=req_diags, whitelist_path=args.whitelist
         )
         all_results.extend(sl_res)
+        en_srt_cand = args.en_srt
+        if not en_srt_cand:
+            sdir = os.path.dirname(os.path.abspath(args.shotlist))
+            for fn in sorted(os.listdir(sdir)):
+                if fn.lower().endswith("_en.srt") or fn.lower() == "en.srt":
+                    en_srt_cand = os.path.join(sdir, fn)
+                    break
+        all_results.extend(audit_diagram_sync_and_semantics(shots, en_srt_path=en_srt_cand))
 
     if not args.precheck and args.mp4:
         mp4_res, v_dur = audit_mp4(args.mp4, shots=shots, mode=args.mode)
@@ -770,7 +945,7 @@ def main():
     passed = all(r["pass"] for r in all_results) and len(all_results) > 0
     verdict = ("PRECHECK_PASSED" if passed else "PRECHECK_REJECTED") if args.precheck else ("GATE_PASSED" if passed else "GATE_REJECTED")
     report = {
-        "engine": "pooyanfp_master_gate_v4.7",
+        "engine": "pooyanfp_master_gate_v4.8",
         "mode": args.mode,
         "precheck": args.precheck,
         "verdict": verdict,
@@ -779,7 +954,7 @@ def main():
         "checks": all_results,
     }
 
-    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.7 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
+    print(f"\n=== POOYANFP MASTER GATE ENGINE v4.8 VERDICT: {verdict} ({report['passed_count']}/{report['total_gates']}) ===")
     for r in all_results:
         status = "PASS" if r["pass"] else "FAIL"
         print(f"  [{status}] {r['check']:36s} -> {r['detail']}")
