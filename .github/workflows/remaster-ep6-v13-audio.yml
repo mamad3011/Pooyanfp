@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             publisher
             videos/dead-hand-perimeter/qc_v1_0/Shotlist_Ep6_v1_0.json
+            videos/dead-hand-perimeter/qc_v1_0/whitelisted_clips_Ep6_v1_0.json
             videos/dead-hand-perimeter/v1_1_ready_bundle
             videos/dead-hand-perimeter/thumbnails_v4_FINAL
           sparse-checkout-cone-mode: false
