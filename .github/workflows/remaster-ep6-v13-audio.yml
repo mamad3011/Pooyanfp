@@ -65,6 +65,13 @@ jobs:
             /tmp/ep6_v13_remaster/output/ep6_v13_ME_STEM.ogg
           retention-days: 7
 
+      - name: Upload Finished v1.3 Master MP4 Artifact (Ready for 1-Click YT Upload After Ear Approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep6-v13-master-mp4
+          path: /tmp/ep6_v13_remaster/output/OmittedHQ_Ep6_Dead_Hand_v1_3_MASTER_1080p.mp4
+          retention-days: 3
+
       - name: Optional Private Upload to YouTube (ONLY if mode == upload_private_yt)
         if: ${{ inputs.mode == 'upload_private_yt' }}
         env:
