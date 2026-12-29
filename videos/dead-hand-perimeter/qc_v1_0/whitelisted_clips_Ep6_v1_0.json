@@ -1,0 +1,2324 @@
+{
+  "archival_count": 221,
+  "stock_count": 17,
+  "clips": [
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0460s.mp4",
+      "basename": "ia_dod20791_sac_report_d0460s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0560s.mp4",
+      "basename": "ia_dod20791_sac_report_d0560s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0660s.mp4",
+      "basename": "ia_dod20791_sac_report_d0660s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0760s.mp4",
+      "basename": "ia_dod20791_sac_report_d0760s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0860s.mp4",
+      "basename": "ia_dod20791_sac_report_d0860s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_d0960s.mp4",
+      "basename": "ia_dod20791_sac_report_d0960s.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0035s_c0.mp4",
+      "basename": "ia_dod20791_sac_report_t0035s_c0.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0035s_c1.mp4",
+      "basename": "ia_dod20791_sac_report_t0035s_c1.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0035s_c2.mp4",
+      "basename": "ia_dod20791_sac_report_t0035s_c2.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0135s_c0.mp4",
+      "basename": "ia_dod20791_sac_report_t0135s_c0.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0135s_c1.mp4",
+      "basename": "ia_dod20791_sac_report_t0135s_c1.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0135s_c2.mp4",
+      "basename": "ia_dod20791_sac_report_t0135s_c2.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0245s_c0.mp4",
+      "basename": "ia_dod20791_sac_report_t0245s_c0.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0245s_c1.mp4",
+      "basename": "ia_dod20791_sac_report_t0245s_c1.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0245s_c2.mp4",
+      "basename": "ia_dod20791_sac_report_t0245s_c2.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0490s_c0.mp4",
+      "basename": "ia_dod20791_sac_report_t0490s_c0.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0490s_c1.mp4",
+      "basename": "ia_dod20791_sac_report_t0490s_c1.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod20791_sac_report_t0490s_c2.mp4",
+      "basename": "ia_dod20791_sac_report_t0490s_c2.mp4",
+      "source_reel": "ia_dod20791_sac_report",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_d0460s.mp4",
+      "basename": "ia_dod26377_shield_freedom_d0460s.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0040s_c0.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0040s_c0.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0040s_c1.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0040s_c1.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0040s_c2.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0040s_c2.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0145s_c0.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0145s_c0.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0145s_c1.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0145s_c1.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0145s_c2.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0145s_c2.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0255s_c0.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0255s_c0.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0255s_c1.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0255s_c1.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0255s_c2.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0255s_c2.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0375s_c0.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0375s_c0.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0375s_c1.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0375s_c1.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26377_shield_freedom_t0375s_c2.mp4",
+      "basename": "ia_dod26377_shield_freedom_t0375s_c2.mp4",
+      "source_reel": "ia_dod26377_shield_freedom",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_c0.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_c0.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_c1.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_c1.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_c2.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_c2.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0020s_c0.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0020s_c0.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0020s_c1.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0020s_c1.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0020s_c2.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0020s_c2.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0080s_c0.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0080s_c0.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0080s_c1.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0080s_c1.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0080s_c2.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0080s_c2.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod26836_usaf_coldwar_t0140s_c0.mp4",
+      "basename": "ia_dod26836_usaf_coldwar_t0140s_c0.mp4",
+      "source_reel": "ia_dod26836_usaf_coldwar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_d0460s.mp4",
+      "basename": "ia_dod30140_coldwar_europe_d0460s.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_d0560s.mp4",
+      "basename": "ia_dod30140_coldwar_europe_d0560s.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_d0660s.mp4",
+      "basename": "ia_dod30140_coldwar_europe_d0660s.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_d0760s.mp4",
+      "basename": "ia_dod30140_coldwar_europe_d0760s.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_d0860s.mp4",
+      "basename": "ia_dod30140_coldwar_europe_d0860s.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0115s_c0.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0115s_c0.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0115s_c1.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0115s_c1.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0115s_c2.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0115s_c2.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0210s_c0.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0210s_c0.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0210s_c1.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0210s_c1.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0210s_c2.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0210s_c2.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0315s_c0.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0315s_c0.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0315s_c1.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0315s_c1.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0315s_c2.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0315s_c2.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0420s_c0.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0420s_c0.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0420s_c1.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0420s_c1.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod30140_coldwar_europe_t0420s_c2.mp4",
+      "basename": "ia_dod30140_coldwar_europe_t0420s_c2.mp4",
+      "source_reel": "ia_dod30140_coldwar_europe",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_d0460s.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_d0460s.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_d0560s.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_d0560s.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_d0660s.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_d0660s.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_d0760s.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_d0760s.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_d0860s.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_d0860s.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0030s_c1.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0030s_c1.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0030s_c2.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0030s_c2.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0120s_c0.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0120s_c0.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0120s_c1.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0120s_c1.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0120s_c2.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0120s_c2.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0220s_c0.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0220s_c0.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0220s_c1.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0220s_c1.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0220s_c2.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0220s_c2.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0330s_c0.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0330s_c0.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0330s_c1.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0330s_c1.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0330s_c2.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0330s_c2.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50572_usaf_tech_78_t0450s_c2.mp4",
+      "basename": "ia_dod50572_usaf_tech_78_t0450s_c2.mp4",
+      "source_reel": "ia_dod50572_usaf_tech",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0460s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0460s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0560s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0560s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0660s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0660s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0760s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0760s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0860s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0860s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_d0960s.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_d0960s.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0020s_c0.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0020s_c0.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0020s_c1.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0020s_c1.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0020s_c2.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0020s_c2.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0105s_c0.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0105s_c0.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0105s_c1.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0105s_c1.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0105s_c2.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0105s_c2.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0195s_c0.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0195s_c0.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0195s_c1.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0195s_c1.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0195s_c2.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0195s_c2.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0290s_c0.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0290s_c0.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0290s_c1.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0290s_c1.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0290s_c2.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0290s_c2.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0400s_c0.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0400s_c0.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0400s_c1.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0400s_c1.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod50736_usaf_command_radar_t0400s_c2.mp4",
+      "basename": "ia_dod50736_usaf_command_radar_t0400s_c2.mp4",
+      "source_reel": "ia_dod50736_usaf_command_radar",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0460s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0460s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0560s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0560s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0660s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0660s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0760s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0760s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0860s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0860s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_d0960s.mp4",
+      "basename": "ia_dod52240_15af_strategy_d0960s.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0035s_c0.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0035s_c0.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0035s_c1.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0035s_c1.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0035s_c2.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0035s_c2.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0130s_c0.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0130s_c0.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0130s_c1.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0130s_c1.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0130s_c2.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0130s_c2.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0235s_c0.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0235s_c0.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0235s_c1.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0235s_c1.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0235s_c2.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0235s_c2.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0350s_c0.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0350s_c0.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0350s_c1.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0350s_c1.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52240_15af_strategy_t0350s_c2.mp4",
+      "basename": "ia_dod52240_15af_strategy_t0350s_c2.mp4",
+      "source_reel": "ia_dod52240_15af_strategy",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_c1.mp4",
+      "basename": "ia_dod52323_air_defense_c1.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_c2.mp4",
+      "basename": "ia_dod52323_air_defense_c2.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0020s_c0.mp4",
+      "basename": "ia_dod52323_air_defense_t0020s_c0.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0020s_c1.mp4",
+      "basename": "ia_dod52323_air_defense_t0020s_c1.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0020s_c2.mp4",
+      "basename": "ia_dod52323_air_defense_t0020s_c2.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0075s_c0.mp4",
+      "basename": "ia_dod52323_air_defense_t0075s_c0.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0075s_c1.mp4",
+      "basename": "ia_dod52323_air_defense_t0075s_c1.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52323_air_defense_t0075s_c2.mp4",
+      "basename": "ia_dod52323_air_defense_t0075s_c2.mp4",
+      "source_reel": "ia_dod52323_air_defense",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0460s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0460s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0540s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0540s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0620s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0620s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0710s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0710s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0810s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0810s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_d0920s.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_d0920s.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0025s_c0.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0025s_c0.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0025s_c1.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0025s_c1.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0025s_c2.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0025s_c2.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0110s_c0.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0110s_c0.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0110s_c1.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0110s_c1.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0110s_c2.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0110s_c2.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0210s_c0.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0210s_c0.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0210s_c1.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0210s_c1.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0210s_c2.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0210s_c2.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0320s_c0.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0320s_c0.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0320s_c1.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0320s_c1.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0320s_c2.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0320s_c2.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0440s_c0.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0440s_c0.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0440s_c1.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0440s_c1.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_dod52324_missiles_nuclear_t0440s_c2.mp4",
+      "basename": "ia_dod52324_missiles_nuclear_t0440s_c2.mp4",
+      "source_reel": "ia_dod52324_missiles_nuclear",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0460s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0460s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0560s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0560s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0660s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0660s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0760s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0760s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0860s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0860s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_d0960s.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_d0960s.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0040s_c0.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0040s_c0.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0040s_c2.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0040s_c2.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0140s_c1.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0140s_c1.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0140s_c2.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0140s_c2.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0260s_c0.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0260s_c0.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0260s_c1.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0260s_c1.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0260s_c2.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0260s_c2.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0380s_c0.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0380s_c0.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0380s_c1.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0380s_c1.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0380s_c2.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0380s_c2.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0500s_c0.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0500s_c0.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0500s_c1.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0500s_c1.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569626_ballistic_missile_t0500s_c2.mp4",
+      "basename": "ia_nara2569626_ballistic_missile_t0500s_c2.mp4",
+      "source_reel": "ia_nara2569626_ballistic_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_d0460s.mp4",
+      "basename": "ia_nara2569763_pershing_missile_d0460s.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_d0620s.mp4",
+      "basename": "ia_nara2569763_pershing_missile_d0620s.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_d0700s.mp4",
+      "basename": "ia_nara2569763_pershing_missile_d0700s.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_d0780s.mp4",
+      "basename": "ia_nara2569763_pershing_missile_d0780s.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_d0860s.mp4",
+      "basename": "ia_nara2569763_pershing_missile_d0860s.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0045s_c0.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0045s_c0.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0045s_c1.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0045s_c1.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0045s_c2.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0045s_c2.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0150s_c0.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0150s_c0.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0150s_c1.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0150s_c1.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0150s_c2.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0150s_c2.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0260s_c0.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0260s_c0.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0380s_c2.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0380s_c2.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0500s_c0.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0500s_c0.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0500s_c1.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0500s_c1.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara2569763_pershing_missile_t0500s_c2.mp4",
+      "basename": "ia_nara2569763_pershing_missile_t0500s_c2.mp4",
+      "source_reel": "ia_nara2569763_pershing_missile",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_c0.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_c0.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_c1.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_c1.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_c2.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_c2.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0020s_c0.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0020s_c0.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0020s_c1.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0020s_c1.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0020s_c2.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0020s_c2.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0075s_c0.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0075s_c0.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0075s_c1.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0075s_c1.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara4523565_coldwar_80s_t0075s_c2.mp4",
+      "basename": "ia_nara4523565_coldwar_80s_t0075s_c2.mp4",
+      "source_reel": "ia_nara4523565_coldwar_80s",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_d0460s.mp4",
+      "basename": "ia_nara64890_high_freq_radio_d0460s.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_d0560s.mp4",
+      "basename": "ia_nara64890_high_freq_radio_d0560s.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_d0760s.mp4",
+      "basename": "ia_nara64890_high_freq_radio_d0760s.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_d0860s.mp4",
+      "basename": "ia_nara64890_high_freq_radio_d0860s.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_d0960s.mp4",
+      "basename": "ia_nara64890_high_freq_radio_d0960s.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.25,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0035s_c0.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0035s_c0.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0035s_c1.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0035s_c1.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0035s_c2.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0035s_c2.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0130s_c0.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0130s_c0.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0130s_c1.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0130s_c1.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0130s_c2.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0130s_c2.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0240s_c0.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0240s_c0.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0240s_c1.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0240s_c1.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0240s_c2.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0240s_c2.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0360s_c0.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0360s_c0.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0360s_c1.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0360s_c1.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara64890_high_freq_radio_t0360s_c2.mp4",
+      "basename": "ia_nara64890_high_freq_radio_t0360s_c2.mp4",
+      "source_reel": "ia_nara64890_high_freq_radio",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0030s_c0.mp4",
+      "basename": "ia_nara649186_intel_ops_t0030s_c0.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0030s_c1.mp4",
+      "basename": "ia_nara649186_intel_ops_t0030s_c1.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0030s_c2.mp4",
+      "basename": "ia_nara649186_intel_ops_t0030s_c2.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0120s_c0.mp4",
+      "basename": "ia_nara649186_intel_ops_t0120s_c0.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0120s_c1.mp4",
+      "basename": "ia_nara649186_intel_ops_t0120s_c1.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0120s_c2.mp4",
+      "basename": "ia_nara649186_intel_ops_t0120s_c2.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0220s_c0.mp4",
+      "basename": "ia_nara649186_intel_ops_t0220s_c0.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0220s_c1.mp4",
+      "basename": "ia_nara649186_intel_ops_t0220s_c1.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0220s_c2.mp4",
+      "basename": "ia_nara649186_intel_ops_t0220s_c2.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0320s_c0.mp4",
+      "basename": "ia_nara649186_intel_ops_t0320s_c0.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0320s_c1.mp4",
+      "basename": "ia_nara649186_intel_ops_t0320s_c1.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara649186_intel_ops_t0320s_c2.mp4",
+      "basename": "ia_nara649186_intel_ops_t0320s_c2.mp4",
+      "source_reel": "ia_nara649186_intel_ops",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nara_soviet_space_1970_t0020s_c0.mp4",
+      "basename": "ia_nara_soviet_space_1970_t0020s_c0.mp4",
+      "source_reel": "ia_nara_soviet_space_1970",
+      "is_stock": false,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nasa_launch_1968_t0020s_c2.mp4",
+      "basename": "ia_nasa_launch_1968_t0020s_c2.mp4",
+      "source_reel": "ia_nasa_launch_1968",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nasa_launch_1968_t0090s_c2.mp4",
+      "basename": "ia_nasa_launch_1968_t0090s_c2.mp4",
+      "source_reel": "ia_nasa_launch_1968",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nasa_launch_1968_t0180s_c2.mp4",
+      "basename": "ia_nasa_launch_1968_t0180s_c2.mp4",
+      "source_reel": "ia_nasa_launch_1968",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/ia_nasa_launch_1968_t0280s_c2.mp4",
+      "basename": "ia_nasa_launch_1968_t0280s_c2.mp4",
+      "source_reel": "ia_nasa_launch_1968",
+      "is_stock": false,
+      "duration_sec": 5.92,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_bunker_tunnel_11_c0.mp4",
+      "basename": "stock_bunker_tunnel_11_c0.mp4",
+      "source_reel": "stock_bunker_tunnel",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_foggy_forest_09_c0.mp4",
+      "basename": "stock_foggy_forest_09_c0.mp4",
+      "source_reel": "stock_foggy_forest",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_foggy_forest_09_c1.mp4",
+      "basename": "stock_foggy_forest_09_c1.mp4",
+      "source_reel": "stock_foggy_forest",
+      "is_stock": true,
+      "duration_sec": 7.08,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_mountain_tops_08_c0.mp4",
+      "basename": "stock_mountain_tops_08_c0.mp4",
+      "source_reel": "stock_mountain_tops",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_radar_field_12_c0.mp4",
+      "basename": "stock_radar_field_12_c0.mp4",
+      "source_reel": "stock_radar_field",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_radar_field_12_c1.mp4",
+      "basename": "stock_radar_field_12_c1.mp4",
+      "source_reel": "stock_radar_field",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_radar_field_12_c2.mp4",
+      "basename": "stock_radar_field_12_c2.mp4",
+      "source_reel": "stock_radar_field",
+      "is_stock": true,
+      "duration_sec": 5.83,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_ural_peaks_06_c0.mp4",
+      "basename": "stock_ural_peaks_06_c0.mp4",
+      "source_reel": "stock_ural_peaks",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_ural_peaks_06_c1.mp4",
+      "basename": "stock_ural_peaks_06_c1.mp4",
+      "source_reel": "stock_ural_peaks",
+      "is_stock": true,
+      "duration_sec": 6.75,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_forest_02_c0.mp4",
+      "basename": "stock_winter_forest_02_c0.mp4",
+      "source_reel": "stock_winter_forest",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_forest_02_c1.mp4",
+      "basename": "stock_winter_forest_02_c1.mp4",
+      "source_reel": "stock_winter_forest",
+      "is_stock": true,
+      "duration_sec": 6.46,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_hill_05_c0.mp4",
+      "basename": "stock_winter_hill_05_c0.mp4",
+      "source_reel": "stock_winter_hill",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_hill_05_c1.mp4",
+      "basename": "stock_winter_hill_05_c1.mp4",
+      "source_reel": "stock_winter_hill",
+      "is_stock": true,
+      "duration_sec": 6.54,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_pine_04_c0.mp4",
+      "basename": "stock_winter_pine_04_c0.mp4",
+      "source_reel": "stock_winter_pine",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_pine_04_c1.mp4",
+      "basename": "stock_winter_pine_04_c1.mp4",
+      "source_reel": "stock_winter_pine",
+      "is_stock": true,
+      "duration_sec": 6.5,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_woods_10_c0.mp4",
+      "basename": "stock_winter_woods_10_c0.mp4",
+      "source_reel": "stock_winter_woods",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/clips/stock_winter_woods_10_c1.mp4",
+      "basename": "stock_winter_woods_10_c1.mp4",
+      "source_reel": "stock_winter_woods",
+      "is_stock": true,
+      "duration_sec": 7.21,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D01_perimeter_ussr_map.mp4",
+      "basename": "D01_perimeter_ussr_map.mp4",
+      "source_reel": "D01",
+      "is_stock": false,
+      "duration_sec": 5.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D02_pershing_warning_clock.mp4",
+      "basename": "D02_pershing_warning_clock.mp4",
+      "source_reel": "D02",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/portrait_reagan_1983.mp4",
+      "basename": "portrait_reagan_1983.mp4",
+      "source_reel": "portrait_reagan_1983",
+      "is_stock": false,
+      "duration_sec": 5.5,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D03_kazbek_cheget_chain.mp4",
+      "basename": "D03_kazbek_cheget_chain.mp4",
+      "source_reel": "D03",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D04_decree_1974_timeline.mp4",
+      "basename": "D04_decree_1974_timeline.mp4",
+      "source_reel": "D04",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D05_15a11_15b99_transmitter_cutaway.mp4",
+      "basename": "D05_15a11_15b99_transmitter_cutaway.mp4",
+      "source_reel": "D05",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D06_moscow_sensor_grid.mp4",
+      "basename": "D06_moscow_sensor_grid.mp4",
+      "source_reel": "D06",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D07_bdm_korobushin_danilevich_matrix.mp4",
+      "basename": "D07_bdm_korobushin_danilevich_matrix.mp4",
+      "source_reel": "D07",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D08_yarynich_four_gates_bunker.mp4",
+      "basename": "D08_yarynich_four_gates_bunker.mp4",
+      "source_reel": "D08",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/quote_01_yarynich.mp4",
+      "basename": "quote_01_yarynich.mp4",
+      "source_reel": "quote_01_yarynich",
+      "is_stock": false,
+      "duration_sec": 7.5,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/quote_02_zheleznyakov.mp4",
+      "basename": "quote_02_zheleznyakov.mp4",
+      "source_reel": "quote_02_zheleznyakov",
+      "is_stock": false,
+      "duration_sec": 7.5,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D09_nov1984_kapustin_polotsk_baikonur.mp4",
+      "basename": "D09_nov1984_kapustin_polotsk_baikonur.mp4",
+      "source_reel": "D09",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D10_usaf_ercs_looking_glass_compare.mp4",
+      "basename": "D10_usaf_ercs_looking_glass_compare.mp4",
+      "source_reel": "D10",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/portrait_minuteman3.mp4",
+      "basename": "portrait_minuteman3.mp4",
+      "source_reel": "portrait_minuteman3",
+      "is_stock": false,
+      "duration_sec": 5.5,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D11_nyt_1993_blair_yarynich_citations.mp4",
+      "basename": "D11_nyt_1993_blair_yarynich_citations.mp4",
+      "source_reel": "D11",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/D12_start1_1995_karakaev_yesin_timeline.mp4",
+      "basename": "D12_start1_1995_karakaev_yesin_timeline.mp4",
+      "source_reel": "D12",
+      "is_stock": false,
+      "duration_sec": 7.0,
+      "approved": true
+    },
+    {
+      "file_path": "/tmp/ep6_build/diagrams/quote_03_karakaev.mp4",
+      "basename": "quote_03_karakaev.mp4",
+      "source_reel": "quote_03_karakaev",
+      "is_stock": false,
+      "duration_sec": 3.31,
+      "approved": true
+    }
+  ],
+  "whitelisted": [
+    "D01_perimeter_ussr_map.mp4",
+    "D02_pershing_warning_clock.mp4",
+    "D03_kazbek_cheget_chain.mp4",
+    "D04_decree_1974_timeline.mp4",
+    "D05_15a11_15b99_transmitter_cutaway.mp4",
+    "D06_moscow_sensor_grid.mp4",
+    "D07_bdm_korobushin_danilevich_matrix.mp4",
+    "D08_yarynich_four_gates_bunker.mp4",
+    "D09_nov1984_kapustin_polotsk_baikonur.mp4",
+    "D10_usaf_ercs_looking_glass_compare.mp4",
+    "D11_nyt_1993_blair_yarynich_citations.mp4",
+    "D12_start1_1995_karakaev_yesin_timeline.mp4",
+    "S019_unique_archival.mp4",
+    "S094_unique_archival.mp4",
+    "S128_unique_archival.mp4",
+    "ia_dod20791_sac_report_d0460s.mp4",
+    "ia_dod20791_sac_report_d0560s.mp4",
+    "ia_dod20791_sac_report_d0660s.mp4",
+    "ia_dod20791_sac_report_d0760s.mp4",
+    "ia_dod20791_sac_report_d0860s.mp4",
+    "ia_dod20791_sac_report_d0960s.mp4",
+    "ia_dod20791_sac_report_p1.mp4",
+    "ia_dod20791_sac_report_p2.mp4",
+    "ia_dod20791_sac_report_t0035s_c0.mp4",
+    "ia_dod20791_sac_report_t0035s_c1.mp4",
+    "ia_dod20791_sac_report_t0035s_c2.mp4",
+    "ia_dod20791_sac_report_t0135s_c0.mp4",
+    "ia_dod20791_sac_report_t0135s_c1.mp4",
+    "ia_dod20791_sac_report_t0135s_c2.mp4",
+    "ia_dod20791_sac_report_t0245s_c0.mp4",
+    "ia_dod20791_sac_report_t0245s_c1.mp4",
+    "ia_dod20791_sac_report_t0245s_c2.mp4",
+    "ia_dod20791_sac_report_t0490s_c0.mp4",
+    "ia_dod20791_sac_report_t0490s_c1.mp4",
+    "ia_dod20791_sac_report_t0490s_c2.mp4",
+    "ia_dod20791_sac_u2.mp4",
+    "ia_dod20791_sac_v2.mp4",
+    "ia_dod26377_shield_freedom_d0460s.mp4",
+    "ia_dod26377_shield_freedom_t0040s_c0.mp4",
+    "ia_dod26377_shield_freedom_t0040s_c1.mp4",
+    "ia_dod26377_shield_freedom_t0040s_c2.mp4",
+    "ia_dod26377_shield_freedom_t0145s_c0.mp4",
+    "ia_dod26377_shield_freedom_t0145s_c1.mp4",
+    "ia_dod26377_shield_freedom_t0145s_c2.mp4",
+    "ia_dod26377_shield_freedom_t0255s_c0.mp4",
+    "ia_dod26377_shield_freedom_t0255s_c1.mp4",
+    "ia_dod26377_shield_freedom_t0255s_c2.mp4",
+    "ia_dod26377_shield_freedom_t0375s_c0.mp4",
+    "ia_dod26377_shield_freedom_t0375s_c1.mp4",
+    "ia_dod26377_shield_freedom_t0375s_c2.mp4",
+    "ia_dod26836_usaf_coldwar_c0.mp4",
+    "ia_dod26836_usaf_coldwar_c1.mp4",
+    "ia_dod26836_usaf_coldwar_c2.mp4",
+    "ia_dod26836_usaf_coldwar_t0020s_c0.mp4",
+    "ia_dod26836_usaf_coldwar_t0020s_c1.mp4",
+    "ia_dod26836_usaf_coldwar_t0020s_c2.mp4",
+    "ia_dod26836_usaf_coldwar_t0080s_c0.mp4",
+    "ia_dod26836_usaf_coldwar_t0080s_c1.mp4",
+    "ia_dod26836_usaf_coldwar_t0080s_c2.mp4",
+    "ia_dod26836_usaf_coldwar_t0140s_c0.mp4",
+    "ia_dod30140_coldwar_europe_d0460s.mp4",
+    "ia_dod30140_coldwar_europe_d0560s.mp4",
+    "ia_dod30140_coldwar_europe_d0660s.mp4",
+    "ia_dod30140_coldwar_europe_d0760s.mp4",
+    "ia_dod30140_coldwar_europe_d0860s.mp4",
+    "ia_dod30140_coldwar_europe_p1.mp4",
+    "ia_dod30140_coldwar_europe_p2.mp4",
+    "ia_dod30140_coldwar_europe_t0115s_c0.mp4",
+    "ia_dod30140_coldwar_europe_t0115s_c1.mp4",
+    "ia_dod30140_coldwar_europe_t0115s_c2.mp4",
+    "ia_dod30140_coldwar_europe_t0210s_c0.mp4",
+    "ia_dod30140_coldwar_europe_t0210s_c1.mp4",
+    "ia_dod30140_coldwar_europe_t0210s_c2.mp4",
+    "ia_dod30140_coldwar_europe_t0315s_c0.mp4",
+    "ia_dod30140_coldwar_europe_t0315s_c1.mp4",
+    "ia_dod30140_coldwar_europe_t0315s_c2.mp4",
+    "ia_dod30140_coldwar_europe_t0420s_c0.mp4",
+    "ia_dod30140_coldwar_europe_t0420s_c1.mp4",
+    "ia_dod30140_coldwar_europe_t0420s_c2.mp4",
+    "ia_dod30140_europe_u4.mp4",
+    "ia_dod50572_tech78_v2.mp4",
+    "ia_dod50572_usaf_tech_78_d0460s.mp4",
+    "ia_dod50572_usaf_tech_78_d0560s.mp4",
+    "ia_dod50572_usaf_tech_78_d0660s.mp4",
+    "ia_dod50572_usaf_tech_78_d0760s.mp4",
+    "ia_dod50572_usaf_tech_78_d0860s.mp4",
+    "ia_dod50572_usaf_tech_78_p3.mp4",
+    "ia_dod50572_usaf_tech_78_t0030s_c1.mp4",
+    "ia_dod50572_usaf_tech_78_t0030s_c2.mp4",
+    "ia_dod50572_usaf_tech_78_t0120s_c0.mp4",
+    "ia_dod50572_usaf_tech_78_t0120s_c1.mp4",
+    "ia_dod50572_usaf_tech_78_t0120s_c2.mp4",
+    "ia_dod50572_usaf_tech_78_t0220s_c0.mp4",
+    "ia_dod50572_usaf_tech_78_t0220s_c1.mp4",
+    "ia_dod50572_usaf_tech_78_t0220s_c2.mp4",
+    "ia_dod50572_usaf_tech_78_t0330s_c0.mp4",
+    "ia_dod50572_usaf_tech_78_t0330s_c1.mp4",
+    "ia_dod50572_usaf_tech_78_t0330s_c2.mp4",
+    "ia_dod50572_usaf_tech_78_t0450s_c2.mp4",
+    "ia_dod50736_radar_v2.mp4",
+    "ia_dod50736_usaf_command_radar_d0460s.mp4",
+    "ia_dod50736_usaf_command_radar_d0560s.mp4",
+    "ia_dod50736_usaf_command_radar_d0660s.mp4",
+    "ia_dod50736_usaf_command_radar_d0760s.mp4",
+    "ia_dod50736_usaf_command_radar_d0860s.mp4",
+    "ia_dod50736_usaf_command_radar_d0960s.mp4",
+    "ia_dod50736_usaf_command_radar_p3.mp4",
+    "ia_dod50736_usaf_command_radar_t0020s_c0.mp4",
+    "ia_dod50736_usaf_command_radar_t0020s_c1.mp4",
+    "ia_dod50736_usaf_command_radar_t0020s_c2.mp4",
+    "ia_dod50736_usaf_command_radar_t0105s_c0.mp4",
+    "ia_dod50736_usaf_command_radar_t0105s_c1.mp4",
+    "ia_dod50736_usaf_command_radar_t0105s_c2.mp4",
+    "ia_dod50736_usaf_command_radar_t0195s_c0.mp4",
+    "ia_dod50736_usaf_command_radar_t0195s_c1.mp4",
+    "ia_dod50736_usaf_command_radar_t0195s_c2.mp4",
+    "ia_dod50736_usaf_command_radar_t0290s_c0.mp4",
+    "ia_dod50736_usaf_command_radar_t0290s_c1.mp4",
+    "ia_dod50736_usaf_command_radar_t0290s_c2.mp4",
+    "ia_dod50736_usaf_command_radar_t0400s_c0.mp4",
+    "ia_dod50736_usaf_command_radar_t0400s_c1.mp4",
+    "ia_dod50736_usaf_command_radar_t0400s_c2.mp4",
+    "ia_dod52240_15af_strategy_d0460s.mp4",
+    "ia_dod52240_15af_strategy_d0560s.mp4",
+    "ia_dod52240_15af_strategy_d0660s.mp4",
+    "ia_dod52240_15af_strategy_d0760s.mp4",
+    "ia_dod52240_15af_strategy_d0860s.mp4",
+    "ia_dod52240_15af_strategy_d0960s.mp4",
+    "ia_dod52240_15af_strategy_p1.mp4",
+    "ia_dod52240_15af_strategy_t0035s_c0.mp4",
+    "ia_dod52240_15af_strategy_t0035s_c1.mp4",
+    "ia_dod52240_15af_strategy_t0035s_c2.mp4",
+    "ia_dod52240_15af_strategy_t0130s_c0.mp4",
+    "ia_dod52240_15af_strategy_t0130s_c1.mp4",
+    "ia_dod52240_15af_strategy_t0130s_c2.mp4",
+    "ia_dod52240_15af_strategy_t0235s_c0.mp4",
+    "ia_dod52240_15af_strategy_t0235s_c1.mp4",
+    "ia_dod52240_15af_strategy_t0235s_c2.mp4",
+    "ia_dod52240_15af_strategy_t0350s_c0.mp4",
+    "ia_dod52240_15af_strategy_t0350s_c1.mp4",
+    "ia_dod52240_15af_strategy_t0350s_c2.mp4",
+    "ia_dod52323_air_defense_c1.mp4",
+    "ia_dod52323_air_defense_c2.mp4",
+    "ia_dod52323_air_defense_t0020s_c0.mp4",
+    "ia_dod52323_air_defense_t0020s_c1.mp4",
+    "ia_dod52323_air_defense_t0020s_c2.mp4",
+    "ia_dod52323_air_defense_t0075s_c0.mp4",
+    "ia_dod52323_air_defense_t0075s_c1.mp4",
+    "ia_dod52323_air_defense_t0075s_c2.mp4",
+    "ia_dod52324_missiles_nuclear_d0460s.mp4",
+    "ia_dod52324_missiles_nuclear_d0540s.mp4",
+    "ia_dod52324_missiles_nuclear_d0620s.mp4",
+    "ia_dod52324_missiles_nuclear_d0710s.mp4",
+    "ia_dod52324_missiles_nuclear_d0810s.mp4",
+    "ia_dod52324_missiles_nuclear_d0920s.mp4",
+    "ia_dod52324_missiles_nuclear_t0025s_c0.mp4",
+    "ia_dod52324_missiles_nuclear_t0025s_c1.mp4",
+    "ia_dod52324_missiles_nuclear_t0025s_c2.mp4",
+    "ia_dod52324_missiles_nuclear_t0110s_c0.mp4",
+    "ia_dod52324_missiles_nuclear_t0110s_c1.mp4",
+    "ia_dod52324_missiles_nuclear_t0110s_c2.mp4",
+    "ia_dod52324_missiles_nuclear_t0210s_c0.mp4",
+    "ia_dod52324_missiles_nuclear_t0210s_c1.mp4",
+    "ia_dod52324_missiles_nuclear_t0210s_c2.mp4",
+    "ia_dod52324_missiles_nuclear_t0320s_c0.mp4",
+    "ia_dod52324_missiles_nuclear_t0320s_c1.mp4",
+    "ia_dod52324_missiles_nuclear_t0320s_c2.mp4",
+    "ia_dod52324_missiles_nuclear_t0440s_c0.mp4",
+    "ia_dod52324_missiles_nuclear_t0440s_c1.mp4",
+    "ia_dod52324_missiles_nuclear_t0440s_c2.mp4",
+    "ia_dod52324_missiles_u1.mp4",
+    "ia_dod52324_missiles_v2.mp4",
+    "ia_nara2569626_ballistic_missile_d0460s.mp4",
+    "ia_nara2569626_ballistic_missile_d0560s.mp4",
+    "ia_nara2569626_ballistic_missile_d0660s.mp4",
+    "ia_nara2569626_ballistic_missile_d0760s.mp4",
+    "ia_nara2569626_ballistic_missile_d0860s.mp4",
+    "ia_nara2569626_ballistic_missile_d0960s.mp4",
+    "ia_nara2569626_ballistic_missile_p3.mp4",
+    "ia_nara2569626_ballistic_missile_t0040s_c0.mp4",
+    "ia_nara2569626_ballistic_missile_t0040s_c2.mp4",
+    "ia_nara2569626_ballistic_missile_t0140s_c1.mp4",
+    "ia_nara2569626_ballistic_missile_t0140s_c2.mp4",
+    "ia_nara2569626_ballistic_missile_t0260s_c0.mp4",
+    "ia_nara2569626_ballistic_missile_t0260s_c1.mp4",
+    "ia_nara2569626_ballistic_missile_t0260s_c2.mp4",
+    "ia_nara2569626_ballistic_missile_t0380s_c0.mp4",
+    "ia_nara2569626_ballistic_missile_t0380s_c1.mp4",
+    "ia_nara2569626_ballistic_missile_t0380s_c2.mp4",
+    "ia_nara2569626_ballistic_missile_t0500s_c0.mp4",
+    "ia_nara2569626_ballistic_missile_t0500s_c1.mp4",
+    "ia_nara2569626_ballistic_missile_t0500s_c2.mp4",
+    "ia_nara2569763_pershing_missile_d0460s.mp4",
+    "ia_nara2569763_pershing_missile_d0620s.mp4",
+    "ia_nara2569763_pershing_missile_d0700s.mp4",
+    "ia_nara2569763_pershing_missile_d0780s.mp4",
+    "ia_nara2569763_pershing_missile_d0860s.mp4",
+    "ia_nara2569763_pershing_missile_p3.mp4",
+    "ia_nara2569763_pershing_missile_t0045s_c0.mp4",
+    "ia_nara2569763_pershing_missile_t0045s_c1.mp4",
+    "ia_nara2569763_pershing_missile_t0045s_c2.mp4",
+    "ia_nara2569763_pershing_missile_t0150s_c0.mp4",
+    "ia_nara2569763_pershing_missile_t0150s_c1.mp4",
+    "ia_nara2569763_pershing_missile_t0150s_c2.mp4",
+    "ia_nara2569763_pershing_missile_t0260s_c0.mp4",
+    "ia_nara2569763_pershing_missile_t0380s_c2.mp4",
+    "ia_nara2569763_pershing_missile_t0500s_c0.mp4",
+    "ia_nara2569763_pershing_missile_t0500s_c1.mp4",
+    "ia_nara2569763_pershing_missile_t0500s_c2.mp4",
+    "ia_nara4523565_coldwar_80s_c0.mp4",
+    "ia_nara4523565_coldwar_80s_c1.mp4",
+    "ia_nara4523565_coldwar_80s_c2.mp4",
+    "ia_nara4523565_coldwar_80s_t0020s_c0.mp4",
+    "ia_nara4523565_coldwar_80s_t0020s_c1.mp4",
+    "ia_nara4523565_coldwar_80s_t0020s_c2.mp4",
+    "ia_nara4523565_coldwar_80s_t0075s_c0.mp4",
+    "ia_nara4523565_coldwar_80s_t0075s_c1.mp4",
+    "ia_nara4523565_coldwar_80s_t0075s_c2.mp4",
+    "ia_nara64890_high_freq_radio_d0460s.mp4",
+    "ia_nara64890_high_freq_radio_d0560s.mp4",
+    "ia_nara64890_high_freq_radio_d0760s.mp4",
+    "ia_nara64890_high_freq_radio_d0860s.mp4",
+    "ia_nara64890_high_freq_radio_d0960s.mp4",
+    "ia_nara64890_high_freq_radio_p1.mp4",
+    "ia_nara64890_high_freq_radio_p2.mp4",
+    "ia_nara64890_high_freq_radio_t0035s_c0.mp4",
+    "ia_nara64890_high_freq_radio_t0035s_c1.mp4",
+    "ia_nara64890_high_freq_radio_t0035s_c2.mp4",
+    "ia_nara64890_high_freq_radio_t0130s_c0.mp4",
+    "ia_nara64890_high_freq_radio_t0130s_c1.mp4",
+    "ia_nara64890_high_freq_radio_t0130s_c2.mp4",
+    "ia_nara64890_high_freq_radio_t0240s_c0.mp4",
+    "ia_nara64890_high_freq_radio_t0240s_c1.mp4",
+    "ia_nara64890_high_freq_radio_t0240s_c2.mp4",
+    "ia_nara64890_high_freq_radio_t0360s_c0.mp4",
+    "ia_nara64890_high_freq_radio_t0360s_c1.mp4",
+    "ia_nara64890_high_freq_radio_t0360s_c2.mp4",
+    "ia_nara649186_intel_ops_t0030s_c0.mp4",
+    "ia_nara649186_intel_ops_t0030s_c1.mp4",
+    "ia_nara649186_intel_ops_t0030s_c2.mp4",
+    "ia_nara649186_intel_ops_t0120s_c0.mp4",
+    "ia_nara649186_intel_ops_t0120s_c1.mp4",
+    "ia_nara649186_intel_ops_t0120s_c2.mp4",
+    "ia_nara649186_intel_ops_t0220s_c0.mp4",
+    "ia_nara649186_intel_ops_t0220s_c1.mp4",
+    "ia_nara649186_intel_ops_t0220s_c2.mp4",
+    "ia_nara649186_intel_ops_t0320s_c0.mp4",
+    "ia_nara649186_intel_ops_t0320s_c1.mp4",
+    "ia_nara649186_intel_ops_t0320s_c2.mp4",
+    "ia_nara_soviet_space_1970_t0020s_c0.mp4",
+    "ia_nasa_launch_1968_t0020s_c2.mp4",
+    "ia_nasa_launch_1968_t0090s_c2.mp4",
+    "ia_nasa_launch_1968_t0180s_c2.mp4",
+    "ia_nasa_launch_1968_t0280s_c2.mp4",
+    "portrait_minuteman3.mp4",
+    "portrait_reagan_1983.mp4",
+    "quote_01_yarynich.mp4",
+    "quote_02_zheleznyakov.mp4",
+    "quote_03_karakaev.mp4",
+    "stock_bunker_tunnel_11_c0.mp4",
+    "stock_foggy_forest_09_c0.mp4",
+    "stock_foggy_forest_09_c1.mp4",
+    "stock_mountain_tops_08_c0.mp4",
+    "stock_radar_field_12_c0.mp4",
+    "stock_radar_field_12_c1.mp4",
+    "stock_radar_field_12_c2.mp4",
+    "stock_ural_peaks_06_c0.mp4",
+    "stock_ural_peaks_06_c1.mp4",
+    "stock_winter_forest_02_c0.mp4",
+    "stock_winter_forest_02_c1.mp4",
+    "stock_winter_hill_05_c0.mp4",
+    "stock_winter_hill_05_c1.mp4",
+    "stock_winter_pine_04_c0.mp4",
+    "stock_winter_pine_04_c1.mp4",
+    "stock_winter_woods_10_c0.mp4",
+    "stock_winter_woods_10_c1.mp4"
+  ]
+}
