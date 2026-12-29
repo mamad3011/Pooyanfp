@@ -1,5 +1,5 @@
 # OmittedHQ (`@OmittedHQ`) — Master Production Log, Locked Rules & Ep7–Ep10 Roadmap
-**Last Updated:** 2026-12-28 (IRST)  
+**Last Updated:** 2026-12-29 (IRST)  
 **Channel:** `Omitted` (`@OmittedHQ` · `UC6huBoCqiXejfi2OZKjyQlg`)  
 **GitHub Repo:** `mamad3011/Pooyanfp`  
 **Drive AutoPublish:** `OmittedHQ-AutoPublish` (`1iRE_U6ruq6CgVw_RKMIV-KxcOpug8ojY`)  
@@ -34,11 +34,11 @@
 | Ep | Video ID / Status | Topic | Publish Time (Tehran) | Next Action |
 |---|---|---|---|---|
 | **Ep1** | `HDOizgENbAI` (LIVE) | Project Azorian | Live (Trailer) | Leave active A/B test running |
-| **Ep2** | `2DULCWl0q9o` (LIVE) | Operation Gold | Live (`82` views, 15/15 subs, recommended next to 1.1M–3M Cold War docs) | **Tonight Dec 28 @ 22:30:** Check 48h CTR & Retention curve |
-| **Ep3** | `pyDD8Um3AXA` (Scheduled) | Aldrich Ames | **Tue Dec 29, 2026 @ 22:30** (`15/15` subs, A/B saved, 2 playlists) | **Tomorrow 22:30:** Pin comment from `launch_pinned_comments_ep3_ep6.md`; check 24–48h retention curve (`0:30 %` & drop-off minute) |
-| **Ep4** | `NPDdklZ6itA` (Scheduled) | Able Archer 83 | **Fri Jan 1, 2027 @ 22:30** (`15/15` aligned subs, A/B saved) | Pin comment at launch |
-| **Ep5** | `GdEA7qYbjNQ` (Scheduled) | Tu-144 Concordski | **Tue Jan 5, 2027 @ 22:30** (`20` auto-dubs + `4` aligned subs, A/B saved) | **Optional Surgical Patch `v1.4`:** Replace `S191–S195`, `S200–S201` (`21:10–21:24` blueprint), `S213–S218` + fix `22:19` stock clustering (`-c:a copy`, `1506.88s`), audit `ContactSheet_ALL_STOCK_Ep5_v1_4.jpg` before replacing |
-| **Ep6** | In Production (Neon) | The Dead Hand (Perimeter) | **Target Fri Jan 8, 2027 @ 22:30** | `v3_GOLD` script (`c2a7a220`) & 3 Daylight Thumbnails (`4c45f62b`) locked; Neon running under `v6.5` + `v4.9` (`f38addc5`) + `ep6_audio_spotcheck.mp3` |
+| **Ep2** | `2DULCWl0q9o` (LIVE) | Operation Gold | Live (`220` views @ 63h, `1.5K` impr, `3.0%` CTR, `7.7h` watch time, `80.5%` Browse, `14.3%` End Screen CTR, `15/15` subs) | Keep active A/B test running untouched while Browse momentum climbs |
+| **Ep3** | `pyDD8Um3AXA` (Scheduled) | Aldrich Ames | **Tonight Tue Dec 29, 2026 @ 22:30** (`15/15` subs, A/B saved, 2 playlists, Info Card `09:00`) | **Tonight 22:30:** Pin comment from `launch_pinned_comments_ep3_ep6.md`; audit 48h CTR & Retention on Dec 31 |
+| **Ep4** | `NPDdklZ6itA` (Scheduled) | Able Archer 83 | **Fri Jan 1, 2027 @ 22:30** (`15/15` aligned subs, A/B saved, 2 playlists, Info Card `09:00`) | Pin comment at launch |
+| **Ep5** | `cRuYcOcuttM` (Scheduled `v1.4b`) | Tu-144 Concordski | **Tue Jan 5, 2027 @ 22:30** (`20/20` Auto-Dubs `Published` + `4` aligned subs, 3-slot A/B saved, End Screen + Info Card `09:00`) | Old `v1.3` (`GdEA7qYbjNQ`) permanently deleted; pin comment at launch |
+| **Ep6** | `3bCSizRO6YY` (Scheduled `v1.2`) | The Dead Hand (Perimeter) | **Fri Jan 8, 2027 @ 22:30** (`20/20` Auto-Dubs `Published` + `4` ASR-aligned subs `0.189s` avg, 3-slot `NO WARHEAD` / `NOT A BOMB` / `ПЕРИМЕТР` A/B saved, End Screen + Info Card `09:30`) | Pin comment at launch |
 
 ---
 
