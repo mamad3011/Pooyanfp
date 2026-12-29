@@ -54,6 +54,7 @@ MUSIC_URLS = {
     "piano_horror": "https://assets.mixkit.co/music/671/671.mp3",
     "dark_shadows": "https://assets.mixkit.co/music/64/64.mp3",
     "sparta": "https://assets.mixkit.co/music/370/370.mp3",
+    "war_cry": "https://assets.mixkit.co/music/1122/1122.mp3",
     "delirium": "https://assets.mixkit.co/music/605/605.mp3",
     "epic_games": "https://assets.mixkit.co/music/76/76.mp3",
 }
@@ -733,27 +734,28 @@ def main() -> None:
     # Exact cinematic scoring cues (base dB BEFORE sidechain; swells to base_db in pauses, ducks by -5.5 dB under speech)
     # That puts music at ~ -11 to -14 dB in pauses and ~ -17 to -20 dB under speech -> CRYSTAL CLEAR ON PHONE SPEAKERS!
     MUSIC_CUES = [
-        # --- EXPLOSIVE DARK CINEMA TRAILER HOOK (00:00 - 01:00 — NO bright piano intro! Dark Oppenheimer/Lemmino strings + war drums from Frame 1!) ---
-        ("fright_night",    0.0, 60.2, -12.0, 0.05, 1.0, 12.0),      # Dark orchestral thriller tension at full intensity from Frame 1!
-        ("epical_drums_02", 0.0, 60.2, -13.2, 0.05, 1.0, 8.0),       # Heavy cinema trailer drums slamming underneath!
+        # --- EXPLOSIVE BLOCKBUSTER TRAILER HOOK (00:00 - 01:00 — MAXIMUM ADRENALINE: Sparta + Epical Drums 05 + War Cry from Frame 0.0!) ---
+        ("sparta",          0.0, 60.2, -11.5, 0.05, 1.0, 8.0),       # Fast driving epic orchestral action/brass roaring from Frame 1!
+        ("epical_drums_05", 0.0, 60.2, -12.2, 0.05, 1.0, 6.0),       # Thunderous Hollywood war drums & fast percussion!
+        ("war_cry",        20.5, 60.0, -14.2, 1.5, 1.0, 12.0),       # Escalating epic brass/horn surge from D01 USSR Map -> Hook Climax!
 
         # --- ACT 1: THE SHRINKING 30-MIN -> 6-MIN CLOCK (01:01 - 05:35) ---
         ("echoes",          61.0, 130.0, -14.2, 1.5, 2.5, 4.0),      # Investigative Cold War pulse
         # Excitement Spike #1: Pershing II 6-Min Clock + Reagan (02:08 - 03:28)
-        ("fright_night",   128.0, 212.0, -13.0, 2.0, 2.5, 24.0),
-        ("epical_drums_04",131.0, 205.0, -14.8, 1.5, 2.5, 4.0),      # Urgent driving percussion behind Pershing II!
+        ("fright_night",   128.0, 212.0, -12.8, 2.0, 2.5, 24.0),
+        ("epical_drums_05",131.0, 205.0, -14.0, 1.5, 2.5, 10.0),     # Urgent driving war drums behind Pershing II!
         # Excitement Spike #2: Kazbek/Cheget Briefcase & Decapitation Strike (03:30 - 05:35)
         ("silent_descent", 210.0, 336.0, -13.8, 2.5, 2.5, 28.0),
-        ("epical_drums_02",238.0, 322.0, -15.8, 2.0, 2.5, 6.0),
+        ("epical_drums_02",238.0, 322.0, -15.5, 2.0, 2.5, 6.0),
 
         # --- ACT 2: BUILDING THE RADIO ROCKET & MOSCOW SENSOR GRID (05:35 - 11:39) ---
         ("dark_shadows",   335.0, 476.0, -14.2, 2.0, 2.5, 4.0),      # Cold Soviet engineering secrecy
         # Excitement Spike #3: 15A11/15B99 Radio Rocket Cutaway (07:55 - 09:30)
         ("delirium",       474.0, 575.0, -13.5, 2.0, 2.5, 6.0),
-        ("epical_drums_04",478.0, 565.0, -15.2, 1.5, 2.5, 8.0),
+        ("epical_drums_04",478.0, 565.0, -14.8, 1.5, 2.5, 8.0),
         # Excitement Spike #4: Moscow Sensor Grid -> Mid-Film Twist (09:30 - 11:38)
-        ("fright_night",   572.0, 698.0, -13.5, 2.5, 1.5, 18.0),
-        ("epical_drums_05",648.0, 698.0, -14.5, 1.8, 1.0, 4.0),
+        ("fright_night",   572.0, 698.0, -13.2, 2.5, 1.5, 18.0),
+        ("epical_drums_05",648.0, 698.0, -13.8, 1.8, 1.0, 4.0),
 
         # --- ACT 3: GENERALS COLLIDE, 4-GATE BUNKER & NOV 1984 LIVE TEST (11:39 - 19:11) ---
         ("fallen_asper",   699.5, 842.0, -14.2, 1.5, 2.5, 4.0),      # Conflicting retired Soviet generals
@@ -761,18 +763,19 @@ def main() -> None:
         # >>> HARD 2.8s SILENCE / MUSIC DROP at 935.5 - 938.5 right before Yarynich bombshell quote! <<<
         ("vastness",       944.0, 1058.0, -13.2, 3.0, 2.0, 10.0),    # Emotional dark strings swell under Yarynich & Zheleznyakov!
         # Excitement Spike #5: Nov 1984 Kapustin Yar -> Polotsk -> Baikonur LIVE TEST! (17:38 - 19:11)
-        ("sparta",        1057.0, 1152.0, -13.2, 1.8, 2.5, 4.0),
-        ("epical_drums_05",1060.0, 1146.0, -14.0, 1.5, 2.5, 4.0),    # Roaring thriller percussion on live rocket rehearsal!
+        ("sparta",        1057.0, 1152.0, -12.8, 1.8, 2.5, 14.0),
+        ("epical_drums_05",1060.0, 1146.0, -13.5, 1.5, 2.5, 12.0),   # Roaring thriller percussion on live rocket rehearsal!
 
         # --- ACT 4: USAF ERCS COMPARISON, 1993 NYT BOMBSHELL & STILL ACTIVE TODAY FINALE (19:11 - 25:22) ---
         ("echoes",        1150.0, 1282.0, -14.5, 2.5, 2.5, 18.0),    # USAF Looking Glass / ERCS contrast
         # Excitement Spike #6: 1993 New York Times "Russia's Doomsday Machine" Bombshell (21:20 - 22:20)
-        ("epic_games",    1280.0, 1340.5, -13.2, 1.8, 1.0, 4.0),
+        ("epic_games",    1280.0, 1340.5, -13.0, 1.8, 1.0, 4.0),
         # >>> HARD 2.2s SILENCE / MUSIC DROP at 1340.5 - 1342.7 ("physical nerve center remains unconfirmed")! <<<
         ("vastness",      1343.0, 1430.0, -14.0, 2.2, 2.5, 25.0),    # Mount Yamantau & START-1 haunting mystery
         # --- GRAND HOLLYWOOD FINALE CRESCENDO (23:45 - 25:22) ---
         ("vastness",      1425.0, 1522.0, -12.2, 2.5, 2.8, 4.0),
-        ("epical_drums_02",1436.0, 1517.0, -13.2, 2.0, 2.5, 8.0),    # Huge dark thriller finale behind Karakaev & Yesin!
+        ("war_cry",       1436.0, 1518.0, -13.5, 2.0, 2.5, 16.0),    # Epic orchestral horns behind Karakaev & Yesin!
+        ("epical_drums_05",1438.0, 1517.0, -13.2, 2.0, 2.5, 6.0),    # Huge thriller finale drums!
     ]
     for m_key, t0, t1, gdb, fi, fo, off in MUSIC_CUES:
         add_looped_music(music_bus, loaded_music[m_key], t0, t1, gdb, fi, fo, off)
@@ -789,23 +792,29 @@ def main() -> None:
     shots = shotlist["shots"]
 
     sfx_cue_log: List[Dict[str, Any]] = []
-    # 1) Hero Trailer Hits, Risers & Dramatic Punctuation
+    # 1) Hero Trailer Hits, Fast Ticking Clock Pulses, Risers & Dramatic Punctuation
     HERO_HITS = [
-        ("cinema_big_impact",        0.00, -10.5, 3.0, 0.0),   # Frame 1 Cinema Boom!
-        ("cinema_trailer_riser",    18.50, -14.0, 3.0, 0.0),   # Rise into D01 USSR Map (00:21)
-        ("cinema_trailer_riser",    55.50, -13.5, 4.5, 0.0),   # Rise into Hook Climax Drop (01:00)
-        ("cinema_big_impact",       60.15, -11.5, 3.0, 0.0),   # Act 1 Slam!
-        ("cinema_trailer_riser",   128.50, -14.5, 4.0, 0.0),   # Rise into D02 Pershing Warning Clock
-        ("facility_alarm",         172.00, -20.5, 3.5, -0.2),  # 6-to-10 minute warning alarm!
-        ("cinema_trailer_riser",   694.00, -14.0, 4.5, 0.0),   # Mid-video twist riser (11:39)
-        ("cinema_big_impact",      699.00, -12.0, 3.0, 0.0),   # Act 3 Impact
-        ("cinema_heartbeat_swoosh",934.00, -13.5, 3.5, 0.0),   # Heartbeat swoosh into Yarynich Silence Drop (15:36)
-        ("cinema_trailer_riser",  1055.00, -14.0, 4.5, 0.0),   # Nov 1984 Live Test riser
-        ("cinema_big_impact",     1061.50, -12.5, 3.0, 0.0),   # Nov 1984 Test Launch boom
-        ("cinema_heartbeat_swoosh",1339.00,-14.0, 3.0, 0.0),   # 22:21 Silence Drop heartbeat
-        ("cinema_trailer_riser",  1432.00, -13.5, 4.5, 0.0),   # Finale Karakaev riser
-        ("cinema_big_impact",     1439.20, -12.0, 3.0, 0.0),   # "Perimeter is on combat duty today" impact!
-        ("cinema_big_impact",     1516.50, -11.5, 4.5, 0.0),   # Final Cinema Ending Boom!
+        ("cinema_big_impact",        0.00,  -9.5, 3.0, 0.0),   # Frame 1 MASSIVE Cinema Boom!
+        ("metal_explosion_impact",   3.20, -12.5, 2.2, 0.0),   # Shock slam on "Only the order to fire."
+        ("clock_tick_fast",          4.50, -16.5, 6.5, 0.15),  # Urgent Oppenheimer ticking clock pulse!
+        ("cinema_trailer_riser",    18.20, -12.5, 3.3, 0.0),   # Rise into D01 USSR Map (00:21)
+        ("cinema_big_impact",       21.40, -11.0, 2.8, 0.0),   # Boom on "eleven time zones" + D01 Map!
+        ("clock_tick_fast",         27.00, -16.5, 6.5, -0.15), # Ticking nuclear urgency!
+        ("cinema_big_impact",       34.80, -11.5, 2.8, 0.0),   # Boom on "The West called it the Dead Hand."
+        ("clock_tick_fast",         46.50, -16.0, 7.0, 0.12),  # Accelerating countdown toward Hook Climax!
+        ("cinema_trailer_riser",    54.50, -12.0, 5.5, 0.0),   # Huge riser into Hook Climax Drop (01:00)
+        ("cinema_big_impact",       60.15, -10.5, 3.0, 0.0),   # Act 1 Slam!
+        ("cinema_trailer_riser",   128.50, -14.0, 4.0, 0.0),   # Rise into D02 Pershing Warning Clock
+        ("facility_alarm",         172.00, -20.0, 3.5, -0.2),  # 6-to-10 minute warning alarm!
+        ("cinema_trailer_riser",   694.00, -13.5, 4.5, 0.0),   # Mid-video twist riser (11:39)
+        ("cinema_big_impact",      699.00, -11.5, 3.0, 0.0),   # Act 3 Impact
+        ("cinema_heartbeat_swoosh",934.00, -13.0, 3.5, 0.0),   # Heartbeat swoosh into Yarynich Silence Drop (15:36)
+        ("cinema_trailer_riser",  1055.00, -13.5, 4.5, 0.0),   # Nov 1984 Live Test riser
+        ("cinema_big_impact",     1061.50, -12.0, 3.0, 0.0),   # Nov 1984 Test Launch boom
+        ("cinema_heartbeat_swoosh",1339.00,-13.5, 3.0, 0.0),   # 22:21 Silence Drop heartbeat
+        ("cinema_trailer_riser",  1432.00, -13.0, 4.5, 0.0),   # Finale Karakaev riser
+        ("cinema_big_impact",     1439.20, -11.5, 3.0, 0.0),   # "Perimeter is on combat duty today" impact!
+        ("cinema_big_impact",     1516.50, -11.0, 4.5, 0.0),   # Final Cinema Ending Boom!
     ]
     for skey, t_sec, gdb, mdur, pan in HERO_HITS:
         add_sfx(sfx_bus, loaded_sfx[skey], t_sec, gdb, max_dur=mdur, pan=pan)
