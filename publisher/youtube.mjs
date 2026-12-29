@@ -165,8 +165,8 @@ async function thumbBulk(dir) {
 async function captionBulk(videoId, dir) {
   need(dir);
   const names = {
-    en: "English", fa: "Persian", es: "Spanish", "pt-BR": "Portuguese (Brazil)",
-    de: "German", fr: "French", hi: "Hindi", id: "Indonesian", ar: "Arabic",
+    en: "English", fa: "Persian", es: "Spanish", pt: "Portuguese", "pt-BR": "Portuguese (Brazil)",
+    de: "German", fr: "French", hi: "Hindi", id: "Indonesian", ar: "Arabic", nl: "Dutch",
     ru: "Russian", ja: "Japanese", ko: "Korean", it: "Italian", tr: "Turkish", "zh-Hans": "Chinese (Simplified)",
   };
   const files = fs.readdirSync(dir)
