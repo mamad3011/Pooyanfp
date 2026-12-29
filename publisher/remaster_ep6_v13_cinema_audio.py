@@ -873,8 +873,8 @@ def main() -> None:
             add_sfx(sfx_bus, av_arr, t_pos, gdb, max_dur=10.0, fade_in=0.15, fade_out=0.35, pan=0.18)
             sfx_cue_log.append({"shot_id": "WORLD_VOICE", "time_sec": round(t_pos, 2), "sfx": av["id"], "gain_db": round(gdb, 1)})
 
-    # Gentle sidechain ducking on SFX bus (-3.5 dB under voice so hardware/weather hits HARD without masking words)
-    sfx_duck_gain = (1.0 - speech_env * (1.0 - db_to_lin(-3.5)))[:, None]
+    # Gentle sidechain ducking on SFX bus (-4.5 dB under voice so hardware/weather hits HARD without masking words)
+    sfx_duck_gain = (1.0 - speech_env * (1.0 - db_to_lin(-4.5)))[:, None]
     sfx_bus *= sfx_duck_gain
 
     print(f"Total shot-locked Foley & world-voice cues placed: {len(sfx_cue_log)}", flush=True)
@@ -902,7 +902,8 @@ def main() -> None:
         capture_output=True, text=True, check=True,
     )
     js_start = p1.stderr.rfind("{")
-    stats = json.loads(p1.stderr[js_start:])
+    js_end = p1.stderr.rfind("}") + 1
+    stats = json.loads(p1.stderr[js_start:js_end])
     ln_filter = (
         f"loudnorm=I=-14.0:TP=-1.8:LRA=8:linear=true:"
         f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
