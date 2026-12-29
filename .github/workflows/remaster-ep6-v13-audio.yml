@@ -1,0 +1,78 @@
+name: Ep6 v1.3 Hollywood Cinema Audio Remaster (Cloud Fiber)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode: audit_only (build MP4 + spotchecks as artifact, zero Drive/YouTube touch) OR upload_private_yt (upload v1.3 private to @OmittedHQ)'
+        required: true
+        default: 'audit_only'
+        type: choice
+        options:
+          - audit_only
+          - upload_private_yt
+
+permissions:
+  contents: write
+
+jobs:
+  remaster-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Pooyanfp repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            publisher
+            videos/dead-hand-perimeter/qc_v1_0/Shotlist_Ep6_v1_0.json
+            videos/dead-hand-perimeter/v1_1_ready_bundle
+            videos/dead-hand-perimeter/thumbnails_v4_FINAL
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22 & Python 3.12
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Setup Python 3.12 & FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python audio/QC dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet numpy scipy pillow
+
+      - name: Run Ep6 v1.3 Hollywood Cinema Audio Remaster + QC v4.9
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -u publisher/remaster_ep6_v13_cinema_audio.py --work-dir /tmp/ep6_v13_remaster
+
+      - name: Upload Audible Spotcheck Pack & QC Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep6-v13-cinema-audio-audit-pack
+          path: |
+            /tmp/ep6_v13_remaster/output/ep6_v13_audio_spotcheck_105s.mp3
+            /tmp/ep6_v13_remaster/output/ep6_v13_ME_only_60s.mp3
+            /tmp/ep6_v13_remaster/output/ep6_v13_sfx_cue_sheet.json
+            /tmp/ep6_v13_remaster/output/qc_report_ep6_v1_3_v49.json
+            /tmp/ep6_v13_remaster/output/ep6_v13_ME_STEM.ogg
+          retention-days: 7
+
+      - name: Optional Private Upload to YouTube (ONLY if mode == upload_private_yt)
+        if: ${{ inputs.mode == 'upload_private_yt' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          echo "Preparing v1.3 Private Upload to @OmittedHQ..."
+          node publisher/youtube.mjs upload \
+            /tmp/ep6_v13_remaster/output/OmittedHQ_Ep6_Dead_Hand_v1_3_MASTER_1080p.mp4 \
+            videos/dead-hand-perimeter/v1_1_ready_bundle/meta.json
