@@ -1,0 +1,911 @@
+1
+00:00:00,653 --> 00:00:03,712
+Deze Sovjetraket droeg geen kernkop.
+
+2
+00:00:03,732 --> 00:00:06,686
+Alleen het vuurbevel.
+
+3
+00:00:06,706 --> 00:00:10,744
+Er zat geen enkele nucleaire lading in de neuskegel.
+
+4
+00:00:10,764 --> 00:00:17,943
+In plaats daarvan monteerden Sovjetingenieurs er een radiozender van 1.400 kilogram in, gebouwd om door een bestraalde
+
+5
+00:00:18,880 --> 00:00:23,499
+lucht omhoog te klimmen en lanceercodes uit te zenden naar elke overlevende raketsilo verspreid over elf tijdzones.
+
+6
+00:00:23,826 --> 00:00:31,917
+In januari 1985 stelde de Sovjet-Unie deze geheime back-upcommandoarchitectuur in gevechtsdienst.
+
+7
+00:00:33,013 --> 00:00:35,689
+De officiële codenaam was Perimeter.
+
+8
+00:00:36,079 --> 00:00:37,745
+Het Westen noemde het de Dode Hand.
+
+9
+00:00:37,905 --> 00:00:38,869
+Al meer dan dertig jaar
+
+10
+00:00:39,060 --> 00:00:46,710
+verdeelt één kwellende vraag voormalige Sovjetgeneraals, westerse inlichtingenanalisten en nucleaire historici:
+
+11
+00:00:47,380 --> 00:00:52,053
+als Moskou bij een verrassende eerste aanval zou verdwijnen, stond er dan werkelijk nog een mens tussen
+
+12
+00:00:52,209 --> 00:00:59,810
+de sensoren en de lancering — of had de Sovjet-Unie haar arsenaal zo bedraad dat het uit zichzelf kon vuren?
+
+13
+00:00:59,880 --> 00:01:01,663
+De echte archieven leveren geen keurig Hollywood-sprookje op.
+
+14
+00:01:01,840 --> 00:01:07,206
+Zelfs de generaals die meehielpen bij het toezicht op het systeem waren het er niet over eens hoe ver het ging.
+
+15
+00:01:07,339 --> 00:01:13,599
+Om te begrijpen waarom Moskou een raket ontwierp met als enige missie zijn eigen hoofdstad te overleven,
+
+16
+00:01:13,689 --> 00:01:17,206
+moet je de meedogenloze wiskunde van de Koude Oorlog binnengaan.
+
+17
+00:01:17,500 --> 00:01:21,327
+In de jaren zestig en zeventig — het klassieke tijdperk van
+
+18
+00:01:21,494 --> 00:01:26,541
+landgebonden intercontinentale ballistische raketten — leefden beide supermachten volgens een klok van grofweg dertig minuten.
+
+19
+00:01:26,939 --> 00:01:32,403
+Als Amerikaanse Minuteman-raketten opstegen uit silo's in Montana of North Dakota,
+
+20
+00:01:32,620 --> 00:01:35,690
+hadden Sovjetradars voor vroegtijdige waarschuwing ongeveer een half uur voor inslag.
+
+21
+00:01:37,053 --> 00:01:39,477
+Dertig minuten klinkt kort.
+
+22
+00:01:39,497 --> 00:01:40,298
+In een nucleair commandocentrum is het een levenslijn.
+
+23
+00:01:40,465 --> 00:01:47,331
+Het geeft radarploegen de tijd om te verifiëren of stippen op een scherm echte kernkoppen zijn of een technische storing,
+
+24
+00:01:47,351 --> 00:01:54,950
+tijd om de secretaris-generaal te bereiken en tijd om geauthenticeerde codes door de bevelsketen te sturen.
+
+25
+00:01:55,209 --> 00:02:01,293
+Tegen de jaren zeventig zagen Sovjet-militaire planners die veiligheidsmarge gestaag afbrokkelen.
+
+26
+00:02:01,787 --> 00:02:11,716
+De steeds grotere precisie van Amerikaanse raketten en meervoudige onafhankelijk richtbare kernkoppen — bekend als MIRV's — riepen een grimmige nieuwe angst op binnen de Sovjet-Generale Staf:
+
+27
+00:02:11,929 --> 00:02:19,307
+een precisieaanval die niet op steden was gericht, maar rechtstreeks op de commandobunkers, leiderschapscomplexen en ondergrondse communicatieknooppunten van Moskou.
+
+28
+00:02:19,327 --> 00:02:24,510
+Eind 1983 stortte die psychologische klok vervolgens volledig in.
+
+29
+00:02:24,908 --> 00:02:30,333
+De Verenigde Staten begonnen zeer nauwkeurige Pershing II-ballistische raketten te stationeren in West-Duitsland.
+
+30
+00:02:30,353 --> 00:02:33,123
+Volgens vrijgegeven technische dossiers van het Amerikaanse
+
+31
+00:02:34,087 --> 00:02:37,590
+leger bedroeg het officiële operationele bereik van de Pershing II ongeveer
+
+32
+00:02:38,134 --> 00:02:42,756
+1.800 kilometer — net te kort om Moskou te bereiken vanaf de West-Duitse lanceerbasissen.
+
+33
+00:02:42,959 --> 00:02:50,606
+Maar de Sovjet-militaire inlichtingendienst vertrouwde Amerikaanse verzekeringen niet; Sovjetplanners gingen ervan uit dat de Pershing II tot 2.500 kilometer ver kon komen,
+
+34
+00:02:50,626 --> 00:02:58,796
+waardoor het commandonetwerk van Moskou binnen bereik kwam met nauwelijks zes tot tien minuten waarschuwingstijd van detectie tot inslag.
+
+35
+00:02:59,111 --> 00:03:02,843
+En tegen 1990 zouden Amerikaanse, vanaf onderzeeërs gelanceerde Trident D5-raketten
+
+36
+00:03:03,087 --> 00:03:07,616
+echte precisie tegen verharde doelen vlak voor de kust toevoegen, wat de waarschuwingstijd nog verder samendrukte.
+
+37
+00:03:07,699 --> 00:03:13,292
+Kijk eens wat een klok van zes tot tien minuten doet met het menselijk oordeelsvermogen.
+
+38
+00:03:13,506 --> 00:03:14,306
+Een radar flitst.
+
+39
+00:03:14,326 --> 00:03:15,483
+Twee minuten verdwijnen aan het controleren van de sensoren.
+
+40
+00:03:15,620 --> 00:03:20,270
+Nog eens drie verdwijnen aan het wekken van politieke topleiders en het verifiëren van noodcodes.
+
+41
+00:03:20,487 --> 00:03:24,538
+Dat laat nauwelijks een handvol minuten over voor één uitgeputte leider om
+
+42
+00:03:24,614 --> 00:03:29,593
+te beslissen of het alarm echt is — of een technische storing die een einde maakt aan de beschaving.
+
+43
+00:03:29,613 --> 00:03:33,285
+En valse alarmen waren angstaanjagend reëel.
+
+44
+00:03:33,305 --> 00:03:46,630
+Op 26 september 1983 zag de dienstdoende Sovjetofficier Stanislav Petrov in het waarschuwingscentrum Serpukhov-15 ten zuiden van Moskou hoe zijn satellietscherm
+
+45
+00:03:46,980 --> 00:03:56,806
+vijf naderende Amerikaanse intercontinentale raketten meldde — en concludeerde, grotendeels op basis van inzicht en training, dat het om een systeemstoring ging en niet om een echte aanval.
+
+46
+00:03:57,348 --> 00:04:00,022
+Hij had gelijk.
+
+47
+00:04:00,564 --> 00:04:05,223
+Zonlicht dat weerkaatste op hooghangende wolken had de satellietsensoren misleid.
+
+48
+00:04:05,719 --> 00:04:09,679
+Die ene nacht legde de diepste structurele kwetsbaarheid van de Sovjet-Unie bloot.
+
+49
+00:04:10,410 --> 00:04:17,045
+Onder de normale nucleaire doctrine van de Sovjet-Unie — opgebouwd rond het Kazbek-commandonetwerk en de draagbare Cheget-nucleaire
+
+50
+00:04:17,779 --> 00:04:24,890
+koffertjes die in 1983 en 1984 werden ingevoerd — liep de lanceerbevoegdheid strikt van boven naar beneden.
+
+51
+00:04:25,120 --> 00:04:27,966
+Drie versleutelde Cheget-terminals reisden voortdurend mee met de secretaris-generaal,
+
+52
+00:04:27,986 --> 00:04:33,110
+de minister van Defensie en de chef van de Generale Staf.
+
+53
+00:04:33,460 --> 00:04:39,950
+In tegenstelling tot de populaire mythe ontstak het indrukken van een knop in een Cheget-koffertje geen enkele raket rechtstreeks.
+
+54
+00:04:40,347 --> 00:04:44,500
+In plaats daarvan verzond het een versleuteld autorisatiesignaal naar de oorlogskamer van de Generale Staf,
+
+55
+00:04:44,520 --> 00:04:52,534
+waarvan de dienstdoende officieren vervolgens ontgrendelings- en uitvoeringscodes doorgaven aan raketregimenten door het hele land.
+
+56
+00:04:52,948 --> 00:04:57,030
+Die meerlaagse beveiliging was ontworpen om een ongeautoriseerde lancering te voorkomen.
+
+57
+00:04:57,380 --> 00:04:59,662
+Toch schiep het een angstaanjagend enkelvoudig kwetsbaar punt.
+
+58
+00:04:59,996 --> 00:05:07,636
+Als een onthoofdingsaanval het Kremlin en de Generale Staf in de eerste tien minuten uitschakelde,
+
+59
+00:05:07,848 --> 00:05:17,374
+konden overlevende raketbemanningen diep in Siberië blijven staren naar dode consoles — fysiek niet in staat om ook maar één vergeldingskernkop te ontgrendelen of af te vuren.
+
+60
+00:05:17,868 --> 00:05:25,757
+Dat zette het Sovjetleiderschap klem tussen twee catastrofale keuzes: lanceren bij het allereerste onbevestigde alarm en
+
+61
+00:05:26,315 --> 00:05:31,490
+een apocalyps door een ongeluk riskeren — of wachten op verificatie, Moskou verliezen en helemaal niet meer terug kunnen slaan.
+
+62
+00:05:31,640 --> 00:05:35,760
+Toch was lang voordat de Pershing II ooit over Duitse wegen rolde,
+
+63
+00:05:35,882 --> 00:05:39,796
+een geheime kring van Sovjet-raketingenieurs al begonnen aan een radicale derde optie.
+
+64
+00:05:40,079 --> 00:05:46,126
+Populaire verhalen over de Koude Oorlog beweren vaak dat Moskou de Dode Hand bouwde als reflexmatige reactie
+
+65
+00:05:46,340 --> 00:05:51,370
+op Ronald Reagans 'Star Wars'-toespraak uit 1983, of op de Pershing II-raketten in Europa.
+
+66
+00:05:51,600 --> 00:05:53,623
+De archiefdata bewijzen dat dit niet klopt.
+
+67
+00:05:53,827 --> 00:05:59,995
+Op 30 augustus 1974 — negen volle jaren vóór Star Wars, negen jaar vóór Pershing II
+
+68
+00:06:01,796 --> 00:06:09,030
+en zestien jaar voordat de Trident D5 in dienst kwam — ondertekende de Sovjet-Raad van Ministers in stilte Decreet nummer 695-227.
+
+69
+00:06:09,684 --> 00:06:19,549
+Het decreet gaf toestemming voor een streng geheime back-upcommandoarchitectuur met GRAU-index 15E601, codenaam Perimeter.
+
+70
+00:06:20,107 --> 00:06:29,342
+De hoofdontwikkeling van de raket ging naar OKB-586 — het Ontwerpbureau Yuzhnoye in Dnipropetrovsk, Sovjet-Oekraïne — in samenwerking met gespecialiseerde elektronica- en besturingsinstituten,
+
+71
+00:06:29,676 --> 00:06:37,870
+waaronder NPO Impulse in Leningrad, het door Taras Sokolov opgerichte instituut dat baanbrekend werk had verricht voor strategische Sovjet-commandonetwerken.
+
+72
+00:06:38,268 --> 00:06:42,689
+Ontwikkeld parallel aan Kazbek zelf, was Perimeter ontworpen voor één enkel nachtmerriescenario:
+
+73
+00:06:43,319 --> 00:06:50,950
+gegarandeerde vergelding als elk conventioneel commandocentrum en elke gewone communicatieverbinding al was weggevaagd.
+
+74
+00:06:51,268 --> 00:06:53,379
+Hun zwaarste obstakel was niet alleen het overleven van een drukgolf.
+
+75
+00:06:53,466 --> 00:06:57,489
+Het was het overleven van de natuurkunde van een kernoorlog zelf.
+
+76
+00:06:57,509 --> 00:07:06,341
+Een nucleaire detonatie op grote hoogte ontketent een hevige elektromagnetische puls die
+
+77
+00:07:06,883 --> 00:07:11,449
+onbeschermde schakelingen kan doorbranden en standaard radiobanden over duizenden kilometers kan lamleggen.
+
+78
+00:07:12,919 --> 00:07:20,430
+Nog verraderlijker is dat intense gamma- en röntgenstraling de bovenste atmosfeer ioniseren tot dichte wolken vrije elektronen — wat normale kortegolfradio-uitzendingen
+
+79
+00:07:21,180 --> 00:07:26,710
+minuten- of urenlang verstrooit, absorbeert en verstoort.
+
+80
+00:07:27,212 --> 00:07:29,086
+Vaste lijnen branden door.
+
+81
+00:07:29,900 --> 00:07:30,608
+Straalzenderstorens storten in.
+
+82
+00:07:30,628 --> 00:07:32,294
+Satellieten raken verblind.
+
+83
+00:07:32,900 --> 00:07:36,146
+Zelfs diep ingegraven koperen hoofdkabels vanuit Moskou
+
+84
+00:07:36,166 --> 00:07:41,349
+konden worden doorgesneden door explosies op geringe hoogte gericht op commandoknooppunten.
+
+85
+00:07:41,699 --> 00:07:47,010
+Hoe stuur je een geauthenticeerd vuurbevel naar honderden versterkte silo's verspreid over
+
+86
+00:07:47,240 --> 00:07:53,697
+een continent breder dan de maan, wanneer de atmosfeer zelf vijandig is geworden voor radio?
+
+87
+00:07:55,033 --> 00:08:00,909
+De oplossing van Yuzhnoye was brutaal rechtlijnig: als grondtorens het niet overleven, lanceer de radiotoren dan de bovenste atmosfeer in.
+
+88
+00:08:00,929 --> 00:08:06,104
+Ingenieurs namen een operationele intercontinentale ballistische raket — de MR-UR-100,
+
+89
+00:08:06,124 --> 00:08:11,470
+bij de NAVO bekend als de SS-17 — en verwijderden de kernkop.
+
+90
+00:08:11,640 --> 00:08:21,430
+In plaats daarvan ontwierpen ze een gespecialiseerde nuttige lading van 1.412 kilogram met de aanduiding 15B99: een zwaar afgeschermde,
+
+91
+00:08:21,876 --> 00:08:32,510
+stralingsbestendige, krachtige radiozender die gebouwd was om gecodeerde lanceersignalen dwars door nucleaire black-outstoringen heen te drukken en tijdens de hele vlucht stabiel georiënteerd te blijven.
+
+92
+00:08:32,972 --> 00:09:25,569
+De aangepaste raket werd de 15A11, het middelpunt van het commandoraketcomplex 15P011.
+
+93
+00:09:26,173 --> 00:09:31,103
+In tegenstelling tot een gevechts-ICBM was de 15A11 nooit op de Verenigde Staten gericht.
+
+94
+00:09:31,440 --> 00:09:42,210
+Koud uit zijn versterkte silo gestoten door een hogedruk-gasgenerator nog voordat de hoofdmotor ontbrandde, was hij ontworpen om hoog boven het Sovjet-hartland op een steile,
+
+95
+00:09:42,230 --> 00:09:57,946
+hoge ballistische baan te klimmen — wat de geharde zender een vrij zichtlijn gaf over uitgestrekte raketvelden — en tijdens de vlucht geauthenticeerde ontgrendelings- en lanceerbevelen rechtstreeks uit te zenden naar overlevende silo's, mobiele lanceerinrichtingen en commandoposten beneden.
+
+96
+00:09:57,966 --> 00:10:05,350
+Ingenieurs moesten zelfs de commandoraket zelf beschermen terwijl hij wachtte in zijn betonnen koker.
+
+97
+00:10:05,593 --> 00:10:17,686
+Het silodeksel werd versterkt om extreme explosie-overdruk te doorstaan, de afscherming van de neuskegel werd getest tegen intense stralingspulsen in gesimuleerde nucleaire omgevingen en de radiozender werd ontworpen
+
+98
+00:10:17,972 --> 00:10:27,477
+om continu over robuuste frequentiebanden te wisselen, zodat zelfs als een overlevende silo zijn bovengrondse antennes had verloren, de begraven ontvangers het lanceerbevel van bovenaf nog konden opvangen.
+
+99
+00:10:27,920 --> 00:10:31,629
+De vluchtproeven begonnen in 1979 op het testterrein van Baikonur,
+
+100
+00:10:32,699 --> 00:10:38,867
+met de eerste geslaagde testuitzending tijdens de vlucht op 26 december van dat jaar met een zenderequivalent.
+
+101
+00:10:38,887 --> 00:10:47,902
+Tussen 1979 en 1986 voerden Sovjetingenieurs zeven testlanceringen uit — zes volledig geslaagd en één gedeeltelijk
+
+102
+00:10:48,204 --> 00:10:54,904
+geslaagd — waarmee ze bewezen dat een vliegende commandoraket vanaf de rand van de ruimte betrouwbaar met begraven raketsilo's kon communiceren.
+
+103
+00:11:06,252 --> 00:11:07,904
+Dat loste het probleem van de overdracht op.
+
+104
+00:11:08,083 --> 00:11:15,165
+Het loste niet de angstaanjagende vraag op die centraal staat in ons verhaal.
+
+105
+00:11:15,425 --> 00:11:19,708
+Als Moskou al weg was, wie — of wat — haalde dan werkelijk de trekker over van de commandoraket?
+
+106
+00:11:19,728 --> 00:11:23,481
+Dit is het punt waar het echte historische verslag veel
+
+107
+00:11:23,705 --> 00:11:29,141
+onrustiger — en veel verontrustender — wordt dan welke simpele internetsamenvatting ook toegeeft.
+
+108
+00:11:29,620 --> 00:11:35,235
+Want toen voormalige hoge Sovjetfunctionarissen begin jaren negentig eindelijk met Amerikaanse onderzoekers begonnen te spreken,
+
+109
+00:11:36,005 --> 00:11:40,047
+vertelden ze niet hetzelfde verhaal.
+
+110
+00:11:40,067 --> 00:11:48,664
+In 1992, onder een door het Pentagon gesteund mondeling-geschiedeniscontract uitgevoerd door het Amerikaanse defensiebedrijf BDM International,
+
+111
+00:11:48,684 --> 00:11:59,843
+gingen interviewers aan tafel met gepensioneerde kopstukken van het Sovjet-nucleaire apparaat — interviews die later werden gearchiveerd bij het National Security Archive van de George Washington University.
+
+112
+00:12:00,326 --> 00:12:03,400
+Luister hoe scherp hun verslagen botsten.
+
+113
+00:12:03,420 --> 00:12:13,610
+Kolonel-generaal Varfolomey Korobushin — voormalig plaatsvervangend stafchef van de Strategische Raketstrijdkrachten — vertelde interviewers dat de Sovjet-Unie inderdaad een systeem bezat,
+
+114
+00:12:13,680 --> 00:12:28,472
+alleen in een crisis ingeschakeld, dat automatisch alle raketten zou lanceren als sensoren licht, radioactiviteit en overdruk detecteerden — zelfs als elk commandocentrum en elke politieke leider vernietigd was.
+
+115
+00:12:28,492 --> 00:12:36,500
+Vitaly Kataev, een senior adviseur binnen de afdeling Defensie-industrie van het Centraal Comité, bevestigde eveneens dat het systeem begin jaren tachtig operationeel was,
+
+116
+00:12:36,520 --> 00:12:44,695
+handmatig op scherp werd gezet tijdens een ernstige crisis en gekoppeld was aan licht-, seismische, stralings- en atmosferische sensoren.
+
+117
+00:12:44,715 --> 00:12:52,949
+Maar een andere hoge insider — kolonel-generaal Andrian Danilevich, belangrijkste doctrine-adviseur van de chef van
+
+118
+00:12:53,139 --> 00:12:57,452
+de Generale Staf van 1984 tot 1990 — sprak de bewering van volledige automatisering lijnrecht tegen.
+
+119
+00:12:57,472 --> 00:13:03,390
+Hij vertelde BDM-interviewers dat Sovjetplanners volledig automatische triggersystemen hadden overwogen,
+
+120
+00:13:03,713 --> 00:13:06,982
+ze veel te gevaarlijk hadden bevonden en de ontwikkeling ervan hadden stopgezet.
+
+121
+00:13:07,002 --> 00:13:14,710
+Hoe konden mannen aan de absolute top van het Sovjetleger zulke lijnrecht tegengestelde antwoorden geven?
+
+122
+00:13:15,540 --> 00:13:33,130
+De helderste technische verklaring kwam uit drie convergerende bronnen: kolonel Valery Yarynich — een officier die rechtstreeks meewerkte aan de commandoarchitectuur van Perimeter; Pulitzerprijs-winnend journalist David Hoffman, die later Vitaly Kataevs privépapieren onderzocht
+
+123
+00:13:33,360 --> 00:13:47,150
+in de Hoover Institution van Stanford voor zijn boek 'The Dead Hand'; en de Russische onderzoeker naar kernwapens Pavel Podvig, die eveneens opmerkte dat het gedocumenteerde ontwerp een laatste menselijke stap behield als uiterste veiligheidsbarrière.
+
+124
+00:13:47,611 --> 00:13:55,681
+Zowel Hoffman als Yarynich bevestigden dat Sovjetingenieurs ooit voorstellen hadden opgesteld voor een volledig automatische doemdagmachine — en dat het
+
+125
+00:13:55,826 --> 00:14:04,030
+Opperbevel naar die blauwdrukken keek en ze als krankzinnig afwees, waarbij het erop stond een menselijke firewall in de lus te houden.
+
+126
+00:14:04,300 --> 00:14:08,062
+In een baanbrekend interview in september 2009 met Nicholas Thompson in Wired
+
+127
+00:14:10,133 --> 00:14:14,184
+zette Valery Yarynich de vierstaps voorwaardelijke logica uiteen die Perimeter daadwerkelijk gebruikte.
+
+128
+00:14:14,557 --> 00:14:19,330
+Ten eerste: in vredestijd lag het systeem volledig stil.
+
+129
+00:14:19,560 --> 00:14:23,830
+Een hoge politieke of militaire leider moest het tijdens een ernstige crisis handmatig inschakelen.
+
+130
+00:14:24,500 --> 00:14:32,142
+Ten tweede: eenmaal op scherp ondervroeg Perimeter voortdurend zijn sensornetwerk verspreid over Sovjetgrondgebied op
+
+131
+00:14:32,444 --> 00:14:40,760
+de onmiskenbare kenmerken van nucleaire detonaties — intense lichtflitsen, seismische schokken, atmosferische overdruk en straling.
+
+132
+00:14:40,780 --> 00:14:47,729
+Ten derde: het testte of communicatieverbindingen terug naar de oorlogskamer van de Generale Staf nog in leven waren.
+
+133
+00:14:48,040 --> 00:14:52,470
+Als commandanten nog konden antwoorden — of als er ongeveer vijftien minuten tot een uur verstreek
+
+134
+00:14:52,660 --> 00:14:58,090
+zonder verdere bevestiging — ging het systeem ervan uit dat de leiding het had overleefd en schakelde het zichzelf weer uit.
+
+135
+00:14:58,560 --> 00:15:03,090
+Ten vierde: alleen als sensoren nucleaire inslagen bevestigden en elke communicatielijn
+
+136
+00:15:03,560 --> 00:15:07,829
+naar de Generale Staf dood was, kwam Perimeter in actie.
+
+137
+00:15:08,294 --> 00:15:14,809
+En zelfs dan, aldus Yarynich, lanceerde de machine de raketten niet zelf.
+
+138
+00:15:15,279 --> 00:15:20,489
+In plaats daarvan droeg het de lanceerbevoegdheid — dwars door de hele verbrijzelde bevelsketen heen — over aan wie
+
+139
+00:15:20,559 --> 00:15:25,529
+er op dat moment dienst had in een diep ondergronds, zwaar versterkt bunkercomplex.
+
+140
+00:15:26,079 --> 00:15:30,949
+Zoals Wired berichtte, kon die dienstdoende officier een
+
+141
+00:15:31,139 --> 00:15:36,880
+hoge commandant zijn — of een vijfentwintigjarige officier die een gewone dienst ondergronds draaide.
+
+142
+00:15:36,900 --> 00:15:43,624
+Yarynich koos zijn exacte werkwoord zorgvuldig: 'Als er explosies zijn en alle communicatie verbroken is,
+
+143
+00:15:43,997 --> 00:15:51,674
+dan kunnen — ik wil nadrukkelijk zeggen kunnen — de mensen in deze faciliteit lanceren.'
+
+144
+00:15:51,694 --> 00:15:56,829
+Sta even stil en stel je voor wat het betekende om in die kamer te zitten.
+
+145
+00:15:57,291 --> 00:15:59,703
+Gewapend betonnen muren honderden meters onder de grond.
+
+146
+00:15:59,962 --> 00:16:03,647
+Geen ramen naar de hemel.
+
+147
+00:16:03,906 --> 00:16:05,366
+Geen menselijke stem die over de lijn uit Moskou klinkt.
+
+148
+00:16:05,908 --> 00:16:12,989
+Alleen oplichtende controlepanelen die een kleine ploeg melden dat de oppervlaktesensoren zijn afgegaan,
+
+149
+00:16:13,259 --> 00:16:23,589
+de Generale Staf volledig is verstomd en de beslissing om het nucleaire arsenaal van een heel continent los te laten nu uitsluitend op hun schouders rust.
+
+150
+00:16:23,992 --> 00:16:25,539
+Voor Yarynich en voormalig Sovjet-ruimtevaartfunctionaris Alexander Zheleznyakov
+
+151
+00:16:27,210 --> 00:16:30,961
+was deze huiveringwekkende architectuur juist bedoeld als rem op paniek.
+
+152
+00:16:31,060 --> 00:16:34,973
+Een leider met een waarschuwingstijd van zes minuten kon Perimeter inschakelen
+
+153
+00:16:35,231 --> 00:16:40,610
+en afwachten — wetend dat zelfs als Moskou werd weggevaagd, vergelding gegarandeerd bleef.
+
+154
+00:16:41,027 --> 00:16:43,497
+Zoals Zheleznyakov het verwoordde, was het doel 'om al die heethoofden en extremisten af te koelen.
+
+155
+00:16:43,517 --> 00:16:51,455
+Wat er ook zou gebeuren, er zou toch wraak zijn.'
+
+156
+00:16:51,475 --> 00:16:57,047
+Voor op bronnen gebaseerd Koude Oorlog-onderzoek dat geverifieerde archieven scheidt van mythen,
+
+157
+00:16:57,180 --> 00:17:03,310
+abonneer je zodat je onze komende aflevering over de muiterij op het Sovjetfregat van 1975 niet mist.
+
+158
+00:17:03,717 --> 00:17:07,687
+Toch bracht zelfs dat ontwerp met een menselijke firewall twee brute strategische gebreken met zich mee.
+
+159
+00:17:07,889 --> 00:17:15,190
+Ten eerste: als je de uiteindelijke lanceerbeslissing overdraagt aan een geïsoleerde dienstploeg die ondergronds is opgesloten met
+
+160
+00:17:15,433 --> 00:17:21,389
+nul direct zicht op het aardoppervlak, elimineer je menselijke fouten niet — je verplaatst ze alleen maar het donker in.
+
+161
+00:17:21,637 --> 00:17:26,769
+Ten tweede: een vergeldingsverzekering schrikt een tegenstander alleen af als de tegenstander weet dat zij bestaat.
+
+162
+00:17:26,919 --> 00:17:31,038
+En toen de Sovjet-Unie Perimeter in november 1984 eindelijk live testte,
+
+163
+00:17:32,620 --> 00:17:38,440
+keek de Amerikaanse inlichtingendienst vanuit de ruimte mee — maar miste vrijwel volledig wat zij zag.
+
+164
+00:17:38,460 --> 00:17:45,293
+In november 1984 detecteerden Amerikaanse satellietsensoren een Sovjet-raketoefening.
+
+165
+00:17:45,313 --> 00:17:54,029
+Voor analisten in Washington die de telemetrie bekeken, leek het routine — gewoon weer een rakettest uit de Koude Oorlog.
+
+166
+00:17:54,406 --> 00:17:55,206
+Volgens voormalig Amerikaans
+
+167
+00:17:55,340 --> 00:18:00,608
+Minuteman-lanceerofficier en nucleair onderzoeker Bruce Blair volgde de Amerikaanse inlichtingendienst die lancering uit 1984
+
+168
+00:18:00,628 --> 00:18:09,389
+zonder te beseffen dat ze getuige waren van de live generale repetitie van Moskous ultieme back-upwapen.
+
+169
+00:18:09,872 --> 00:18:13,990
+Zelfs vandaag lopen openbare bronnen uiteen over de precieze lanceerdetails van die novembertest.
+
+170
+00:18:14,447 --> 00:18:20,960
+Bruce Blair beschreef de commandoraket als een aangepaste SS-20, afgevuurd vanaf het testterrein Kapustin Yar;
+
+171
+00:18:20,980 --> 00:18:28,297
+een ander veelgeciteerd secundair verslag beschrijft een 15A11-commandoraket die werd gelanceerd vanuit Polotsk.
+
+172
+00:18:28,317 --> 00:18:32,870
+Waar de verslagen het wel over eens zijn, is wat er in de lucht gebeurde.
+
+173
+00:18:32,969 --> 00:18:35,590
+Terwijl de commandoraket hoog boven Sovjetgrondgebied klom,
+
+174
+00:18:36,100 --> 00:18:40,696
+zond zijn zender een live gecodeerd vuurbevel uit over het radiospectrum.
+
+175
+00:18:41,019 --> 00:18:50,043
+Honderden kilometers verderop in Baikonur ontving een echte intercontinentale ballistische raket in zijn ondergrondse silo het signaal vanuit de lucht,
+
+176
+00:18:50,340 --> 00:18:57,237
+rolde zijn pantserdeuren open, ontbrandde en vloog duizenden kilometers naar het oosten naar het inslaggebied Kura in Kamtsjatka.
+
+177
+00:18:57,680 --> 00:19:04,030
+Twee maanden later, in januari 1985, ging Perimeter officieel in gevechtsdienst.
+
+178
+00:19:06,380 --> 00:19:11,669
+Eerlijk is eerlijk: de Sovjet-Unie heeft de vliegende radioraket niet uitgevonden.
+
+179
+00:19:11,689 --> 00:19:15,704
+Tweeëntwintig jaar voordat Perimeter in dienst ging,
+
+180
+00:19:15,871 --> 00:19:24,566
+hadden de Verenigde Staten al hun eigen versie ingezet: het AN/DRC-8 Emergency Rocket Communications System, of ERCS.
+
+181
+00:19:24,586 --> 00:19:32,543
+Van 1963 tot 1968 vloog een tussenoplossing van ERCS boven op vastebrandstofraketten van het type Blue Scout Junior in Nebraska.
+
+182
+00:19:33,200 --> 00:19:48,030
+Vervolgens, van 1968 tot de ontmanteling in november 1991 begon, zat het permanente systeem boven op aangepaste Minuteman II-ICBM's onder beheer van het 510th Strategic Missile Squadron
+
+183
+00:19:48,524 --> 00:20:01,552
+op Whiteman Air Force Base in Missouri — met een UHF-zender van één kilowatt die vanuit de lage ruimte een vooraf opgenomen Emergency Action Message kon uitzenden naar strategische bommenwerpers en raketbemanningen.
+
+184
+00:20:01,572 --> 00:20:12,875
+Daarnaast vloog Operatie Looking Glass: speciaal aangepaste EC-135-luchtcommandoposten van de luchtmacht die vierentwintig uur per dag continu in de lucht werden gehouden,
+
+185
+00:20:12,895 --> 00:20:22,776
+zeven dagen per week, negenentwintig jaar lang van 1961 tot 1990, met op elke afzonderlijke vlucht een opperofficier aan boord.
+
+186
+00:20:22,796 --> 00:20:29,510
+Wat onderscheidde de Amerikaanse architectuur dan van de Sovjet-architectuur?
+
+187
+00:20:30,020 --> 00:20:30,739
+Twee beslissende keuzes.
+
+188
+00:20:30,759 --> 00:20:36,136
+Ten eerste koppelde Washington nooit gronddetonatiesensoren aan een mechanisme voor bevoegdheidsoverdracht.
+
+189
+00:20:36,156 --> 00:20:43,942
+Ten tweede maakten de Verenigde Staten Looking Glass en ERCS openlijk bekend, zodat Moskou wist dat een onthoofdingsaanval zou mislukken.
+
+190
+00:20:44,519 --> 00:20:48,250
+Moskou hield Perimeter begraven onder volstrekte geheimhouding.
+
+191
+00:20:48,560 --> 00:20:55,870
+Omdat het Kremlin het nooit publiekelijk verklaarde — en de Amerikaanse inlichtingendienst niet doorhad wat de test van 1984 werkelijk
+
+192
+00:20:56,193 --> 00:21:02,563
+betekende — kon het bestaan van het systeem Washington nooit afschrikken tijdens de laatste, gevaarlijkste jaren van de Koude Oorlog.
+
+193
+00:21:02,940 --> 00:21:06,670
+De Sovjet-Unie viel in december 1991 uiteen.
+
+194
+00:21:07,524 --> 00:21:12,544
+Bijna van de ene op de andere dag kreeg het verouderende Kazbek-commandonetwerk te maken met verouderende hardware
+
+195
+00:21:12,564 --> 00:21:19,166
+en versnipperde micro-elektronische toeleveringsketens, verspreid over pas onafhankelijk geworden republieken.
+
+196
+00:21:19,660 --> 00:21:25,213
+Pas in die post-Sovjet-omwenteling begon het doek eindelijk op te lichten.
+
+197
+00:21:25,233 --> 00:21:30,777
+In februari 1993 begon Valery Yarynich publiekelijk in The
+
+198
+00:21:30,797 --> 00:21:34,330
+New York Times te schrijven over de verborgen realiteit van het Sovjet-kerncommando.
+
+199
+00:21:34,907 --> 00:21:43,750
+Acht maanden later, op 8 oktober 1993, publiceerde Bruce Blair een spraakmakend opiniestuk op pagina A35 van
+
+200
+00:21:43,812 --> 00:21:50,197
+The New York Times getiteld 'Russia's Doomsday Machine', vergezeld van een voorpaginabericht dat westerse lezers verbijsterde.
+
+201
+00:21:50,640 --> 00:22:01,333
+In dat eerste verslag uit oktober 1993 beschreef Blair zelf het systeem als vrijwel automatisch — waarbij hij waarschuwde dat als grondsensoren een aanval detecteerden
+
+202
+00:22:01,466 --> 00:22:09,787
+en verbindingen met topcommandanten wegvielen, ondergrondse antennes commandoraketten zouden lanceren die overlevende silo's automatisch konden afvuren.
+
+203
+00:22:09,807 --> 00:22:16,923
+Pas jaren later, toen meer Russische insiders zoals Yarynich openlijk verklaarden en privéarchieven opengingen,
+
+204
+00:22:17,060 --> 00:22:21,347
+verfijnde Blair die omschrijving tot 'semiautomatische vergelding'.
+
+205
+00:22:21,367 --> 00:22:26,970
+Zelfs het fysieke zenuwcentrum van het systeem blijft officieel onbevestigd.
+
+206
+00:22:27,680 --> 00:22:37,874
+Al tientallen jaren wijzen open-source-analisten en onderzoeksjournalisten op een diepe ondergrondse bunker uitgehouwen onder de berg Kosvinsky — Kosvinsky Kamen — in het noordelijke Oeralgebergte van Rusland,
+
+207
+00:22:37,894 --> 00:22:43,910
+afgeschermd onder ongeveer driehonderd meter, oftewel duizend voet, massief graniet.
+
+208
+00:22:44,146 --> 00:22:51,110
+Op die diepte tonen technische studies aan dat zelfs een oppervlakte-explosie van megatonklasse de diepste ondergrondse kamers niet kan laten instorten,
+
+209
+00:22:51,620 --> 00:22:55,517
+hoewel directe treffers nog steeds externe toegangen en bovengrondse antennes kunnen vernielen.
+
+210
+00:22:55,800 --> 00:23:00,890
+Toch heeft Moskou nooit officieel bevestigd of de commandopost van Perimeter zich in die berg bevindt.
+
+211
+00:23:01,253 --> 00:23:04,317
+Onder het START-1-verdrag in juni 1995
+
+212
+00:23:05,680 --> 00:23:10,476
+haalde Rusland het oorspronkelijke 15A11-commandoraketcomplex officieel uit gevechtsdienst.
+
+213
+00:23:10,759 --> 00:23:18,976
+Omdat het verdrag elke aangepaste silogebaseerde raket meetelde binnen de strategische limieten, overtuigde de ontmanteling van die oorspronkelijke MR-UR-100-raketten veel westerse
+
+214
+00:23:18,996 --> 00:23:27,408
+waarnemers ervan dat de Dode Hand geruisloos samen met de Koude Oorlog was gestorven — gearchiveerd als weer een overblijfsel van de paranoia uit de jaren tachtig.
+
+215
+00:23:27,428 --> 00:23:37,169
+Zelfs toen journalist David Hoffman in 2009 zijn met een Pulitzerprijs bekroonde boek 'The Dead Hand' publiceerde — waarin hij de privénotities van Vitaly Kataev opgroef
+
+216
+00:23:37,372 --> 00:23:45,423
+naast het Wired-interview van Nicholas Thompson met Valery Yarynich — gingen de meeste lezers ervan uit dat ze een postume geschiedenis lazen over een machine uit een verdwenen rijk.
+
+217
+00:23:45,443 --> 00:23:54,903
+Toen gaf de commandant van Ruslands Strategische Raketstrijdkrachten — kolonel-generaal Sergey Karakaev — in december 2011 een officieel interview
+
+218
+00:23:55,107 --> 00:24:04,108
+aan de Russische krant Komsomolskaya Pravda en beantwoordde de vraag zonder omwegen: 'Het Perimeter-systeem staat vandaag in gevechtsdienst.'
+
+219
+00:24:04,128 --> 00:24:14,600
+Zeven jaar later, in november 2018, verklaarde de gepensioneerde stafchef van de Strategische Raketstrijdkrachten, kolonel-generaal Viktor Yesin, publiekelijk dat Perimeter nog steeds
+
+220
+00:24:14,620 --> 00:24:25,263
+functioneerde en was gemoderniseerd — al waarschuwde hij dat het systeem, mocht het ooit na een eerste aanval worden geactiveerd, alleen nog de raketten kon lanceren die de eerste klap hadden overleefd.
+
+221
+00:24:25,283 --> 00:24:29,926
+Meer dan een halve eeuw na Decreet 695-227
+
+222
+00:24:30,145 --> 00:24:34,170
+is de kernparadox van Perimeter nooit opgelost.
+
+223
+00:24:34,533 --> 00:24:42,992
+Gebouwd om te voorkomen dat uitgeputte leiders tijdens een waarschuwingstijd van tien minuten in blinde paniek zouden vuren, hing het af van een verborgen keten van oppervlaktesensoren,
+
+224
+00:24:43,012 --> 00:24:54,562
+begraven kabels en vliegende radiozenders waarvan de precieze hardware — en de precieze mate van menselijke controle — tot op de dag van vandaag geheim blijven.
+
+225
+00:24:55,259 --> 00:24:56,059
+Het officiële dossier eindigt hier.
+
+226
+00:24:56,079 --> 00:24:58,240
+Dit is Omitted.
+
+227
+00:24:58,636 --> 00:25:06,090
+En als je de vijfdaagse NAVO-oorlogsoefening van november 1983 wilt zien — nauwelijks veertien maanden voordat Perimeter in gevechtsdienst ging — die de
+
+228
+00:25:06,240 --> 00:25:14,499
+Sovjet-inlichtingendienst deed vrezen dat een echte verrassingsaanval schuil kon gaan achter een oefening, klik dan hier om te zien wat er werkelijk gebeurde tijdens Able Archer 83.
