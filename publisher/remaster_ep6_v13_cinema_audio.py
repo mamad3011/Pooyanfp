@@ -307,32 +307,38 @@ def download_and_convert(name: str, url: str, out_dir: Path, is_music: bool = Fa
     raise RuntimeError(f"Failed downloading {name} from {url}")
 
 
-def synth_gemini_tts(clip: Dict[str, Any], out_dir: Path, api_key: str) -> Path:
-    eq_wav = out_dir / f"{clip['id']}_eq.wav"
-    if eq_wav.exists() and eq_wav.stat().st_size > 15000:
-        return eq_wav
-    raw_wav = out_dir / f"{clip['id']}_raw.wav"
-    url = "https://generativelanguage.googleapis.com/v1beta/interactions"
-    payload = {
-        "model": "gemini-3.8-flash-tts",
-        "input": [{
-            "type": "user_input",
-            "content": [{
-                "type": "text",
-                "text": clip["text"],
-                "annotations": [{"type": "speech_metadata", "style": clip["style"]}],
-            }],
-        }],
-        "response_format": {"type": "audio"},
-        "generation_config": {"speech_config": [{"voice": clip["voice"]}]},
-    }
-    body = json.dumps(payload).encode("utf-8")
+EDGE_VOICE_MAP = {
+    "Fenrir": "en-US-ChristopherNeural",   # Deep grave older male (Soviet generals)
+    "Algenib": "en-GB-RyanNeural",         # Authoritative distinct elder baritone
+    "Orus": "en-US-AndrewNeural",          # Crisp American nuclear scholar / launch officer
+    "Puck": "en-US-GuyNeural",             # Sharp 1993 NYT broadcast correspondent / pilot
+    "Charon": "en-US-SteffanNeural",       # Warm solemn presidential broadcast voice
+}
+
+
+def _synth_raw_tts_with_fallback(clip: Dict[str, Any], raw_wav: Path, api_key: str) -> str:
+    """Try Gemini TTS models with separate daily quotas, then fallback seamlessly to Microsoft Neural edge-tts."""
     headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
 
-    for attempt in range(1, 5):
+    # 1. Try Gemini 3.8 Flash-Lite TTS (separate quota from 3.8-flash-tts!)
+    for mdl in ("gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"):
         try:
-            req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+            payload = {
+                "model": mdl,
+                "input": [{
+                    "type": "user_input",
+                    "content": [{
+                        "type": "text",
+                        "text": clip["text"],
+                        "annotations": [{"type": "speech_metadata", "style": clip["style"]}],
+                    }],
+                }],
+                "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": clip["voice"]}]},
+            }
+            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             audio_b64 = None
             for step in data.get("steps", []):
@@ -340,42 +346,91 @@ def synth_gemini_tts(clip: Dict[str, Any], out_dir: Path, api_key: str) -> Path:
                     for item in step.get("content", []):
                         if item.get("type") == "audio" and item.get("data"):
                             audio_b64 = item["data"]
-            if not audio_b64:
-                raise RuntimeError(f"No audio in TTS response for {clip['id']}")
-            raw_wav.write_bytes(base64.b64decode(audio_b64))
-            # Check duration and tempo-fit if this is a timed Voice-2/Voice-3 replacement
-            p = subprocess.run(
-                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(raw_wav)],
-                capture_output=True, text=True, check=True,
-            )
-            dur = float(p.stdout.strip() or 1.0)
-            tempo_flt = ""
-            if "start" in clip and "end" in clip and clip["end"] > clip["start"]:
-                slot_dur = max(1.0, (clip["end"] - clip["start"]) - 0.15)
-                ratio = dur / slot_dur
-                ratio = max(0.86, min(1.18, ratio))
-                if abs(ratio - 1.0) > 0.02:
-                    tempo_flt = f",atempo={ratio:.3f}"
-            flt = EQ_FILTERS[clip["eq"]] + tempo_flt + ",loudnorm=I=-15.5:TP=-2:LRA=7"
-            subprocess.run(
-                ["ffmpeg", "-y", "-v", "error", "-i", str(raw_wav), "-af", flt, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(eq_wav)],
-                check=True,
-            )
-            p2 = subprocess.run(
-                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(eq_wav)],
-                capture_output=True, text=True, check=True,
-            )
-            print(f"  [TTS OK] {clip['id']} ({clip['voice']}, {clip['eq']}) raw={dur:.2f}s -> fitted={float(p2.stdout.strip()):.2f}s", flush=True)
-            time.sleep(0.8)
-            return eq_wav
+            if audio_b64:
+                raw_wav.write_bytes(base64.b64decode(audio_b64))
+                return mdl
         except urllib.error.HTTPError as e:
-            err = e.read().decode("utf-8", "replace")[:260]
-            print(f"  [TTS HTTP {e.code}] {clip['id']} try {attempt}: {err}", flush=True)
-            time.sleep(4 * attempt)
+            err = e.read().decode("utf-8", "replace")[:160]
+            print(f"  [{mdl} HTTP {e.code}] {clip['id']}: {err}", flush=True)
         except Exception as e:
-            print(f"  [TTS ERR] {clip['id']} try {attempt}: {e}", flush=True)
-            time.sleep(3 * attempt)
-    raise RuntimeError(f"Failed TTS synthesis for {clip['id']}")
+            print(f"  [{mdl} ERR] {clip['id']}: {e}", flush=True)
+
+    # 2. Try Gemini 2.5 Flash Preview TTS (separate quota via generateContent, returns 24kHz PCM -> wrap WAV)
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": f"Speak in this exact style ({clip['style']}): {clip['text']}"}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": clip["voice"]}}},
+            },
+        }
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        for pt in parts:
+            inl = pt.get("inlineData") or pt.get("inline_data") or {}
+            if inl.get("data"):
+                pcm = base64.b64decode(inl["data"])
+                raw_pcm = raw_wav.with_suffix(".pcm")
+                raw_pcm.write_bytes(pcm)
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(raw_pcm), str(raw_wav)],
+                    check=True,
+                )
+                raw_pcm.unlink(missing_ok=True)
+                return "gemini-2.5-flash-preview-tts"
+    except urllib.error.HTTPError as e:
+        err = e.read().decode("utf-8", "replace")[:160]
+        print(f"  [gemini-2.5-tts HTTP {e.code}] {clip['id']}: {err}", flush=True)
+    except Exception as e:
+        print(f"  [gemini-2.5-tts ERR] {clip['id']}: {e}", flush=True)
+
+    # 3. Guaranteed Unlimited Neural Fallback: Microsoft Neural edge-tts (distinct pitch & voice per character!)
+    edge_voice = EDGE_VOICE_MAP.get(clip["voice"], "en-US-ChristopherNeural")
+    pitch = "-6Hz" if clip["voice"] in ("Fenrir", "Algenib") else ("-2Hz" if clip["voice"] == "Charon" else "+0Hz")
+    rate = "-4%" if clip["voice"] in ("Fenrir", "Algenib", "Charon") else "+2%"
+    tmp_mp3 = raw_wav.with_suffix(".edge.mp3")
+    subprocess.run(
+        ["edge-tts", "--voice", edge_voice, "--pitch", pitch, "--rate", rate, "--text", clip["text"], "--write-media", str(tmp_mp3)],
+        check=True,
+    )
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_mp3), "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(raw_wav)], check=True)
+    tmp_mp3.unlink(missing_ok=True)
+    return f"edge-tts:{edge_voice}"
+
+
+def synth_gemini_tts(clip: Dict[str, Any], out_dir: Path, api_key: str) -> Path:
+    eq_wav = out_dir / f"{clip['id']}_eq.wav"
+    if eq_wav.exists() and eq_wav.stat().st_size > 15000:
+        return eq_wav
+    raw_wav = out_dir / f"{clip['id']}_raw.wav"
+    engine_used = _synth_raw_tts_with_fallback(clip, raw_wav, api_key)
+
+    p = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(raw_wav)],
+        capture_output=True, text=True, check=True,
+    )
+    dur = float(p.stdout.strip() or 1.0)
+    tempo_flt = ""
+    if "start" in clip and "end" in clip and clip["end"] > clip["start"]:
+        slot_dur = max(1.0, (clip["end"] - clip["start"]) - 0.15)
+        ratio = max(0.86, min(1.18, dur / slot_dur))
+        if abs(ratio - 1.0) > 0.02:
+            tempo_flt = f",atempo={ratio:.3f}"
+    flt = EQ_FILTERS[clip["eq"]] + tempo_flt + ",loudnorm=I=-15.5:TP=-2:LRA=7"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(raw_wav), "-af", flt, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(eq_wav)],
+        check=True,
+    )
+    p2 = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(eq_wav)],
+        capture_output=True, text=True, check=True,
+    )
+    print(f"  [TTS OK via {engine_used}] {clip['id']} ({clip['voice']}, {clip['eq']}) raw={dur:.2f}s -> fitted={float(p2.stdout.strip()):.2f}s", flush=True)
+    time.sleep(0.5)
+    return eq_wav
 
 
 def add_looped_music(
