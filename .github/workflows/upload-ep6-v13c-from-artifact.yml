@@ -1,0 +1,57 @@
+name: Upload Ep6 v1.3c Master from Artifact to YouTube (Private)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'GitHub Actions run ID containing ep6-v13-master-mp4 artifact'
+        required: true
+        default: '52534603094'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload-ep6-v13c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Pooyanfp publisher & Ep6 bundle
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            publisher
+            videos/dead-hand-perimeter/v1_1_ready_bundle
+            videos/dead-hand-perimeter/thumbnails_v4_FINAL
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Download Verified Ep6 v1.3c Master MP4 Artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ep6_upload
+          gh run download "${{ inputs.source_run_id }}" -n ep6-v13-master-mp4 -D /tmp/ep6_upload
+          ls -lh /tmp/ep6_upload/
+          ACTUAL_SHA=$(sha256sum /tmp/ep6_upload/OmittedHQ_Ep6_Dead_Hand_v1_3_MASTER_1080p.mp4 | awk '{print $1}')
+          echo "SHA-256: $ACTUAL_SHA"
+          if [ "$ACTUAL_SHA" != "3deb60efa3ef85d5976804bf880f90da1e6b4b283e7d764e4a3273e200158693" ]; then
+            echo "SHA-256 MISMATCH!"
+            exit 1
+          fi
+
+      - name: Upload Ep6 v1.3c Private to @OmittedHQ with Thumbnail + 4 Aligned Subtitles
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          node publisher/youtube.mjs upload \
+            /tmp/ep6_upload/OmittedHQ_Ep6_Dead_Hand_v1_3_MASTER_1080p.mp4 \
+            --meta videos/dead-hand-perimeter/v1_1_ready_bundle/meta_v13c_upload.json
