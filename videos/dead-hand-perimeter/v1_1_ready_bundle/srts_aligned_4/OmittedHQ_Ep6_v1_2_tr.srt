@@ -1,0 +1,911 @@
+1
+00:00:00,653 --> 00:00:03,712
+Bu Sovyet roketi savaş başlığı taşımıyordu.
+
+2
+00:00:03,732 --> 00:00:06,686
+Sadece ateşleme emrini taşıyordu.
+
+3
+00:00:06,706 --> 00:00:10,744
+Burun konisinin içinde hiçbir nükleer yük yoktu.
+
+4
+00:00:10,764 --> 00:00:17,943
+Bunun yerine Sovyet mühendisler, radyasyonla kaplı bir gökyüzüne tırmanıp
+
+5
+00:00:18,880 --> 00:00:23,499
+on bir saat dilimindeki tüm sağlam füze silolarına fırlatma kodlarını yayınlayacak 1.400 kilogramlık bir radyo vericisi yerleştirdi.
+
+6
+00:00:23,826 --> 00:00:31,917
+Ocak 1985'te Sovyetler Birliği, bu gizli yedek komuta mimarisini muharebe görevine soktu.
+
+7
+00:00:33,013 --> 00:00:35,689
+Resmi kod adı Perimetr'di.
+
+8
+00:00:36,079 --> 00:00:37,745
+Batı ise ona Ölü El adını verdi.
+
+9
+00:00:37,905 --> 00:00:38,869
+Otuz yılı aşkın süredir tek bir ürkütücü soru,
+
+10
+00:00:39,060 --> 00:00:46,710
+eski Sovyet generallerini, Batılı istihbarat analistlerini ve nükleer tarihçileri ikiye bölüyor:
+
+11
+00:00:47,380 --> 00:00:52,053
+Moskova sürpriz bir ilk saldırıda yok olsaydı, sensörlerle fırlatma arasında gerçekten
+
+12
+00:00:52,209 --> 00:00:59,810
+bir insan duruyor muydu; yoksa Sovyetler Birliği cephaneliğini kendi kendine ateşlenecek şekilde mi kurmuştu?
+
+13
+00:00:59,880 --> 00:01:01,663
+Gerçek arşivler, derli toplu bir Hollywood efsanesi sunmuyor.
+
+14
+00:01:01,840 --> 00:01:07,206
+Sistemin denetimine katılan generaller bile onun ne kadar ileri gittiği konusunda anlaşamadı.
+
+15
+00:01:07,339 --> 00:01:13,599
+Moskova'nın neden kendi başkentinden bile uzun yaşamak üzere tasarlanmış bir roket ürettiğini anlamak için,
+
+16
+00:01:13,689 --> 00:01:17,206
+Soğuk Savaş komuta sisteminin acımasız matematiğine yakından bakmalısınız.
+
+17
+00:01:17,500 --> 00:01:21,327
+1960'lar ve 1970'ler boyunca, yani karadan fırlatılan kıtalararası balistik füzelerin
+
+18
+00:01:21,494 --> 00:01:26,541
+klasik çağında, her iki süper güç de yaklaşık otuz dakikalık bir saatle yaşıyordu.
+
+19
+00:01:26,939 --> 00:01:32,403
+Amerikan Minuteman füzeleri Montana veya Kuzey Dakota'daki silolardan havalandığında,
+
+20
+00:01:32,620 --> 00:01:35,690
+Sovyet erken uyarı radarlarının çarpışmadan önce yaklaşık yarım saati vardı.
+
+21
+00:01:37,053 --> 00:01:39,477
+Otuz dakika kısa gelebilir.
+
+22
+00:01:39,497 --> 00:01:40,298
+Bir nükleer komuta merkezinin içinde ise hayati bir can simididir.
+
+23
+00:01:40,465 --> 00:01:47,331
+Radar ekiplerine ekrandaki izlerin gerçek savaş başlığı mı yoksa teknik bir arıza mı olduğunu doğrulamak,
+
+24
+00:01:47,351 --> 00:01:54,950
+Genel Sekreter'e ulaşmak ve onaylı kodları komuta zincirinden aşağı iletmek için zaman tanır.
+
+25
+00:01:55,209 --> 00:02:01,293
+1970'lere gelindiğinde Sovyet askeri planlamacıları, bu güvenlik payının giderek eridiğini gördü.
+
+26
+00:02:01,787 --> 00:02:11,716
+Gelişen Amerikan füze isabeti ve MIRV olarak bilinen çoklu bağımsız hedeflenebilir başlıklar, Sovyet Genelkurmayı'nda kasvetli bir yeni korku doğurdu:
+
+27
+00:02:11,929 --> 00:02:19,307
+Şehirlere değil, doğrudan Moskova'nın komuta sığınaklarına, liderlik yerleşkelerine ve yer altındaki iletişim merkezlerine yönelik nokta atışı bir saldırı.
+
+28
+00:02:19,327 --> 00:02:24,510
+Ardından 1983 sonlarında psikolojik saat tamamen çöktü.
+
+29
+00:02:24,908 --> 00:02:30,333
+Amerika Birleşik Devletleri, Batı Almanya'ya yüksek isabetli Pershing II balistik füzelerini konuşlandırmaya başladı.
+
+30
+00:02:30,353 --> 00:02:33,123
+Gizliliği kaldırılan ABD Kara Kuvvetleri teknik kayıtlarına göre,
+
+31
+00:02:34,087 --> 00:02:37,590
+Pershing II'nin resmi harekat menzili yaklaşık 1.800 kilometreydi;
+
+32
+00:02:38,134 --> 00:02:42,756
+yani Batı Almanya'daki fırlatma sahalarından Moskova'ya ulaşmanın hemen sınırında kalıyordu.
+
+33
+00:02:42,959 --> 00:02:50,606
+Ancak Sovyet askeri istihbaratı Amerikan güvencelerine güvenmedi; Sovyet planlamacıları Pershing II'nin 2.500 kilometreye kadar ulaşabileceğini varsaydı
+
+34
+00:02:50,626 --> 00:02:58,796
+ve bu da Moskova komuta ağını tespitten çarpışmaya kadar yalnızca altı ila on dakikalık bir uyarı süresiyle menzil içine sokuyordu.
+
+35
+00:02:59,111 --> 00:03:02,843
+1990'a gelindiğinde ise Amerikan Trident D-5 denizaltından fırlatılan füzeleri,
+
+36
+00:03:03,087 --> 00:03:07,616
+kıyıya çok yakın mesafeden sert hedeflere gerçek isabet gücü ekleyerek uyarı penceresini daha da daraltacaktı.
+
+37
+00:03:07,699 --> 00:03:13,292
+Altı ila on dakikalık bir saatin insan muhakemesine neler yaptığına bakın.
+
+38
+00:03:13,506 --> 00:03:14,306
+Bir radar yanıp söner.
+
+39
+00:03:14,326 --> 00:03:15,483
+Sensörleri kontrol ederken iki dakika eriyip gider.
+
+40
+00:03:15,620 --> 00:03:20,270
+Üç dakika daha üst düzey siyasi liderleri uyandırmaya ve acil durum kodlarını doğrulamaya gider.
+
+41
+00:03:20,487 --> 00:03:24,538
+Bu da yorgun tek bir lidere, uyarının gerçek mi
+
+42
+00:03:24,614 --> 00:03:29,593
+yoksa medeniyeti sona erdirecek teknik bir arıza mı olduğuna karar vermesi için yalnızca birkaç dakika bırakır.
+
+43
+00:03:29,613 --> 00:03:33,285
+Ve yanlış alarmlar korkutucu derecede gerçekti.
+
+44
+00:03:33,305 --> 00:03:46,630
+26 Eylül 1983'te Moskova'nın güneyindeki Serpuhov-15 erken uyarı merkezinde, Sovyet nöbetçi subayı Stanislav Petrov uydu ekranının
+
+45
+00:03:46,980 --> 00:03:56,806
+beş Amerikan kıtalararası füzesinin yaklaştığını bildirmesini izledi ve büyük ölçüde sağduyusuyla eğitimine dayanarak bunun gerçek bir saldırı değil sistem arızası olduğu sonucuna vardı.
+
+46
+00:03:57,348 --> 00:04:00,022
+Haklıydı.
+
+47
+00:04:00,564 --> 00:04:05,223
+Yüksek irtifa bulutlarından yansıyan güneş ışığı yörünge sensörlerini yanıltmıştı.
+
+48
+00:04:05,719 --> 00:04:09,679
+O tek gece, Sovyetler Birliği'nin en derin yapısal zafiyetini açığa çıkardı.
+
+49
+00:04:10,410 --> 00:04:17,045
+1983 ve 1984'te hizmete giren Kazbek komuta ağı ve taşınabilir Çeget nükleer çantaları üzerine kurulu
+
+50
+00:04:17,779 --> 00:04:24,890
+olağan Sovyet nükleer doktrininde, fırlatma yetkisi kesin olarak yukarıdan aşağıya akıyordu.
+
+51
+00:04:25,120 --> 00:04:27,966
+Şifreli üç Çeget terminali sürekli olarak Genel Sekreter,
+
+52
+00:04:27,986 --> 00:04:33,110
+Savunma Bakanı ve Genelkurmay Başkanı ile birlikte taşınıyordu.
+
+53
+00:04:33,460 --> 00:04:39,950
+Yaygın efsanenin aksine, bir Çeget çantasındaki tuşa basmak tek bir roketi doğrudan ateşlemiyordu.
+
+54
+00:04:40,347 --> 00:04:44,500
+Bunun yerine Genelkurmay harekat odasına şifreli bir yetkilendirme sinyali gönderiyor,
+
+55
+00:04:44,520 --> 00:04:52,534
+oradaki nöbetçi subaylar da ülke genelindeki füze alaylarına kilit açma ve icra kodlarını iletiyordu.
+
+56
+00:04:52,948 --> 00:04:57,030
+Bu çok katmanlı güvenlik mekanizması, yetkisiz bir fırlatmayı önlemek için tasarlanmıştı.
+
+57
+00:04:57,380 --> 00:04:59,662
+Ne var ki korkutucu bir tekil arıza noktası da yaratıyordu.
+
+58
+00:04:59,996 --> 00:05:07,636
+Bir baş kesme saldırısı ilk on dakikada Kremlin'i ve Genelkurmayı devre dışı bırakırsa,
+
+59
+00:05:07,848 --> 00:05:17,374
+Sibirya'nın derinliklerindeki sağ kalan füze ekipleri ölü konsollara bakakalabilir, tek bir misilleme başlığının bile kilidini açıp ateşleyemezdi.
+
+60
+00:05:17,868 --> 00:05:25,757
+Bu durum Sovyet liderliğini iki felaket seçeneği arasına sıkıştırdı: Ya doğrulanmamış ilk uyarıda ateşleyip
+
+61
+00:05:26,315 --> 00:05:31,490
+kazara kıyamet riskini göze almak ya da doğrulamak için bekleyip Moskova'yı ve karşılık verme gücünü tamamen kaybetmek.
+
+62
+00:05:31,640 --> 00:05:35,760
+Oysa Pershing II Alman yollarına çıkmadan çok önce,
+
+63
+00:05:35,882 --> 00:05:39,796
+gizli bir Sovyet roket mühendisi çevresi radikal bir üçüncü seçenek inşa etmeye çoktan başlamıştı.
+
+64
+00:05:40,079 --> 00:05:46,126
+Popüler Soğuk Savaş anlatıları, Moskova'nın Ölü El'i Ronald Reagan'ın 1983 Yıldız Savaşları konuşmasına
+
+65
+00:05:46,340 --> 00:05:51,370
+ya da Avrupa'daki Pershing II füzelerine ani bir tepki olarak kurduğunu sık sık iddia eder.
+
+66
+00:05:51,600 --> 00:05:53,623
+Arşiv tarihleri bunun yanlış olduğunu kanıtlıyor.
+
+67
+00:05:53,827 --> 00:05:59,995
+30 Ağustos 1974'te, yani Yıldız Savaşları'ndan tam dokuz yıl, Pershing II'den dokuz yıl
+
+68
+00:06:01,796 --> 00:06:09,030
+ve Trident D-5'in hizmete girmesinden on altı yıl önce Sovyet Bakanlar Kurulu sessizce 695-227 sayılı Kararname'yi imzaladı.
+
+69
+00:06:09,684 --> 00:06:19,549
+Kararname, Perimetr kod adlı ve GRAU indeksi 15E601 olan son derece gizli bir yedek komuta mimarisine yetki verdi.
+
+70
+00:06:20,107 --> 00:06:29,342
+Ana roket geliştirme görevi Sovyet Ukraynası'nın Dnipropetrovsk kentindeki OKB-586, yani Yujnoye Tasarım Bürosu'na verildi; büro, uzman elektronik ve kontrol
+
+71
+00:06:29,676 --> 00:06:37,870
+enstitüleriyle, özellikle Taras Sokolov'un kurduğu ve Sovyet stratejik komuta ağlarına öncülük eden Leningrad'daki NPO İmpuls ile birlikte çalıştı.
+
+72
+00:06:38,268 --> 00:06:42,689
+Kazbek ile paralel geliştirilen Perimetr, tek bir kabus senaryosu için tasarlanmıştı:
+
+73
+00:06:43,319 --> 00:06:50,950
+Her konvansiyonel komuta merkezi ve her olağan iletişim hattı silinmiş olsa bile kesin misilleme sağlamak.
+
+74
+00:06:51,268 --> 00:06:53,379
+Önlerindeki en zorlu engel yalnızca bir patlama dalgasından sağ çıkmak değildi.
+
+75
+00:06:53,466 --> 00:06:57,489
+Nükleer savaşın bizzat fiziğinden sağ çıkmaktı.
+
+76
+00:06:57,509 --> 00:07:06,341
+Yüksek irtifada gerçekleşen bir nükleer patlama, korumasız devreleri yakabilen
+
+77
+00:07:06,883 --> 00:07:11,449
+ve binlerce kilometre boyunca standart radyo bantlarını karartan şiddetli bir elektromanyetik darbe açığa çıkarır.
+
+78
+00:07:12,919 --> 00:07:20,430
+Daha da sinsi bir şekilde, yoğun gama ve X-ışını patlamaları üst atmosferi yoğun serbest elektron bulutlarına iyonize ederek
+
+79
+00:07:21,180 --> 00:07:26,710
+olağan kısa dalga radyo yayınlarını dakikalar veya saatler boyunca dağıtır, emer ve bozar.
+
+80
+00:07:27,212 --> 00:07:29,086
+Sabit hatlar yanar.
+
+81
+00:07:29,900 --> 00:07:30,608
+Mikrodalga kuleleri devrilir.
+
+82
+00:07:30,628 --> 00:07:32,294
+Uydular kör olur.
+
+83
+00:07:32,900 --> 00:07:36,146
+Moskova'dan çıkan derine gömülü bakır ana hatlar bile,
+
+84
+00:07:36,166 --> 00:07:41,349
+komuta merkezlerini hedef alan yüzeye yakın patlamalarla parçalanabilir.
+
+85
+00:07:41,699 --> 00:07:47,010
+Atmosferin kendisi radyoya düşman kesilmişken, Ay'dan daha geniş bir kıtaya yayılmış
+
+86
+00:07:47,240 --> 00:07:53,697
+yüzlerce güçlendirilmiş siloya onaylı bir ateşleme emrini nasıl iletirsiniz?
+
+87
+00:07:55,033 --> 00:08:00,909
+Yujnoye'nin çözümü acımasızca doğrudan oldu: Yer kuleleri sağ kalmayacaksa, radyo kulesini üst atmosfere fırlat.
+
+88
+00:08:00,929 --> 00:08:06,104
+Mühendisler, NATO'nun SS-17 olarak bildiği operasyonel bir kıtalararası balistik füzeyi,
+
+89
+00:08:06,124 --> 00:08:11,470
+yani MR-UR-100'ü aldı ve nükleer savaş başlığını söktü.
+
+90
+00:08:11,640 --> 00:08:21,430
+Yerine 15B99 kodlu özel bir 1.412 kilogramlık faydalı yük tasarladılar:
+
+91
+00:08:21,876 --> 00:08:32,510
+Nükleer karartma parazitini delip kodlu fırlatma sinyallerini iletebilen ve uçuş boyunca kararlı yönelimini koruyan, ağır zırhlı, radyasyona dayanıklı yüksek güçlü bir radyo vericisi.
+
+92
+00:08:32,972 --> 00:09:25,569
+Modifiye edilen roket, 15P011 komuta füzesi kompleksinin merkezindeki 15A11 oldu.
+
+93
+00:09:26,173 --> 00:09:31,103
+Muharip bir kıtalararası füzenin aksine, 15A11 hiçbir zaman Amerika Birleşik Devletleri'ni hedef almıyordu.
+
+94
+00:09:31,440 --> 00:09:42,210
+Ana motoru bile ateşlenmeden önce basınçlı bir gaz jeneratörüyle güçlendirilmiş silosundan soğuk fırlatmayla çıkarılan roket, Sovyet ana karası üzerinde dik bir
+
+95
+00:09:42,230 --> 00:09:57,946
+balistik yörüngeyle yükselecek, güçlendirilmiş vericisine geniş füze sahaları üzerinde engelsiz görüş hattı sağlayacak ve uçuş sırasında onaylı kilit açma ile fırlatma emirlerini doğrudan aşağıdaki sağ kalan silolara, mobil rampalara ve komuta merkezlerine yayınlayacaktı.
+
+96
+00:09:57,966 --> 00:10:05,350
+Mühendisler, beton tüpünün içinde bekleyen komuta füzesinin kendisini de korumak zorundaydı.
+
+97
+00:10:05,593 --> 00:10:17,686
+Silo kapağı aşırı patlama basıncına dayanacak şekilde güçlendirildi, burun konisi zırhı simüle edilmiş nükleer ortamlarda yoğun radyasyon patlamalarına karşı test edildi ve radyo vericisi
+
+98
+00:10:17,972 --> 00:10:27,477
+sağlam kalan bir silo yüzey antenlerini kaybetmiş olsa bile yer altındaki alıcılarının tepeden gelen fırlatma yetkisini yakalayabilmesi için dayanıklı frekans bantları arasında sürekli geçiş yapacak biçimde tasarlandı.
+
+99
+00:10:27,920 --> 00:10:31,629
+Uçuş testleri 1979'da Baykonur sahasında başladı ve
+
+100
+00:10:32,699 --> 00:10:38,867
+o yılın 26 Aralık tarihinde bir verici eşdeğeri kullanılarak ilk başarılı uçuş içi test yayını gerçekleştirildi.
+
+101
+00:10:38,887 --> 00:10:47,902
+1979 ile 1986 arasında Sovyet mühendisler altısı tam başarılı, biri kısmen başarılı yedi uçuş fırlatması gerçekleştirerek
+
+102
+00:10:48,204 --> 00:10:54,904
+uçan bir komuta roketinin uzayın sınırından yer altındaki füze silolarıyla güvenilir biçimde iletişim kurabildiğini kanıtladı.
+
+103
+00:11:06,252 --> 00:11:07,904
+Bu, iletim sorununu çözdü.
+
+104
+00:11:08,083 --> 00:11:15,165
+Ancak hikayemizin merkezindeki o dehşet verici soruyu çözmedi.
+
+105
+00:11:15,425 --> 00:11:19,708
+Moskova çoktan yok olmuşsa, komuta roketinin tetiğini gerçekte kim ya da ne çekiyordu?
+
+106
+00:11:19,728 --> 00:11:23,481
+İşte gerçek tarih kayıtları tam burada,
+
+107
+00:11:23,705 --> 00:11:29,141
+internet üzerindeki basit bir özetin kabul edeceğinden çok daha belirsiz ve çok daha rahatsız edici bir hal alıyor.
+
+108
+00:11:29,620 --> 00:11:35,235
+Çünkü 1990'ların başında eski üst düzey Sovyet yetkilileri nihayet Amerikalı araştırmacılarla konuşmaya başladığında,
+
+109
+00:11:36,005 --> 00:11:40,047
+hepsi aynı hikayeyi anlatmadı.
+
+110
+00:11:40,067 --> 00:11:48,664
+1992'de Amerikan savunma şirketi BDM International tarafından yürütülen Pentagon destekli bir sözlü tarih projesi kapsamında,
+
+111
+00:11:48,684 --> 00:11:59,843
+görüşmeciler Sovyet nükleer yapılanmasının emekli devleriyle masaya oturdu; bu görüşmeler daha sonra George Washington Üniversitesi Ulusal Güvenlik Arşivi'nde toplandı.
+
+112
+00:12:00,326 --> 00:12:03,400
+Anlatılarının ne kadar keskin biçimde çatıştığına kulak verin.
+
+113
+00:12:03,420 --> 00:12:13,610
+Stratejik Roket Kuvvetleri eski Kurmay Başkan Yardımcısı Korgeneral Varfolomey Korobuşin, görüşmecilere Sovyetler Birliği'nin bir sisteme sahip olduğunu söyledi;
+
+114
+00:12:13,680 --> 00:12:28,472
+yalnızca kriz anında açılan, tüm komuta merkezleri ve siyasi liderler yok edilmiş olsa bile sensörler ışık, radyoaktivite ve aşırı basınç algıladığında tüm füzeleri otomatik fırlatan bir sistem.
+
+115
+00:12:28,492 --> 00:12:36,500
+Merkez Komite Savunma Sanayii Dairesi kıdemli danışmanı Vitali Katayev de sistemin 1980'lerin başında faal olduğunu,
+
+116
+00:12:36,520 --> 00:12:44,695
+ağır bir kriz sırasında elle kurulduğunu ve ışık, sismik, radyasyon ve atmosfer sensörlerine bağlandığını doğruladı.
+
+117
+00:12:44,715 --> 00:12:52,949
+Buna karşılık içeriden başka bir üst düzey isim, 1984'ten 1990'a kadar Genelkurmay Başkanı'nın baş doktrin danışmanı olan
+
+118
+00:12:53,139 --> 00:12:57,452
+Korgeneral Andrian Danileviç, tam otomatik sistem iddiasını kesin bir dille yalanladı.
+
+119
+00:12:57,472 --> 00:13:03,390
+BDM görüşmecilerine Sovyet planlamacıların tam otomatik tetikleme sistemlerini değerlendirdiğini,
+
+120
+00:13:03,713 --> 00:13:06,982
+onları fazlasıyla tehlikeli bulduğunu ve geliştirilmesini durdurduğunu söyledi.
+
+121
+00:13:07,002 --> 00:13:14,710
+Peki Sovyet ordusunun en tepesindeki isimler nasıl bu kadar taban tabana zıt yanıtlar verebiliyordu?
+
+122
+00:13:15,540 --> 00:13:33,130
+En net teknik açıklama birbiriyle örtüşen üç kaynaktan geldi: Doğrudan Perimetr'in komuta mimarisi üzerinde çalışan Albay Valeri Yariniç; Vitali Katayev'in özel belgelerini inceleyen Pulitzer ödüllü gazeteci David Hoffman
+
+123
+00:13:33,360 --> 00:13:47,150
+—ki o belgeleri Ölü El kitabı için Stanford'daki Hoover Enstitüsü'nde incelemişti— ve belgelenmiş tasarımın son çare güvenlik bariyeri olarak nihai insan adımını koruduğunu belirten Rus araştırmacı Pavel Podvig.
+
+124
+00:13:47,611 --> 00:13:55,681
+Hem Hoffman hem de Yariniç, Sovyet mühendislerin bir dönem tam otomatik bir kıyamet makinesi için taslak öneriler hazırladığını ve
+
+125
+00:13:55,826 --> 00:14:04,030
+Yüksek Komuta'nın bu planlara bakıp onları delice bularak reddettiğini, döngünün içinde bir insan güvenlik duvarı bırakmakta ısrar ettiğini doğruladı.
+
+126
+00:14:04,300 --> 00:14:08,062
+Valeri Yariniç, Eylül 2009'da Wired dergisinde Nicholas Thompson'a verdiği dönüm noktası niteliğindeki röportajda,
+
+127
+00:14:10,133 --> 00:14:14,184
+Perimetr'in gerçekte kullandığı dört adımlı koşullu mantığı ortaya koydu.
+
+128
+00:14:14,557 --> 00:14:19,330
+Birincisi: Barış zamanında sistem tamamen uyku halindeydi.
+
+129
+00:14:19,560 --> 00:14:23,830
+Ağır bir kriz sırasında üst düzey bir siyasi veya askeri liderin sistemi elle açması gerekiyordu.
+
+130
+00:14:24,500 --> 00:14:32,142
+İkincisi: Sistem kurulduktan sonra Perimetr, Sovyet toprakları genelindeki sensör ağını tarayarak
+
+131
+00:14:32,444 --> 00:14:40,760
+nükleer patlamaların şaşmaz izlerini arıyordu: yoğun ışık parlaması, sismik şok, atmosferik aşırı basınç ve radyasyon.
+
+132
+00:14:40,780 --> 00:14:47,729
+Üçüncüsü: Genelkurmay harekat odasına giden iletişim hatlarının hala canlı olup olmadığını test ediyordu.
+
+133
+00:14:48,040 --> 00:14:52,470
+Komutanlar hala yanıt verebiliyorsa ya da başka bir onay gelmeden yaklaşık on beş dakika ila bir saat geçerse,
+
+134
+00:14:52,660 --> 00:14:58,090
+sistem liderliğin sağ kaldığını varsayıp kendini tekrar kapatıyordu.
+
+135
+00:14:58,560 --> 00:15:03,090
+Dördüncüsü: Perimetr yalnızca sensörler nükleer çarpmaları doğruladığında ve
+
+136
+00:15:03,560 --> 00:15:07,829
+Genelkurmay'a giden tüm iletişim hatları kesildiğinde harekete geçiyordu.
+
+137
+00:15:08,294 --> 00:15:14,809
+Ve Yariniç'e göre o noktada bile makine füzeleri kendi başına fırlatmıyordu.
+
+138
+00:15:15,279 --> 00:15:20,489
+Bunun yerine, parçalanmış tüm komuta zincirini atlayarak fırlatma yetkisini,
+
+139
+00:15:20,559 --> 00:15:25,529
+yerin derinliklerindeki güçlendirilmiş bir yer altı sığınağında o an nöbette kim varsa ona devrediyordu.
+
+140
+00:15:26,079 --> 00:15:30,949
+Wired'ın aktardığı üzere o nöbetçi subay kıdemli bir komutan da olabilirdi,
+
+141
+00:15:31,139 --> 00:15:36,880
+yer altında sıradan bir vardiya tutan yirmi beş yaşında bir subay da.
+
+142
+00:15:36,900 --> 00:15:43,624
+Yariniç kullanacağı fiili özenle seçmişti: "Patlamalar varsa ve tüm iletişim kesilmişse,
+
+143
+00:15:43,997 --> 00:15:51,674
+o tesisteki insanlar fırlatabilir; altını çizmek isterim, fırlatabilir."
+
+144
+00:15:51,694 --> 00:15:56,829
+Bir an durun ve o odada oturmanın ne demek olduğunu hayal edin.
+
+145
+00:15:57,291 --> 00:15:59,703
+Yerin yüzlerce metre altına gömülü betonarme duvarlar.
+
+146
+00:15:59,962 --> 00:16:03,647
+Gökyüzüne açılan tek bir pencere yok.
+
+147
+00:16:03,906 --> 00:16:05,366
+Moskova'dan hattan gelen tek bir insan sesi yok.
+
+148
+00:16:05,908 --> 00:16:12,989
+Küçük bir nöbetçi ekibine yüzey sensörlerinin tetiklendiğini, Genelkurmay'ın tamamen sessizliğe gömüldüğünü ve
+
+149
+00:16:13,259 --> 00:16:23,589
+koca bir kıtanın nükleer cephaneliğini serbest bırakma kararının artık yalnızca kendi omuzlarında olduğunu bildiren parlak gösterge panoları.
+
+150
+00:16:23,992 --> 00:16:25,539
+Yariniç ve eski Sovyet uzay yetkilisi Aleksandr Jeleznyakov'a göre,
+
+151
+00:16:27,210 --> 00:16:30,961
+bu ürpertici mimari aslında paniğe karşı bir fren olarak düşünülmüştü.
+
+152
+00:16:31,060 --> 00:16:34,973
+Altı dakikalık bir uyarıyla karşı karşıya kalan bir lider Perimetr'i açıp bekleyebilirdi;
+
+153
+00:16:35,231 --> 00:16:40,610
+Moskova silinse bile misillemenin garanti altında olduğunu bilerek.
+
+154
+00:16:41,027 --> 00:16:43,497
+Jeleznyakov'un deyişiyle amaç, "tüm bu sıcak kafalıları ve aşırılıkçıları soğutmaktı.
+
+155
+00:16:43,517 --> 00:16:51,455
+Ne olursa olsun, yine de bir intikam olacaktı."
+
+156
+00:16:51,475 --> 00:16:57,047
+Efsaneyi gerçek arşivlerden ayıran birincil kaynaklı Soğuk Savaş araştırmaları için
+
+157
+00:16:57,180 --> 00:17:03,310
+abone olmayı unutmayın; böylece 1975 Sovyet fırkateyn isyanını anlatan yaklaşan bölümümüzü kaçırmazsınız.
+
+158
+00:17:03,717 --> 00:17:07,687
+Ne var ki o insan güvenlik duvarı tasarımı bile iki acımasız stratejik kusur taşıyordu.
+
+159
+00:17:07,889 --> 00:17:15,190
+Birincisi: Nihai fırlatma kararını yüzeyi hiç görmeyen, yer altına mühürlenmiş yalıtılmış bir nöbetçi ekibine verirseniz,
+
+160
+00:17:15,433 --> 00:17:21,389
+insan hatasını ortadan kaldırmazsınız; onu sadece karanlığın içine taşırsınız.
+
+161
+00:17:21,637 --> 00:17:26,769
+İkincisi: Bir misilleme sigorta poliçesi, ancak rakip onun var olduğunu bilirse caydırıcı olur.
+
+162
+00:17:26,919 --> 00:17:31,038
+Ve Sovyetler Birliği Kasım 1984'te Perimetr'i nihayet canlı olarak test ettiğinde,
+
+163
+00:17:32,620 --> 00:17:38,440
+Amerikan istihbaratı uzaydan izliyordu ama ne gördüğünü neredeyse hiç anlamadı.
+
+164
+00:17:38,460 --> 00:17:45,293
+Kasım 1984'te Amerikan yörünge sensörleri bir Sovyet füze tatbikatı tespit etti.
+
+165
+00:17:45,313 --> 00:17:54,029
+Washington'da telemetriyi izleyen analistlere bu rutin göründü; sıradan bir başka Soğuk Savaş roket tatbikatı.
+
+166
+00:17:54,406 --> 00:17:55,206
+Eski ABD Minuteman fırlatma subayı ve
+
+167
+00:17:55,340 --> 00:18:00,608
+nükleer araştırmacı Bruce Blair'e göre Amerikan istihbaratı 1984'teki o
+
+168
+00:18:00,628 --> 00:18:09,389
+fırlatmayı takip etti ama Moskova'nın nihai yedek silahının canlı provasına tanık olduğunu fark etmedi.
+
+169
+00:18:09,872 --> 00:18:13,990
+Bugün bile açık kaynak kayıtları, Kasım ayındaki o testin kesin fırlatma ayrıntıları üzerinde anlaşamıyor.
+
+170
+00:18:14,447 --> 00:18:20,960
+Bruce Blair komuta roketini Kapustin Yar test sahasından ateşlenen modifiye bir SS-20 olarak tanımladı;
+
+171
+00:18:20,980 --> 00:18:28,297
+yaygın olarak alıntılanan başka bir ikincil anlatı ise Polotsk'tan fırlatılan bir 15A11 komuta füzesinden söz eder.
+
+172
+00:18:28,317 --> 00:18:32,870
+Anlatıların birleştiği nokta, gökyüzünde ne olduğudur.
+
+173
+00:18:32,969 --> 00:18:35,590
+Komuta roketi Sovyet toprakları üzerinde yükseğe tırmanırken,
+
+174
+00:18:36,100 --> 00:18:40,696
+vericisi radyo spektrumu boyunca canlı ve kodlu bir ateşleme emri yayınladı.
+
+175
+00:18:41,019 --> 00:18:50,043
+Yüzlerce kilometre ötedeki Baykonur'da, yer altı silosuna mühürlenmiş gerçek bir kıtalararası balistik füze havadan gelen sinyali aldı,
+
+176
+00:18:50,340 --> 00:18:57,237
+patlama kapaklarını açtı, ateşlendi ve binlerce kilometre doğudaki Kamçatka'daki Kura hedef sahasına uçtu.
+
+177
+00:18:57,680 --> 00:19:04,030
+İki ay sonra, Ocak 1985'te Perimetr resmen muharebe görevine girdi.
+
+178
+00:19:06,380 --> 00:19:11,669
+Tamamen adil olmak gerekirse, uçan radyo roketini Sovyetler Birliği icat etmedi.
+
+179
+00:19:11,689 --> 00:19:15,704
+Perimetr göreve başlamadan yirmi iki yıl önce Amerika Birleşik Devletleri kendi versiyonunu çoktan konuşlandırmıştı:
+
+180
+00:19:15,871 --> 00:19:24,566
+AN/DRC-8 Acil Durum Roket İletişim Sistemi, yani ERCS.
+
+181
+00:19:24,586 --> 00:19:32,543
+1963'ten 1968'e kadar geçici bir ERCS, Nebraska'da katı yakıtlı Blue Scout Junior roketlerinin tepesinde taşındı.
+
+182
+00:19:33,200 --> 00:19:48,030
+Ardından 1968'den Kasım 1991'de devre dışı bırakılmaya başlanmasına dek kalıcı sistem, 510. Stratejik Füze Filosu tarafından işletilen modifiye Minuteman II kıtalararası füzelerinin tepesinde durdu;
+
+183
+00:19:48,524 --> 00:20:01,552
+Missouri'deki Whiteman Hava Üssü'nde konuşlu bu sistem, alçak uzaydan stratejik bombardıman uçaklarına ve füze ekiplerine önceden kaydedilmiş Acil Durum Harekat Mesajı yayınlayabilen bir kilovatlık UHF vericisi taşıyordu.
+
+184
+00:20:01,572 --> 00:20:12,875
+Yanında ise Looking Glass Operasyonu uçuyordu: Günün yirmi dört saati kesintisiz havada tutulan, özel olarak modifiye edilmiş EC-135 havadan Hava Kuvvetleri komuta merkezleri;
+
+185
+00:20:12,895 --> 00:20:22,776
+haftanın yedi günü, 1961'den 1990'a kadar tam yirmi dokuz yıl boyunca, her bir uçuşta bir generalle birlikte.
+
+186
+00:20:22,796 --> 00:20:29,510
+Peki Amerikan mimarisini Sovyet mimarisinden ayıran neydi?
+
+187
+00:20:30,020 --> 00:20:30,739
+İki belirleyici tercih.
+
+188
+00:20:30,759 --> 00:20:36,136
+Birincisi, Washington yerdeki patlama sensörlerini hiçbir zaman bir yetki devri tetikleyicisine bağlamadı.
+
+189
+00:20:36,156 --> 00:20:43,942
+İkincisi, Amerika Birleşik Devletleri Moskova'nın bir baş kesme saldırısının başarısız olacağını bilmesi için Looking Glass ve ERCS'yi açıkça kamuoyuna duyurdu.
+
+190
+00:20:44,519 --> 00:20:48,250
+Moskova ise Perimetr'i tam bir gizlilik altında sakladı.
+
+191
+00:20:48,560 --> 00:20:55,870
+Kremlin bunu hiçbir zaman resmen ilan etmediği ve Amerikan istihbaratı 1984 testinin gerçek anlamını kavrayamadığı için,
+
+192
+00:20:56,193 --> 00:21:02,563
+sistemin varlığı Soğuk Savaş'ın en tehlikeli son yıllarında Washington'ı hiçbir zaman caydıramadı.
+
+193
+00:21:02,940 --> 00:21:06,670
+Sovyetler Birliği Aralık 1991'de dağıldı.
+
+194
+00:21:07,524 --> 00:21:12,544
+Neredeyse bir gecede, yaşlanan Kazbek komuta ağı donanım ömrünün dolmasıyla ve
+
+195
+00:21:12,564 --> 00:21:19,166
+yeni bağımsız olan cumhuriyetlere dağılmış parçalanmış mikroelektronik tedarik zincirleriyle karşı karşıya kaldı.
+
+196
+00:21:19,660 --> 00:21:25,213
+Perde nihayet ancak o Sovyet sonrası çalkantıda aralanmaya başladı.
+
+197
+00:21:25,233 --> 00:21:30,777
+Şubat 1993'te Valeri Yariniç, Sovyet nükleer komuta sisteminin gizli gerçekleri hakkında
+
+198
+00:21:30,797 --> 00:21:34,330
+The New York Times'ta açıkça yazmaya başladı.
+
+199
+00:21:34,907 --> 00:21:43,750
+Sekiz ay sonra, 8 Ekim 1993'te Bruce Blair The New York Times'ın A35. sayfasında
+
+200
+00:21:43,812 --> 00:21:50,197
+Batılı okurları şaşkına çeviren bir ön sayfa haberi eşliğinde "Rusya'nın Kıyamet Makinesi" başlıklı bomba gibi bir görüş yazısı yayımladı.
+
+201
+00:21:50,640 --> 00:22:01,333
+Ekim 1993'teki o ilk anlatımda Blair'in kendisi sistemi neredeyse tam otomatik olarak tanımladı; yer sensörleri bir saldırı tespit edip
+
+202
+00:22:01,466 --> 00:22:09,787
+üst komutanlarla bağlantılar kesilirse, yer altı antenlerinin sağ kalan siloları otomatik olarak ateşleyebilecek komuta roketlerini fırlatacağı uyarısında bulundu.
+
+203
+00:22:09,807 --> 00:22:16,923
+Ancak yıllar sonra, Yariniç gibi daha fazla Rus içeriden ismin kayıtlı biçimde konuşması ve özel arşivlerin açılmasıyla,
+
+204
+00:22:17,060 --> 00:22:21,347
+Blair bu tanımı "yarı otomatik misilleme" olarak güncelledi.
+
+205
+00:22:21,367 --> 00:22:26,970
+Sistemin fiziksel sinir merkezi bile resmi olarak doğrulanmış değil.
+
+206
+00:22:27,680 --> 00:22:37,874
+On yıllardır açık kaynak analistleri ve araştırmacı gazeteciler, Rusya'nın kuzey Ural Dağları'ndaki Kosvinski Dağı, yani Kosvinski Kamen'in altına oyulmuş,
+
+207
+00:22:37,894 --> 00:22:43,910
+yaklaşık 300 metre ya da 1.000 fit kalınlığında masif granitin altında korunan derin bir yer altı sığınağına işaret ediyor.
+
+208
+00:22:44,146 --> 00:22:51,110
+Mühendislik çalışmaları o derinlikte megaton sınıfı bir yüzey patlamasının bile en derindeki yer altı odalarını çökertemeyeceğini gösteriyor,
+
+209
+00:22:51,620 --> 00:22:55,517
+ancak doğrudan isabetler dış kapıları ve yüzey antenlerini yine de parçalayabiliyor.
+
+210
+00:22:55,800 --> 00:23:00,890
+Yine de Moskova, Perimetr'in komuta merkezinin o dağın içinde yer alıp almadığını hiçbir zaman resmen doğrulamadı.
+
+211
+00:23:01,253 --> 00:23:04,317
+Haziran 1995'teki START-1 antlaşması kapsamında,
+
+212
+00:23:05,680 --> 00:23:10,476
+Rusya orijinal 15A11 komuta füzesi kompleksini resmen muharebe görevinden çekti.
+
+213
+00:23:10,759 --> 00:23:18,976
+Antlaşma silo tabanlı her modifiye füzeyi stratejik sınırlara dahil saydığından, o orijinal MR-UR-100 gövdelerinin sökülmesi birçok Batılı gözlemciyi
+
+214
+00:23:18,996 --> 00:23:27,408
+Ölü El'in Soğuk Savaş'la birlikte sessizce öldüğüne ve 1980'ler paranoyasının bir başka kalıntısı olarak arşive kalktığına ikna etti.
+
+215
+00:23:27,428 --> 00:23:37,169
+Gazeteci David Hoffman 2009'da Pulitzer ödüllü Ölü El kitabını yayımlayıp Vitali Katayev'in özel notlarını
+
+216
+00:23:37,372 --> 00:23:45,423
+Nicholas Thompson'ın Valeri Yariniç'le yaptığı Wired röportajıyla birlikte gün yüzüne çıkardığında bile, okurların çoğu yok olmuş bir imparatorluktan kalma bir makinenin otopsi tarihini okuduklarını sandı.
+
+217
+00:23:45,443 --> 00:23:54,903
+Ardından Aralık 2011'de Rusya Stratejik Füze Kuvvetleri komutanı Korgeneral Sergey Karakayev,
+
+218
+00:23:55,107 --> 00:24:04,108
+Rus gazetesi Komsomolskaya Pravda'ya kayıtlı bir röportaj verdi ve soruyu açıkça yanıtladı: "Perimetr sistemi bugün muharebe görevindedir."
+
+219
+00:24:04,128 --> 00:24:14,600
+Yedi yıl sonra, Kasım 2018'de emekli Stratejik Roket Kuvvetleri kurmay başkanı Korgeneral Viktor Yesin, Perimetr'in hala işlevsel olduğunu
+
+220
+00:24:14,620 --> 00:24:25,263
+ve modernize edildiğini kamuoyuna açıkladı; ancak bir ilk saldırıdan sonra devreye girerse yalnızca ilk darbeden sağ kalan füzeleri fırlatabileceği uyarısında bulundu.
+
+221
+00:24:25,283 --> 00:24:29,926
+695-227 sayılı Kararname'den yarım yüzyılı aşkın bir süre sonra,
+
+222
+00:24:30,145 --> 00:24:34,170
+Perimetr'in temel paradoksu hiçbir zaman çözülemedi.
+
+223
+00:24:34,533 --> 00:24:42,992
+On dakikalık bir uyarı sırasında yorgun liderlerin kör bir panikle ateşlemesini önlemek için inşa edilen sistem,
+
+224
+00:24:43,012 --> 00:24:54,562
+tam donanımı ve insan kontrolünün kesin derecesi bugüne kadar gizli tutulan yüzey sensörleri, gömülü kablolar ve uçan radyo vericilerinden oluşan gizli bir zincire dayanıyordu.
+
+225
+00:24:55,259 --> 00:24:56,059
+Resmi kayıtlar burada sona eriyor.
+
+226
+00:24:56,079 --> 00:24:58,240
+Burası Omitted.
+
+227
+00:24:58,636 --> 00:25:06,090
+Ve Perimetr'in muharebe görevine girmesinden sadece on dört ay önce, Kasım 1983'te yapılan beş günlük NATO savaş oyununu görmek istiyorsanız;
+
+228
+00:25:06,240 --> 00:25:14,499
+Sovyet istihbaratının bir tatbikatın arkasına gerçek bir sürpriz saldırının gizlenebileceğinden korkmasına yol açan Able Archer 83 sırasında gerçekte neler yaşandığını izlemek için buraya tıklayın.
