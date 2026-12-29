@@ -970,10 +970,10 @@ def main() -> None:
         "[0:a]atrim=130:145,asetpts=PTS-STARTPTS[m1];"
         "[0:a]atrim=1060:1075,asetpts=PTS-STARTPTS[m2];"
         "[0:a]atrim=1495:1510,asetpts=PTS-STARTPTS[m3];"
-        "[m0][m1][m2][m3]concat=n=4:v=0:a=1[out]"
+        "[m0][m1][m2][m3]concat=n=4:v=0:a=1,loudnorm=I=-16.0:TP=-1.8:LRA=10[out]"
     )
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(me_raw_wav), "-filter_complex", fc_me, "-map", "[out]", "-af", "loudnorm=I=-16.0:TP=-1.8:LRA=10", "-c:a", "libmp3lame", "-b:a", "192k", str(spot_me)],
+        ["ffmpeg", "-y", "-v", "error", "-i", str(me_raw_wav), "-filter_complex", fc_me, "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", str(spot_me)],
         check=True,
     )
 
