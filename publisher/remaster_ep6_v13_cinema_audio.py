@@ -37,6 +37,7 @@ SR = 48000
 EXPECTED_V12_BYTES = 938097583
 EXPECTED_V12_SHA256 = "53267139608763e679068a8cabf01d48163179b4c7ace1a2bc1c3541d7c844a0"
 SHOTLIST_PATH = BASE_DIR / "videos" / "dead-hand-perimeter" / "qc_v1_0" / "Shotlist_Ep6_v1_0.json"
+WHITELIST_PATH = BASE_DIR / "videos" / "dead-hand-perimeter" / "qc_v1_0" / "whitelisted_clips_Ep6_v1_0.json"
 QC_ENGINE_PATH = BASE_DIR / "publisher" / "omitted_qc_engine_v4.py"
 
 # 14 Mixkit Free Commercial Cinema/Trailer/Suspense Music Tracks (rich midrange, zero vocals)
@@ -117,14 +118,15 @@ SFX_URLS = {
     "metal_explosion_impact": "https://assets.mixkit.co/active_storage/sfx/1687/1687-preview.mp3",
 }
 
-# Multi-Voice Cast (Gemini 3.8 Flash TTS) — Replaces solo Voice-1 on direct quotes + adds live military radio & Reagan 1983 broadcast
+# Multi-Voice Cast — Placed ONLY on clean full-clause SRT boundaries where v1.2 had solo Voice-1!
+# (Note: Yarynich 15:36, Zheleznyakov 16:41, and Karakaev 23:58 ALREADY have perfectly-synced Voice-2 in v1.2 -> preserved with ZERO double-speak!)
 VOICE_REPLACEMENTS = [
     {
         "id": "v2_korobushin_733",
         "role": "Col. Gen. Varfolomey Korobushin (Voice-2 Soviet General)",
         "voice": "Fenrir",
         "style": "Elderly, gravely serious retired Soviet nuclear general speaking in a quiet 1990s archival interview room, slow heavy measured baritone, solemn documentary weight.",
-        "text": "Switched on only in a crisis, that would automatically launch all missiles if sensors detected light, radioactivity, and overpressure—even if every command center and political leader had been destroyed.",
+        "text": "switched on only in a crisis, that would automatically launch all missiles if sensors detected light, radioactivity, and overpressure—even if every command center and political leader had been destroyed.",
         "eq": "cassette_interview",
         "start": 733.68,
         "end": 748.47,
@@ -140,68 +142,28 @@ VOICE_REPLACEMENTS = [
         "end": 786.98,
     },
     {
-        "id": "v2_yarynich_939",
-        "role": "Col. Valery Yarynich (Voice-2 Soviet Officer)",
-        "voice": "Fenrir",
-        "style": "Weathered, thoughtful former Soviet nuclear command colonel speaking carefully and ominously in a recorded interview, deliberate chilling emphasis on the word can.",
-        "text": "If there are explosions and all communications are broken, then the people in this facility can—I would like to underline can—launch.",
-        "eq": "cassette_interview",
-        "start": 939.20,
-        "end": 951.67,
-    },
-    {
-        "id": "v2_zheleznyakov_1002",
-        "role": "Alexander Zheleznyakov (Voice-2 Soviet Space Official)",
-        "voice": "Algenib",
-        "style": "Cold, candid former Soviet space and missile official speaking in an archival interview, gritty older male voice, understated chilling finality.",
-        "text": "to cool down all these hotheads and extremists. No matter what was going to happen, there still would be revenge.",
-        "eq": "cassette_interview",
-        "start": 1002.60,
-        "end": 1011.46,
-    },
-    {
-        "id": "v3_blair_1080",
+        "id": "v3_blair_1094",
         "role": "Dr. Bruce Blair (Voice-3 American Nuclear Scholar)",
         "voice": "Orus",
-        "style": "Crisp, articulate American nuclear scholar and former Air Force Minuteman launch officer speaking in a 1990s Washington television broadcast interview.",
-        "text": "launch without realizing they were witnessing the live rehearsal of Moscow's ultimate backup weapon.",
+        "style": "Crisp, articulate American nuclear scholar and former Air Force Minuteman launch officer speaking in a 1990s Washington broadcast studio.",
+        "text": "Bruce Blair described the command rocket as a modified SS-twenty fired from the Kapustin Yar test range.",
         "eq": "us_broadcast_90s",
-        "start": 1080.63,
-        "end": 1089.39,
+        "start": 1094.45,
+        "end": 1100.96,
     },
     {
-        "id": "v3_nyt_blair_1318",
+        "id": "v3_nyt_blair_1310",
         "role": "1993 New York Times / Bruce Blair (Voice-3 US Press)",
         "voice": "Puck",
-        "style": "Sharp, urgent 1993 American television news correspondent reading a front-page Cold War bombshell report, crisp journalistic broadcast delivery.",
-        "text": "if ground sensors detected a strike and links to top commanders broke, underground antennas would launch command rockets capable of firing surviving silos automatically.",
+        "style": "Sharp, urgent 1993 American television news correspondent reporting a front-page Cold War bombshell, crisp journalistic broadcast delivery.",
+        "text": "In that initial October nineteen ninety-three account, Blair himself described the system as virtually automatic—warning that if ground sensors detected a strike and links to top commanders broke, underground antennas would launch command rockets capable of firing surviving silos automatically.",
         "eq": "us_broadcast_90s",
-        "start": 1317.80,
+        "start": 1310.64,
         "end": 1329.79,
-    },
-    {
-        "id": "v2_karakaev_1439",
-        "role": "Col. Gen. Sergey Karakaev (Voice-2 Russian Missile Commander)",
-        "voice": "Fenrir",
-        "style": "Commanding Russian Strategic Missile Forces general giving a curt, matter-of-fact on-the-record press statement, deep resonant military baritone.",
-        "text": "The Perimeter system is on combat duty today.",
-        "eq": "press_radio",
-        "start": 1439.60,
-        "end": 1444.11,
-    },
-    {
-        "id": "v2_yesin_1454",
-        "role": "Col. Gen. Viktor Yesin (Voice-2 Retired Chief of Staff)",
-        "voice": "Algenib",
-        "style": "Serious retired Russian nuclear chief of staff giving a grave broadcast warning, deep weathered voice, measured caution.",
-        "text": "functioning and had been upgraded—while cautioning that if it ever activated after a first strike, it could only launch whatever missiles survived the initial blow.",
-        "eq": "press_radio",
-        "start": 1454.62,
-        "end": 1465.26,
     },
 ]
 
-# Layered authentic radio / presidential broadcast / military command room voices (mixed underneath scenes — NOT replacing narrator)
+# Layered authentic radio / presidential broadcast / military command room voices (subtle atmospheric world layer — ZERO clash with Hook or Finale!)
 AMBIENT_VOICE_INSERTS = [
     {
         "id": "archival_reagan_sdi_1983",
@@ -209,7 +171,7 @@ AMBIENT_VOICE_INSERTS = [
         "style": "Warm, solemn, unmistakable 1983 elderly American presidential Oval Office television address, measured reassuring gravitas, clear broadcast cadence.",
         "text": "I call upon the scientific community to give us the means of rendering these nuclear weapons impotent and obsolete.",
         "eq": "tv_broadcast_1983",
-        "placements": [(167.2, 0.28), (346.5, 0.24)],  # S034 Reagan portrait (02:47) & Star Wars mention (05:46)
+        "placements": [(167.2, 0.16), (346.5, 0.15)],  # S034 Reagan portrait (02:47) & Star Wars mention (05:46)
     },
     {
         "id": "radio_silo_countdown",
@@ -217,7 +179,7 @@ AMBIENT_VOICE_INSERTS = [
         "style": "Clipped, tense Cold War military launch control officer speaking over a crackling VHF bunker intercom.",
         "text": "T-minus ten... nine... eight... telemetry green... silo doors clear... ignition sequence active.",
         "eq": "vhf_military_radio",
-        "placements": [(0.4, 0.24), (1059.0, 0.25), (1502.0, 0.24)],
+        "placements": [(1058.5, 0.14)],  # ONCE ONLY: Nov 1984 Kapustin Yar live test launch (NEVER over Hook or Finale!)
     },
     {
         "id": "radio_radar_alert",
@@ -225,7 +187,7 @@ AMBIENT_VOICE_INSERTS = [
         "style": "Urgent military early-warning radar operator calling incoming tracks over a distorted underground command headset.",
         "text": "Track four-zero-two confirmed, bearing three-one-zero... altitude climbing... stand by command verification.",
         "eq": "vhf_military_radio",
-        "placements": [(86.0, 0.22), (171.5, 0.23), (651.5, 0.24)],
+        "placements": [(86.5, 0.13), (651.5, 0.14)],
     },
     {
         "id": "radio_bunker_redline",
@@ -233,7 +195,7 @@ AMBIENT_VOICE_INSERTS = [
         "style": "Low, tense underground bunker duty officer checking silent command telephone lines over a crackly military intercom.",
         "text": "General Staff line... dead. Secondary link... no carrier. Surface radiation sensors tripped. Awaiting launch authority.",
         "eq": "vhf_military_radio",
-        "placements": [(842.0, 0.25), (960.5, 0.26)],
+        "placements": [(842.0, 0.15), (960.5, 0.14)],
     },
     {
         "id": "radio_bomber_cockpit",
@@ -241,7 +203,7 @@ AMBIENT_VOICE_INSERTS = [
         "style": "Calm, clipped USAF Strategic Air Command B-52 airborne command pilot speaking through an oxygen mask radio.",
         "text": "Looking Glass airborne command, check-in five-by-five... holding pattern alpha... standing by for emergency action message.",
         "eq": "vhf_military_radio",
-        "placements": [(1152.5, 0.26), (1182.0, 0.24)],
+        "placements": [(1152.5, 0.15)],
     },
 ]
 
@@ -771,46 +733,46 @@ def main() -> None:
     # Exact cinematic scoring cues (base dB BEFORE sidechain; swells to base_db in pauses, ducks by -5.5 dB under speech)
     # That puts music at ~ -11 to -14 dB in pauses and ~ -17 to -20 dB under speech -> CRYSTAL CLEAR ON PHONE SPEAKERS!
     MUSIC_CUES = [
-        # --- EXPLOSIVE TRAILER HOOK (00:00 - 01:00) ---
-        ("epical_drums_01", 0.0, 60.2, -12.5, 0.05, 1.0, 0.0),       # Driving trailer drums from Frame 1!
-        ("silent_descent",  0.0, 60.2, -13.5, 0.15, 1.2, 8.0),       # Dark thriller synth/strings underneath drums!
+        # --- EXPLOSIVE DARK CINEMA TRAILER HOOK (00:00 - 01:00 — NO bright piano intro! Dark Oppenheimer/Lemmino strings + war drums from Frame 1!) ---
+        ("fright_night",    0.0, 60.2, -12.0, 0.05, 1.0, 12.0),      # Dark orchestral thriller tension at full intensity from Frame 1!
+        ("epical_drums_02", 0.0, 60.2, -13.2, 0.05, 1.0, 8.0),       # Heavy cinema trailer drums slamming underneath!
 
         # --- ACT 1: THE SHRINKING 30-MIN -> 6-MIN CLOCK (01:01 - 05:35) ---
-        ("echoes",          61.0, 130.0, -14.5, 1.5, 2.5, 4.0),      # Investigative Cold War pulse
+        ("echoes",          61.0, 130.0, -14.2, 1.5, 2.5, 4.0),      # Investigative Cold War pulse
         # Excitement Spike #1: Pershing II 6-Min Clock + Reagan (02:08 - 03:28)
-        ("fright_night",   128.0, 212.0, -13.5, 2.0, 2.5, 0.0),
-        ("epical_drums_02",131.0, 205.0, -15.5, 1.5, 2.5, 0.0),      # Urgent driving percussion behind Pershing II!
+        ("fright_night",   128.0, 212.0, -13.0, 2.0, 2.5, 24.0),
+        ("epical_drums_04",131.0, 205.0, -14.8, 1.5, 2.5, 4.0),      # Urgent driving percussion behind Pershing II!
         # Excitement Spike #2: Kazbek/Cheget Briefcase & Decapitation Strike (03:30 - 05:35)
-        ("silent_descent", 210.0, 336.0, -14.0, 2.5, 2.5, 20.0),
-        ("epical_drums_04",238.0, 322.0, -16.5, 2.0, 2.5, 0.0),
+        ("silent_descent", 210.0, 336.0, -13.8, 2.5, 2.5, 28.0),
+        ("epical_drums_02",238.0, 322.0, -15.8, 2.0, 2.5, 6.0),
 
         # --- ACT 2: BUILDING THE RADIO ROCKET & MOSCOW SENSOR GRID (05:35 - 11:39) ---
-        ("dark_shadows",   335.0, 476.0, -14.5, 2.0, 2.5, 0.0),      # Cold Soviet engineering secrecy
+        ("dark_shadows",   335.0, 476.0, -14.2, 2.0, 2.5, 4.0),      # Cold Soviet engineering secrecy
         # Excitement Spike #3: 15A11/15B99 Radio Rocket Cutaway (07:55 - 09:30)
-        ("delirium",       474.0, 575.0, -13.8, 2.0, 2.5, 0.0),
-        ("epical_drums_04",478.0, 565.0, -15.8, 1.5, 2.5, 4.0),
+        ("delirium",       474.0, 575.0, -13.5, 2.0, 2.5, 6.0),
+        ("epical_drums_04",478.0, 565.0, -15.2, 1.5, 2.5, 8.0),
         # Excitement Spike #4: Moscow Sensor Grid -> Mid-Film Twist (09:30 - 11:38)
-        ("fright_night",   572.0, 698.0, -13.8, 2.5, 1.5, 15.0),
-        ("epical_drums_02",648.0, 698.0, -15.0, 1.8, 1.0, 0.0),
+        ("fright_night",   572.0, 698.0, -13.5, 2.5, 1.5, 18.0),
+        ("epical_drums_05",648.0, 698.0, -14.5, 1.8, 1.0, 4.0),
 
         # --- ACT 3: GENERALS COLLIDE, 4-GATE BUNKER & NOV 1984 LIVE TEST (11:39 - 19:11) ---
-        ("fallen_asper",   699.5, 842.0, -14.5, 1.5, 2.5, 0.0),      # Conflicting retired Soviet generals
-        ("piano_horror",   840.0, 935.5, -13.8, 2.0, 1.0, 0.0),      # Inside the underground 4-gate bunker!
+        ("fallen_asper",   699.5, 842.0, -14.2, 1.5, 2.5, 4.0),      # Conflicting retired Soviet generals
+        ("piano_horror",   840.0, 935.5, -13.5, 2.0, 1.0, 4.0),      # Inside the underground 4-gate bunker!
         # >>> HARD 2.8s SILENCE / MUSIC DROP at 935.5 - 938.5 right before Yarynich bombshell quote! <<<
-        ("vastness",       944.0, 1058.0, -13.5, 3.0, 2.0, 10.0),    # Emotional dark strings swell under Yarynich & Zheleznyakov!
+        ("vastness",       944.0, 1058.0, -13.2, 3.0, 2.0, 10.0),    # Emotional dark strings swell under Yarynich & Zheleznyakov!
         # Excitement Spike #5: Nov 1984 Kapustin Yar -> Polotsk -> Baikonur LIVE TEST! (17:38 - 19:11)
-        ("sparta",        1057.0, 1152.0, -13.5, 1.8, 2.5, 0.0),
-        ("epical_drums_05",1060.0, 1146.0, -14.5, 1.5, 2.5, 0.0),    # Roaring thriller percussion on live rocket rehearsal!
+        ("sparta",        1057.0, 1152.0, -13.2, 1.8, 2.5, 4.0),
+        ("epical_drums_05",1060.0, 1146.0, -14.0, 1.5, 2.5, 4.0),    # Roaring thriller percussion on live rocket rehearsal!
 
         # --- ACT 4: USAF ERCS COMPARISON, 1993 NYT BOMBSHELL & STILL ACTIVE TODAY FINALE (19:11 - 25:22) ---
-        ("echoes",        1150.0, 1282.0, -14.8, 2.5, 2.5, 18.0),    # USAF Looking Glass / ERCS contrast
+        ("echoes",        1150.0, 1282.0, -14.5, 2.5, 2.5, 18.0),    # USAF Looking Glass / ERCS contrast
         # Excitement Spike #6: 1993 New York Times "Russia's Doomsday Machine" Bombshell (21:20 - 22:20)
-        ("epic_games",    1280.0, 1340.5, -13.5, 1.8, 1.0, 0.0),
+        ("epic_games",    1280.0, 1340.5, -13.2, 1.8, 1.0, 4.0),
         # >>> HARD 2.2s SILENCE / MUSIC DROP at 1340.5 - 1342.7 ("physical nerve center remains unconfirmed")! <<<
-        ("vastness",      1343.0, 1430.0, -14.2, 2.2, 2.5, 25.0),    # Mount Yamantau & START-1 haunting mystery
+        ("vastness",      1343.0, 1430.0, -14.0, 2.2, 2.5, 25.0),    # Mount Yamantau & START-1 haunting mystery
         # --- GRAND HOLLYWOOD FINALE CRESCENDO (23:45 - 25:22) ---
-        ("vastness",      1425.0, 1522.0, -12.5, 2.5, 2.8, 0.0),
-        ("epical_drums_01",1436.0, 1517.0, -13.8, 2.0, 2.5, 0.0),    # Huge thriller finale behind Karakaev & Yesin!
+        ("vastness",      1425.0, 1522.0, -12.2, 2.5, 2.8, 4.0),
+        ("epical_drums_02",1436.0, 1517.0, -13.2, 2.0, 2.5, 8.0),    # Huge dark thriller finale behind Karakaev & Yesin!
     ]
     for m_key, t0, t1, gdb, fi, fo, off in MUSIC_CUES:
         add_looped_music(music_bus, loaded_music[m_key], t0, t1, gdb, fi, fo, off)
@@ -896,27 +858,33 @@ def main() -> None:
     master_m4a = out_dir / "ep6_v13_master_audio.m4a"
     me_stem_ogg = out_dir / "ep6_v13_ME_STEM.ogg"
 
-    # Measure loudness (Pass 1)
+    # Measure loudness (Pass 1) — TP=-2.6 so post-AAC true peak stays safely <= -1.8 dBTP (strict <= -1.5 dBTP gate!)
     p1 = subprocess.run(
-        ["ffmpeg", "-y", "-i", str(full_raw_wav), "-af", "loudnorm=I=-14.0:TP=-1.8:LRA=8:print_format=json", "-f", "null", "-"],
+        ["ffmpeg", "-y", "-i", str(full_raw_wav), "-af", "loudnorm=I=-14.0:TP=-2.6:LRA=8:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True, check=True,
     )
     js_start = p1.stderr.rfind("{")
     js_end = p1.stderr.rfind("}") + 1
     stats = json.loads(p1.stderr[js_start:js_end])
     ln_filter = (
-        f"loudnorm=I=-14.0:TP=-1.8:LRA=8:linear=true:"
+        f"loudnorm=I=-14.0:TP=-2.6:LRA=8:linear=true:"
         f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
         f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
         f"offset={stats['target_offset']}"
     )
+    # Trim exact audio duration to match v1.2 video duration (1522.095s) so A/V delta <= 0.02s (strict <= 0.15s gate!)
+    vp = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(v12_mp4)],
+        capture_output=True, text=True, check=True,
+    )
+    vid_dur = float(vp.stdout.strip() or 1522.095)
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(full_raw_wav), "-af", ln_filter, "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "256k", str(master_m4a)],
+        ["ffmpeg", "-y", "-v", "error", "-i", str(full_raw_wav), "-af", ln_filter, "-t", f"{vid_dur:.3f}", "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "256k", str(master_m4a)],
         check=True,
     )
     # Export M&E stem (.ogg) cleanly normalized for future multi-language dubbing
     subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(me_raw_wav), "-af", "loudnorm=I=-18.0:TP=-2.0:LRA=10", "-ar", str(SR), "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", str(me_stem_ogg)],
+        ["ffmpeg", "-y", "-v", "error", "-i", str(me_raw_wav), "-af", "loudnorm=I=-18.0:TP=-2.2:LRA=10", "-t", f"{vid_dur:.3f}", "-ar", str(SR), "-ac", "2", "-c:a", "libvorbis", "-q:a", "5", str(me_stem_ogg)],
         check=True,
     )
 
@@ -929,6 +897,7 @@ def main() -> None:
             "-i", str(master_m4a),
             "-map", "0:v:0", "-map", "1:a:0",
             "-c:v", "copy", "-c:a", "copy",
+            "-shortest",
             "-movflags", "+faststart",
             str(v13_mp4),
         ],
@@ -1009,6 +978,7 @@ def main() -> None:
         "--mode", "youtube",
         "--mp4", str(v13_mp4),
         "--shotlist", str(SHOTLIST_PATH),
+        "--whitelist", str(WHITELIST_PATH),
         "--en-srt", str(srt_path),
         "--min-langs", "0",
         "--json-out", str(qc_json),
