@@ -1,0 +1,911 @@
+1
+00:00:00,653 --> 00:00:03,712
+Cette fusée soviétique ne portait aucune ogive.
+
+2
+00:00:03,732 --> 00:00:06,686
+Seulement l'ordre de tirer.
+
+3
+00:00:06,706 --> 00:00:10,744
+Aucune charge nucléaire ne reposait dans son cône de nez.
+
+4
+00:00:10,764 --> 00:00:17,943
+À la place, les ingénieurs soviétiques y ont boulonné un émetteur radio de 1 400 kilogrammes conçu pour s'élever à travers un ciel
+
+5
+00:00:18,880 --> 00:00:23,499
+irradié et diffuser des codes de lancement vers chaque silo de missiles survivant sur onze fuseaux horaires.
+
+6
+00:00:23,826 --> 00:00:31,917
+En janvier 1985, l'Union soviétique mit en service de combat cette architecture secrète de commandement de secours.
+
+7
+00:00:33,013 --> 00:00:35,689
+Son nom de code officiel était Perimeter.
+
+8
+00:00:36,079 --> 00:00:37,745
+L'Occident l'appelait Dead Hand, la Main Morte.
+
+9
+00:00:37,905 --> 00:00:38,869
+Pendant plus de trente ans,
+
+10
+00:00:39,060 --> 00:00:46,710
+une même question obsédante a divisé anciens généraux soviétiques, analystes du renseignement occidental et historiens du nucléaire :
+
+11
+00:00:47,380 --> 00:00:52,053
+Si Moscou disparaissait dans une première frappe surprise, restait-il vraiment un être humain entre
+
+12
+00:00:52,209 --> 00:00:59,810
+les capteurs et le tir — ou l'Union soviétique avait-elle réellement câblé son arsenal pour qu'il se déclenche tout seul ?
+
+13
+00:00:59,880 --> 00:01:01,663
+Les archives réelles ne livrent pas un mythe hollywoodien bien lisse.
+
+14
+00:01:01,840 --> 00:01:07,206
+Même les généraux qui ont contribué à superviser le système ne s'accordaient pas sur son degré d'autonomie.
+
+15
+00:01:07,339 --> 00:01:13,599
+Pour comprendre pourquoi Moscou a conçu une fusée dont l'unique mission était de survivre à sa propre capitale,
+
+16
+00:01:13,689 --> 00:01:17,206
+il faut entrer dans l'implacable arithmétique du commandement de la Guerre froide.
+
+17
+00:01:17,500 --> 00:01:21,327
+Dans les années 1960 et 1970 — l'ère classique des
+
+18
+00:01:21,494 --> 00:01:26,541
+missiles balistiques intercontinentaux basés à terre —, les deux superpuissances vivaient à l'heure d'une horloge d'environ trente minutes.
+
+19
+00:01:26,939 --> 00:01:32,403
+Si les missiles américains Minuteman décollaient depuis des silos du Montana ou du Dakota du Nord,
+
+20
+00:01:32,620 --> 00:01:35,690
+les radars soviétiques d'alerte avancée disposaient d'environ une demi-heure avant l'impact.
+
+21
+00:01:37,053 --> 00:01:39,477
+Trente minutes paraissent brèves.
+
+22
+00:01:39,497 --> 00:01:40,298
+Dans un centre de commandement nucléaire, c'est une bouée de sauvetage.
+
+23
+00:01:40,465 --> 00:01:47,331
+Elles laissent aux opérateurs radar le temps de vérifier si les échos à l'écran sont de vraies ogives ou un défaut technique,
+
+24
+00:01:47,351 --> 00:01:54,950
+le temps de joindre le Secrétaire général et le temps de transmettre des codes authentifiés le long de la chaîne de commandement.
+
+25
+00:01:55,209 --> 00:02:01,293
+Dans les années 1970, les planificateurs militaires soviétiques virent cette marge de sécurité s'éroder inexorablement.
+
+26
+00:02:01,787 --> 00:02:11,716
+L'amélioration de la précision des missiles américains et les têtes multiples à ciblage indépendant — dites MIRV — firent naître une sombre crainte au sein de l'état-major général soviétique :
+
+27
+00:02:11,929 --> 00:02:19,307
+une frappe de précision visant non pas des villes, mais directement les bunkers de commandement, les résidences des dirigeants et les nœuds de communication enfouis de Moscou.
+
+28
+00:02:19,327 --> 00:02:24,510
+Puis, fin 1983, l'horloge psychologique s'effondra tout à fait.
+
+29
+00:02:24,908 --> 00:02:30,333
+Les États-Unis commencèrent à déployer en Allemagne de l'Ouest des missiles balistiques Pershing II d'une extrême précision.
+
+30
+00:02:30,353 --> 00:02:33,123
+Selon les archives techniques déclassifiées de l'armée américaine,
+
+31
+00:02:34,087 --> 00:02:37,590
+la portée opérationnelle officielle du Pershing II était d'environ 1 800
+
+32
+00:02:38,134 --> 00:02:42,756
+kilomètres — tout juste trop courte pour atteindre Moscou depuis ses sites de lancement ouest-allemands.
+
+33
+00:02:42,959 --> 00:02:50,606
+Mais le renseignement militaire soviétique ne se fiait pas aux assurances américaines ; les planificateurs estimaient que le Pershing II pouvait atteindre jusqu'à 2 500 kilomètres,
+
+34
+00:02:50,626 --> 00:02:58,796
+plaçant le réseau de commandement de Moscou à portée avec à peine six à dix minutes de préavis entre la détection et l'impact.
+
+35
+00:02:59,111 --> 00:03:02,843
+Et dès 1990, les missiles américains Trident D5 lancés par sous-marins
+
+36
+00:03:03,087 --> 00:03:07,616
+apporteraient une réelle précision anti-cibles durcies depuis le large, comprimant encore davantage les délais d'alerte.
+
+37
+00:03:07,699 --> 00:03:13,292
+Voyez ce qu'une horloge de six à dix minutes fait au jugement humain.
+
+38
+00:03:13,506 --> 00:03:14,306
+Un radar s'illumine.
+
+39
+00:03:14,326 --> 00:03:15,483
+Deux minutes s'évanouissent à vérifier les capteurs.
+
+40
+00:03:15,620 --> 00:03:20,270
+Trois autres disparaissent à réveiller les plus hauts dirigeants politiques et à authentifier les codes d'urgence.
+
+41
+00:03:20,487 --> 00:03:24,538
+Cela ne laisse qu'une poignée de minutes à un dirigeant épuisé pour
+
+42
+00:03:24,614 --> 00:03:29,593
+décider si l'alerte est réelle — ou si c'est une panne technique qui mettra fin à la civilisation.
+
+43
+00:03:29,613 --> 00:03:33,285
+Or les fausses alertes étaient terrifiantes de réalité.
+
+44
+00:03:33,305 --> 00:03:46,630
+Le 26 septembre 1983, au centre d'alerte avancée Serpukhov-15 au sud de Moscou, l'officier de quart soviétique Stanislav Petrov vit son écran satellite
+
+45
+00:03:46,980 --> 00:03:56,806
+signaler cinq missiles intercontinentaux américains en approche — et conclut, avant tout sur son jugement et sa formation, qu'il s'agissait d'un dysfonctionnement plutôt que d'une attaque réelle.
+
+46
+00:03:57,348 --> 00:04:00,022
+Il avait raison.
+
+47
+00:04:00,564 --> 00:04:05,223
+La lumière du soleil reflétée sur des nuages de haute altitude avait trompé les capteurs orbitaux.
+
+48
+00:04:05,719 --> 00:04:09,679
+Cette seule nuit mit à nu la vulnérabilité structurelle la plus profonde de l'Union soviétique.
+
+49
+00:04:10,410 --> 00:04:17,045
+Selon la doctrine nucléaire soviétique normale — bâtie autour du réseau de commandement Kazbek et des mallettes nucléaires portables
+
+50
+00:04:17,779 --> 00:04:24,890
+Cheget, introduites en 1983 et 1984 —, l'autorité de tir descendait strictement du sommet vers la base.
+
+51
+00:04:25,120 --> 00:04:27,966
+Trois terminaux chiffrés Cheget accompagnaient en permanence le Secrétaire général,
+
+52
+00:04:27,986 --> 00:04:33,110
+le ministre de la Défense et le chef de l'état-major général.
+
+53
+00:04:33,460 --> 00:04:39,950
+Contrairement au mythe populaire, presser une touche dans une mallette Cheget n'allumait directement aucune fusée.
+
+54
+00:04:40,347 --> 00:04:44,500
+Elle transmettait plutôt un signal d'autorisation chiffré à la salle de guerre de l'état-major général,
+
+55
+00:04:44,520 --> 00:04:52,534
+dont les officiers de quart relayaient ensuite les codes de déverrouillage et d'exécution vers les régiments de missiles à travers le pays.
+
+56
+00:04:52,948 --> 00:04:57,030
+Ce verrou à plusieurs niveaux visait à empêcher tout tir non autorisé.
+
+57
+00:04:57,380 --> 00:04:59,662
+Mais il créait un terrifiant point de défaillance unique.
+
+58
+00:04:59,996 --> 00:05:07,636
+Si une frappe de décapitation détruisait le Kremlin et l'état-major général dans les dix premières minutes,
+
+59
+00:05:07,848 --> 00:05:17,374
+les équipages survivants au fin fond de la Sibérie risquaient de rester figés devant des consoles muettes — physiquement incapables de déverrouiller ou de lancer la moindre ogive de riposte.
+
+60
+00:05:17,868 --> 00:05:25,757
+Cela enfermait les dirigeants soviétiques entre deux choix catastrophiques : tirer dès la toute première alerte non confirmée et
+
+61
+00:05:26,315 --> 00:05:31,490
+risquer une apocalypse accidentelle — ou attendre pour vérifier, perdre Moscou et perdre tout pouvoir de riposte.
+
+62
+00:05:31,640 --> 00:05:35,760
+Pourtant, bien avant que le Pershing II ne roule sur les routes allemandes,
+
+63
+00:05:35,882 --> 00:05:39,796
+un cercle secret d'ingénieurs de fusées soviétiques avait déjà commencé à bâtir une troisième option radicale.
+
+64
+00:05:40,079 --> 00:05:46,126
+Les récits courants de la Guerre froide affirment souvent que Moscou construisit Dead Hand par réflexe face
+
+65
+00:05:46,340 --> 00:05:51,370
+au discours « Guerre des étoiles » de Ronald Reagan en 1983, ou face aux missiles Pershing II en Europe.
+
+66
+00:05:51,600 --> 00:05:53,623
+Les dates des archives prouvent le contraire.
+
+67
+00:05:53,827 --> 00:05:59,995
+Le 30 août 1974 — neuf ans complets avant la Guerre des étoiles, neuf ans avant le Pershing II
+
+68
+00:06:01,796 --> 00:06:09,030
+et seize ans avant l'entrée en service du Trident D5 —, le Conseil des ministres soviétique signa discrètement le décret numéro 695-227.
+
+69
+00:06:09,684 --> 00:06:19,549
+Le décret autorisait une architecture de commandement de secours ultrasecrète portant l'indice GRAU 15E601, baptisée Perimeter.
+
+70
+00:06:20,107 --> 00:06:29,342
+La maîtrise d'œuvre de la fusée revint à l'OKB-586 — le bureau d'études Yuzhnoye à Dnipropetrovsk, en Ukraine soviétique —, aux côtés d'instituts spécialisés en électronique
+
+71
+00:06:29,676 --> 00:06:37,870
+et en contrôle-commande dont NPO Impulse à Leningrad, l'institut fondé par Taras Sokolov qui avait ouvert la voie aux réseaux de commandement stratégiques soviétiques.
+
+72
+00:06:38,268 --> 00:06:42,689
+Développé en parallèle avec Kazbek lui-même, Perimeter fut conçu pour un unique scénario cauchemardesque :
+
+73
+00:06:43,319 --> 00:06:50,950
+garantir la riposte si chaque centre de commandement conventionnel et chaque liaison ordinaire de communication avaient déjà été rayés de la carte.
+
+74
+00:06:51,268 --> 00:06:53,379
+Leur plus dur obstacle n'était pas simplement de résister à une onde de souffle.
+
+75
+00:06:53,466 --> 00:06:57,489
+C'était de survivre à la physique même de la guerre nucléaire.
+
+76
+00:06:57,509 --> 00:07:06,341
+Une détonation nucléaire à haute altitude libère une violente impulsion électromagnétique capable de griller
+
+77
+00:07:06,883 --> 00:07:11,449
+les circuits non blindés et de couper les bandes radio standard sur des milliers de kilomètres.
+
+78
+00:07:12,919 --> 00:07:20,430
+Plus insidieux encore, d'intenses bouffées de rayons gamma et de rayons X ionisent la haute atmosphère en nuages denses d'électrons libres — dispersant,
+
+79
+00:07:21,180 --> 00:07:26,710
+absorbant et brouillant les transmissions ordinaires en ondes courtes pendant des minutes ou des heures.
+
+80
+00:07:27,212 --> 00:07:29,086
+Les lignes terrestres brûlent.
+
+81
+00:07:29,900 --> 00:07:30,608
+Les tours hertziennes s'effondrent.
+
+82
+00:07:30,628 --> 00:07:32,294
+Les satellites deviennent aveugles.
+
+83
+00:07:32,900 --> 00:07:36,146
+Même les câbles principaux en cuivre profondément enfouis au départ de Moscou
+
+84
+00:07:36,166 --> 00:07:41,349
+pouvaient être cisaillés par des explosions au ras du sol visant les nœuds de commandement.
+
+85
+00:07:41,699 --> 00:07:47,010
+Comment transmettre un ordre de tir authentifié à des centaines de silos durcis répartis sur
+
+86
+00:07:47,240 --> 00:07:53,697
+un continent plus large que la Lune quand l'atmosphère elle-même est devenue hostile aux ondes radio ?
+
+87
+00:07:55,033 --> 00:08:00,909
+La solution de Yuzhnoye était brutalement directe : si les tours au sol ne survivent pas, lancez la tour radio dans la haute atmosphère.
+
+88
+00:08:00,929 --> 00:08:06,104
+Les ingénieurs prirent un missile balistique intercontinental opérationnel — le MR-UR-100,
+
+89
+00:08:06,124 --> 00:08:11,470
+connu de l'OTAN sous le nom de SS-17 — et en retirèrent l'ogive nucléaire.
+
+90
+00:08:11,640 --> 00:08:21,430
+À sa place, ils conçurent une charge utile spécialisée de 1 412 kilogrammes baptisée 15B99 : un émetteur radio de forte puissance,
+
+91
+00:08:21,876 --> 00:08:32,510
+lourdement blindé et durci contre les radiations, capable de percer le brouillage du black-out nucléaire avec des signaux de lancement codés tout en conservant une orientation stable durant tout son vol.
+
+92
+00:08:32,972 --> 00:09:25,569
+La fusée modifiée devint la 15A11, pièce maîtresse du complexe de missiles de commandement 15P011.
+
+93
+00:09:26,173 --> 00:09:31,103
+Contrairement à un ICBM de combat, la 15A11 ne visait jamais les États-Unis.
+
+94
+00:09:31,440 --> 00:09:42,210
+Éjectée à froid de son silo fortifié par un générateur de gaz sous pression avant même l'allumage de son moteur principal, elle devait monter très haut au-dessus du cœur du territoire soviétique selon une trajectoire balistique fortement tendue en cloche,
+
+95
+00:09:42,230 --> 00:09:57,946
+offrant à son émetteur durci une ligne de visée dégagée sur d'immenses champs de missiles, et diffuser en plein vol des ordres authentifiés de déverrouillage et de lancement directement vers les silos survivants, lanceurs mobiles et postes de commandement au-dessous.
+
+96
+00:09:57,966 --> 00:10:05,350
+Les ingénieurs durent même protéger le missile de commandement lui-même tandis qu'il attendait dans son tube de béton.
+
+97
+00:10:05,593 --> 00:10:17,686
+La dalle du silo fut renforcée pour résister à une surpression d'explosion extrême, le blindage du cône fut testé contre d'intenses impulsions de radiation en environnement nucléaire simulé, et l'émetteur radio fut conçu
+
+98
+00:10:17,972 --> 00:10:27,477
+pour balayer en continu des bandes de fréquences résilientes afin que même un silo survivant privé de ses antennes de surface puisse capter l'autorisation de lancement depuis ses récepteurs enterrés.
+
+99
+00:10:27,920 --> 00:10:31,629
+Les essais en vol commencèrent au polygone de Baïkonour en 1979,
+
+100
+00:10:32,699 --> 00:10:38,867
+aboutissant à la première transmission d'essai réussie en vol le 26 décembre de la même année avec un équivalent de l'émetteur.
+
+101
+00:10:38,887 --> 00:10:47,902
+Entre 1979 et 1986, les ingénieurs soviétiques effectuèrent sept tirs d'essai — six pleinement réussis et un partiellement
+
+102
+00:10:48,204 --> 00:10:54,904
+réussi —, prouvant qu'une fusée de commandement en vol pouvait dialoguer de façon fiable avec des silos enfouis depuis les confins de l'espace.
+
+103
+00:11:06,252 --> 00:11:07,904
+Cela résolvait le problème de la transmission.
+
+104
+00:11:08,083 --> 00:11:15,165
+Cela ne résolvait pas la terrifiante question au cœur de notre récit.
+
+105
+00:11:15,425 --> 00:11:19,708
+Si Moscou avait déjà disparu, qui — ou quoi — appuyait réellement sur la détente de la fusée de commandement ?
+
+106
+00:11:19,728 --> 00:11:23,481
+C'est ici que les archives historiques deviennent bien
+
+107
+00:11:23,705 --> 00:11:29,141
+plus incertaines — et bien plus troublantes — que ne l'admet n'importe quel résumé simpliste sur Internet.
+
+108
+00:11:29,620 --> 00:11:35,235
+Car lorsque d'anciens hauts responsables soviétiques commencèrent enfin à parler aux chercheurs américains au début des années 1990,
+
+109
+00:11:36,005 --> 00:11:40,047
+ils ne racontèrent pas la même histoire.
+
+110
+00:11:40,067 --> 00:11:48,664
+En 1992, dans le cadre d'un contrat d'histoire orale soutenu par le Pentagone et mené par l'entreprise de défense américaine BDM International,
+
+111
+00:11:48,684 --> 00:11:59,843
+des enquêteurs s'entretinrent avec des figures retraitées de l'establishment nucléaire soviétique — des entretiens archivés ensuite au National Security Archive de l'université George Washington.
+
+112
+00:12:00,326 --> 00:12:03,400
+Écoutez à quel point leurs récits se heurtèrent.
+
+113
+00:12:03,420 --> 00:12:13,610
+Le colonel-général Varfolomey Korobushin — ancien chef d'état-major adjoint des Forces des missiles stratégiques — déclara aux enquêteurs que l'Union soviétique possédait bien un système,
+
+114
+00:12:13,680 --> 00:12:28,472
+activé uniquement en temps de crise, qui lancerait automatiquement tous les missiles si des capteurs détectaient lumière, radioactivité et surpression — même si tous les centres de commandement et dirigeants politiques avaient été détruits.
+
+115
+00:12:28,492 --> 00:12:36,500
+Vitaly Kataev, conseiller principal au département de l'Industrie de défense du Comité central, confirma lui aussi que le système était opérationnel dès le début des années 1980,
+
+116
+00:12:36,520 --> 00:12:44,695
+armé manuellement lors d'une crise grave et relié à des capteurs lumineux, sismiques, radiologiques et atmosphériques.
+
+117
+00:12:44,715 --> 00:12:52,949
+Pourtant, un autre initié de premier plan — le colonel-général Andrian Danilevich, principal conseiller doctrinal du chef de
+
+118
+00:12:53,139 --> 00:12:57,452
+l'état-major général de 1984 à 1990 — contredit catégoriquement l'hypothèse d'un système entièrement automatique.
+
+119
+00:12:57,472 --> 00:13:03,390
+Il expliqua aux enquêteurs de BDM que les planificateurs soviétiques avaient envisagé des déclencheurs entièrement automatiques,
+
+120
+00:13:03,713 --> 00:13:06,982
+les avaient jugés bien trop dangereux et en avaient arrêté le développement.
+
+121
+00:13:07,002 --> 00:13:14,710
+Comment des hommes placés au sommet même de l'armée soviétique pouvaient-ils livrer des réponses aussi frontalement contradictoires ?
+
+122
+00:13:15,540 --> 00:13:33,130
+L'explication technique la plus claire émergea de trois sources convergentes : le colonel Valery Yarynich — officier ayant travaillé directement sur l'architecture de commandement de Perimeter — ; le journaliste lauréat du prix Pulitzer David Hoffman, qui examina plus tard les notes privées de Vitaly Kataev archivées
+
+123
+00:13:33,360 --> 00:13:47,150
+à la Hoover Institution de Stanford pour son livre The Dead Hand ; et le chercheur russe spécialiste des forces nucléaires Pavel Podvig, qui nota lui aussi que la conception documentée préservait une ultime étape humaine comme dernière barrière de sécurité.
+
+124
+00:13:47,611 --> 00:13:55,681
+Hoffman comme Yarynich confirmèrent que les ingénieurs soviétiques avaient jadis esquissé des projets de machine de l'apocalypse entièrement automatique — et que le
+
+125
+00:13:55,826 --> 00:14:04,030
+Haut Commandement avait examiné ces plans et les avait rejetés comme insensés, exigeant de conserver un pare-feu humain dans la boucle.
+
+126
+00:14:04,300 --> 00:14:08,062
+Dans un entretien historique de septembre 2009 avec Nicholas Thompson pour Wired,
+
+127
+00:14:10,133 --> 00:14:14,184
+Valery Yarynich détailla la logique conditionnelle en quatre étapes que Perimeter appliquait réellement.
+
+128
+00:14:14,557 --> 00:14:19,330
+Premièrement : en temps de paix, le système demeurait totalement en sommeil.
+
+129
+00:14:19,560 --> 00:14:23,830
+Un haut responsable politique ou militaire devait l'activer manuellement lors d'une crise grave.
+
+130
+00:14:24,500 --> 00:14:32,142
+Deuxièmement : une fois armé, Perimeter interrogeait en continu son réseau de capteurs sur tout le territoire soviétique à la recherche des
+
+131
+00:14:32,444 --> 00:14:40,760
+signatures indubitables de détonations nucléaires : flash lumineux intense, onde sismique, surpression atmosphérique et radiations.
+
+132
+00:14:40,780 --> 00:14:47,729
+Troisièmement : il vérifiait si les liaisons de communication vers la salle de guerre de l'état-major général étaient encore actives.
+
+133
+00:14:48,040 --> 00:14:52,470
+Si les commandants pouvaient encore répondre — ou si environ quinze minutes à une heure s'écoulaient
+
+134
+00:14:52,660 --> 00:14:58,090
+sans nouvelle confirmation —, le système supposait que le commandement avait survécu et se désactivait de lui-même.
+
+135
+00:14:58,560 --> 00:15:03,090
+Quatrièmement : ce n'est que si les capteurs confirmaient des impacts nucléaires et que toute liaison
+
+136
+00:15:03,560 --> 00:15:07,829
+avec l'état-major général devenait muette que Perimeter agissait.
+
+137
+00:15:08,294 --> 00:15:14,809
+Et même alors, selon Yarynich, la machine ne lançait pas les missiles elle-même.
+
+138
+00:15:15,279 --> 00:15:20,489
+À la place, elle transférait l'autorité de tir — en contournant toute la chaîne de commandement brisée — à quiconque
+
+139
+00:15:20,559 --> 00:15:25,529
+se trouvait de garde dans un bunker souterrain durci et profondément enfoui.
+
+140
+00:15:26,079 --> 00:15:30,949
+Comme le rapportait Wired, cet officier de quart pouvait être un
+
+141
+00:15:31,139 --> 00:15:36,880
+commandant supérieur — ou un officier de vingt-cinq ans assurant un tour de garde ordinaire sous terre.
+
+142
+00:15:36,900 --> 00:15:43,624
+Yarynich choisit son verbe avec soin : « S'il y a des explosions et que toutes les communications sont coupées,
+
+143
+00:15:43,997 --> 00:15:51,674
+alors les personnes dans cette installation peuvent — je tiens à souligner peuvent — lancer. »
+
+144
+00:15:51,694 --> 00:15:56,829
+Prenez un instant pour imaginer ce que signifiait être assis dans cette pièce.
+
+145
+00:15:57,291 --> 00:15:59,703
+Des murs de béton armé enfouis à des centaines de mètres sous terre.
+
+146
+00:15:59,962 --> 00:16:03,647
+Aucune fenêtre vers le ciel.
+
+147
+00:16:03,906 --> 00:16:05,366
+Aucune voix humaine arrivant au bout du fil depuis Moscou.
+
+148
+00:16:05,908 --> 00:16:12,989
+Seuls des panneaux lumineux informant une petite équipe de quart que les capteurs de surface se sont déclenchés,
+
+149
+00:16:13,259 --> 00:16:23,589
+que l'état-major général est devenu totalement silencieux et que la décision de déchaîner l'arsenal nucléaire de tout un continent repose désormais sur leurs seules épaules.
+
+150
+00:16:23,992 --> 00:16:25,539
+Pour Yarynich et l'ancien responsable spatial soviétique Alexander Zheleznyakov,
+
+151
+00:16:27,210 --> 00:16:30,961
+cette architecture glaçante était en réalité pensée comme un frein contre la panique.
+
+152
+00:16:31,060 --> 00:16:34,973
+Un dirigeant confronté à un préavis de six minutes pouvait activer Perimeter
+
+153
+00:16:35,231 --> 00:16:40,610
+et attendre — sachant que même si Moscou était rayée de la carte, la riposte demeurait garantie.
+
+154
+00:16:41,027 --> 00:16:43,497
+Comme le résumait Zheleznyakov, le but était « de calmer toutes ces têtes brûlées et ces extrémistes.
+
+155
+00:16:43,517 --> 00:16:51,455
+Quoi qu'il arrive, il y aurait toujours une vengeance. »
+
+156
+00:16:51,475 --> 00:16:57,047
+Pour d'autres enquêtes sur la Guerre froide fondées sur des sources primaires qui séparent les archives vérifiées du mythe,
+
+157
+00:16:57,180 --> 00:17:03,310
+abonnez-vous pour ne pas manquer notre prochain épisode sur la mutinerie de la frégate soviétique de 1975.
+
+158
+00:17:03,717 --> 00:17:07,687
+Pourtant, même ce modèle à pare-feu humain comportait deux failles stratégiques brutales.
+
+159
+00:17:07,889 --> 00:17:15,190
+Premièrement : si vous confiez la décision ultime de lancement à un équipage isolé et scellé sous terre sans
+
+160
+00:17:15,433 --> 00:17:21,389
+aucune vue directe sur la surface, vous n'éliminez pas l'erreur humaine — vous la déplacez simplement dans l'obscurité.
+
+161
+00:17:21,637 --> 00:17:26,769
+Deuxièmement : une assurance de riposte ne dissuade un adversaire que si celui-ci sait qu'elle existe.
+
+162
+00:17:26,919 --> 00:17:31,038
+Et lorsque l'Union soviétique testa enfin Perimeter en conditions réelles en novembre 1984,
+
+163
+00:17:32,620 --> 00:17:38,440
+le renseignement américain observait depuis l'espace — mais manqua presque totalement ce qu'il voyait.
+
+164
+00:17:38,460 --> 00:17:45,293
+En novembre 1984, les capteurs orbitaux américains détectèrent un exercice de missiles soviétique.
+
+165
+00:17:45,313 --> 00:17:54,029
+Pour les analystes de Washington suivant la télémétrie, cela semblait routinier — un simple tir d'entraînement de plus de la Guerre froide.
+
+166
+00:17:54,406 --> 00:17:55,206
+Selon l'ancien officier de tir américain
+
+167
+00:17:55,340 --> 00:18:00,608
+sur Minuteman et chercheur nucléaire Bruce Blair, le renseignement américain suivit ce lancement de 1984
+
+168
+00:18:00,628 --> 00:18:09,389
+sans réaliser qu'il assistait à la répétition réelle de l'arme de secours ultime de Moscou.
+
+169
+00:18:09,872 --> 00:18:13,990
+Aujourd'hui encore, les sources ouvertes divergent sur les détails exacts de ce tir de novembre.
+
+170
+00:18:14,447 --> 00:18:20,960
+Bruce Blair décrivit la fusée de commandement comme un SS-20 modifié tiré depuis le polygone de Kapustin Yar ;
+
+171
+00:18:20,980 --> 00:18:28,297
+un autre récit secondaire largement cité évoque un missile de commandement 15A11 lancé depuis Polotsk.
+
+172
+00:18:28,317 --> 00:18:32,870
+Là où les récits convergent, c'est sur ce qui se passa dans le ciel.
+
+173
+00:18:32,969 --> 00:18:35,590
+Alors que la fusée de commandement s'élevait haut au-dessus du territoire soviétique,
+
+174
+00:18:36,100 --> 00:18:40,696
+son émetteur diffusa un ordre de tir codé réel à travers le spectre radio.
+
+175
+00:18:41,019 --> 00:18:50,043
+À des centaines de kilomètres de là, à Baïkonour, un véritable missile balistique intercontinental scellé dans son silo souterrain reçut le signal aéroporté,
+
+176
+00:18:50,340 --> 00:18:57,237
+ouvrit ses portes blindées, s'alluma et vola des milliers de kilomètres vers l'est jusqu'au polygone d'impact de Kura, au Kamtchatka.
+
+177
+00:18:57,680 --> 00:19:04,030
+Deux mois plus tard, en janvier 1985, Perimeter entra officiellement en service de combat.
+
+178
+00:19:06,380 --> 00:19:11,669
+Pour être tout à fait juste, l'Union soviétique n'a pas inventé la fusée radio volante.
+
+179
+00:19:11,689 --> 00:19:15,704
+Vingt-deux ans avant l'entrée en service de Perimeter,
+
+180
+00:19:15,871 --> 00:19:24,566
+les États-Unis avaient déjà déployé leur propre version : le système de communications par fusée d'urgence AN/DRC-8, ou ERCS.
+
+181
+00:19:24,586 --> 00:19:32,543
+De 1963 à 1968, un ERCS intérimaire prit place au sommet de fusées à propergol solide Blue Scout Junior dans le Nebraska.
+
+182
+00:19:33,200 --> 00:19:48,030
+Puis de 1968 jusqu'au début de sa désactivation en novembre 1991, le système permanent fut embarqué sur des ICBM Minuteman II modifiés exploités par le 510e escadron de missiles stratégiques
+
+183
+00:19:48,524 --> 00:20:01,552
+à la base aérienne de Whiteman, dans le Missouri — transportant un émetteur UHF d'un kilowatt capable de diffuser un message d'action d'urgence préenregistré depuis la basse orbite vers les bombardiers stratégiques et les équipages de missiles.
+
+184
+00:20:01,572 --> 00:20:12,875
+À ses côtés volait l'opération Looking Glass : des postes de commandement aéroportés EC-135 de l'US Air Force spécialement modifiés, maintenus en vol sans interruption 24 heures sur 24,
+
+185
+00:20:12,895 --> 00:20:22,776
+sept jours sur sept, pendant vingt-neuf années d'affilée de 1961 à 1990, avec un officier général à bord de chaque vol.
+
+186
+00:20:22,796 --> 00:20:29,510
+Qu'est-ce qui séparait alors l'architecture américaine de celle des Soviétiques ?
+
+187
+00:20:30,020 --> 00:20:30,739
+Deux choix décisifs.
+
+188
+00:20:30,759 --> 00:20:36,136
+D'abord, Washington n'a jamais relié de capteurs de détonation au sol à un déclencheur de transfert d'autorité.
+
+189
+00:20:36,156 --> 00:20:43,942
+Ensuite, les États-Unis ont ouvertement rendu publics Looking Glass et ERCS afin que Moscou sache qu'une frappe de décapitation échouerait.
+
+190
+00:20:44,519 --> 00:20:48,250
+Moscou maintint Perimeter enfoui sous un secret total.
+
+191
+00:20:48,560 --> 00:20:55,870
+Parce que le Kremlin ne l'a jamais déclaré publiquement — et que le renseignement américain n'a pas saisi ce que signifiait vraiment le test de 1984 —,
+
+192
+00:20:56,193 --> 00:21:02,563
+l'existence du système ne put jamais dissuader Washington durant les dernières années les plus périlleuses de la Guerre froide.
+
+193
+00:21:02,940 --> 00:21:06,670
+L'Union soviétique fut dissoute en décembre 1991.
+
+194
+00:21:07,524 --> 00:21:12,544
+Presque du jour au lendemain, le réseau vieillissant Kazbek fut confronté à l'obsolescence de son matériel
+
+195
+00:21:12,564 --> 00:21:19,166
+et à des chaînes d'approvisionnement microélectroniques morcelées à travers des républiques nouvellement indépendantes.
+
+196
+00:21:19,660 --> 00:21:25,213
+C'est seulement dans ce bouleversement post-soviétique que le rideau commença enfin à se lever.
+
+197
+00:21:25,233 --> 00:21:30,777
+En février 1993, Valery Yarynich commença à écrire publiquement dans le
+
+198
+00:21:30,797 --> 00:21:34,330
+New York Times sur les réalités cachées du commandement nucléaire soviétique.
+
+199
+00:21:34,907 --> 00:21:43,750
+Huit mois plus tard, le 8 octobre 1993, Bruce Blair publia une tribune retentissante en page A35 du
+
+200
+00:21:43,812 --> 00:21:50,197
+New York Times intitulée « Russia's Doomsday Machine », accompagnée d'un article en une qui stupéfia les lecteurs occidentaux.
+
+201
+00:21:50,640 --> 00:22:01,333
+Dans ce premier récit d'octobre 1993, Blair lui-même décrivit le système comme quasiment automatique — avertissant que si des capteurs au sol détectaient
+
+202
+00:22:01,466 --> 00:22:09,787
+une attaque et que les liaisons avec les hauts commandants étaient coupées, des antennes souterraines lanceraient des fusées de commandement capables de mettre à feu automatiquement les silos survivants.
+
+203
+00:22:09,807 --> 00:22:16,923
+Ce n'est que des années plus tard, à mesure que d'autres initiés russes comme Yarynich s'exprimèrent publiquement et que des archives privées s'ouvrirent,
+
+204
+00:22:17,060 --> 00:22:21,347
+que Blair affina cette description en « riposte semi-automatique ».
+
+205
+00:22:21,367 --> 00:22:26,970
+Même le centre névralgique physique du système demeure officiellement non confirmé.
+
+206
+00:22:27,680 --> 00:22:37,874
+Pendant des décennies, analystes en sources ouvertes et journalistes d'investigation ont pointé un profond bunker souterrain creusé sous le mont Kosvinsky — Kosvinsky Kamen — dans le nord de l'Oural russe,
+
+207
+00:22:37,894 --> 00:22:43,910
+protégé sous environ trois cents mètres, soit mille pieds, de granit massif.
+
+208
+00:22:44,146 --> 00:22:51,110
+À cette profondeur, les études d'ingénierie montrent que même une explosion de surface de l'ordre de la mégatonne ne peut effondrer les chambres souterraines les plus profondes,
+
+209
+00:22:51,620 --> 00:22:55,517
+bien que des impacts directs puissent encore cisailler les portails extérieurs et les antennes de surface.
+
+210
+00:22:55,800 --> 00:23:00,890
+Pourtant, Moscou n'a jamais confirmé officiellement si le poste de commandement de Perimeter se trouve à l'intérieur de cette montagne.
+
+211
+00:23:01,253 --> 00:23:04,317
+En vertu du traité START-1 en juin 1995,
+
+212
+00:23:05,680 --> 00:23:10,476
+la Russie retira officiellement du service de combat le complexe d'origine de missiles de commandement 15A11.
+
+213
+00:23:10,759 --> 00:23:18,976
+Comme le traité comptabilisait chaque missile modifié basé en silo dans les plafonds stratégiques, le démantèlement de ces cellules MR-UR-100 d'origine convainquit nombre d'observateurs
+
+214
+00:23:18,996 --> 00:23:27,408
+occidentaux que Dead Hand s'était discrètement éteint avec la Guerre froide — archivé comme une simple relique de la paranoïa des années 1980.
+
+215
+00:23:27,428 --> 00:23:37,169
+Même lorsque le journaliste David Hoffman publia son livre lauréat du prix Pulitzer The Dead Hand en 2009 — mettant au jour les notes privées de Vitaly Kataev
+
+216
+00:23:37,372 --> 00:23:45,423
+aux côtés de l'entretien de Nicholas Thompson avec Valery Yarynich dans Wired —, la plupart des lecteurs pensaient lire l'autopsie d'une machine d'un empire disparu.
+
+217
+00:23:45,443 --> 00:23:54,903
+Puis, en décembre 2011, le commandant des Forces des missiles stratégiques de Russie — le colonel-général Sergey Karakaev — accorda une interview officielle
+
+218
+00:23:55,107 --> 00:24:04,108
+au journal russe Komsomolskaïa Pravda et répondit sans détour : « Le système Perimeter est aujourd'hui en service de combat. »
+
+219
+00:24:04,128 --> 00:24:14,600
+Sept ans plus tard, en novembre 2018, l'ancien chef d'état-major des Forces des missiles stratégiques, le colonel-général Viktor Yesin, déclara publiquement que Perimeter restait
+
+220
+00:24:14,620 --> 00:24:25,263
+opérationnel et avait été modernisé — tout en avertissant que s'il devait jamais s'activer après une première frappe, il ne pourrait lancer que les missiles ayant survécu au choc initial.
+
+221
+00:24:25,283 --> 00:24:29,926
+Plus d'un demi-siècle après le décret 695-227,
+
+222
+00:24:30,145 --> 00:24:34,170
+le paradoxe central de Perimeter n'a jamais été résolu.
+
+223
+00:24:34,533 --> 00:24:42,992
+Conçu pour empêcher des dirigeants épuisés de tirer dans une panique aveugle lors d'un préavis de dix minutes, il reposait sur une chaîne secrète de capteurs de surface,
+
+224
+00:24:43,012 --> 00:24:54,562
+de câbles enfouis et d'émetteurs radio volants dont le matériel exact — et le degré exact de contrôle humain — restent classifiés à ce jour.
+
+225
+00:24:55,259 --> 00:24:56,059
+Les archives officielles s'arrêtent ici.
+
+226
+00:24:56,079 --> 00:24:58,240
+Vous êtes sur Omitted.
+
+227
+00:24:58,636 --> 00:25:06,090
+Et si vous voulez découvrir l'exercice de l'OTAN de cinq jours en novembre 1983 — quatorze mois seulement avant l'entrée en service de Perimeter — qui fit
+
+228
+00:25:06,240 --> 00:25:14,499
+craindre au renseignement soviétique qu'une véritable attaque surprise ne se cache derrière des manœuvres, cliquez ici pour voir ce qui s'est réellement passé lors d'Able Archer 83.
