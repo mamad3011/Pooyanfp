@@ -18,7 +18,7 @@
 
 ---
 
-## Episode 5 — Tu-144 Concordski (`GdEA7qYbjNQ` | Tue Jan 5, 2027 @ 22:30 Tehran)
+## Episode 5 — Tu-144 Concordski (`cRuYcOcuttM` | Tue Jan 5, 2027 @ 22:30 Tehran)
 > Be honest: after seeing the real 1974 inquiry and engineering record, what really killed the Tu-144?
 > A) Kremlin politics forcing an immature airliner into service years before the RD-36-51A engines were ready
 > B) The 15:29 Paris Air Show disaster destroying international confidence overnight
@@ -27,9 +27,9 @@
 
 ---
 
-## Episode 6 — The Dead Hand / Perimeter (Target: Fri Jan 8, 2027 @ 22:30 Tehran)
+## Episode 6 — The Dead Hand / Perimeter (`3bCSizRO6YY` | Fri Jan 8, 2027 @ 22:30 Tehran)
 > After hearing Korobushin, Danilevich, and Yarynich contradict each other on the record, what do you believe actually stood between Perimeter's sensors and a retaliatory launch?
 > A) A true human firewall — an isolated duty officer who *can* launch, never an unmanned machine
 > B) Crisis-mode pressure that made an automated or near-automated response far more likely than officials admitted
 >
-> Drop A or B below — next up in the archive: the 1975 Soviet frigate mutiny (*Storozhevoy*).
+> Drop A or B below — next up in the archive: **Project Crested Ice**, the January 1968 B-52 crash that scattered four hydrogen bombs over Greenland's Arctic ice.
