@@ -44,7 +44,7 @@ jobs:
       - name: Install Python audio/QC dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install --quiet numpy scipy pillow
+          pip install --quiet numpy scipy pillow edge-tts
 
       - name: Run Ep6 v1.3 Hollywood Cinema Audio Remaster + QC v4.9
         env:
