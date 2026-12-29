@@ -6,7 +6,11 @@ on:
       source_run_id:
         description: 'GitHub Actions run ID containing ep6-v13-master-mp4 artifact'
         required: true
-        default: '52534603094'
+        default: '52544726416'
+      expected_sha256:
+        description: 'Expected SHA-256 of the verified master MP4'
+        required: true
+        default: '52b7df2abf2b9eee136d4445c1633176b5bca90f74928d69ce33ac130938d9fb'
 
 permissions:
   contents: read
@@ -41,7 +45,7 @@ jobs:
           ls -lh /tmp/ep6_upload/
           ACTUAL_SHA=$(sha256sum /tmp/ep6_upload/OmittedHQ_Ep6_Dead_Hand_v1_3_MASTER_1080p.mp4 | awk '{print $1}')
           echo "SHA-256: $ACTUAL_SHA"
-          if [ "$ACTUAL_SHA" != "3deb60efa3ef85d5976804bf880f90da1e6b4b283e7d764e4a3273e200158693" ]; then
+          if [ "$ACTUAL_SHA" != "${{ inputs.expected_sha256 }}" ]; then
             echo "SHA-256 MISMATCH!"
             exit 1
           fi
