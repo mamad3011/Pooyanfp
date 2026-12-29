@@ -356,7 +356,7 @@ def _synth_raw_tts_with_fallback(clip: Dict[str, Any], raw_wav: Path, api_key: s
     rate = "-4%" if clip["voice"] in ("Fenrir", "Algenib", "Charon") else "+2%"
     tmp_mp3 = raw_wav.with_suffix(".edge.mp3")
     subprocess.run(
-        ["edge-tts", "--voice", edge_voice, "--pitch", pitch, "--rate", rate, "--text", clip["text"], "--write-media", str(tmp_mp3)],
+        ["edge-tts", "--voice", edge_voice, f"--pitch={pitch}", f"--rate={rate}", "--text", clip["text"], "--write-media", str(tmp_mp3)],
         check=True,
     )
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_mp3), "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", str(raw_wav)], check=True)
