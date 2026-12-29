@@ -1,0 +1,44 @@
+name: Auto-Upload Remaining 6 Ep6 Subtitles (zPXHQc1RXsQ) After Quota Reset
+
+on:
+  schedule:
+    # Fires once on Dec 30, 2026 at 08:35 UTC (12:05 PM Tehran, 35 min after YouTube 10k quota reset)
+    - cron: '35 8 30 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finish-ep6-captions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout publisher & Ep6 15-lang SRTs
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            publisher
+            videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_15
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Upload Remaining 6 Synced Subtitles (ru, ja, ko, it, nl, pt) to zPXHQc1RXsQ
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          BASE="videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_15"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ ru "$BASE/OmittedHQ_Ep6_v1_3d_ru.srt" "Russian"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ ja "$BASE/OmittedHQ_Ep6_v1_3d_ja.srt" "Japanese"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ ko "$BASE/OmittedHQ_Ep6_v1_3d_ko.srt" "Korean"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ it "$BASE/OmittedHQ_Ep6_v1_3d_it.srt" "Italian"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ nl "$BASE/OmittedHQ_Ep6_v1_3d_nl.srt" "Dutch"
+          node publisher/youtube.mjs captionupdate zPXHQc1RXsQ pt "$BASE/OmittedHQ_Ep6_v1_3d_pt.srt" "Portuguese"
+          echo "ALL 15/15 SUBTITLES NOW LIVE ON zPXHQc1RXsQ!"
