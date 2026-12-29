@@ -1,0 +1,50 @@
+{
+  "title": "What the Soviets Hid Inside Their Doomsday Rocket",
+  "description": "This Soviet rocket carried no warhead. Only the order to fire.\n\nIn January 1985, the Soviet Union placed a secret backup command architecture on combat duty. Its official name was Perimeter—better known in the West as the \"Dead Hand.\" Inside the nosecone of its 15A11 command rocket sat not a nuclear weapon, but a 1,412-kilogram radiation-hardened radio transmitter built to climb above a devastated homeland and broadcast launch orders down to surviving silos across eleven time zones. Yet for more than thirty years, even former Soviet generals who oversaw the program have disagreed on one haunting question: if Moscow went silent in a surprise strike, was a human officer truly standing between the sensors and the launch?\n\nCHAPTERS\n00:00 The Rocket Without a Warhead\n01:09 The Shrinking Warning Clock (Kazbek & Cheget)\n06:15 Decree 695-227 & The 15B99 Flying Transmitter\n11:39 The 1992 Insider Split: Automatic or Human?\n14:01 Inside the Bunker: Yarynich's Four-Gate Logic\n17:29 November 1984 Live Test & The U.S. ERCS Parallel\n21:18 1993 Disclosure, Mount Kosvinsky & START-1\n\nPRIMARY SOURCES & ARCHIVES\n- USSR Council of Ministers Decree 695-227 (Aug 30, 1974 — OKB-586 Yuzhnoye Perimeter development)\n- 1992 BDM Corporation Pentagon Oral History Interviews (Col. Gen. Varfolomey Korobushin, Vitaly Kataev, Gen. Andrian Danilevich)\n- Col. Valery Yarynich — The New York Times (Feb 1993) & Wired interview with Nicholas Thompson (Sept 2009)\n- Dr. Bruce G. Blair — \"Russia's Doomsday Machine,\" The New York Times (Oct 8, 1993, p. A35)\n- David E. Hoffman — The Dead Hand: The Untold Story of the Cold War Arms Race and Its Dangerous Legacy (2009)\n- USAF Historical Records — AN/DRC-8 Emergency Rocket Communications System (ERCS), 510th Strategic Missile Squadron (Whiteman AFB) & EC-135 Looking Glass\n- START-1 Treaty (June 1995), Col. Gen. Sergey Karakaev (Komsomolskaya Pravda, Dec 2011), Gen. Viktor Yesin (Nov 2018)\n\nARCHIVAL FILM & AUDIO CREDITS\nHistorical archival footage sourced from the U.S. National Archives (NARA), Department of Defense (DoD), NASA, and Internet Archive public domain collections.\nSound effects and music from Alvana Audio (CC0-1.0) — https://github.com/seyedpouramir/alvana-audio — and Mixkit Free Commercial Audio License.\n\nWatch next — The five-day November 1983 NATO war game Moscow feared was a real nuclear strike: Able Archer 83.\n\n#ColdWar #DeadHand #Perimeter #NuclearHistory #Declassified #Documentary #OmittedHQ",
+  "tags": [
+    "Dead Hand",
+    "Soviet Dead Hand",
+    "Perimeter system",
+    "15P011",
+    "15A11 command rocket",
+    "Cold War nuclear",
+    "Soviet nuclear weapons",
+    "Valery Yarynich",
+    "Bruce Blair",
+    "Kosvinsky Kamen",
+    "USAF ERCS",
+    "Looking Glass",
+    "Cold War documentary",
+    "declassified history",
+    "OmittedHQ"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacy": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "thumbnail": "videos/dead-hand-perimeter/thumbnails_v4_FINAL/1_V4_SLOT1_VERTICAL_SILO_NOT_A_BOMB_1280x720.jpg",
+  "captions": [
+    {
+      "lang": "en",
+      "name": "English",
+      "file": "videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_4/OmittedHQ_Ep6_v1_2_en.srt"
+    },
+    {
+      "lang": "fa",
+      "name": "Persian",
+      "file": "videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_4/OmittedHQ_Ep6_v1_2_fa.srt"
+    },
+    {
+      "lang": "tr",
+      "name": "Turkish",
+      "file": "videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_4/OmittedHQ_Ep6_v1_2_tr.srt"
+    },
+    {
+      "lang": "zh-Hans",
+      "name": "Chinese (Simplified)",
+      "file": "videos/dead-hand-perimeter/v1_1_ready_bundle/srts_aligned_4/OmittedHQ_Ep6_v1_2_zh-Hans.srt"
+    }
+  ]
+}
