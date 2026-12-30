@@ -928,9 +928,44 @@ def main() -> None:
             sfx_paths[k] = p
     print(f"Downloaded {len(music_paths)} music tracks + {len(sfx_paths)} Foley WAVs.", flush=True)
 
-    world_vox_paths: Dict[str, Path] = {}
+    # Generate 2 short atmospheric 1983 world-audio inserts with resilient retry + graceful radio-static fallback
+    # (An optional 2s radio whisper must NEVER abort a 15-min video encode on transient TTS errors!)
+    world_vox_paths: Dict[str, Optional[Path]] = {}
     for wv in WORLD_VOICE_INSERTS:
-        world_vox_paths[wv["id"]] = synth_gemini_tts(wv, vox_dir, gemini_key)
+        got_path: Optional[Path] = None
+        for attempt_idx, alt_voice in enumerate([wv["voice"], "Fenrir", "Puck", "Algenib"]):
+            try:
+                cand = dict(wv, voice=alt_voice)
+                got_path = synth_gemini_tts(cand, vox_dir, gemini_key)
+                break
+            except Exception as e:
+                print(f"  [WORLD_VOICE RETRY {attempt_idx+1}] {wv['id']} ({alt_voice}): {str(e)[:180]}", flush=True)
+                # Direct edge-tts backup with alternating voices if Gemini is capped
+                try:
+                    fallback_voices = ["en-US-GuyNeural", "en-GB-RyanNeural", "en-US-ChristopherNeural"]
+                    ev = fallback_voices[attempt_idx % len(fallback_voices)]
+                    tmp_mp3 = vox_dir / f"{wv['id']}_fb_{attempt_idx}.mp3"
+                    eq_wav = vox_dir / f"{wv['id']}_eq.wav"
+                    subprocess.run(
+                        ["edge-tts", "--voice", ev, "--pitch=-2Hz", "--rate=+0%", "--text", wv["text"], "--write-media", str(tmp_mp3)],
+                        check=True, timeout=30,
+                    )
+                    flt = (
+                        "highpass=f=450,lowpass=f=2600,equalizer=f=1350:t=q:w=1.0:g=4.0,acompressor=threshold=-17dB:ratio=4.5:attack=4:release=65:makeup=2.5,loudnorm=I=-15.5:TP=-2:LRA=7"
+                        if wv["eq"] == "vhf_military_radio"
+                        else "highpass=f=320,lowpass=f=3100,equalizer=f=1250:t=q:w=1.1:g=3.5,acompressor=threshold=-16dB:ratio=4:attack=5:release=70:makeup=2.5,loudnorm=I=-15.5:TP=-2:LRA=7"
+                    )
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_mp3), "-af", flt, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(eq_wav)], check=True)
+                    tmp_mp3.unlink(missing_ok=True)
+                    print(f"  [WORLD_VOICE OK via direct edge-tts {ev}] {wv['id']}", flush=True)
+                    got_path = eq_wav
+                    break
+                except Exception as e2:
+                    print(f"  [EDGE FB RETRY {attempt_idx+1}] {wv['id']}: {str(e2)[:160]}", flush=True)
+                    time.sleep(2.0 * (attempt_idx + 1))
+        if got_path is None:
+            print(f"  [WORLD_VOICE SKIPPED] {wv['id']} unavailable — using authentic Mixkit radio static/signal SFX instead.", flush=True)
+        world_vox_paths[wv["id"]] = got_path
 
     # ------------------------------------------------------------------
     # STEP 6: Build Seamless 4-Layer IMAX / Yarnhub v6.8 Audio Mix
@@ -1043,9 +1078,13 @@ def main() -> None:
     # SFX Window #1: Jet scramble + VHF intercept!
     hit("jet_takeoff",              sfx_win1_start - 0.10, -6.5, 3.6, 0.0, "SFX_WIN1")
     hit("radar_ping_airport",       sfx_win1_start + 0.25, -13.0, 1.8, -0.25, "SFX_WIN1")
-    vhf_arr = read_wav_f32(world_vox_paths["vhf_readiness3"])
-    add_sfx(sfx_bus, vhf_arr, sfx_win1_start + 0.12, -8.5, max_dur=2.45, fade_in=0.05, fade_out=0.25, pan=0.18)
-    sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(sfx_win1_start + 0.12, 2), "sfx": "vhf_readiness3", "gain_db": -8.5})
+    if world_vox_paths.get("vhf_readiness3") is not None:
+        vhf_arr = read_wav_f32(world_vox_paths["vhf_readiness3"])
+        add_sfx(sfx_bus, vhf_arr, sfx_win1_start + 0.12, -8.5, max_dur=2.45, fade_in=0.05, fade_out=0.25, pan=0.18)
+        sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(sfx_win1_start + 0.12, 2), "sfx": "vhf_readiness3", "gain_db": -8.5})
+    else:
+        hit("radio_broken_signal",  sfx_win1_start + 0.10, -10.5, 2.2, 0.18, "SFX_WIN1")
+        hit("radio_static_crackles", sfx_win1_start + 0.35, -14.0, 2.0, -0.18, "SFX_WIN1")
     # Animated Iron Curtain 30 MIN Map
     map_t0 = clip_b_dst + seg5a_dur + seg5b_dur
     hit("cinema_trailer_riser",     map_t0 - 1.20, -10.0, 2.6, 0.0)
@@ -1066,12 +1105,13 @@ def main() -> None:
 
     # Body Chapter-Locked Foley Layer (~80 crisp understated world cues across Ep4 Acts 1-5)
     shift = actual_hook_dur - t_body_start
-    reagan_arr = read_wav_f32(world_vox_paths["reagan_1983_echo"])
-    # Reagan "Evil Empire" archival echo in Act 1 (~04:20 in v2.1 -> shifted)
-    r_pos = max(actual_hook_dur + 30.0, 260.0 + shift)
-    if r_pos + 6.0 < full_vid_dur:
-        add_sfx(sfx_bus, reagan_arr, r_pos, -15.0, max_dur=7.0, fade_in=0.25, fade_out=0.5, pan=0.2)
-        sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(r_pos, 2), "sfx": "reagan_1983_echo", "gain_db": -15.0})
+    if world_vox_paths.get("reagan_1983_echo") is not None:
+        reagan_arr = read_wav_f32(world_vox_paths["reagan_1983_echo"])
+        # Reagan "Evil Empire" archival echo in Act 1 (~04:20 in v2.1 -> shifted)
+        r_pos = max(actual_hook_dur + 30.0, 260.0 + shift)
+        if r_pos + 6.0 < full_vid_dur:
+            add_sfx(sfx_bus, reagan_arr, r_pos, -15.0, max_dur=7.0, fade_in=0.25, fade_out=0.5, pan=0.2)
+            sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(r_pos, 2), "sfx": "reagan_1983_echo", "gain_db": -15.0})
 
     chapter_anchors_v21 = [
         (102.5,  "bunker_metal_door",        -16.5),  # Act 1 KGB conference
