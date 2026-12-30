@@ -1,0 +1,72 @@
+name: Ep4 v2.2 Hollywood First-90s Hook Surgery (Audit Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode (audit_only builds preview pack + master MP4 artifact, zero YouTube/Drive touch)'
+        required: true
+        default: 'audit_only'
+        type: choice
+        options:
+          - audit_only
+
+permissions:
+  contents: read
+
+jobs:
+  hook-surgery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Pooyanfp repo (publisher + Ep4 assets)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            publisher
+            videos/able-archer-83
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22 & Python 3.12
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg, Fonts & Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install --quiet numpy scipy pillow edge-tts
+
+      - name: Run Ep4 v2.2 First-90s Hook Surgery + Cinema Audio Remaster + QC v4.9
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -u publisher/remaster_ep4_v22_hook_surgery.py --work-dir /tmp/ep4_v22_surgery
+
+      - name: Upload Ep4 v2.2 Preview & Audit Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep4-v22-hook-audit-pack
+          path: |
+            /tmp/ep4_v22_surgery/output/ep4_v22_NEW_HOOK_PREVIEW_85s.mp4
+            /tmp/ep4_v22_surgery/output/ep4_v22_ME_only_60s.mp3
+            /tmp/ep4_v22_surgery/output/ep4_v22_hook_contact_sheet.jpg
+            /tmp/ep4_v22_surgery/output/ep4_v22_cue_sheet.json
+            /tmp/ep4_v22_surgery/output/qc_report_ep4_v22.json
+            /tmp/ep4_v22_surgery/output/OmittedHQ_Ep4_v2_2_en.srt
+            /tmp/ep4_v22_surgery/output/OmittedHQ_Ep4_v2_2_fa.srt
+          retention-days: 7
+
+      - name: Upload Ep4 v2.2 Full Master MP4 Artifact (Ready for Approval -> YT Upload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ep4-v22-master-mp4
+          path: /tmp/ep4_v22_surgery/output/OmittedHQ_Ep4_AbleArcher83_v2_2_HOOK_MASTER_1080p.mp4
+          retention-days: 3
