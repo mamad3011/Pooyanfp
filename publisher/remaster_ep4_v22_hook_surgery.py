@@ -55,9 +55,9 @@ EXPECTED_EP4_BYTES = 1356709164
 EP4_PART_PREFIX = "OmittedHQ_Ep4_AbleArcher83_v2_1_MASTER_1080p.mp4.part"
 
 EP4_DIR = BASE_DIR / "videos" / "able-archer-83"
-THUMB_SLOT1 = EP4_DIR / "thumbnails" / "Ep4_SLOT1_DEFCON1_EXERCISE_ONLY_v2_1280x720.jpg"
-THUMB_SLOT2 = EP4_DIR / "thumbnails" / "Ep4_SLOT2_BUTTON_VS_MIG23_SPLIT_v2_1280x720.jpg"
-THUMB_SLOT3 = EP4_DIR / "thumbnails" / "Ep4_SLOT3_1983_IRON_CURTAIN_30MIN_v2_1280x720.jpg"
+THUMB_SLOT1 = EP4_DIR / "v2_0_ready_bundle" / "thumbnails" / "Ep4_SLOT1_DEFCON1_EXERCISE_ONLY_v2_1280x720.jpg"
+THUMB_SLOT2 = EP4_DIR / "v2_0_ready_bundle" / "thumbnails" / "Ep4_SLOT2_BUTTON_VS_MIG23_SPLIT_v2_1280x720.jpg"
+THUMB_SLOT3 = EP4_DIR / "v2_0_ready_bundle" / "thumbnails" / "Ep4_SLOT3_1983_IRON_CURTAIN_30MIN_v2_1280x720.jpg"
 SRT_EN_PATH = EP4_DIR / "v2_0_ready_bundle" / "srts_aligned" / "OmittedHQ_Ep4_v2_1_en.srt"
 SRT_FA_PATH = EP4_DIR / "v2_0_ready_bundle" / "srts_aligned" / "OmittedHQ_Ep4_v2_1_fa.srt"
 QC_ENGINE_PATH = BASE_DIR / "publisher" / "omitted_qc_engine_v4.py"
@@ -745,10 +745,12 @@ def main() -> None:
     # ------------------------------------------------------------------
     print("\n=== STEP 2: DETECTING EXACT SILENCE-VALLEY CUT POINTS ===", flush=True)
     print_rms_profile(mono_sq, 95.5, 99.5, step=0.1)
+    print_rms_profile(mono_sq, 101.4, 102.8, step=0.1)
     t_rehearsal_end, db_reh = find_quiet_cut(mono_sq, 10.60, 11.10, 0.06)
     t_moscow_start, db_mos = find_quiet_cut(mono_sq, 56.60, 57.05, 0.06)
-    t_trigger_end, db_trg = find_quiet_cut(mono_sq, 96.05, 98.40, 0.08)
-    t_body_start, db_bdy = find_quiet_cut(mono_sq, 101.70, 102.25, 0.06)
+    # RMS profile on v2.1 proved 98.0-98.9s is the true 1.0s silence AFTER "hair trigger," and BEFORE "rewind" (99.0s)!
+    t_trigger_end, db_trg = find_quiet_cut(mono_sq, 98.00, 98.90, 0.12)
+    t_body_start, db_bdy = find_quiet_cut(mono_sq, 101.65, 102.45, 0.08)
     t_nato_start, db_ns = find_quiet_cut(mono_sq, 1042.10, 1042.55, 0.05)
     t_nato_end, db_ne = find_quiet_cut(mono_sq, 1054.10, 1054.55, 0.06)
 
