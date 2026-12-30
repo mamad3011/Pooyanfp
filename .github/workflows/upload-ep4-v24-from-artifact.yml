@@ -1,0 +1,65 @@
+name: Upload Ep4 v2.4 Master from Artifact to YouTube (Private)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'GitHub Actions run ID containing ep4-v22-master-mp4 & ep4-v22-hook-audit-pack artifacts'
+        required: true
+        default: '52738277950'
+      expected_sha256:
+        description: 'Expected SHA-256 of the verified master MP4'
+        required: true
+        default: '27760e8ea57052b90c528b7eb478991547f8965d6ed9ba61691d12dbfb3790dc'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload-ep4-v24:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Pooyanfp publisher & Ep4 bundle
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            publisher
+            videos/able-archer-83/v2_0_ready_bundle/meta_v24_upload.json
+            videos/able-archer-83/v2_0_ready_bundle/thumbnails
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Download Verified Ep4 v2.4 Master MP4 & Hook Audit Pack Artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ep4_upload
+          gh run download "${{ inputs.source_run_id }}" -n ep4-v22-master-mp4 -D /tmp/ep4_upload
+          gh run download "${{ inputs.source_run_id }}" -n ep4-v22-hook-audit-pack -D /tmp/ep4_upload
+          ls -lh /tmp/ep4_upload/
+          ACTUAL_SHA=$(sha256sum /tmp/ep4_upload/OmittedHQ_Ep4_AbleArcher83_v2_2_HOOK_MASTER_1080p.mp4 | awk '{print $1}')
+          echo "SHA-256: $ACTUAL_SHA"
+          if [ "$ACTUAL_SHA" != "${{ inputs.expected_sha256 }}" ]; then
+            echo "SHA-256 MISMATCH!"
+            exit 1
+          fi
+          test -s /tmp/ep4_upload/OmittedHQ_Ep4_v2_2_en.srt
+          test -s /tmp/ep4_upload/OmittedHQ_Ep4_v2_2_fa.srt
+          echo "Verified EN and FA SRT files exist and are non-empty."
+
+      - name: Upload Ep4 v2.4 Private to @OmittedHQ with Thumbnail + EN/FA Aligned Subtitles
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          node publisher/youtube.mjs upload \
+            /tmp/ep4_upload/OmittedHQ_Ep4_AbleArcher83_v2_2_HOOK_MASTER_1080p.mp4 \
+            --meta videos/able-archer-83/v2_0_ready_bundle/meta_v24_upload.json
