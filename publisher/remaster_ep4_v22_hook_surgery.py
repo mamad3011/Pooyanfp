@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -879,7 +880,7 @@ def main() -> None:
             "-i", str(v21_mp4),
             "-an",
             "-r", f"{fps_num}/{fps_den}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-c:v", "libx264", "-preset", "superfast", "-crf", "18",
             "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
             "-g", "48", "-keyint_min", "24", "-sc_threshold", "0",
             "-video_track_timescale", str(timescale),
@@ -1024,9 +1025,9 @@ def main() -> None:
     b_seg[:xf_b] *= np.linspace(0.0, 1.0, xf_b, dtype=np.float32)[:, None]
     voice_bus[b_dst : b_dst + b_take] += b_seg
 
-    # Smooth speech activity envelope for sidechain ducking
+    # Smooth speech activity envelope for sidechain ducking (O(N) uniform_filter1d instead of slow O(N*W) convolve!)
     v_sq = np.mean(voice_bus ** 2, axis=1)
-    rms = np.sqrt(np.convolve(v_sq, np.ones(int(0.16 * SR), dtype=np.float32) / int(0.16 * SR), mode="same") + 1e-12)
+    rms = np.sqrt(uniform_filter1d(v_sq, size=int(0.16 * SR)) + 1e-12)
     speech_env = np.clip((rms - 0.009) / (0.045 - 0.009), 0.0, 1.0).astype(np.float32)
 
     # Build Music Bus (IMAX Earthquake Cold Open + 2 Hard Music Drops + Seamless Fade Into Act 1)
