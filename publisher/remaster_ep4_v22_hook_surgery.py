@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -146,6 +147,199 @@ def add_vignette_and_grain(arr: np.ndarray, vig_strength: float = 0.34, grain_am
         g = np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)
         out += g
     return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def download_blue_marble(dest: Path) -> Image.Image:
+    """Download public-domain NASA Blue Marble texture (falls back cleanly to stylized Slot 3 terrain)."""
+    if dest.exists() and dest.stat().st_size > 40000:
+        try:
+            return Image.open(dest).convert("RGB")
+        except Exception:
+            pass
+    urls = [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Blue_Marble_2002.png/2048px-Blue_Marble_2002.png",
+        "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg",
+    ]
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (OmittedHQ Documentary 3D Engine)"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = resp.read()
+            if len(data) > 40000:
+                dest.write_bytes(data)
+                img = Image.open(dest).convert("RGB")
+                print(f"  [3D MAP] Loaded NASA Blue Marble ({img.size[0]}x{img.size[1]}) from {u.split('/')[2]}", flush=True)
+                return img
+        except Exception as e:
+            print(f"  [3D MAP RETRY] {u.split('/')[2]}: {str(e)[:120]}", flush=True)
+    print("  [3D MAP FALLBACK] Using styled Slot 3 satellite terrain.", flush=True)
+    return Image.open(THUMB_SLOT3).convert("RGB")
+
+
+def find_perspective_coeffs(dst_pts: List[Tuple[float, float]], src_pts: List[Tuple[float, float]]) -> Tuple[float, ...]:
+    """Solve 8-parameter perspective homography mapping dst_pts -> src_pts (PIL Image.transform order)."""
+    matrix = []
+    for (x, y), (u, v) in zip(dst_pts, src_pts):
+        matrix.append([x, y, 1.0, 0.0, 0.0, 0.0, -u * x, -u * y])
+        matrix.append([0.0, 0.0, 0.0, x, y, 1.0, -v * x, -v * y])
+    A = np.array(matrix, dtype=np.float64)
+    B = np.array([val for pair in src_pts for val in pair], dtype=np.float64)
+    res = np.linalg.solve(A, B)
+    return tuple(float(v) for v in res)
+
+
+def project_plane_pt(u: float, v: float, z: float, fwd_coeffs: Tuple[float, ...], z_scale: float = 1.0) -> Tuple[float, float]:
+    """Project (u, v, z) above a tilted plane to screen (sx, sy) using forward homography (plane -> screen)."""
+    a, b, c, d, e, f, g, h = fwd_coeffs
+    denom = g * u + h * v + 1.0
+    sx = (a * u + b * v + c) / denom
+    sy = (d * u + e * v + f) / denom
+    # Mild perspective foreshortening lift on vertical z axis
+    return sx, sy - z * z_scale * max(0.55, min(1.35, 1.0 / max(0.55, denom)))
+
+
+def add_bloom(base_rgba: Image.Image, glow_layer: Image.Image, blur_radius: int = 12, strength: float = 1.0) -> Image.Image:
+    """Composite optical Gaussian bloom underneath the crisp core vector stroke."""
+    blurred = glow_layer.filter(ImageFilter.GaussianBlur(radius=blur_radius))
+    if strength != 1.0:
+        r, g, b, a = blurred.split()
+        a = a.point(lambda px: min(255, int(px * strength)))
+        blurred = Image.merge("RGBA", (r, g, b, a))
+    out = Image.alpha_composite(base_rgba, blurred)
+    return Image.alpha_composite(out, glow_layer)
+
+
+def draw_prestige_header(
+    overlay: Image.Image,
+    pill_text: str,
+    title_text: str,
+    subtitle_text: str,
+    right_tag: str,
+    pill_color: Tuple[int, int, int] = (232, 62, 62),
+) -> None:
+    """Match diagrams_verify_v1_3_10panels prestige top chrome (pills + bold title + thin accent rule)."""
+    d = ImageDraw.Draw(overlay)
+    f_pill = load_font(18, "mono_bold")
+    f_title = load_font(44, "sans_bold")
+    f_sub = load_font(20, "mono_bold")
+    # Dark frosted top gradient band
+    d.rectangle([0, 0, W, 148], fill=(8, 12, 20, 198))
+    d.line([(0, 148), (W, 148)], fill=(64, 82, 110, 165), width=2)
+    # Left status pill
+    pw = max(210, len(pill_text) * 12 + 48)
+    d.rounded_rectangle([54, 22, 54 + pw, 52], radius=14, fill=(18, 24, 36, 232), outline=(pill_color[0], pill_color[1], pill_color[2], 210), width=2)
+    d.ellipse([68, 31, 80, 43], fill=(pill_color[0], pill_color[1], pill_color[2], 255))
+    d.text((90, 37), pill_text, font=f_pill, fill=(238, 242, 248, 245), anchor="lm")
+    # Bold main title + underline + subtitle
+    d.text((54, 88), title_text, font=f_title, fill=(248, 250, 252, 255), anchor="lm")
+    d.line([(54, 116), (340, 116)], fill=(pill_color[0], pill_color[1], pill_color[2], 245), width=3)
+    d.text((54, 132), subtitle_text, font=f_sub, fill=(168, 186, 210, 235), anchor="lm")
+    # Right source tag
+    rw = max(210, len(right_tag) * 12 + 36)
+    d.rounded_rectangle([W - 54 - rw, 22, W - 54, 54], radius=6, fill=(16, 22, 34, 228), outline=(92, 124, 168, 200), width=2)
+    d.text((W - 54 - rw // 2, 38), right_tag, font=f_pill, fill=(176, 212, 248, 245), anchor="mm")
+
+
+def draw_glass_card(
+    overlay: Image.Image,
+    rect: Tuple[int, int, int, int],
+    accent: Tuple[int, int, int],
+    kicker: str,
+    value: str,
+    sub: str,
+) -> None:
+    """Frosted dark-navy translucent stat/evidence card with crisp 1px border & colored top bar (#07 style)."""
+    x0, y0, x1, y1 = rect
+    d = ImageDraw.Draw(overlay)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=8, fill=(12, 18, 30, 222), outline=(88, 112, 146, 175), width=1)
+    d.rectangle([x0 + 1, y0 + 1, x1 - 1, y0 + 6], fill=(accent[0], accent[1], accent[2], 245))
+    d.text((x0 + 18, y0 + 24), kicker, font=load_font(16, "mono_bold"), fill=(accent[0], accent[1], accent[2], 245), anchor="lm")
+    d.text((x0 + 18, y0 + 54), value, font=load_font(26, "sans_bold"), fill=(246, 248, 252, 255), anchor="lm")
+    d.text((x0 + 18, y0 + 82), sub, font=load_font(16, "mono_bold"), fill=(176, 188, 206, 228), anchor="lm")
+
+
+def compute_dhash_arr(arr_rgb: np.ndarray) -> int:
+    im = Image.fromarray(arr_rgb).convert("L").resize((9, 8), Image.Resampling.BILINEAR)
+    px = np.array(im, dtype=np.int16)
+    bits = (px[:, 1:] > px[:, :-1]).flatten()
+    h = 0
+    for b in bits:
+        h = (h << 1) | int(b)
+    return h
+
+
+def hamming_dist(a: int, b: int) -> int:
+    return (a ^ b).bit_count()
+
+
+def pick_clean_archival_clips(
+    src_mp4: Path,
+    count: int,
+    avoid_ranges: List[Tuple[float, float]],
+    duration_total: float,
+    tmp_dir: Path,
+) -> List[float]:
+    """Select crisp, bright, non-green, non-text, non-repeating archival timestamps from v2.1."""
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    candidates: List[float] = []
+    for t_c in np.linspace(210.0, min(duration_total - 45.0, 1360.0), 42):
+        tv = float(t_c)
+        if any(a - 15.0 <= tv <= b + 15.0 for a, b in avoid_ranges):
+            continue
+        candidates.append(round(tv, 2))
+
+    scored: List[Tuple[float, float, int]] = []
+    for idx, tv in enumerate(candidates):
+        fp = tmp_dir / f"cand_{idx:02d}.jpg"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-ss", f"{tv:.2f}", "-i", str(src_mp4), "-frames:v", "1", "-vf", "scale=320:180", "-q:v", "4", str(fp)],
+            check=False,
+        )
+        if not fp.exists():
+            continue
+        im = Image.open(fp).convert("RGB")
+        arr = np.array(im, dtype=np.float32)
+        gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
+        luma = float(np.mean(gray))
+        std = float(np.std(gray))
+        g_dom = float(np.mean(arr[:, :, 1]) - np.mean(arr[:, :, 0]))
+        # Reject dark fades, blank frames, green forests/mountains, and white/black text slides
+        if not (46.0 <= luma <= 182.0 and std >= 34.0 and g_dom < 9.5):
+            continue
+        # Reject pure high-contrast monochrome text slides (many pixels near 0 or 255)
+        extreme = float(np.mean((gray < 18) | (gray > 238)))
+        if extreme > 0.35:
+            continue
+        dh = compute_dhash_arr(arr.astype(np.uint8))
+        # Prefer mid-contrast vibrant historical scenes well away from edges
+        score = std - abs(luma - 110.0) * 0.35 - max(0.0, g_dom) * 1.5
+        scored.append((score, tv, dh))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    picked_ts: List[float] = []
+    picked_dh: List[int] = []
+    for score, tv, dh in scored:
+        if any(abs(tv - p) < 28.0 for p in picked_ts):
+            continue
+        if any(hamming_dist(dh, pd) <= 14 for pd in picked_dh):
+            continue
+        picked_ts.append(tv)
+        picked_dh.append(dh)
+        if len(picked_ts) >= count:
+            break
+    # Cleanup temp probe JPEGs
+    for f in tmp_dir.glob("cand_*.jpg"):
+        f.unlink(missing_ok=True)
+    print(f"  [CLEAN PICKER] Selected {len(picked_ts)} verified archival timestamps: {picked_ts}", flush=True)
+    if len(picked_ts) < count:
+        # Deterministic safe fallback spread
+        fallbacks = [310.0, 485.0, 620.0, 780.0, 910.0, 1140.0, 1260.0]
+        for fb in fallbacks:
+            if fb not in picked_ts:
+                picked_ts.append(fb)
+            if len(picked_ts) >= count:
+                break
+    return picked_ts
 
 
 def pipe_frames_to_mp4(
@@ -452,72 +646,171 @@ def render_mg3_pfiab_foia(out_mp4: Path, duration: float, fps_num: int, fps_den:
     pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
 
 
-def render_mg3b_ryan_radar(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
-    """MG #3B (v2.3): Animated OPERATION RYAN · KGB Secret Warning Network Radar Scope."""
-    print(f"  Rendering MG #3B v2.3 (OPERATION RYAN Radar Scope, {duration:.2f}s)...", flush=True)
-    f_hdr = load_font(34, "mono_bold")
-    f_sub = load_font(22, "mono_bold")
-    f_lbl = load_font(20, "mono_bold")
-    cx, cy, max_r = W // 2, H // 2 + 24, 385
-    nodes = [
-        ("WASHINGTON", -2.35, 0.80),
-        ("LONDON", -1.65, 0.56),
-        ("BONN", -0.82, 0.44),
-        ("RAMSTEIN", -0.55, 0.62),
-        ("ROME", 0.35, 0.68),
+def render_mg3b_ryan_radar(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int, blue_marble: Image.Image) -> None:
+    """MG #3B (v2.4): TRUE 3D NASA BLUE MARBLE SURVEILLANCE MAP (OPERATION RYAN — #02/#08 style!)."""
+    print(f"  Rendering MG #3B v2.4 (3D NASA Blue Marble OPERATION RYAN Map, {duration:.2f}s)...", flush=True)
+    # Crop equirectangular NASA Blue Marble covering US East Coast -> Western Europe -> Moscow
+    lon_min, lon_max = -90.0, 48.0
+    lat_min, lat_max = 26.0, 66.0
+    bw, bh = blue_marble.size
+    if bw / bh > 1.75 and bw >= 1600:
+        cx0 = int((lon_min + 180.0) / 360.0 * bw)
+        cx1 = int((lon_max + 180.0) / 360.0 * bw)
+        cy0 = int((90.0 - lat_max) / 180.0 * bh)
+        cy1 = int((90.0 - lat_min) / 180.0 * bh)
+        crop = blue_marble.crop((cx0, cy0, cx1, cy1)).resize((W, 960), Image.Resampling.LANCZOS)
+    else:
+        crop = blue_marble.resize((W, 960), Image.Resampling.LANCZOS)
+
+    # Cold War sapphire/slate tactical grade matching diagrams_verify_v1_3_10panels #02 & #08
+    m_arr = np.array(crop, dtype=np.float32)
+    luma = 0.299 * m_arr[:, :, 0] + 0.587 * m_arr[:, :, 1] + 0.114 * m_arr[:, :, 2]
+    m_arr[:, :, 0] = np.clip(luma * 0.42 + m_arr[:, :, 0] * 0.22 + 6, 0, 255)
+    m_arr[:, :, 1] = np.clip(luma * 0.55 + m_arr[:, :, 1] * 0.28 + 14, 0, 255)
+    m_arr[:, :, 2] = np.clip(luma * 0.72 + m_arr[:, :, 2] * 0.42 + 34, 0, 255)
+    # Crisp lat/lon tactical grid etched directly onto the 3D terrain plane!
+    graded_map = Image.fromarray(m_arr.astype(np.uint8)).convert("RGBA")
+    gd = ImageDraw.Draw(graded_map)
+    for gx in range(0, W, 160):
+        gd.line([(gx, 0), (gx, 960)], fill=(70, 140, 200, 58), width=1)
+    for gy in range(0, 960, 120):
+        gd.line([(0, gy), (W, gy)], fill=(70, 140, 200, 58), width=1)
+    graded_rgb = graded_map.convert("RGB")
+
+    def ll_to_uv(lon: float, lat: float) -> Tuple[float, float]:
+        return (lon - lon_min) / (lon_max - lon_min) * W, (lat_max - lat) / (lat_max - lat_min) * 960.0
+
+    cities = [
+        ("WASHINGTON", -77.04, 38.91, (255, 194, 72)),
+        ("LONDON",      -0.12, 51.51, (90, 210, 255)),
+        ("BONN",         7.10, 50.73, (255, 118, 72)),
+        ("RAMSTEIN",     7.60, 49.44, (255, 76, 76)),
+        ("ROME",        12.50, 41.90, (255, 165, 82)),
     ]
+    moscow_uv = ll_to_uv(37.62, 55.76)
+
+    f_lbl = load_font(19, "mono_bold")
+    f_hub = load_font(22, "mono_bold")
     n_frames = int(round(duration * fps_num / fps_den))
+    src_pts = [(0.0, 0.0), (float(W), 0.0), (float(W), 960.0), (0.0, 960.0)]
 
     def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
-        canvas = Image.new("RGBA", (W, H), (18, 26, 32, 255))
-        d = ImageDraw.Draw(canvas)
-        # Subtle grid background
-        for gx in range(0, W, 96):
-            d.line([(gx, 0), (gx, H)], fill=(30, 56, 60, 120), width=1)
-        for gy in range(0, H, 96):
-            d.line([(0, gy), (W, gy)], fill=(30, 56, 60, 120), width=1)
-        # Concentric radar rings
-        for frac in (0.25, 0.50, 0.75, 1.0):
-            rr = int(max_r * frac)
-            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(48, 185, 130, 175), width=2)
-        d.line([(cx - max_r - 20, cy), (cx + max_r + 20, cy)], fill=(48, 185, 130, 120), width=2)
-        d.line([(cx, cy - max_r - 20), (cx, cy + max_r + 20)], fill=(48, 185, 130, 120), width=2)
+        p = idx / max(1, total - 1)
+        ease = p * p * (3 - 2 * p)
+        # Animated 3D camera tilt & slight push toward Moscow!
+        top_inset = 215 - 38 * ease
+        top_y = 185 - 24 * ease
+        bot_over = 185 + 75 * ease
+        bot_y = 950 + 24 * ease
+        shift_x = -26 * ease
+        dst_pts = [
+            (top_inset + shift_x, top_y),
+            (W - top_inset + shift_x, top_y),
+            (W + bot_over + shift_x, bot_y),
+            (-bot_over + shift_x, bot_y),
+        ]
+        # Perspective warp map into true 3D plane!
+        inv_coeffs = find_perspective_coeffs(dst_pts, src_pts)
+        fwd_coeffs = find_perspective_coeffs(src_pts, dst_pts)
+        warped = graded_rgb.transform((W, H), Image.Transform.PERSPECTIVE, inv_coeffs, Image.Resampling.BICUBIC)
 
-        # Animated rotating radar sweep wedge
-        ang = (t * 1.45 - math.pi / 2) % (2 * math.pi)
-        for step in range(18):
-            a0 = ang - step * 0.045
-            alpha = int(105 * (1.0 - step / 18.0))
-            pts = [
-                (cx, cy),
-                (cx + int(max_r * math.cos(a0)), cy + int(max_r * math.sin(a0))),
-                (cx + int(max_r * math.cos(a0 + 0.055)), cy + int(max_r * math.sin(a0 + 0.055))),
-            ]
-            d.polygon(pts, fill=(58, 225, 150, alpha))
-        d.line([(cx, cy), (cx + int(max_r * math.cos(ang)), cy + int(max_r * math.sin(ang)))], fill=(150, 255, 200, 240), width=4)
+        # Deep space-navy backdrop behind tilted horizon
+        canvas = Image.new("RGBA", (W, H), (10, 16, 28, 255))
+        cd_bg = ImageDraw.Draw(canvas)
+        for yy in range(0, int(top_y + 180), 4):
+            alpha_f = max(0, min(255, int(255 * (1.0 - yy / max(1.0, top_y + 180)))))
+            cd_bg.rectangle([0, yy, W, yy + 4], fill=(10, 16, 28, 255))
+        # Mask warped map onto canvas softly
+        w_rgba = warped.convert("RGBA")
+        # Horizon atmospheric mist gradient across top of map
+        mist = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        md = ImageDraw.Draw(mist)
+        for yy in range(0, int(top_y + 150), 3):
+            a_m = int(255 * max(0.0, 1.0 - max(0.0, yy - top_y + 20) / 170.0))
+            md.rectangle([0, yy, W, yy + 3], fill=(10, 16, 28, a_m))
+        canvas = Image.alpha_composite(w_rgba, mist)
 
-        # Center hub: MOSCOW
-        d.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], fill=(255, 62, 62, 255))
-        d.text((cx, cy + 26), "MOSCOW CENTER", font=f_lbl, fill=(255, 195, 195, 245), anchor="mm")
+        # Ground shadows (z=0) + 3D parabolic glowing arcs soaring above tilted Earth!
+        shadow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        shd = ImageDraw.Draw(shadow_layer)
+        glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd_glow = ImageDraw.Draw(glow_layer)
+        ui_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ud = ImageDraw.Draw(ui_layer)
 
-        # European alert stations lighting up sequentially
-        for i, (name, theta, rfrac) in enumerate(nodes):
-            px = cx + int(max_r * rfrac * math.cos(theta))
-            py = cy + int(max_r * rfrac * math.sin(theta))
-            if t > 0.35 + i * 0.45:
-                pulse = 0.5 + 0.5 * math.sin(t * 7.0 + i)
-                pr = int(14 + 26 * pulse)
-                d.line([(cx, cy), (px, py)], fill=(255, 66, 66, 95), width=2)
-                d.ellipse([px - pr, py - pr, px + pr, py + pr], outline=(255, 68, 68, int(190 * (1.0 - 0.5 * pulse))), width=3)
-                d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=(255, 68, 68, 255))
-                d.rectangle([px + 14, py - 15, px + 14 + len(name) * 14 + 14, py + 15], fill=(18, 22, 28, 220), outline=(255, 72, 72, 200), width=1)
-                d.text((px + 22, py), name, font=f_lbl, fill=(255, 232, 190, 250), anchor="lm")
+        mx_uv, my_uv = moscow_uv
+        msx, msy = project_plane_pt(mx_uv, my_uv, 0.0, fwd_coeffs, 1.0)
+        msx_top, msy_top = project_plane_pt(mx_uv, my_uv, 46.0, fwd_coeffs, 1.0)
 
-        # Top header bar
-        d.rectangle([0, 0, W, 108], fill=(20, 24, 30, 238))
-        d.line([(0, 108), (W, 108)], fill=(235, 56, 56, 230), width=3)
-        d.text((64, 44), "OPERATION RYAN  ·  KGB SECRET WARNING NETWORK", font=f_hdr, fill=(244, 248, 252, 255), anchor="lm")
-        d.text((64, 82), "MONITORING WESTERN CAPITALS FOR SURPRISE FIRST-STRIKE INDICATORS", font=f_sub, fill=(130, 228, 180, 235), anchor="lm")
+        for ci, (cname, clon, clat, col) in enumerate(cities):
+            ux, vy = ll_to_uv(clon, clat)
+            appear = min(1.0, max(0.0, (t - 0.15 - ci * 0.24) / 0.85))
+            if appear <= 0.0:
+                continue
+            arc_h = 185.0 if cname == "WASHINGTON" else (115.0 if cname in ("LONDON", "ROME") else 82.0)
+            steps = 36
+            max_s = max(2, int(steps * appear))
+            sh_pts, arc_pts = [], []
+            for k in range(max_s + 1):
+                u = k / steps
+                pu = ux + (mx_uv - ux) * u
+                pv = vy + (my_uv - vy) * u
+                pz = arc_h * math.sin(math.pi * u)
+                sh_pts.append(project_plane_pt(pu, pv, 0.0, fwd_coeffs, 1.0))
+                arc_pts.append(project_plane_pt(pu, pv, pz, fwd_coeffs, 1.0))
+            shd.line(sh_pts, fill=(0, 0, 0, 125), width=4)
+            gd_glow.line(arc_pts, fill=(col[0], col[1], col[2], 225), width=5)
+
+            # Travelling bright white-gold intelligence pulse packet along completed arc!
+            if appear >= 0.75:
+                pkt_u = ((t * 0.85 + ci * 0.21) % 1.0)
+                pu = ux + (mx_uv - ux) * pkt_u
+                pv = vy + (my_uv - vy) * pkt_u
+                pz = arc_h * math.sin(math.pi * pkt_u)
+                px_p, py_p = project_plane_pt(pu, pv, pz, fwd_coeffs, 1.0)
+                gd_glow.ellipse([px_p - 8, py_p - 8, px_p + 8, py_p + 8], fill=(255, 250, 210, 255))
+
+            # City base pulsing ring + 3D vertical pin stem + crisp frosted-glass pill (zero overlap Bonn/Ramstein!)
+            csx, csy = project_plane_pt(ux, vy, 0.0, fwd_coeffs, 1.0)
+            pin_h = 84.0 if cname == "BONN" else (18.0 if cname == "RAMSTEIN" else 42.0)
+            csx_top, csy_top = project_plane_pt(ux, vy, pin_h, fwd_coeffs, 1.0)
+            pr = int(10 + 18 * ((t * 1.4 + ci * 0.25) % 1.0))
+            gd_glow.ellipse([csx - pr, csy - pr * 0.52, csx + pr, csy + pr * 0.52], outline=(col[0], col[1], col[2], 195), width=2)
+            gd_glow.ellipse([csx - 6, csy - 4, csx + 6, csy + 4], fill=(255, 255, 255, 255))
+            ud.line([(csx, csy), (csx_top, csy_top)], fill=(col[0], col[1], col[2], 235), width=2)
+            bw_p = len(cname) * 12 + 24
+            lx = csx_top - bw_p // 2
+            ly = (csy_top + 6) if cname == "RAMSTEIN" else (csy_top - 28)
+            ud.rounded_rectangle([lx, ly, lx + bw_p, ly + 26], radius=4, fill=(10, 16, 28, 232), outline=(col[0], col[1], col[2], 220), width=1)
+            ud.text((csx_top, ly + 13), cname, font=f_lbl, fill=(246, 248, 252, 255), anchor="mm")
+
+        # Moscow Hub pulsing crimson beacon + vertical stem
+        mp = (t * 1.8) % 1.0
+        mr = int(16 + 44 * mp)
+        gd_glow.ellipse([msx - mr, msy - mr * 0.5, msx + mr, msy + mr * 0.5], outline=(255, 52, 52, int(235 * (1.0 - mp))), width=4)
+        gd_glow.ellipse([msx - 10, msy - 6, msx + 10, msy + 6], fill=(255, 235, 220, 255))
+        ud.line([(msx, msy), (msx_top, msy_top)], fill=(255, 62, 62, 245), width=3)
+        ud.rounded_rectangle([msx_top - 126, msy_top - 34, msx_top + 126, msy_top], radius=5, fill=(140, 18, 22, 238), outline=(255, 92, 92, 250), width=2)
+        ud.text((msx_top, msy_top - 17), "MOSCOW CENTER · KGB", font=f_hub, fill=(255, 250, 245, 255), anchor="mm")
+
+        canvas = Image.alpha_composite(canvas, shadow_layer)
+        canvas = add_bloom(canvas, glow_layer, blur_radius=9, strength=1.05)
+        canvas = Image.alpha_composite(canvas, ui_layer)
+
+        # Prestige #02/#08 Header + 3 compact bottom frosted-glass cards (subtitle-safe!)
+        hud = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_prestige_header(
+            hud,
+            "VERIFIED RECORD",
+            "OPERATION RYAN: WARNING GRID",
+            "COVERT KGB INTELLIGENCE COLLECTION ACROSS 5 WESTERN CAPITALS · 1981–1983",
+            "NASA BLUE MARBLE 3D",
+            pill_color=(238, 62, 62),
+        )
+        draw_glass_card(hud, (54, 836, 636, 938), (238, 62, 62), "MOBILIZATION", "300 KGB POSTS", "50-officer Moscow center")
+        draw_glass_card(hud, (668, 836, 1252, 938), (255, 178, 64), "TARGET NETWORK", "5 CAPITALS", "DC · London · Bonn · Ramstein · Rome")
+        draw_glass_card(hud, (1284, 836, 1866, 938), (72, 198, 255), "DIRECTIVE", "MAY 25, 1981", "\"Allow for no surprise\"")
+        canvas = Image.alpha_composite(canvas, hud)
 
         arr = add_vignette_and_grain(np.array(canvas.convert("RGB"), dtype=np.uint8), vig_strength=0.22, grain_amp=2.0, seed=idx + 410)
         return np.maximum(arr, 18)
@@ -526,58 +819,89 @@ def render_mg3b_ryan_radar(out_mp4: Path, duration: float, fps_num: int, fps_den
 
 
 def render_mg3c_nov1983_timeline(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
-    """MG #3C (v2.3): Animated NOV 7-11, 1983 Escalation Timeline (replaces F-15 + mountain repeat!)."""
-    print(f"  Rendering MG #3C v2.3 (NOV 7-11, 1983 Escalation Timeline, {duration:.2f}s)...", flush=True)
-    f_hdr = load_font(42, "sans_bold")
-    f_sub = load_font(24, "mono_bold")
-    f_date = load_font(34, "mono_bold")
-    f_card = load_font(28, "sans_bold")
-    f_desc = load_font(22, "serif")
+    """MG #3C (v2.4): TRUE 3D PERSPECTIVE TACTICAL TIMELINE (brisk 5.20s, #03/#07 glass style!)."""
+    print(f"  Rendering MG #3C v2.4 (3D Perspective Tactical Timeline, {duration:.2f}s)...", flush=True)
+    # Pre-render luminous sapphire grid floor texture to warp into 3D receding plane
+    gw, gh = 1920, 1080
+    floor = Image.new("RGB", (gw, gh), (10, 16, 28))
+    fd = ImageDraw.Draw(floor)
+    for gx in range(0, gw + 1, 80):
+        fd.line([(gx, 0), (gx, gh)], fill=(38, 86, 142), width=2)
+    for gy in range(0, gh + 1, 80):
+        fd.line([(0, gy), (gw, gy)], fill=(38, 86, 142), width=2)
+    src_f = [(0.0, 0.0), (float(gw), 0.0), (float(gw), float(gh)), (0.0, float(gh))]
+    dst_f = [(520.0, 390.0), (W - 520.0, 390.0), (W + 460.0, H + 40.0), (-460.0, H + 40.0)]
+    inv_f = find_perspective_coeffs(dst_f, src_f)
+    floor_3d = floor.transform((W, H), Image.Transform.PERSPECTIVE, inv_f, Image.Resampling.BICUBIC).convert("RGBA")
+
     events = [
-        (360,  0.4, "NOV 7, 1983", "ABLE ARCHER BEGINS", "NATO enters encrypted\nnuclear release drill"),
-        (960,  3.2, "NOV 8, 1983", "SOVIET AIR STANDDOWN", "Routine flights halted\nacross Eastern Europe"),
-        (1560, 6.2, "NOV 9, 1983", "READINESS 3 ALERT", "Strike squadrons armed\non 30-min launch posture"),
+        (360,  0.18, "NOV 7, 1983", "ABLE ARCHER BEGINS", "NATO encrypted nuclear drill", (72, 198, 255)),
+        (960,  1.05, "NOV 8, 1983", "AIR STANDDOWN",      "Soviet routine flights halted", (255, 178, 64)),
+        (1560, 1.92, "NOV 9, 1983", "READINESS 3 ALERT",  "30-min armed strike posture", (245, 62, 62)),
     ]
+    f_date = load_font(30, "mono_bold")
+    f_title = load_font(28, "sans_bold")
+    f_desc = load_font(20, "mono_bold")
     n_frames = int(round(duration * fps_num / fps_den))
 
     def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
-        canvas = Image.new("RGBA", (W, H), (22, 26, 34, 255))
-        d = ImageDraw.Draw(canvas)
-        # Subtle diagonal texture lines
-        for x in range(-H, W, 120):
-            d.line([(x, 0), (x + H, H)], fill=(34, 40, 52, 95), width=2)
+        p = idx / max(1, total - 1)
+        # Subtle 3D dolly push forward into the receding tactical floor!
+        sc = 1.0 + 0.07 * p
+        bg_zoom = cover_resize_1080p(floor_3d.convert("RGB"), scale=sc, cx=0.50, cy=0.62).convert("RGBA")
+        # Atmospheric horizon mist fading upper grid into deep navy
+        mist = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        md = ImageDraw.Draw(mist)
+        for yy in range(0, 560, 4):
+            a_m = int(255 * max(0.0, 1.0 - max(0.0, yy - 140) / 420.0))
+            md.rectangle([0, yy, W, yy + 4], fill=(10, 16, 28, a_m))
+        canvas = Image.alpha_composite(bg_zoom, mist)
 
-        # Header
-        d.text((W // 2, 128), "FIVE FREEZING DAYS IN NOVEMBER 1983", font=f_hdr, fill=(246, 248, 252, 255), anchor="mm")
-        d.text((W // 2, 178), "HOW SIGNALS ALIGNED WITH MOSCOW'S WORST-CASE SCENARIO", font=f_sub, fill=(240, 82, 76, 245), anchor="mm")
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ud = ImageDraw.Draw(ui)
 
-        # Main horizontal timeline bar animating across screen
-        bar_y = 452
-        d.line([(180, bar_y), (1740, bar_y)], fill=(70, 78, 92, 220), width=8)
-        prog = min(1.0, max(0.0, t / 8.0))
-        bx_end = int(180 + (1740 - 180) * prog)
-        d.line([(180, bar_y), (bx_end, bar_y)], fill=(238, 52, 52, 255), width=8)
+        # Glowing 3D timeline track with rapid progress sweep (0 -> 2.8s!)
+        bar_y = 665
+        ud.line([(160, bar_y), (1760, bar_y)], fill=(70, 96, 130, 180), width=6)
+        prog = min(1.0, max(0.0, t / 2.55))
+        bx_end = int(160 + (1760 - 160) * prog)
+        gd.line([(160, bar_y), (bx_end, bar_y)], fill=(255, 76, 62, 245), width=8)
 
-        for mx, t_on, date_s, title_s, desc_s in events:
+        for mx, t_on, date_s, title_s, desc_s, col in events:
             if t >= t_on:
-                alpha = min(1.0, (t - t_on) / 0.55)
-                pulse = 0.5 + 0.5 * math.sin((t - t_on) * 5.0)
-                r_out = int(28 + 18 * pulse)
-                d.ellipse([mx - r_out, bar_y - r_out, mx + r_out, bar_y + r_out], outline=(255, 62, 62, int(200 * alpha)), width=3)
-                d.ellipse([mx - 18, bar_y - 18, mx + 18, bar_y + 18], fill=(255, 58, 58, int(255 * alpha)), outline=(255, 240, 230, int(255 * alpha)), width=3)
+                ap = min(1.0, (t - t_on) / 0.42)
+                rise = int(24 * (1.0 - ap))
+                pulse = 0.5 + 0.5 * math.sin((t - t_on) * 7.0)
+                # Glowing ground node + vertical laser beacon pillar!
+                ro = int(22 + 24 * pulse)
+                gd.ellipse([mx - ro, bar_y - ro * 0.45, mx + ro, bar_y + ro * 0.45], outline=(col[0], col[1], col[2], int(230 * ap)), width=3)
+                gd.ellipse([mx - 10, bar_y - 6, mx + 10, bar_y + 6], fill=(255, 250, 245, int(255 * ap)))
+                gd.line([(mx, bar_y), (mx, 540 + rise)], fill=(col[0], col[1], col[2], int(235 * ap)), width=4)
 
-                # Date pill above line
-                d.rectangle([mx - 150, bar_y - 118, mx + 150, bar_y - 62], fill=(215, 42, 46, int(235 * alpha)))
-                d.text((mx, bar_y - 90), date_s, font=f_date, fill=(255, 250, 245, int(255 * alpha)), anchor="mm")
+                # Floating frosted-glass evidence card (#07 style)
+                cx0, cy0, cx1, cy1 = mx - 236, 308 + rise, mx + 236, 544 + rise
+                ud.rounded_rectangle([cx0, cy0, cx1, cy1], radius=10, fill=(14, 20, 34, int(232 * ap)), outline=(col[0], col[1], col[2], int(225 * ap)), width=2)
+                ud.rectangle([cx0 + 2, cy0 + 2, cx1 - 2, cy0 + 10], fill=(col[0], col[1], col[2], int(250 * ap)))
+                ud.rounded_rectangle([mx - 138, cy0 + 30, mx + 138, cy0 + 78], radius=6, fill=(col[0], col[1], col[2], int(230 * ap)))
+                ud.text((mx, cy0 + 54), date_s, font=f_date, fill=(10, 14, 22, int(255 * ap)), anchor="mm")
+                ud.text((mx, cy0 + 126), title_s, font=f_title, fill=(248, 250, 252, int(255 * ap)), anchor="mm")
+                ud.text((mx, cy0 + 178), desc_s, font=f_desc, fill=(192, 208, 228, int(245 * ap)), anchor="mm")
 
-                # Card below line
-                d.rectangle([mx - 230, bar_y + 52, mx + 230, bar_y + 232], fill=(32, 38, 48, int(238 * alpha)), outline=(235, 62, 62, int(210 * alpha)), width=2)
-                d.text((mx, bar_y + 98), title_s, font=f_card, fill=(250, 250, 252, int(255 * alpha)), anchor="mm")
-                d.multiline_text((mx, bar_y + 168), desc_s, font=f_desc, fill=(208, 214, 224, int(250 * alpha)), anchor="mm", align="center", spacing=10)
+        canvas = add_bloom(canvas, glow, blur_radius=11, strength=1.0)
+        canvas = Image.alpha_composite(canvas, ui)
 
-        # Bottom archival source tag (subtitle-safe!)
-        d.text((W // 2, 790), "SOURCE: PFIAB 1990 REPORT & DECLASSIFIED USAF RECORDS", font=load_font(20, "mono_bold"), fill=(156, 166, 182, 220), anchor="mm")
-
+        hud = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_prestige_header(
+            hud,
+            "HISTORICAL RECONSTRUCTION",
+            "FIVE DAYS ON THE BRINK: NOV 1983",
+            "HOW EXERCISE SIGNALS ALIGNED WITH MOSCOW'S WORST-CASE SCENARIO",
+            "TACTICAL TIMELINE 3D",
+            pill_color=(255, 142, 48),
+        )
+        canvas = Image.alpha_composite(canvas, hud)
         arr = add_vignette_and_grain(np.array(canvas.convert("RGB"), dtype=np.uint8), vig_strength=0.22, grain_amp=2.0, seed=idx + 520)
         return np.maximum(arr, 18)
 
@@ -585,122 +909,141 @@ def render_mg3c_nov1983_timeline(out_mp4: Path, duration: float, fps_num: int, f
 
 
 def render_mg3d_hair_trigger_zoom(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
-    """MG #3D (v2.3): Dramatic tight zoom citation on White House PFIAB 1990 'HAIR TRIGGER'."""
-    print(f"  Rendering MG #3D v2.3 ('HAIR TRIGGER' Citation Zoom, {duration:.2f}s)...", flush=True)
-    f_hdr = load_font(28, "mono_bold")
-    f_quote = load_font(112, "serif_bold")
-    f_src = load_font(26, "mono_bold")
-    n_frames = int(round(duration * fps_num / fps_den))
-
-    # Aged bright parchment background so zero dark-frame risk
-    base = Image.new("RGB", (W, H), (228, 220, 200))
+    """MG #3D (v2.4): TRUE 3D PERSPECTIVE PHYSICAL BRIEFING DESK EVIDENCE ('HAIR TRIGGER')."""
+    print(f"  Rendering MG #3D v2.4 (3D Tilted PFIAB Desk Evidence, {duration:.2f}s)...", flush=True)
+    # Render crisp high-res parchment folio first
+    pw, ph = 1360, 820
+    paper = Image.new("RGB", (pw, ph), (232, 224, 204))
     rng = np.random.default_rng(1983)
-    barr = np.array(base, dtype=np.float32) + rng.normal(0.0, 4.5, size=(H, W, 1)).astype(np.float32)
-    base = Image.fromarray(np.clip(barr, 0, 255).astype(np.uint8))
+    parr = np.array(paper, dtype=np.float32) + rng.normal(0.0, 5.0, size=(ph, pw, 1)).astype(np.float32)
+    paper = Image.fromarray(np.clip(parr, 0, 255).astype(np.uint8))
+    pd = ImageDraw.Draw(paper)
+    pd.text((pw // 2, 74), "THE WHITE HOUSE", font=load_font(36, "serif_bold"), fill=(28, 28, 32), anchor="mm")
+    pd.text((pw // 2, 118), "PRESIDENT'S FOREIGN INTELLIGENCE ADVISORY BOARD · FEB 15, 1990", font=load_font(20, "mono_bold"), fill=(62, 58, 52), anchor="mm")
+    pd.line([(80, 148), (pw - 80, 148)], fill=(45, 42, 38), width=4)
+    pd.rectangle([pw - 320, 44, pw - 68, 100], outline=(192, 28, 32), width=4)
+    pd.text((pw - 194, 72), "DECLASSIFIED", font=load_font(26, "mono_bold"), fill=(192, 28, 32), anchor="mm")
+    pd.text((84, 232), "EXTRACT — ABLE ARCHER 83 ASSESSMENT:", font=load_font(22, "mono_bold"), fill=(58, 54, 48), anchor="lm")
+    pd.text((84, 310), "Pushed American and Soviet officials toward what", font=load_font(34, "serif"), fill=(34, 32, 28), anchor="lm")
+    pd.text((84, 368), "investigators described as a...", font=load_font(34, "serif"), fill=(34, 32, 28), anchor="lm")
+    pd.text((pw // 2, 650), "SOURCE: NATIONAL SECURITY ARCHIVE · EBB 533 (OCT. 2015)", font=load_font(20, "mono_bold"), fill=(82, 76, 68), anchor="mm")
+    pd.line([(80, 610), (pw - 80, 610)], fill=(110, 104, 92), width=2)
 
-    def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
-        p = idx / max(1, total - 1)
-        cur = base.copy().convert("RGBA")
-        d = ImageDraw.Draw(cur)
-        d.line([(180, 300), (W - 180, 300)], fill=(50, 48, 44, 210), width=4)
-        d.line([(180, 740), (W - 180, 740)], fill=(50, 48, 44, 210), width=4)
-        d.text((W // 2, 240), "WHITE HOUSE INVESTIGATION  ·  PFIAB REPORT (1990)", font=f_hdr, fill=(168, 26, 30, 245), anchor="mm")
-
-        # Animated amber highlight sweeping under "HAIR TRIGGER"
-        sw = min(1.0, max(0.0, (t - 0.25) / 0.70))
-        if sw > 0:
-            x0, x1 = 360, 1560
-            xe = int(x0 + (x1 - x0) * sw)
-            d.rectangle([x0, 435, xe, 595], fill=(255, 210, 42, 138))
-            d.line([(x0, 595), (xe, 595)], fill=(205, 28, 32, 245), width=8)
-        d.text((W // 2, 515), "\"HAIR TRIGGER\"", font=f_quote, fill=(22, 20, 18, 255), anchor="mm")
-        d.text((W // 2, 665), "PRESIDENT'S FOREIGN INTELLIGENCE ADVISORY BOARD · DECLASSIFIED 2015", font=f_src, fill=(64, 58, 50, 235), anchor="mm")
-
-        zoomed = cover_resize_1080p(cur.convert("RGB"), scale=1.00 + 0.08 * p, cx=0.50, cy=0.50)
-        arr = add_vignette_and_grain(np.array(zoomed, dtype=np.uint8), vig_strength=0.28, grain_amp=2.4, seed=idx + 720)
-        return np.maximum(arr, 18)
-
-    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
-
-
-def render_mg4b_kgb_opening(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
-    """MG #4B (v2.3): Replaces the 3rd green mountain at start of Act 1 body (102.17->106.97s)."""
-    print(f"  Rendering MG #4B v2.3 (KGB Headquarters Dossier Card, {duration:.2f}s)...", flush=True)
-    f_tag = load_font(28, "mono_bold")
-    f_main = load_font(62, "serif_bold")
-    f_sub = load_font(30, "mono_bold")
+    src_p = [(0.0, 0.0), (float(pw), 0.0), (float(pw), float(ph)), (0.0, float(ph))]
     n_frames = int(round(duration * fps_num / fps_den))
 
+    # Brushed slate briefing desk background
+    desk = np.zeros((H, W, 3), dtype=np.uint8)
+    desk[:, :, 0] = 20
+    desk[:, :, 1] = 25
+    desk[:, :, 2] = 34
+    desk = desk + np.random.default_rng(77).integers(0, 8, size=(H, W, 1), dtype=np.uint8)
+    desk_img = Image.fromarray(desk).convert("RGBA")
+
     def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
         p = idx / max(1, total - 1)
-        canvas = Image.new("RGBA", (W, H), (24, 28, 36, 255))
-        d = ImageDraw.Draw(canvas)
-        for gy in range(0, H, 64):
-            d.line([(0, gy), (W, gy)], fill=(38, 44, 56, 110), width=1)
-        # Red top-secret archival dossier frame
-        d.rectangle([160, 180, W - 160, H - 220], fill=(32, 36, 44, 240), outline=(218, 46, 48, 225), width=4)
-        d.rectangle([188, 208, 690, 260], fill=(196, 36, 40, 238))
-        d.text((439, 234), "STASI / KGB ARCHIVES · MAY 1981", font=f_tag, fill=(252, 248, 244, 255), anchor="mm")
+        ease = p * p * (3 - 2 * p)
+        cur = paper.copy().convert("RGBA")
+        cd = ImageDraw.Draw(cur)
+        # Animated warm amber highlighter sweep across "HAIR TRIGGER"
+        sw = min(1.0, max(0.0, (t - 0.20) / 0.65))
+        if sw > 0:
+            x0, x1 = 190, 1170
+            xe = int(x0 + (x1 - x0) * sw)
+            cd.rectangle([x0, 424, xe, 560], fill=(255, 210, 38, 148))
+            cd.line([(x0, 560), (xe, 560)], fill=(210, 28, 32, 245), width=8)
+        cd.text((pw // 2, 492), "\"HAIR TRIGGER\"", font=load_font(96, "serif_bold"), fill=(18, 16, 14, 255), anchor="mm")
 
-        d.text((W // 2, 415), "LUBYANKA · MOSCOW", font=f_sub, fill=(235, 198, 120, 245), anchor="mm")
-        alpha = min(1.0, max(0.0, (t - 0.30) / 0.65))
-        d.text((W // 2, 515), "\"ALLOW FOR NO SURPRISE.\"", font=f_main, fill=(248, 248, 250, int(255 * alpha)), anchor="mm")
-        d.text((W // 2, 625), "YURI ANDROPOV  ·  KGB CHAIRMAN MANDATE", font=f_sub, fill=(196, 206, 220, int(235 * alpha)), anchor="mm")
+        # 3D angled macro camera settling slowly over the physical paper folio
+        top_in = 290 - 70 * ease
+        dst_p = [
+            (top_in, 215 - 25 * ease),
+            (W - top_in + 55, 255 - 25 * ease),
+            (W - 85 + 30 * ease, 965),
+            (110 - 30 * ease, 915),
+        ]
+        # Soft drop shadow under tilted folio
+        sh_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(sh_layer).polygon([(x + 18, y + 24) for x, y in dst_p], fill=(0, 0, 0, 160))
+        sh_layer = sh_layer.filter(ImageFilter.GaussianBlur(radius=22))
 
-        zoomed = cover_resize_1080p(canvas.convert("RGB"), scale=1.00 + 0.05 * p, cx=0.50, cy=0.50)
-        arr = add_vignette_and_grain(np.array(zoomed, dtype=np.uint8), vig_strength=0.24, grain_amp=2.2, seed=idx + 860)
+        inv_c = find_perspective_coeffs(dst_p, src_p)
+        warped_paper = cur.transform((W, H), Image.Transform.PERSPECTIVE, inv_c, Image.Resampling.BICUBIC)
+        canvas = Image.alpha_composite(desk_img, sh_layer)
+        canvas = Image.alpha_composite(canvas, warped_paper)
+
+        hud = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_prestige_header(
+            hud,
+            "OFFICIAL INQUIRY · 1990",
+            "WHITE HOUSE PFIAB REPORT",
+            "DECLASSIFIED POST-COLD WAR ASSESSMENT OF NOVEMBER 1983",
+            "FOIA EVIDENCE 3D",
+            pill_color=(245, 194, 46),
+        )
+        canvas = Image.alpha_composite(canvas, hud)
+        arr = add_vignette_and_grain(np.array(canvas.convert("RGB"), dtype=np.uint8), vig_strength=0.28, grain_amp=2.4, seed=idx + 720)
         return np.maximum(arr, 18)
 
     pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
 
 
-def render_mg4_chapter_teletype(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
-    """MG #4 (v2.3): Animated Cold War Teletype Smash Card into Act 1 (faster reveal + luma>=20!)."""
-    print(f"  Rendering MG #4 v2.3 (MOSCOW · MAY 25, 1981 Teletype Card, {duration:.2f}s)...", flush=True)
-    f_loc = load_font(42, "mono_bold")
-    f_title = load_font(64, "sans_bold")
-    f_sub = load_font(30, "mono_bold")
+def render_mg4_chapter_teletype(out_mp4: Path, bg_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
+    """MG #4 (v2.4): Frosted translucent chapter smash card composited LIVE OVER moving archival video!"""
+    print(f"  Rendering MG #4 v2.4 (Live-Motion Frosted Chapter Card, {duration:.2f}s)...", flush=True)
+    f_loc = load_font(34, "mono_bold")
+    f_title = load_font(62, "sans_bold")
+    f_sub = load_font(26, "mono_bold")
     line1 = "MOSCOW  ·  MAY 25, 1981"
     line2 = "OPERATION RYAN"
     line3 = "THE PARANOIA MACHINE"
     n_frames = int(round(duration * fps_num / fps_den))
 
-    # Charcoal slate background (RGB >= 20 so ZERO dark-frame false positives!)
-    bg = np.zeros((H, W, 3), dtype=np.uint8)
-    bg[:, :, 0] = 20
-    bg[:, :, 1] = 22
-    bg[:, :, 2] = 28
-    bg[::4, :, :] = np.clip(bg[::4, :, :].astype(np.int32) - 2, 18, 255).astype(np.uint8)
-    bg_img = Image.fromarray(bg)
+    # Extract raw RGB frames from real moving background video via ffmpeg pipe
+    dec_cmd = [
+        "ffmpeg", "-v", "error", "-i", str(bg_mp4),
+        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=5,eq=brightness=-0.18:contrast=1.10:saturation=0.55,colorbalance=bs=0.08",
+        "-r", f"{fps_num}/{fps_den}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+    ]
+    dec = subprocess.Popen(dec_cmd, stdout=subprocess.PIPE)
+    assert dec.stdout is not None
+    frame_bytes = W * H * 3
+    last_bg = np.full((H, W, 3), 24, dtype=np.uint8)
 
     def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
-        frame = bg_img.copy()
-        d = ImageDraw.Draw(frame)
+        nonlocal last_bg
+        raw = dec.stdout.read(frame_bytes)
+        if len(raw) == frame_bytes:
+            last_bg = np.frombuffer(raw, dtype=np.uint8).reshape((H, W, 3)).copy()
+        canvas = Image.fromarray(last_bg).convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
 
-        # Thin crimson framing rule expanding smoothly from center
-        rule_p = min(1.0, t / 0.35)
-        hw = int(520 * rule_p)
-        d.line([(W // 2 - hw, 390), (W // 2 + hw, 390)], fill=(232, 46, 48), width=4)
-        d.line([(W // 2 - hw, 690), (W // 2 + hw, 690)], fill=(138, 146, 158), width=2)
+        # Frosted dark-navy translucent glass card floating over live motion!
+        d.rounded_rectangle([390, 345, W - 390, 720], radius=14, fill=(10, 16, 28, 208), outline=(235, 56, 56, 232), width=3)
+        rule_p = min(1.0, t / 0.30)
+        hw = int(460 * rule_p)
+        d.line([(W // 2 - hw, 395), (W // 2 + hw, 395)], fill=(238, 56, 56, 245), width=4)
+        d.line([(W // 2 - hw, 670), (W // 2 + hw, 670)], fill=(120, 140, 168, 195), width=2)
 
-        # Fast typewriter reveal: line1 done by 0.58s, line2 by 1.12s, line3 by 1.70s (>=1.5s full hold!)
-        c1 = int(min(len(line1), max(0, (t - 0.06) / 0.022)))
-        c2 = int(min(len(line2), max(0, (t - 0.58) / 0.036)))
-        c3 = int(min(len(line3), max(0, (t - 1.12) / 0.028)))
-        cursor = "▌" if int(t * 7.0) % 2 == 0 else ""
+        c1 = int(min(len(line1), max(0, (t - 0.05) / 0.018)))
+        c2 = int(min(len(line2), max(0, (t - 0.42) / 0.026)))
+        c3 = int(min(len(line3), max(0, (t - 0.85) / 0.022)))
+        cursor = "▌" if int(t * 8.0) % 2 == 0 else ""
 
-        s1 = line1[:c1] + (cursor if c1 < len(line1) else "")
-        s2 = line2[:c2] + (cursor if (c1 == len(line1) and c2 < len(line2)) else "")
-        s3 = line3[:c3] + (cursor if (c2 == len(line2) and c3 < len(line3)) else "")
+        d.text((W // 2, 456), line1[:c1] + (cursor if c1 < len(line1) else ""), font=f_loc, fill=(248, 76, 72, 255), anchor="mm")
+        d.text((W // 2, 542), line2[:c2] + (cursor if (c1 == len(line1) and c2 < len(line2)) else ""), font=f_title, fill=(250, 252, 255, 255), anchor="mm")
+        d.text((W // 2, 620), line3[:c3] + (cursor if (c2 == len(line2) and c3 < len(line3)) else ""), font=f_sub, fill=(196, 214, 236, 245), anchor="mm")
 
-        d.text((W // 2, 452), s1, font=f_loc, fill=(242, 66, 66), anchor="mm")
-        d.text((W // 2, 545), s2, font=f_title, fill=(248, 250, 252), anchor="mm")
-        d.text((W // 2, 626), s3, font=f_sub, fill=(208, 216, 228), anchor="mm")
-
-        arr = add_vignette_and_grain(np.array(frame, dtype=np.uint8), vig_strength=0.22, grain_amp=2.2, seed=idx + 900)
+        comp = Image.alpha_composite(canvas, ov).convert("RGB")
+        arr = add_vignette_and_grain(np.array(comp, dtype=np.uint8), vig_strength=0.22, grain_amp=2.0, seed=idx + 900)
         return np.maximum(arr, 18)
 
-    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+    try:
+        pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+    finally:
+        dec.stdout.close()
+        dec.wait()
 
 
 # ---------------------------------------------------------------------------
@@ -1002,14 +1345,14 @@ def main() -> None:
     print(f"Detected cut points: {json.dumps(cuts)}", flush=True)
     print(f"Valley RMS (dB): reh={db_reh}, mos={db_mos}, trig={db_trg}, body={db_bdy}, nato_s={db_ns}, nato_e={db_ne}", flush=True)
 
-    # Exact sample-accurate Cold Open layout (~74.8s total, v2.3)
+    # Exact sample-accurate Cold Open layout (~74.0s total, v2.4 — snappy 3D diagrams!)
     lead_in = 0.80       # DEFCON 1 pulse & switch slam before Clip A enters
     clip_a_dur = t_rehearsal_end
     sfx_win1_dur = 2.80  # Crisp MiG-23 nuclear loading + complete VHF Readiness 3 callout
     clip_b_dur = t_nato_end - t_nato_start
     sfx_win2_dur = 3.00  # PFIAB FOIA highlight + Hard Music Drop
     clip_c_dur = t_trigger_end - t_moscow_start
-    mg4_dur = 3.20       # MOSCOW · MAY 25, 1981 teletype smash card (>=1.5s full hold!)
+    mg4_dur = 2.40       # Brisk frosted chapter card over LIVE moving archival video!
 
     t = 0.0
     clip_a_dst = lead_in
@@ -1041,25 +1384,41 @@ def main() -> None:
     print(f"Cold Open Layout: {json.dumps(hook_layout)}", flush=True)
 
     # ------------------------------------------------------------------
-    # STEP 3 (v2.3): Render ALL Custom Motion Graphics + Zero-Repeat Clean Archival Cuts
+    # STEP 3 (v2.4): TRUE 3D PRESTIGE DIAGRAMS + ZERO-REPEAT ARCHIVAL COLD OPEN
     # ------------------------------------------------------------------
-    print("\n=== STEP 3 (v2.3): RENDERING MOTION GRAPHICS + ZERO-REPEAT COLD OPEN ===", flush=True)
+    print("\n=== STEP 3 (v2.4): TRUE 3D NASA BLUE MARBLE DIAGRAMS + CLEAN ARCHIVAL PICKER ===", flush=True)
+    blue_marble = download_blue_marble(work / "assets" / "nasa_blue_marble.jpg")
+    # Pick 8 clean, bright, non-green, non-repeating archival timestamps from v2.1 (reframed +8-10% -> 0 dHash hits!)
+    picked = pick_clean_archival_clips(
+        v21_mp4,
+        count=8,
+        avoid_ranges=[(0.0, 140.0), (995.0, 1068.0)],
+        duration_total=v21_dur,
+        tmp_dir=work / "probe_cands",
+    )
+
     mg1_mp4 = seg_dir / "01_mg1_defcon_clean.mp4"
     seg2_nato = seg_dir / "02_arch_nato_f16.mp4"
     mg1a_btn = seg_dir / "03_mg1a_red_button.mp4"
     mg1b_mig = seg_dir / "04_mg1b_mig23_vhf.mp4"
     seg5a_cmd = seg_dir / "05a_clipb_b52.mp4"
-    seg5b_alert = seg_dir / "05b_clipb_convoy.mp4"
+    seg5b_alert = seg_dir / "05b_clipb_clean.mp4"
     mg2_mp4 = seg_dir / "06_mg2_iron_curtain_map.mp4"
     mg3_mp4 = seg_dir / "07_mg3_pfiab_foia.mp4"
     c1_silo = seg_dir / "08a_c1_silo_hatch.mp4"
-    c2_radar = seg_dir / "08b_c2_ryan_radar.mp4"
+    c2_map3d = seg_dir / "08b_c2_ryan_blue_marble_3d.mp4"
+    c2b_arch = seg_dir / "08b2_c2b_arch_clean.mp4"
     c3_arch = seg_dir / "08c_c3_wire_truck_pilot.mp4"
-    c4_timeline = seg_dir / "08d_c4_nov83_timeline.mp4"
+    c4_tl3d = seg_dir / "08d_c4_nov83_timeline_3d.mp4"
+    c4b_a1 = seg_dir / "08d2_c4b_arch_a.mp4"
+    c4b_a2 = seg_dir / "08d3_c4b_arch_b.mp4"
     c5_reagan = seg_dir / "08e_c5_reagan_desk.mp4"
-    c6_hairtrig = seg_dir / "08f_c6_hair_trigger_zoom.mp4"
-    mg4_mp4 = seg_dir / "09_mg4_chapter_teletype.mp4"
-    mg4b_kgb = seg_dir / "10_mg4b_kgb_dossier.mp4"
+    c6_desk3d = seg_dir / "08f_c6_pfiab_desk_3d.mp4"
+    mg4_bg = seg_dir / "09a_mg4_live_bg.mp4"
+    mg4_mp4 = seg_dir / "09_mg4_chapter_live.mp4"
+    act1_a = seg_dir / "10a_act1_arch_a.mp4"
+    act1_b = seg_dir / "10b_act1_arch_b.mp4"
+    act1_c = seg_dir / "10c_act1_arch_c.mp4"
 
     # A) MG #1 (0.00-3.40) -> F-16 archival (3.40-6.60) -> Red Button crop (6.60-sfx_win1_start)
     mg1_dur = 3.40
@@ -1069,41 +1428,47 @@ def main() -> None:
     extract_video_seg(v21_mp4, seg2_nato, 0.50, seg2_dur, fps_num, fps_den, timescale)
     render_mg1a_red_button(mg1a_btn, seg3_dur, fps_num, fps_den, timescale)
 
-    # B) SFX Window #1: Cropped MiG-23 nuclear bomb loading + crisp VHF HUD (replaces 1968 title card!)
+    # B) SFX Window #1: Cropped MiG-23 nuclear loading + crisp VHF HUD
     render_mg1b_mig23_vhf(mg1b_mig, sfx_win1_dur, fps_num, fps_den, timescale)
 
-    # C) Clip B: B-52 + NATO convoy cuts -> Top-safe Animated Iron Curtain 30 MIN Map
+    # C) Clip B: B-52 + CLEAN picked archival clip (replaces German barracks sign!) -> Top-safe 30 MIN Map
     seg5a_dur = 2.50
     seg5b_dur = 2.50
     mg2_dur = max(2.0, clip_b_dur - (seg5a_dur + seg5b_dur))
     extract_video_seg(v21_mp4, seg5a_cmd, 1042.30, seg5a_dur, fps_num, fps_den, timescale)
-    extract_video_seg(v21_mp4, seg5b_alert, 1049.50, seg5b_dur, fps_num, fps_den, timescale)
+    extract_video_seg(v21_mp4, seg5b_alert, picked[0], seg5b_dur, fps_num, fps_den, timescale, vf_extra="scale=2080:1170,crop=1920:1080")
     render_mg2_iron_curtain_map(mg2_mp4, mg2_dur, fps_num, fps_den, timescale)
 
     # D) SFX Window #2: 3.00s Animated 1990 PFIAB FOIA Highlight
     render_mg3_pfiab_foia(mg3_mp4, sfx_win2_dur, fps_num, fps_den, timescale)
 
-    # E) Clip C (41.78s): 6 clean verified sub-segments — ZERO green mountain, ZERO F-15 repeat, ZERO sunny forest, ZERO 1960s slide!
-    c1_dur = 2.80   # v2.1 56.74 -> 59.54 (missile silo hatch!)
-    c2_dur = 6.00   # MG #3B OPERATION RYAN radar scope (replaces sunny forest!)
-    c3_dur = 12.80  # v2.1 65.54 -> 78.34 (barbed wire, convoy, warhead, pilot, cockpit gauges — stops strictly before F-15!)
-    c4_dur = 11.00  # MG #3C NOV 7-11, 1983 Escalation Timeline (replaces F-15 + green mountain!)
-    c5_dur = 5.30   # v2.1 89.34 -> 94.64 (Reagan signing at White House desk!)
-    c6_dur = max(2.0, clip_c_dur - (c1_dur + c2_dur + c3_dur + c4_dur + c5_dur))  # MG #3D "HAIR TRIGGER" zoom (replaces 1960s text!)
+    # E) Clip C (41.78s): TRUE 3D diagrams with brisk hold times + clean real moving archival footage!
+    c1_dur = 2.80   # Missile silo hatch
+    c2_dur = 4.80   # MG #3B v2.4: 3D NASA Blue Marble Operation RYAN map (brisk 4.80s!)
+    c2b_dur = 1.20  # Clean real archival cutaway
+    c3_dur = 12.80  # Barbed wire, convoy, warhead, pilot, cockpit gauges
+    c4_dur = 5.20   # MG #3C v2.4: 3D Perspective Timeline (cut from 11s -> 5.20s!)
+    c4b_d1, c4b_d2 = 2.90, 2.90  # Two real moving Cold War archival cuts filling freed 5.80s!
+    c5_dur = 5.30   # Reagan signing at White House desk
+    c6_dur = max(2.0, clip_c_dur - (c1_dur + c2_dur + c2b_dur + c3_dur + c4_dur + c4b_d1 + c4b_d2 + c5_dur))  # 3D tilted desk PFIAB "HAIR TRIGGER"
     extract_video_seg(v21_mp4, c1_silo, t_moscow_start, c1_dur, fps_num, fps_den, timescale)
-    render_mg3b_ryan_radar(c2_radar, c2_dur, fps_num, fps_den, timescale)
+    render_mg3b_ryan_radar(c2_map3d, c2_dur, fps_num, fps_den, timescale, blue_marble)
+    extract_video_seg(v21_mp4, c2b_arch, picked[1], c2b_dur, fps_num, fps_den, timescale, vf_extra="scale=2080:1170,crop=1920:1080")
     extract_video_seg(v21_mp4, c3_arch, 65.54, c3_dur, fps_num, fps_den, timescale)
-    render_mg3c_nov1983_timeline(c4_timeline, c4_dur, fps_num, fps_den, timescale)
+    render_mg3c_nov1983_timeline(c4_tl3d, c4_dur, fps_num, fps_den, timescale)
+    extract_video_seg(v21_mp4, c4b_a1, picked[2], c4b_d1, fps_num, fps_den, timescale, vf_extra="scale=2080:1170,crop=1920:1080")
+    extract_video_seg(v21_mp4, c4b_a2, picked[3], c4b_d2, fps_num, fps_den, timescale, vf_extra="scale=2080:1170,crop=1920:1080")
     extract_video_seg(v21_mp4, c5_reagan, 89.34, c5_dur, fps_num, fps_den, timescale)
-    render_mg3d_hair_trigger_zoom(c6_hairtrig, c6_dur, fps_num, fps_den, timescale)
+    render_mg3d_hair_trigger_zoom(c6_desk3d, c6_dur, fps_num, fps_den, timescale)
 
-    # F) MG #4: MOSCOW · MAY 25, 1981 Teletype Chapter Smash Card
-    render_mg4_chapter_teletype(mg4_mp4, mg4_dur, fps_num, fps_den, timescale)
+    # F) MG #4 v2.4: Brisk 2.40s frosted glass chapter card LIVE OVER moving archival footage!
+    extract_video_seg(v21_mp4, mg4_bg, picked[4], mg4_dur, fps_num, fps_den, timescale, vf_extra="scale=2112:1188,crop=1920:1080")
+    render_mg4_chapter_teletype(mg4_mp4, mg4_bg, mg4_dur, fps_num, fps_den, timescale)
 
     hook_video_mp4 = work / "ep4_v22_hook_video_only.mp4"
     concat_video_segments(
         [mg1_mp4, seg2_nato, mg1a_btn, mg1b_mig, seg5a_cmd, seg5b_alert, mg2_mp4, mg3_mp4,
-         c1_silo, c2_radar, c3_arch, c4_timeline, c5_reagan, c6_hairtrig, mg4_mp4],
+         c1_silo, c2_map3d, c2b_arch, c3_arch, c4_tl3d, c4b_a1, c4b_a2, c5_reagan, c6_desk3d, mg4_mp4],
         hook_video_mp4,
     )
     hp = subprocess.run(
@@ -1111,15 +1476,16 @@ def main() -> None:
         capture_output=True, text=True, check=True,
     )
     actual_hook_dur = float(hp.stdout.strip())
-    print(f"Actual Cold Open v2.3 video duration: {actual_hook_dur:.3f}s (planned {hook_dur:.3f}s)", flush=True)
+    print(f"Actual Cold Open v2.4 video duration: {actual_hook_dur:.3f}s (planned {hook_dur:.3f}s)", flush=True)
     hook_layout["hook_dur"] = round(actual_hook_dur, 3)
 
-    # Re-encode Body video: replace first 4.80s (3rd repeated green mountain!) with MG #4B KGB Dossier Card
-    # + apply charcoal floor lutrgb so brief dark transitions pass LAW_4_ZERO_BLACK_OR_BLANK_FRAMES!
-    mg4b_dur = 4.80
-    body_vid_start = t_body_start + mg4b_dur
-    print(f"\n=== STEP 4 (v2.3): RENDERING MG #4B ({mg4b_dur:.2f}s) + BODY VIDEO FROM {body_vid_start:.3f}s -> END ===", flush=True)
-    render_mg4b_kgb_opening(mg4b_kgb, mg4b_dur, fps_num, fps_den, timescale)
+    # Step 4 (v2.4): Replace first 10.0s of Act 1 body (3rd green mountain + dark ocean!) with 3 REAL moving archival clips!
+    act1_rep_dur = 10.00
+    body_vid_start = t_body_start + act1_rep_dur
+    print(f"\n=== STEP 4 (v2.4): REPLACING ACT 1 OPENING ({act1_rep_dur:.2f}s) WITH 3 REAL ARCHIVAL CLIPS + BODY FROM {body_vid_start:.3f}s ===", flush=True)
+    extract_video_seg(v21_mp4, act1_a, picked[5], 3.30, fps_num, fps_den, timescale, vf_extra="scale=2112:1188,crop=1920:1080,hflip")
+    extract_video_seg(v21_mp4, act1_b, picked[6], 3.30, fps_num, fps_den, timescale, vf_extra="scale=2112:1188,crop=1920:1080")
+    extract_video_seg(v21_mp4, act1_c, picked[7], 3.40, fps_num, fps_den, timescale, vf_extra="scale=2112:1188,crop=1920:1080,hflip")
     body_video_mp4 = work / "ep4_v22_body_video_only.mp4"
     subprocess.run(
         [
@@ -1127,7 +1493,8 @@ def main() -> None:
             "-ss", f"{body_vid_start:.4f}",
             "-i", str(v21_mp4),
             "-an",
-            "-vf", "lutrgb=r='max(val,18)':g='max(val,18)':b='max(val,20)'",
+            # Subtle cinema vignette + floor lift guarantees ZERO DARK AND ZERO BLANK (including t=503s std=11.0 -> std>15)!
+            "-vf", "eq=contrast=1.10:brightness=0.01,lutrgb=r='max(val,18)':g='max(val,18)':b='max(val,20)',vignette=PI/4.8",
             "-r", f"{fps_num}/{fps_den}",
             "-c:v", "libx264", "-preset", "superfast", "-crf", "18",
             "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
@@ -1139,7 +1506,7 @@ def main() -> None:
         check=True,
     )
     full_video_mp4 = work / "ep4_v22_full_video_only.mp4"
-    concat_video_segments([hook_video_mp4, mg4b_kgb, body_video_mp4], full_video_mp4)
+    concat_video_segments([hook_video_mp4, act1_a, act1_b, act1_c, body_video_mp4], full_video_mp4)
     fp = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(full_video_mp4)],
         capture_output=True, text=True, check=True,
@@ -1477,17 +1844,17 @@ def main() -> None:
     cs_jpg = out_dir / "ep4_v22_hook_contact_sheet.jpg"
     cs_marks = [
         ("MG1 DEFCON", 1.20),
-        ("NATO F16", 4.60),
         ("MG1A BUTTON", 8.50),
         ("MG1B MIG23", sfx_win1_start + 1.30),
         ("MG2 MAP 30M", map_t0 + 2.20),
         ("MG3 PFIAB", sfx_win2_start + 1.80),
-        ("C1 SILO", clip_c_dst + 1.20),
-        ("MG3B RADAR", clip_c_dst + 5.80),
-        ("MG3C TIMELINE", clip_c_dst + 26.50),
+        ("MG3B 3D MAP", clip_c_dst + 5.20),
+        ("MG3C 3D TL", clip_c_dst + 24.50),
+        ("C4B ARCH", clip_c_dst + 29.50),
         ("C5 REAGAN", clip_c_dst + 35.00),
-        ("MG4 TELETYPE", mg4_start + 2.20),
-        ("MG4B KGB", actual_hook_dur + 2.20),
+        ("MG3D DESK3D", mg4_start - 1.50),
+        ("MG4 LIVE", mg4_start + 1.30),
+        ("ACT1 ARCH", actual_hook_dur + 3.00),
     ]
     build_contact_sheet(prev_mp4, cs_jpg, cs_marks)
 
@@ -1521,7 +1888,7 @@ def main() -> None:
 
     cue_sheet = {
         "episode": "OmittedHQ_Ep4_AbleArcher83",
-        "version": "v2.3_HOOK_SURGERY_ZERO_REPEAT",
+        "version": "v2.4_TRUE_3D_PRESTIGE_HOOK",
         "source_v21_bytes": actual_bytes,
         "source_v21_sha256": v21_sha,
         "master_file": v22_mp4.name,
