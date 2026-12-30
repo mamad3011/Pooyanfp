@@ -1,0 +1,1247 @@
+#!/usr/bin/env python3
+"""
+OmittedHQ Episode 4 (Able Archer 83) — v2.1 -> v2.2 HOLLYWOOD FIRST-90-SECOND HOOK SURGERY
++ Full 25-Min Broadcast Audio Remaster (audit_only first — zero YouTube/Drive mutation!).
+
+Upgrades implemented:
+  1. Frame-0 Thumbnail Payoff: MG #1 DEFCON 1 / EXERCISE ONLY Stamp Slam + steel clack + boom.
+  2. Zero voice discontinuity: 100% NATIVE Ep4 narrator clips re-edited into a high-tension Cold Open.
+  3. SFX Window #1 (2.35s): Fast MiG-23/jet scramble cuts + wide jet takeoff + filtered 1983 VHF intercept.
+  4. Animated Tactical Map (MG #2): IRON CURTAIN · READINESS 3 · 30 MIN ALERT live ticking countdown.
+  5. Hard Music Drop + FOIA Proof (MG #3): 1990 White House PFIAB "HAIR TRIGGER" animated highlight.
+  6. Chernobyl Cold War cinema grade across the Cold Open + tight 2-3.5s cut cadence.
+  7. Teletype Chapter Smash Card (MG #4): MOSCOW · MAY 25, 1981 — OPERATION RYAN (kills slow rewind).
+  8. Full-episode subtle broadcast vocal polish + ~85 chapter-locked military/radar Foley punches
+     + two-pass -14.0 LUFS / <= -1.5 dBTP mastering + re-aligned EN/FA SRTs + 85s MP4 preview + contact sheet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR / "publisher"))
+
+from drive_youtube_autopublish import ComposioMCPClient, DriveHelper  # noqa: E402
+from remaster_ep6_v13_cinema_audio import (  # noqa: E402
+    MUSIC_URLS,
+    SFX_URLS,
+    SR,
+    add_looped_music,
+    add_sfx,
+    db_to_lin,
+    download_and_convert,
+    read_wav_f32,
+    synth_gemini_tts,
+    write_wav_s16,
+)
+
+EXPECTED_EP4_PARTS = 185
+EXPECTED_EP4_BYTES = 1356709164
+EP4_PART_PREFIX = "OmittedHQ_Ep4_AbleArcher83_v2_1_MASTER_1080p.mp4.part"
+
+EP4_DIR = BASE_DIR / "videos" / "able-archer-83"
+THUMB_SLOT1 = EP4_DIR / "thumbnails" / "Ep4_SLOT1_DEFCON1_EXERCISE_ONLY_v2_1280x720.jpg"
+THUMB_SLOT2 = EP4_DIR / "thumbnails" / "Ep4_SLOT2_BUTTON_VS_MIG23_SPLIT_v2_1280x720.jpg"
+THUMB_SLOT3 = EP4_DIR / "thumbnails" / "Ep4_SLOT3_1983_IRON_CURTAIN_30MIN_v2_1280x720.jpg"
+SRT_EN_PATH = EP4_DIR / "v2_0_ready_bundle" / "srts_aligned" / "OmittedHQ_Ep4_v2_1_en.srt"
+SRT_FA_PATH = EP4_DIR / "v2_0_ready_bundle" / "srts_aligned" / "OmittedHQ_Ep4_v2_1_fa.srt"
+QC_ENGINE_PATH = BASE_DIR / "publisher" / "omitted_qc_engine_v4.py"
+
+W, H = 1920, 1080
+
+# Two short filtered 1983 world-audio inserts (Gemini TTS -> automatic edge-tts fallback)
+WORLD_VOICE_INSERTS = [
+    {
+        "id": "vhf_readiness3",
+        "voice": "Orus",
+        "style": "Clipped, urgent Cold War military air-defense controller speaking over a crackling VHF radio intercom.",
+        "text": "Attention all strike regiments. Readiness Three. Thirty-minute launch posture.",
+        "eq": "vhf_military_radio",
+    },
+    {
+        "id": "reagan_1983_echo",
+        "voice": "Charon",
+        "style": "Solemn, measured 1983 American presidential television broadcast voice, archival warmth.",
+        "text": "Let us pray for the salvation of all those who live in that totalitarian darkness.",
+        "eq": "tv_broadcast_1983",
+    },
+]
+
+
+# ---------------------------------------------------------------------------
+# Font & Image Helpers
+# ---------------------------------------------------------------------------
+def load_font(size: int, kind: str = "sans_bold") -> ImageFont.FreeTypeFont:
+    candidates = {
+        "sans_bold": [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+        ],
+        "mono_bold": [
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+            "C:/Windows/Fonts/consolab.ttf",
+            "C:/Windows/Fonts/courbd.ttf",
+        ],
+        "serif_bold": [
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+            "C:/Windows/Fonts/georgiab.ttf",
+            "C:/Windows/Fonts/timesbd.ttf",
+        ],
+        "serif": [
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+            "C:/Windows/Fonts/georgia.ttf",
+            "C:/Windows/Fonts/times.ttf",
+        ],
+    }
+    for path in candidates.get(kind, candidates["sans_bold"]):
+        if Path(path).exists():
+            return ImageFont.truetype(path, size=size)
+    raise RuntimeError(f"No TTF font found for kind={kind}. Install fonts-dejavu-core fonts-liberation.")
+
+
+def cover_resize_1080p(img: Image.Image, scale: float = 1.0, cx: float = 0.5, cy: float = 0.5) -> Image.Image:
+    """Resize preserving aspect ratio to fill 1920x1080, with optional zoom > 1.0 centered at (cx, cy)."""
+    iw, ih = img.size
+    base_scale = max(W / iw, H / ih) * scale
+    nw = max(W, int(round(iw * base_scale)))
+    nh = max(H, int(round(ih * base_scale)))
+    resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
+    x0 = int(round((nw - W) * max(0.0, min(1.0, cx))))
+    y0 = int(round((nh - H) * max(0.0, min(1.0, cy))))
+    return resized.crop((x0, y0, x0 + W, y0 + H))
+
+
+def add_vignette_and_grain(arr: np.ndarray, vig_strength: float = 0.34, grain_amp: float = 2.5, seed: int = 0) -> np.ndarray:
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    nx = (xx - W * 0.5) / (W * 0.5)
+    ny = (yy - H * 0.5) / (H * 0.5)
+    vig = 1.0 - vig_strength * np.clip(nx * nx + ny * ny, 0.0, 1.5)
+    out = arr.astype(np.float32) * vig[:, :, None]
+    if grain_amp > 0:
+        rng = np.random.default_rng(seed)
+        g = rng.normal(0.0, grain_amp, size=(H // 2, W // 2, 1)).astype(np.float32)
+        g = np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)
+        out += g
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def pipe_frames_to_mp4(
+    out_mp4: Path,
+    fps_num: int,
+    fps_den: int,
+    num_frames: int,
+    frame_fn,
+    timescale: int,
+) -> None:
+    fps_str = f"{fps_num}/{fps_den}"
+    cmd = [
+        "ffmpeg", "-y", "-v", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", fps_str,
+        "-i", "-",
+        "-an",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+        "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+        "-g", "48", "-keyint_min", "24", "-sc_threshold", "0",
+        "-video_track_timescale", str(timescale),
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+    try:
+        for idx in range(num_frames):
+            t = idx * (fps_den / fps_num)
+            frame_rgb = frame_fn(idx, t, num_frames)
+            proc.stdin.write(frame_rgb.tobytes())
+        proc.stdin.close()
+        rc = proc.wait()
+        if rc != 0:
+            raise RuntimeError(f"FFmpeg pipe encode failed ({rc}) for {out_mp4.name}")
+    except Exception:
+        proc.kill()
+        raise
+
+
+# ---------------------------------------------------------------------------
+# 4 Custom 1920x1080 Motion Graphics Generators
+# ---------------------------------------------------------------------------
+def render_mg1_defcon_stamp(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
+    """MG #1: DEFCON 1 / EXERCISE ONLY Stamp Slam over Ep4 Slot 1 Thumbnail."""
+    print(f"  Rendering MG #1 (DEFCON 1 / EXERCISE ONLY Stamp Slam, {duration:.2f}s)...", flush=True)
+    src = Image.open(THUMB_SLOT1).convert("RGB")
+    font_tag = load_font(30, "mono_bold")
+    font_stamp = load_font(86, "sans_bold")
+    n_frames = int(round(duration * fps_num / fps_den))
+
+    # Pre-render tilted crisp red stencil stamp on transparent canvas
+    stamp_canvas = Image.new("RGBA", (920, 210), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(stamp_canvas)
+    sd.rounded_rectangle([12, 12, 908, 198], radius=12, outline=(225, 28, 36, 235), width=12, fill=(140, 10, 16, 40))
+    sd.rounded_rectangle([28, 28, 892, 182], radius=8, outline=(225, 28, 36, 175), width=4)
+    sd.text((460, 105), "EXERCISE ONLY", font=font_stamp, fill=(242, 36, 44, 240), anchor="mm")
+    stamp_rot = stamp_canvas.rotate(-7.5, expand=True, resample=Image.Resampling.BICUBIC)
+
+    def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
+        p = idx / max(1, total - 1)
+        scale = 1.03 + 0.085 * p
+        base = cover_resize_1080p(src, scale=scale, cx=0.52, cy=0.46).convert("RGBA")
+
+        # Subtle cold-war steel/contrast tint + pulsing crimson alarm glow near top-right DEFCON 1 light
+        pulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * 2.1 * t)
+        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        # Warm crimson breathing halo over upper-right DEFCON 1 glass panel area
+        glow_alpha = int(32 + 48 * pulse)
+        od.ellipse([900, 110, 1820, 560], fill=(235, 24, 32, glow_alpha))
+
+        # Top-left archival telemetry badge (subtitle-safe)
+        od.rectangle([58, 52, 650, 106], fill=(10, 14, 20, 205), outline=(230, 48, 52, 220), width=2)
+        od.ellipse([76, 69, 96, 89], fill=(255, 45, 45, int(170 + 85 * pulse)))
+        od.text((112, 79), "NATO SHAPE · NOV 7, 1983", font=font_tag, fill=(240, 244, 248, 245), anchor="lm")
+
+        # Dramatic red stamp slam at t = 0.72s!
+        dx, dy = 0, 0
+        if t >= 0.62:
+            st = min(1.0, (t - 0.62) / 0.14)
+            # Overshoot slam scale 1.85 -> 1.0
+            s_fac = 1.0 + 0.85 * ((1.0 - st) ** 2)
+            sw = max(10, int(stamp_rot.width * s_fac))
+            sh = max(10, int(stamp_rot.height * s_fac))
+            s_cur = stamp_rot.resize((sw, sh), Image.Resampling.BICUBIC)
+            alpha_mul = min(1.0, st * 1.4)
+            if alpha_mul < 1.0:
+                r, g, b, a = s_cur.split()
+                a = a.point(lambda px: int(px * alpha_mul))
+                s_cur = Image.merge("RGBA", (r, g, b, a))
+            px = int(W * 0.50 - sw * 0.5)
+            py = int(H * 0.64 - sh * 0.5)
+            overlay.alpha_composite(s_cur, (px, py))
+
+            # Impact white-crimson flash + 5-frame camera shake right on slam!
+            if 0.74 <= t <= 0.96:
+                dt = t - 0.74
+                flash = max(0.0, 1.0 - dt / 0.22)
+                flash_layer = Image.new("RGBA", (W, H), (255, 220, 210, int(115 * flash)))
+                overlay.alpha_composite(flash_layer)
+                rng = np.random.default_rng(idx + 100)
+                dx = int(rng.integers(-16, 17) * flash)
+                dy = int(rng.integers(-11, 12) * flash)
+
+        base = Image.alpha_composite(base, overlay).convert("RGB")
+        # Fade in from black in first 3 frames
+        arr = np.array(base, dtype=np.uint8)
+        arr = add_vignette_and_grain(arr, vig_strength=0.38, grain_amp=2.6, seed=idx)
+        if dx != 0 or dy != 0:
+            arr = np.roll(arr, shift=(dy, dx), axis=(0, 1))
+        if idx < 4:
+            arr = (arr.astype(np.float32) * ((idx + 1) / 4.0)).astype(np.uint8)
+        return arr
+
+    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+
+
+def render_mg2_iron_curtain_map(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
+    """MG #2: IRON CURTAIN · READINESS 3 — 30 MIN ALERT Animated Tactical Map."""
+    print(f"  Rendering MG #2 (IRON CURTAIN 30 MIN ALERT Tactical Map, {duration:.2f}s)...", flush=True)
+    src = Image.open(THUMB_SLOT3).convert("RGB")
+    font_hud = load_font(28, "mono_bold")
+    font_timer = load_font(62, "mono_bold")
+    font_small = load_font(22, "mono_bold")
+    font_micro = load_font(17, "mono_bold")
+    n_frames = int(round(duration * fps_num / fps_den))
+
+    # Normalized target positions on Slot 3 Iron Curtain map (East Germany & Poland strike airbases)
+    targets = [(0.415, 0.340), (0.485, 0.425), (0.405, 0.505)]
+
+    def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
+        p = idx / max(1, total - 1)
+        scale = 1.00 + 0.14 * (p * (2 - p))  # Smooth ease-out push into East/West German border
+        cx = 0.50 - 0.06 * p
+        cy = 0.48 - 0.03 * p
+        frame = cover_resize_1080p(src, scale=scale, cx=cx, cy=cy).convert("RGBA")
+
+        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+
+        # Animated horizontal tactical scanline sweep
+        scan_y = int(((t * 0.42) % 1.0) * H)
+        od.line([(0, scan_y), (W, scan_y)], fill=(255, 70, 70, 48), width=3)
+        od.rectangle([0, max(0, scan_y - 26), W, scan_y], fill=(255, 45, 45, 16))
+
+        # Pulsing crimson radar rings over East Germany & Poland airbases (scaled smoothly with camera push)
+        iw, ih = src.size
+        base_s = max(W / iw, H / ih) * scale
+        nw = iw * base_s
+        nh = ih * base_s
+        ox = (nw - W) * max(0.0, min(1.0, cx))
+        oy = (nh - H) * max(0.0, min(1.0, cy))
+        for k, (tx, ty) in enumerate(targets):
+            px = int(tx * nw - ox)
+            py = int(ty * nh - oy)
+            phase = (t * 1.15 + k * 0.33) % 1.0
+            r1 = int(18 + 95 * phase)
+            a1 = int(230 * (1.0 - phase))
+            od.ellipse([px - r1, py - r1, px + r1, py + r1], outline=(255, 48, 48, a1), width=4)
+            od.ellipse([px - 9, py - 9, px + 9, py + 9], fill=(255, 240, 210, 240), outline=(255, 30, 30, 255), width=3)
+
+        # Top-left HUD badge
+        od.rectangle([48, 44, 620, 102], fill=(10, 14, 22, 220), outline=(255, 58, 58, 230), width=2)
+        dot_on = int(t * 3.0) % 2 == 0
+        od.ellipse([68, 63, 88, 83], fill=(255, 45, 45, 255 if dot_on else 90))
+        od.text((104, 73), "READINESS 3 · LIVE WARHEADS", font=font_hud, fill=(255, 242, 242, 250), anchor="lm")
+
+        # Top-right live ticking digital countdown (30:00 -> 29:53)
+        rem_sec = max(0, 1800 - int(math.floor(t)))
+        mm, ss = divmod(rem_sec, 60)
+        box_x0, box_y0, box_x1, box_y1 = W - 360, 44, W - 48, 178
+        od.rectangle([box_x0, box_y0, box_x1, box_y1], fill=(12, 12, 18, 232), outline=(255, 52, 52, 240), width=3)
+        od.text(((box_x0 + box_x1) // 2, box_y0 + 26), "LAUNCH POSTURE", font=font_small, fill=(255, 195, 195, 235), anchor="mm")
+        od.text(((box_x0 + box_x1) // 2, box_y0 + 84), f"{mm:02d}:{ss:02d}", font=font_timer, fill=(255, 58, 58, 255), anchor="mm")
+        od.text(((box_x0 + box_x1) // 2, box_y0 + 120), "DDR & POLAND · NOV 1983", font=font_micro, fill=(220, 224, 230, 220), anchor="mm")
+
+        comp = Image.alpha_composite(frame, overlay).convert("RGB")
+        arr = add_vignette_and_grain(np.array(comp, dtype=np.uint8), vig_strength=0.28, grain_amp=2.0, seed=idx + 300)
+        return arr
+
+    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+
+
+def render_mg3_pfiab_foia(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
+    """MG #3: Declassified 1990 White House PFIAB FOIA Report — Animated Highlight."""
+    print(f"  Rendering MG #3 (1990 PFIAB FOIA Document Highlight, {duration:.2f}s)...", flush=True)
+    doc = Image.new("RGB", (W, H), (22, 25, 30))
+    # Create authentic aged archival parchment sheet centered cleanly
+    pw, ph = 1520, 880
+    paper = Image.new("RGB", (pw, ph), (233, 226, 208))
+    rng = np.random.default_rng(1990)
+    p_arr = np.array(paper, dtype=np.float32)
+    noise = rng.normal(0.0, 5.5, size=(ph, pw, 1)).astype(np.float32)
+    # Subtle paper vignette
+    yy, xx = np.mgrid[0:ph, 0:pw].astype(np.float32)
+    nx = (xx - pw * 0.5) / (pw * 0.5)
+    ny = (yy - ph * 0.5) / (ph * 0.5)
+    pvig = 1.0 - 0.14 * np.clip(nx * nx + ny * ny, 0.0, 1.5)
+    paper = Image.fromarray(np.clip((p_arr + noise) * pvig[:, :, None], 0, 255).astype(np.uint8))
+
+    pd = ImageDraw.Draw(paper)
+    f_hdr = load_font(34, "serif_bold")
+    f_sub = load_font(22, "mono_bold")
+    f_body = load_font(36, "serif")
+    f_body_b = load_font(40, "serif_bold")
+    f_stamp = load_font(30, "mono_bold")
+
+    # Classic White House memo header rules
+    pd.text((pw // 2, 76), "THE WHITE HOUSE", font=f_hdr, fill=(28, 28, 30), anchor="mm")
+    pd.text((pw // 2, 118), "PRESIDENT'S FOREIGN INTELLIGENCE ADVISORY BOARD", font=f_sub, fill=(52, 52, 56), anchor="mm")
+    pd.line([(90, 148), (pw - 90, 148)], fill=(45, 45, 48), width=4)
+    pd.line([(90, 158), (pw - 90, 158)], fill=(45, 45, 48), width=2)
+    pd.text((96, 194), "REPORT: THE SOVIET \"WAR SCARE\"   ·   FEBRUARY 15, 1990", font=f_sub, fill=(60, 58, 52), anchor="lm")
+
+    # Red DECLASSIFIED box top-right
+    pd.rectangle([pw - 380, 54, pw - 86, 116], outline=(186, 26, 30), width=4)
+    pd.text((pw - 233, 85), "DECLASSIFIED", font=f_stamp, fill=(186, 26, 30), anchor="mm")
+
+    # Verified verbatim factual excerpt
+    pd.text((96, 290), "SUBJECT:  ABLE ARCHER 83 — NOVEMBER 1983 CRISIS", font=f_sub, fill=(40, 40, 42), anchor="lm")
+    pd.text((96, 385), "Declassified findings indicate the exercise placed U.S. and Soviet", font=f_body, fill=(32, 32, 34), anchor="lm")
+    pd.text((96, 445), "officials on what investigators described as a", font=f_body, fill=(32, 32, 34), anchor="lm")
+    ht_text = "\"HAIR TRIGGER\""
+    pd.text((96 + 735, 445), ht_text, font=f_body_b, fill=(18, 18, 20), anchor="lm")
+
+    # Subtle redacted lines for archival realism
+    pd.rectangle([96, 528, 720, 558], fill=(30, 30, 32))
+    pd.text((742, 543), "— Soviet air armies in East Germany & Poland:", font=f_body, fill=(32, 32, 34), anchor="lm")
+    r3_text = "READINESS 3  (30-MINUTE NUCLEAR ALERT)"
+    pd.text((96, 615), r3_text, font=f_body_b, fill=(18, 18, 20), anchor="lm")
+
+    pd.text((96, 705), "\"These officials acted correctly out of instinct, not informed guidance.\"", font=f_body, fill=(58, 56, 50), anchor="lm")
+    pd.line([(90, 775), (pw - 90, 775)], fill=(90, 86, 78), width=2)
+    pd.text((96, 815), "SOURCE: NATIONAL SECURITY ARCHIVE · EBB 533 (OCT. 2015 RELEASE)", font=load_font(20, "mono_bold"), fill=(85, 80, 72), anchor="lm")
+
+    # Highlight rectangles in paper coordinates (drawn progressively!)
+    hl1 = (96 + 725, 412, 96 + 1090, 478)   # "HAIR TRIGGER"
+    hl2 = (86, 582, 1085, 648)              # "READINESS 3 (30-MINUTE NUCLEAR ALERT)"
+
+    n_frames = int(round(duration * fps_num / fps_den))
+    px0, py0 = (W - pw) // 2, (H - ph) // 2 - 22
+
+    def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
+        p = idx / max(1, total - 1)
+        # Animated highlight sweep over paper copy
+        cur = paper.copy().convert("RGBA")
+        hl = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(hl)
+        s1 = max(0.0, min(1.0, (t - 0.30) / 0.65))
+        if s1 > 0:
+            x_end = int(hl1[0] + (hl1[2] - hl1[0]) * s1)
+            hd.rectangle([hl1[0], hl1[1], x_end, hl1[3]], fill=(255, 212, 42, 118))
+            hd.line([(hl1[0], hl1[3]), (x_end, hl1[3])], fill=(210, 32, 32, 235), width=5)
+        s2 = max(0.0, min(1.0, (t - 1.15) / 0.75))
+        if s2 > 0:
+            x_end2 = int(hl2[0] + (hl2[2] - hl2[0]) * s2)
+            hd.rectangle([hl2[0], hl2[1], x_end2, hl2[3]], fill=(235, 58, 52, 92))
+            hd.line([(hl2[0], hl2[3]), (x_end2, hl2[3])], fill=(210, 32, 32, 235), width=5)
+        cur = Image.alpha_composite(cur, hl).convert("RGB")
+
+        canvas = doc.copy()
+        canvas.paste(cur, (px0, py0))
+        # Subtle smooth zoom into the highlighted evidence
+        scale = 1.00 + 0.13 * p
+        zoomed = cover_resize_1080p(canvas, scale=scale, cx=0.50, cy=0.47)
+        arr = add_vignette_and_grain(np.array(zoomed, dtype=np.uint8), vig_strength=0.40, grain_amp=2.8, seed=idx + 600)
+        return arr
+
+    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+
+
+def render_mg4_chapter_teletype(out_mp4: Path, duration: float, fps_num: int, fps_den: int, timescale: int) -> None:
+    """MG #4: Animated Cold War Teletype Smash Card into Act 1."""
+    print(f"  Rendering MG #4 (MOSCOW · MAY 25, 1981 Teletype Card, {duration:.2f}s)...", flush=True)
+    f_loc = load_font(42, "mono_bold")
+    f_title = load_font(64, "sans_bold")
+    f_sub = load_font(30, "mono_bold")
+    line1 = "MOSCOW  ·  MAY 25, 1981"
+    line2 = "OPERATION RYAN"
+    line3 = "THE PARANOIA MACHINE"
+    n_frames = int(round(duration * fps_num / fps_den))
+
+    # Subtle dark slate background with faint horizontal CRT lines
+    bg = np.zeros((H, W, 3), dtype=np.uint8)
+    bg[:, :, 0] = 10
+    bg[:, :, 1] = 13
+    bg[:, :, 2] = 18
+    bg[::4, :, :] = np.clip(bg[::4, :, :].astype(np.int32) - 4, 0, 255).astype(np.uint8)
+    bg_img = Image.fromarray(bg)
+
+    def frame_fn(idx: int, t: float, total: int) -> np.ndarray:
+        frame = bg_img.copy()
+        d = ImageDraw.Draw(frame)
+
+        # Thin crimson framing rule expanding smoothly from center
+        rule_p = min(1.0, t / 0.45)
+        hw = int(520 * rule_p)
+        d.line([(W // 2 - hw, 390), (W // 2 + hw, 390)], fill=(225, 42, 46), width=4)
+        d.line([(W // 2 - hw, 690), (W // 2 + hw, 690)], fill=(120, 128, 140), width=2)
+
+        # Progressive typewriter reveal
+        c1 = int(min(len(line1), max(0, (t - 0.10) / 0.032)))
+        c2 = int(min(len(line2), max(0, (t - 0.78) / 0.045)))
+        c3 = int(min(len(line3), max(0, (t - 1.32) / 0.032)))
+        cursor = "▌" if int(t * 7.0) % 2 == 0 else ""
+
+        s1 = line1[:c1] + (cursor if c1 < len(line1) else "")
+        s2 = line2[:c2] + (cursor if (c1 == len(line1) and c2 < len(line2)) else "")
+        s3 = line3[:c3] + (cursor if (c2 == len(line2) and t < duration - 0.25) else "")
+
+        d.text((W // 2, 452), s1, font=f_loc, fill=(238, 62, 62), anchor="mm")
+        d.text((W // 2, 545), s2, font=f_title, fill=(246, 248, 250), anchor="mm")
+        d.text((W // 2, 626), s3, font=f_sub, fill=(196, 206, 220), anchor="mm")
+
+        arr = add_vignette_and_grain(np.array(frame, dtype=np.uint8), vig_strength=0.35, grain_amp=2.6, seed=idx + 900)
+        # Fade out last 4 frames into Act 1 KGB footage
+        if idx >= total - 5:
+            arr = (arr.astype(np.float32) * max(0.0, (total - 1 - idx) / 4.0)).astype(np.uint8)
+        return arr
+
+    pipe_frames_to_mp4(out_mp4, fps_num, fps_den, n_frames, frame_fn, timescale)
+
+
+# ---------------------------------------------------------------------------
+# Silence-Valley Cut-Point Detector (Zero Mid-Word Clip!)
+# ---------------------------------------------------------------------------
+def find_quiet_cut(mono_sq: np.ndarray, t_min: float, t_max: float, min_gap_sec: float = 0.05) -> Tuple[float, float]:
+    """Return (cut_sec, valley_rms_db) at the quietest smoothed window inside [t_min, t_max]."""
+    win = max(1, int(min_gap_sec * SR))
+    s0 = max(0, int(t_min * SR))
+    s1 = min(len(mono_sq), int(t_max * SR))
+    seg = mono_sq[s0:s1]
+    if len(seg) <= win:
+        return (t_min + t_max) * 0.5, -40.0
+    csum = np.cumsum(np.insert(seg, 0, 0.0))
+    means = (csum[win:] - csum[:-win]) / win
+    best_idx = int(np.argmin(means))
+    cut_sec = (s0 + best_idx + win // 2) / SR
+    rms_val = math.sqrt(float(means[best_idx]) + 1e-12)
+    rms_db = 20.0 * math.log10(rms_val + 1e-9)
+    return round(cut_sec, 3), round(rms_db, 1)
+
+
+def print_rms_profile(mono_sq: np.ndarray, t0: float, t1: float, step: float = 0.1) -> None:
+    print(f"  RMS profile [{t0:.1f}s .. {t1:.1f}s]:", flush=True)
+    line = []
+    cur = t0
+    while cur < t1:
+        s0 = max(0, int(cur * SR))
+        s1 = min(len(mono_sq), int((cur + step) * SR))
+        rms = math.sqrt(float(np.mean(mono_sq[s0:s1])) + 1e-12)
+        db = 20.0 * math.log10(rms + 1e-9)
+        line.append(f"{cur:.1f}:{db:+.0f}")
+        cur += step
+    for i in range(0, len(line), 10):
+        print("    " + "  ".join(line[i : i + 10]), flush=True)
+
+
+# ---------------------------------------------------------------------------
+# SRT Re-Alignment Helpers (Strict UTF-8)
+# ---------------------------------------------------------------------------
+def parse_srt(path: Path) -> List[Dict[str, Any]]:
+    text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").strip()
+    blocks = re.split(r"\n\s*\n", text)
+    cues: List[Dict[str, Any]] = []
+    for b in blocks:
+        lines = [ln for ln in b.split("\n") if ln.strip() != ""]
+        if len(lines) < 2:
+            continue
+        m = re.match(r"(\d+:\d+:\d+[,.]\d+)\s*-->\s*(\d+:\d+:\d+[,.]\d+)", lines[1])
+        if not m:
+            continue
+        cues.append({
+            "idx": int(lines[0].strip()) if lines[0].strip().isdigit() else len(cues) + 1,
+            "start": srt_ts_to_sec(m.group(1)),
+            "end": srt_ts_to_sec(m.group(2)),
+            "text": "\n".join(lines[2:]),
+        })
+    return cues
+
+
+def srt_ts_to_sec(ts: str) -> float:
+    ts = ts.replace(",", ".")
+    hh, mm, rest = ts.split(":")
+    return int(hh) * 3600 + int(mm) * 60 + float(rest)
+
+
+def sec_to_srt_ts(sec: float) -> str:
+    sec = max(0.0, sec)
+    ms = int(round(sec * 1000))
+    hh, ms = divmod(ms, 3600_000)
+    mm, ms = divmod(ms, 60_000)
+    ss, ms = divmod(ms, 1000)
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{ms:03d}"
+
+
+def build_realigned_srt(
+    src_srt: Path,
+    dst_srt: Path,
+    cuts: Dict[str, float],
+    hook_layout: Dict[str, float],
+    lang: str,
+) -> int:
+    src_cues = parse_srt(src_srt)
+    out_cues: List[Tuple[float, float, str]] = []
+
+    def add_mapped_range(r_start: float, r_end: float, dst_start: float) -> None:
+        for c in src_cues:
+            if c["end"] <= r_start + 0.05 or c["start"] >= r_end - 0.05:
+                continue
+            ns = max(r_start, c["start"]) - r_start + dst_start
+            ne = min(r_end, c["end"]) - r_start + dst_start
+            if ne - ns >= 0.15:
+                out_cues.append((ns, ne, c["text"]))
+
+    # Clip A (0.00 -> t_rehearsal_end) placed at clip_a_dst
+    add_mapped_range(0.0, cuts["t_rehearsal_end"], hook_layout["clip_a_dst"])
+    # Optional VHF caption during SFX Window #1
+    vhf_txt = (
+        "[VHF INTERCEPT] Attention all strike regiments — Readiness Three. Thirty-minute launch posture."
+        if lang == "en"
+        else "[شنود رادیویی VHF] توجه همه‌ی هنگ‌های تهاجمی — آماده‌باش سطح ۳. وضعیت پرتاب سی‌دقیقه‌ای."
+    )
+    out_cues.append((hook_layout["sfx_win1_start"] + 0.15, hook_layout["sfx_win1_end"] - 0.05, vhf_txt))
+    # Clip B (t_nato_start -> t_nato_end) placed at clip_b_dst
+    add_mapped_range(cuts["t_nato_start"], cuts["t_nato_end"], hook_layout["clip_b_dst"])
+    # Clip C (t_moscow_start -> t_trigger_end) placed at clip_c_dst
+    add_mapped_range(cuts["t_moscow_start"], cuts["t_trigger_end"], hook_layout["clip_c_dst"])
+
+    # Shifted Body (all cues >= t_body_start)
+    shift = hook_layout["hook_dur"] - cuts["t_body_start"]
+    for c in src_cues:
+        if c["end"] <= cuts["t_body_start"] + 0.05:
+            continue
+        ns = max(cuts["t_body_start"], c["start"]) + shift
+        ne = c["end"] + shift
+        if ne - ns >= 0.15:
+            out_cues.append((ns, ne, c["text"]))
+
+    out_cues.sort(key=lambda x: x[0])
+    # De-overlap tiny millisecond collisions cleanly
+    cleaned: List[Tuple[float, float, str]] = []
+    for s, e, txt in out_cues:
+        if cleaned and s < cleaned[-1][1]:
+            s = cleaned[-1][1] + 0.01
+        if e - s >= 0.12:
+            cleaned.append((s, e, txt))
+
+    lines = []
+    for i, (s, e, txt) in enumerate(cleaned, start=1):
+        lines.append(f"{i}\n{sec_to_srt_ts(s)} --> {sec_to_srt_ts(e)}\n{txt}\n")
+    dst_srt.write_text("\n".join(lines), encoding="utf-8")
+    return len(cleaned)
+
+
+# ---------------------------------------------------------------------------
+# Segment Extract Helper
+# ---------------------------------------------------------------------------
+def extract_video_seg(
+    src_mp4: Path,
+    out_mp4: Path,
+    t_start: float,
+    duration: float,
+    fps_num: int,
+    fps_den: int,
+    timescale: int,
+    vf_extra: str = "",
+) -> None:
+    fps_str = f"{fps_num}/{fps_den}"
+    grade = "eq=contrast=1.08:saturation=0.88:brightness=-0.02,colorbalance=bs=0.05:rm=0.02"
+    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{grade}"
+    if vf_extra:
+        vf += "," + vf_extra
+    cmd = [
+        "ffmpeg", "-y", "-v", "error",
+        "-ss", f"{t_start:.4f}",
+        "-i", str(src_mp4),
+        "-t", f"{duration:.4f}",
+        "-an",
+        "-vf", vf,
+        "-r", fps_str,
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+        "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+        "-g", "48", "-keyint_min", "24", "-sc_threshold", "0",
+        "-video_track_timescale", str(timescale),
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True)
+
+
+def concat_video_segments(seg_paths: List[Path], out_mp4: Path) -> None:
+    lst = out_mp4.with_suffix(".concat.txt")
+    lst.write_text("\n".join(f"file '{p.resolve()}'" for p in seg_paths) + "\n", encoding="utf-8")
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(out_mp4)],
+        check=True,
+    )
+    lst.unlink(missing_ok=True)
+
+
+def build_contact_sheet(preview_mp4: Path, out_jpg: Path, timestamps: List[Tuple[str, float]]) -> None:
+    cols, rows = 4, 3
+    tw, th = 640, 360
+    sheet = Image.new("RGB", (cols * tw, rows * th), (12, 14, 18))
+    d = ImageDraw.Draw(sheet)
+    font = load_font(22, "mono_bold")
+    tmp_dir = out_jpg.parent / "_cs_frames"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    for i, (label, ts) in enumerate(timestamps[: cols * rows]):
+        fp = tmp_dir / f"f_{i:02d}.jpg"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.2f}", "-i", str(preview_mp4), "-frames:v", "1", "-vf", f"scale={tw}:{th}", "-q:v", "2", str(fp)],
+            check=True,
+        )
+        im = Image.open(fp).convert("RGB")
+        r, c = divmod(i, cols)
+        x0, y0 = c * tw, r * th
+        sheet.paste(im, (x0, y0))
+        d.rectangle([x0 + 8, y0 + 8, x0 + 250, y0 + 40], fill=(8, 10, 14))
+        d.text((x0 + 16, y0 + 24), f"{int(ts//60):02d}:{ts%60:04.1f}  {label}", font=font, fill=(255, 224, 90), anchor="lm")
+    sheet.save(str(out_jpg), quality=90)
+    for f in tmp_dir.glob("*"):
+        f.unlink(missing_ok=True)
+    tmp_dir.rmdir()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--work-dir", default="/tmp/ep4_v22_surgery")
+    args = parser.parse_args()
+
+    work = Path(args.work_dir)
+    seg_dir = work / "segments"
+    mus_dir = work / "assets" / "music"
+    sfx_dir = work / "assets" / "sfx"
+    vox_dir = work / "assets" / "voices"
+    out_dir = work / "output"
+    for d in (seg_dir, mus_dir, sfx_dir, vox_dir, out_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    composio_key = os.environ.get("COMPOSIO_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not composio_key:
+        raise RuntimeError("COMPOSIO_API_KEY missing")
+
+    # ------------------------------------------------------------------
+    # STEP 1: Download & Verify Ep4 v2.1 Master MP4 from Google Drive
+    # ------------------------------------------------------------------
+    print("\n=== STEP 1: DOWNLOAD & VERIFY EP4 v2.1 MASTER FROM GOOGLE DRIVE ===", flush=True)
+    v21_mp4 = work / "OmittedHQ_Ep4_AbleArcher83_v2_1_MASTER_1080p.mp4"
+    if not (v21_mp4.exists() and v21_mp4.stat().st_size == EXPECTED_EP4_BYTES):
+        mcp = ComposioMCPClient(composio_key)
+        mcp.connect()
+        drive = DriveHelper(mcp)
+        if not drive.connect():
+            raise RuntimeError("Failed to connect to Google Drive via Composio")
+        parts = drive.find_parts_by_prefix(EP4_PART_PREFIX)
+        print(f"Found {len(parts)} Ep4 v2.1 parts on Drive.", flush=True)
+        if len(parts) != EXPECTED_EP4_PARTS:
+            raise RuntimeError(f"Expected {EXPECTED_EP4_PARTS} parts, found {len(parts)}")
+        drive.download_and_join_parts(parts, v21_mp4)
+
+    actual_bytes = v21_mp4.stat().st_size
+    h = hashlib.sha256()
+    with v21_mp4.open("rb") as f:
+        for chunk in iter(lambda: f.read(4 * 1024 * 1024), b""):
+            h.update(chunk)
+    v21_sha = h.hexdigest()
+    print(f"Verified v2.1 MP4: {actual_bytes} bytes | SHA-256={v21_sha}", flush=True)
+    if actual_bytes != EXPECTED_EP4_BYTES:
+        raise RuntimeError(f"Size mismatch! got {actual_bytes}, expected {EXPECTED_EP4_BYTES}")
+
+    # Probe exact video stream metadata
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height,r_frame_rate,avg_frame_rate,pix_fmt,duration",
+         "-of", "json", str(v21_mp4)],
+        capture_output=True, text=True, check=True,
+    )
+    vs = json.loads(probe.stdout)["streams"][0]
+    r_fps = vs["r_frame_rate"]
+    fps_num, fps_den = [int(x) for x in r_fps.split("/")]
+    fps_val = fps_num / fps_den
+    v21_dur = float(vs.get("duration") or 1498.183)
+    timescale = 24000 if abs(fps_val - 24.0) < 0.2 else (30000 if abs(fps_val - 30.0) < 0.2 else 25000)
+    print(f"Video stream: {vs['width']}x{vs['height']} {r_fps} ({fps_val:.3f} fps) pix_fmt={vs['pix_fmt']} dur={v21_dur:.3f}s ts={timescale}", flush=True)
+
+    # Extract v2.1 original audio @ 48kHz stereo
+    v21_wav = work / "ep4_v21_orig_audio.wav"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(v21_mp4), "-vn", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(v21_wav)],
+        check=True,
+    )
+    v21_audio = read_wav_f32(v21_wav)
+    mono_sq = np.mean(v21_audio ** 2, axis=1)
+
+    # ------------------------------------------------------------------
+    # STEP 2: Automatic Exact Silence-Valley Cut-Point Detection
+    # ------------------------------------------------------------------
+    print("\n=== STEP 2: DETECTING EXACT SILENCE-VALLEY CUT POINTS ===", flush=True)
+    print_rms_profile(mono_sq, 95.5, 99.5, step=0.1)
+    t_rehearsal_end, db_reh = find_quiet_cut(mono_sq, 10.60, 11.10, 0.06)
+    t_moscow_start, db_mos = find_quiet_cut(mono_sq, 56.60, 57.05, 0.06)
+    t_trigger_end, db_trg = find_quiet_cut(mono_sq, 96.05, 98.40, 0.08)
+    t_body_start, db_bdy = find_quiet_cut(mono_sq, 101.70, 102.25, 0.06)
+    t_nato_start, db_ns = find_quiet_cut(mono_sq, 1042.10, 1042.55, 0.05)
+    t_nato_end, db_ne = find_quiet_cut(mono_sq, 1054.10, 1054.55, 0.06)
+
+    cuts = {
+        "t_rehearsal_end": t_rehearsal_end,
+        "t_moscow_start": t_moscow_start,
+        "t_trigger_end": t_trigger_end,
+        "t_body_start": t_body_start,
+        "t_nato_start": t_nato_start,
+        "t_nato_end": t_nato_end,
+    }
+    print(f"Detected cut points: {json.dumps(cuts)}", flush=True)
+    print(f"Valley RMS (dB): reh={db_reh}, mos={db_mos}, trig={db_trg}, body={db_bdy}, nato_s={db_ns}, nato_e={db_ne}", flush=True)
+
+    # Exact sample-accurate Cold Open layout (~72s total)
+    lead_in = 0.80  # DEFCON stamp slam impact before Clip A enters
+    clip_a_dur = t_rehearsal_end
+    sfx_win1_dur = 2.35
+    clip_b_dur = t_nato_end - t_nato_start
+    sfx_win2_dur = 3.00  # PFIAB FOIA highlight + Hard Music Drop
+    clip_c_dur = t_trigger_end - t_moscow_start
+    mg4_dur = 2.80       # MOSCOW · MAY 25, 1981 teletype smash card
+
+    t = 0.0
+    clip_a_dst = lead_in
+    sfx_win1_start = clip_a_dst + clip_a_dur
+    sfx_win1_end = sfx_win1_start + sfx_win1_dur
+    clip_b_dst = sfx_win1_end
+    sfx_win2_start = clip_b_dst + clip_b_dur
+    sfx_win2_end = sfx_win2_start + sfx_win2_dur
+    clip_c_dst = sfx_win2_end
+    mg4_start = clip_c_dst + clip_c_dur
+    hook_dur = mg4_start + mg4_dur
+
+    hook_layout = {
+        "lead_in": round(lead_in, 3),
+        "clip_a_dst": round(clip_a_dst, 3),
+        "clip_a_dur": round(clip_a_dur, 3),
+        "sfx_win1_start": round(sfx_win1_start, 3),
+        "sfx_win1_end": round(sfx_win1_end, 3),
+        "clip_b_dst": round(clip_b_dst, 3),
+        "clip_b_dur": round(clip_b_dur, 3),
+        "sfx_win2_start": round(sfx_win2_start, 3),
+        "sfx_win2_end": round(sfx_win2_end, 3),
+        "clip_c_dst": round(clip_c_dst, 3),
+        "clip_c_dur": round(clip_c_dur, 3),
+        "mg4_start": round(mg4_start, 3),
+        "mg4_dur": round(mg4_dur, 3),
+        "hook_dur": round(hook_dur, 3),
+    }
+    print(f"Cold Open Layout: {json.dumps(hook_layout)}", flush=True)
+
+    # ------------------------------------------------------------------
+    # STEP 3: Render 4 Custom Motion Graphics + Fast Archival Cuts
+    # ------------------------------------------------------------------
+    print("\n=== STEP 3: RENDERING 4 MOTION GRAPHICS + FAST COLD OPEN CUTS ===", flush=True)
+    mg1_mp4 = seg_dir / "01_mg1_defcon_stamp.mp4"
+    seg2_nato = seg_dir / "02_arch_nato.mp4"
+    seg3_tension = seg_dir / "03_arch_moscow_tension.mp4"
+    seg4a_mig = seg_dir / "04a_sfxwin1_mig_a.mp4"
+    seg4b_mig = seg_dir / "04b_sfxwin1_mig_b.mp4"
+    seg5a_cmd = seg_dir / "05a_clipb_cmd.mp4"
+    seg5b_alert = seg_dir / "05b_clipb_alert.mp4"
+    mg2_mp4 = seg_dir / "06_mg2_iron_curtain_map.mp4"
+    mg3_mp4 = seg_dir / "07_mg3_pfiab_foia.mp4"
+    seg8_clipc = seg_dir / "08_clipc_moscow_ryan.mp4"
+    mg4_mp4 = seg_dir / "09_mg4_chapter_teletype.mp4"
+
+    mg1_dur = 3.40
+    seg2_dur = 3.20
+    seg3_dur = max(1.0, sfx_win1_start - (mg1_dur + seg2_dur))
+    render_mg1_defcon_stamp(mg1_mp4, mg1_dur, fps_num, fps_den, timescale)
+    extract_video_seg(v21_mp4, seg2_nato, 0.50, seg2_dur, fps_num, fps_den, timescale)
+    extract_video_seg(v21_mp4, seg3_tension, 80.00, seg3_dur, fps_num, fps_den, timescale)
+
+    # SFX Window #1: Fast 2-shot Soviet jet/scramble with subtle monospace VHF HUD tag
+    mono_font = "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"
+    if not Path(mono_font).exists():
+        mono_font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+    hud_vf = (
+        f"drawbox=x=46:y=44:w=690:h=52:color=black@0.70:t=fill,"
+        f"drawbox=x=46:y=44:w=690:h=52:color=0xFF3A3A@0.90:t=2,"
+        f"drawtext=fontfile={mono_font}:text='[VHF INTERCEPT · NOV 1983 · READINESS 3]':x=66:y=60:fontsize=22:fontcolor=0xFFE680"
+    )
+    extract_video_seg(v21_mp4, seg4a_mig, 1002.00, 1.15, fps_num, fps_den, timescale, vf_extra=hud_vf)
+    extract_video_seg(v21_mp4, seg4b_mig, 1013.00, sfx_win1_dur - 1.15, fps_num, fps_den, timescale, vf_extra=hud_vf)
+
+    # Clip B: 5.0s fast archival cuts (NATO command + Soviet alert) -> 7.0s Animated Iron Curtain Map
+    seg5a_dur = 2.50
+    seg5b_dur = 2.50
+    mg2_dur = max(2.0, clip_b_dur - (seg5a_dur + seg5b_dur))
+    extract_video_seg(v21_mp4, seg5a_cmd, 1042.30, seg5a_dur, fps_num, fps_den, timescale)
+    extract_video_seg(v21_mp4, seg5b_alert, 1049.50, seg5b_dur, fps_num, fps_den, timescale)
+    render_mg2_iron_curtain_map(mg2_mp4, mg2_dur, fps_num, fps_den, timescale)
+
+    # SFX Window #2: 3.00s Animated 1990 PFIAB FOIA Highlight
+    render_mg3_pfiab_foia(mg3_mp4, sfx_win2_dur, fps_num, fps_den, timescale)
+
+    # Clip C: Fresh shot-locked Moscow -> Operation RYAN visual sequence graded cleanly
+    extract_video_seg(v21_mp4, seg8_clipc, t_moscow_start, clip_c_dur, fps_num, fps_den, timescale)
+
+    # MG #4: MOSCOW · MAY 25, 1981 Teletype Chapter Smash Card
+    render_mg4_chapter_teletype(mg4_mp4, mg4_dur, fps_num, fps_den, timescale)
+
+    hook_video_mp4 = work / "ep4_v22_hook_video_only.mp4"
+    concat_video_segments(
+        [mg1_mp4, seg2_nato, seg3_tension, seg4a_mig, seg4b_mig, seg5a_cmd, seg5b_alert, mg2_mp4, mg3_mp4, seg8_clipc, mg4_mp4],
+        hook_video_mp4,
+    )
+    # Probe actual concatenated hook video duration (frame-exact!)
+    hp = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(hook_video_mp4)],
+        capture_output=True, text=True, check=True,
+    )
+    actual_hook_dur = float(hp.stdout.strip())
+    print(f"Actual Cold Open video duration: {actual_hook_dur:.3f}s (planned {hook_dur:.3f}s)", flush=True)
+    hook_layout["hook_dur"] = round(actual_hook_dur, 3)
+
+    # Re-encode Body video with matching exact parameters so seam at ~01:11 has ZERO GOP freeze/drift!
+    print(f"\n=== STEP 4: ENCODING BODY VIDEO FROM {t_body_start:.3f}s -> END ===", flush=True)
+    body_video_mp4 = work / "ep4_v22_body_video_only.mp4"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-ss", f"{t_body_start:.4f}",
+            "-i", str(v21_mp4),
+            "-an",
+            "-r", f"{fps_num}/{fps_den}",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+            "-g", "48", "-keyint_min", "24", "-sc_threshold", "0",
+            "-video_track_timescale", str(timescale),
+            "-movflags", "+faststart",
+            str(body_video_mp4),
+        ],
+        check=True,
+    )
+    full_video_mp4 = work / "ep4_v22_full_video_only.mp4"
+    concat_video_segments([hook_video_mp4, body_video_mp4], full_video_mp4)
+    fp = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(full_video_mp4)],
+        capture_output=True, text=True, check=True,
+    )
+    full_vid_dur = float(fp.stdout.strip())
+    print(f"Full spliced v2.2 video duration: {full_vid_dur:.3f}s ({full_vid_dur/60:.2f} min)", flush=True)
+    # Free ~2.6 GB runner disk now that hook + body video and v21 WAV are safely extracted
+    for tmp_p in (v21_mp4, hook_video_mp4, body_video_mp4):
+        tmp_p.unlink(missing_ok=True)
+
+    # ------------------------------------------------------------------
+    # STEP 5: Download Mixkit Cinema Music & Studio Foley + 2 World-Audio Inserts
+    # ------------------------------------------------------------------
+    print("\n=== STEP 5: DOWNLOADING MIXKIT CINEMA MUSIC & STUDIO FOLEY ===", flush=True)
+    need_music = ["sparta", "epical_drums_05", "war_cry", "echoes", "fright_night"]
+    need_sfx = [
+        "cinema_big_impact", "cinema_whoosh_deep_impact", "cinema_trailer_riser",
+        "cinema_whoosh_fast", "cinema_heartbeat_swoosh", "metal_gear_lock",
+        "metal_hard_hit", "metal_explosion_impact", "jet_takeoff", "jet_fast_flyover",
+        "bomber_transport_rumble", "airplane_low_flyover", "radar_ping_futuristic",
+        "radar_ping_airport", "radio_static_crackles", "radio_broken_signal",
+        "facility_alarm", "clock_tick_fast", "clock_tick_closeup",
+        "countdown_bleeps", "bunker_metal_door", "tank_engine",
+        "truck_driving_steady", "wind_blowing",
+    ]
+    music_paths: Dict[str, Path] = {}
+    sfx_paths: Dict[str, Path] = {}
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        m_futs = [ex.submit(download_and_convert, k, MUSIC_URLS[k], mus_dir, True) for k in need_music]
+        s_futs = [ex.submit(download_and_convert, k, SFX_URLS[k], sfx_dir, False) for k in need_sfx]
+        for f in m_futs:
+            k, p = f.result()
+            music_paths[k] = p
+        for f in s_futs:
+            k, p = f.result()
+            sfx_paths[k] = p
+    print(f"Downloaded {len(music_paths)} music tracks + {len(sfx_paths)} Foley WAVs.", flush=True)
+
+    world_vox_paths: Dict[str, Path] = {}
+    for wv in WORLD_VOICE_INSERTS:
+        world_vox_paths[wv["id"]] = synth_gemini_tts(wv, vox_dir, gemini_key)
+
+    # ------------------------------------------------------------------
+    # STEP 6: Build Seamless 4-Layer IMAX / Yarnhub v6.8 Audio Mix
+    # ------------------------------------------------------------------
+    print("\n=== STEP 6: MIXING 4-LAYER IMAX / YARNHUB v6.8 AUDIO ===", flush=True)
+    # Clean voice mastering filter matching Ep6 v1.3d warmth
+    hook_vox_wav = work / "ep4_hook_vox_clean.wav"
+    body_vox_wav = work / "ep4_body_vox_polish.wav"
+    vox_clean_af = (
+        "highpass=f=70,"
+        "equalizer=f=55:t=q:w=1.0:g=-9,"
+        "equalizer=f=120:t=q:w=1.1:g=3.6,"
+        "equalizer=f=3000:t=q:w=1.3:g=2.6,"
+        "equalizer=f=6800:t=q:w=2.0:g=-2.0,"
+        "acompressor=threshold=-20dB:ratio=4.0:attack=5:release=95:makeup=3.2,"
+        "loudnorm=I=-14.8:TP=-2.2:LRA=7"
+    )
+    body_polish_af = (
+        "highpass=f=45,"
+        "equalizer=f=120:t=q:w=1.2:g=1.6,"
+        "equalizer=f=3000:t=q:w=1.4:g=1.4,"
+        "loudnorm=I=-14.8:TP=-2.2:LRA=8"
+    )
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(v21_wav), "-af", vox_clean_af, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(hook_vox_wav)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t_body_start:.4f}", "-i", str(v21_wav), "-af", body_polish_af, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(body_vox_wav)], check=True)
+
+    vox_clean = read_wav_f32(hook_vox_wav)
+    body_vox = read_wav_f32(body_vox_wav)
+
+    total_samples = int(math.ceil(full_vid_dur * SR))
+    voice_bus = np.zeros((total_samples, 2), dtype=np.float32)
+
+    def place_voice_slice(src_arr: np.ndarray, src_s: float, src_e: float, dst_s: float, fade_ms: int = 45) -> None:
+        i0 = max(0, int(src_s * SR))
+        i1 = min(len(src_arr), int(src_e * SR))
+        seg = src_arr[i0:i1].copy()
+        xf = min(int((fade_ms / 1000.0) * SR), len(seg) // 4)
+        if xf > 1:
+            seg[:xf] *= np.linspace(0.0, 1.0, xf, dtype=np.float32)[:, None]
+            seg[-xf:] *= np.linspace(1.0, 0.0, xf, dtype=np.float32)[:, None]
+        d0 = max(0, int(dst_s * SR))
+        take = min(len(seg), total_samples - d0)
+        if take > 0:
+            voice_bus[d0 : d0 + take] += seg[:take]
+
+    # Place 3 Native Ep4 Voice Clips into Cold Open (ZERO voice discontinuity!)
+    place_voice_slice(vox_clean, 0.0, t_rehearsal_end, clip_a_dst, fade_ms=40)
+    place_voice_slice(vox_clean, t_nato_start, t_nato_end, clip_b_dst, fade_ms=45)
+    place_voice_slice(vox_clean, t_moscow_start, t_trigger_end, clip_c_dst, fade_ms=45)
+
+    # Seamlessly place Ep4 Body Audio right at actual_hook_dur
+    b_dst = int(actual_hook_dur * SR)
+    b_take = min(len(body_vox), total_samples - b_dst)
+    b_seg = body_vox[:b_take].copy()
+    xf_b = min(int(0.06 * SR), len(b_seg) // 8)
+    b_seg[:xf_b] *= np.linspace(0.0, 1.0, xf_b, dtype=np.float32)[:, None]
+    voice_bus[b_dst : b_dst + b_take] += b_seg
+
+    # Smooth speech activity envelope for sidechain ducking
+    v_sq = np.mean(voice_bus ** 2, axis=1)
+    rms = np.sqrt(np.convolve(v_sq, np.ones(int(0.16 * SR), dtype=np.float32) / int(0.16 * SR), mode="same") + 1e-12)
+    speech_env = np.clip((rms - 0.009) / (0.045 - 0.009), 0.0, 1.0).astype(np.float32)
+
+    # Build Music Bus (IMAX Earthquake Cold Open + 2 Hard Music Drops + Seamless Fade Into Act 1)
+    loaded_music = {k: read_wav_f32(p) for k, p in music_paths.items()}
+    music_bus = np.zeros((total_samples, 2), dtype=np.float32)
+    # Zone 1: Frame 0 -> drop before "Moscow may not have believed" (~7.1s)
+    m_drop1_s = clip_a_dst + 6.00
+    m_drop1_e = clip_a_dst + 6.95
+    # Zone 2: after drop1 -> hard drop on PFIAB FOIA highlight (sfx_win2_start)
+    m_drop2_s = sfx_win2_start - 0.15
+    m_drop2_e = sfx_win2_end - 0.25
+
+    MUSIC_CUES = [
+        ("sparta",          0.0,         m_drop1_s, -8.5, 0.03, 0.18, 8.0),
+        ("epical_drums_05", 0.0,         m_drop1_s, -8.8, 0.03, 0.18, 6.0),
+        ("sparta",          m_drop1_e,   m_drop2_s, -8.6, 0.20, 0.20, 14.0),
+        ("epical_drums_05", m_drop1_e,   m_drop2_s, -9.0, 0.20, 0.20, 12.0),
+        ("sparta",          m_drop2_e,   actual_hook_dur + 3.5, -8.8, 0.30, 3.20, 26.0),
+        ("war_cry",         clip_c_dst,  actual_hook_dur + 1.5, -10.5, 1.20, 2.20, 12.0),
+        ("epical_drums_05", clip_c_dst + 12.0, actual_hook_dur + 0.5, -9.2, 1.50, 1.20, 18.0),
+        # Soft Act 1 tension bridge so the splice feels completely natural
+        ("echoes",          actual_hook_dur + 0.5, actual_hook_dur + 28.0, -16.5, 1.50, 4.00, 4.0),
+    ]
+    for mk, ts, te, gdb, fi, fo, off in MUSIC_CUES:
+        add_looped_music(music_bus, loaded_music[mk], ts, te, gdb, fi, fo, off)
+
+    # Lighter ducking (-3.2 dB) in Cold Open so drums pound; -6.0 dB in Act 1 bridge
+    duck_curve = np.full(total_samples, db_to_lin(-6.0), dtype=np.float32)
+    h_end_i = min(total_samples, int(actual_hook_dur * SR))
+    duck_curve[:h_end_i] = db_to_lin(-3.2)
+    music_bus *= (1.0 - speech_env * (1.0 - duck_curve))[:, None]
+
+    # Build Foley & World-Audio SFX Bus (Yarnhub v6.8 Cold Open + ~85 Body Chapter Punches!)
+    loaded_sfx = {k: read_wav_f32(p) for k, p in sfx_paths.items()}
+    sfx_bus = np.zeros((total_samples, 2), dtype=np.float32)
+    sfx_log: List[Dict[str, Any]] = []
+
+    def hit(skey: str, t_sec: float, gdb: float, mdur: float = 4.5, pan: float = 0.0, tag: str = "HOOK") -> None:
+        add_sfx(sfx_bus, loaded_sfx[skey], t_sec, gdb, max_dur=mdur, pan=pan)
+        sfx_log.append({"tag": tag, "time_sec": round(t_sec, 2), "sfx": skey, "gain_db": gdb})
+
+    # Cold Open Hero Foley Hits
+    hit("cinema_big_impact",        0.00,  -6.0, 3.2, 0.0)
+    hit("metal_gear_lock",          0.55,  -8.5, 1.2, -0.15)
+    hit("metal_hard_hit",           0.74,  -6.8, 1.6, 0.0)   # Stamp slam!
+    hit("cinema_whoosh_fast",       3.35, -10.0, 1.4, 0.15)
+    hit("radar_ping_futuristic",    m_drop1_s + 0.18, -10.5, 2.0, 0.22)
+    hit("cinema_big_impact",        m_drop1_e, -7.8, 2.5, 0.0)
+    # SFX Window #1: Jet scramble + VHF intercept!
+    hit("jet_takeoff",              sfx_win1_start - 0.10, -6.5, 3.6, 0.0, "SFX_WIN1")
+    hit("radar_ping_airport",       sfx_win1_start + 0.25, -13.0, 1.8, -0.25, "SFX_WIN1")
+    vhf_arr = read_wav_f32(world_vox_paths["vhf_readiness3"])
+    add_sfx(sfx_bus, vhf_arr, sfx_win1_start + 0.12, -8.5, max_dur=2.45, fade_in=0.05, fade_out=0.25, pan=0.18)
+    sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(sfx_win1_start + 0.12, 2), "sfx": "vhf_readiness3", "gain_db": -8.5})
+    # Animated Iron Curtain 30 MIN Map
+    map_t0 = clip_b_dst + seg5a_dur + seg5b_dur
+    hit("cinema_trailer_riser",     map_t0 - 1.20, -10.0, 2.6, 0.0)
+    hit("radar_ping_airport",       map_t0 + 0.15, -12.5, 2.0, -0.20)
+    hit("facility_alarm",           map_t0 + 1.00, -15.5, 3.2, 0.20)
+    hit("clock_tick_fast",          map_t0 + 0.20, -13.0, mg2_dur, 0.0)
+    # SFX Window #2: Hard Music Drop + 1990 PFIAB FOIA Highlight
+    hit("cinema_whoosh_fast",       sfx_win2_start, -10.5, 1.5, 0.0, "SFX_WIN2")
+    hit("clock_tick_closeup",       sfx_win2_start + 0.35, -13.0, 2.5, -0.10, "SFX_WIN2")
+    hit("cinema_heartbeat_swoosh",  sfx_win2_end - 0.85, -10.0, 1.8, 0.0, "SFX_WIN2")
+    # Clip C Acceleration -> Chapter Smash Card
+    hit("cinema_big_impact",        clip_c_dst, -7.2, 2.8, 0.0)
+    hit("clock_tick_fast",          mg4_start - 9.0, -13.5, 8.5, 0.12)
+    hit("cinema_trailer_riser",     mg4_start - 4.2, -8.8, 4.2, 0.0)
+    hit("cinema_big_impact",        mg4_start, -6.2, 3.2, 0.0, "CHAPTER_SMASH")
+    hit("metal_explosion_impact",   mg4_start + 0.05, -9.2, 1.8, 0.0, "CHAPTER_SMASH")
+    hit("countdown_bleeps",         mg4_start + 0.15, -15.0, 2.1, -0.15, "CHAPTER_SMASH")
+
+    # Body Chapter-Locked Foley Layer (~80 crisp understated world cues across Ep4 Acts 1-5)
+    shift = actual_hook_dur - t_body_start
+    reagan_arr = read_wav_f32(world_vox_paths["reagan_1983_echo"])
+    # Reagan "Evil Empire" archival echo in Act 1 (~04:20 in v2.1 -> shifted)
+    r_pos = max(actual_hook_dur + 30.0, 260.0 + shift)
+    if r_pos + 6.0 < full_vid_dur:
+        add_sfx(sfx_bus, reagan_arr, r_pos, -15.0, max_dur=7.0, fade_in=0.25, fade_out=0.5, pan=0.2)
+        sfx_log.append({"tag": "WORLD_VOICE", "time_sec": round(r_pos, 2), "sfx": "reagan_1983_echo", "gain_db": -15.0})
+
+    chapter_anchors_v21 = [
+        (102.5,  "bunker_metal_door",        -16.5),  # Act 1 KGB conference
+        (134.0,  "radio_static_crackles",    -18.5),  # Operation RYAN launch
+        (192.0,  "radio_broken_signal",      -19.0),  # Feb 1983 cipher directive
+        (458.0,  "cinema_trailer_riser",     -12.5),  # Act 2 Autumn Forge
+        (463.0,  "bomber_transport_rumble",  -14.5),  # Reforger C-141 airlift
+        (736.0,  "radio_static_crackles",    -18.0),  # Gordievsky vs Agent Topaz
+        (945.0,  "cinema_trailer_riser",     -12.5),  # Ready in 30 Minutes & Ramstein
+        (995.0,  "jet_fast_flyover",         -14.0),  # Soviet air army intercepts
+        (1018.0, "facility_alarm",           -17.5),  # Readiness 3
+        (1045.0, "clock_tick_fast",          -16.5),  # Ramstein dilemma
+        (1175.0, "cinema_big_impact",        -11.5),  # Nov 11 stand-down & fallout
+    ]
+    for v21_t, skey, gdb in chapter_anchors_v21:
+        nt = v21_t + shift
+        if actual_hook_dur < nt < full_vid_dur - 4.0:
+            hit(skey, nt, gdb, mdur=4.0, pan=0.0, tag="BODY_CHAPTER")
+
+    # Gentle atmospheric military Foley pulses every ~22s across the body (never overwhelming!)
+    body_pool = [
+        "radar_ping_airport", "radio_static_crackles", "jet_fast_flyover",
+        "airplane_low_flyover", "tank_engine", "truck_driving_steady",
+        "wind_blowing", "clock_tick_closeup", "radar_ping_futuristic", "bunker_metal_door",
+    ]
+    cur_t = actual_hook_dur + 18.0
+    bi = 0
+    while cur_t < full_vid_dur - 20.0:
+        sk = body_pool[bi % len(body_pool)]
+        pan_v = ((bi % 5) - 2) * 0.14
+        hit(sk, cur_t, -18.5, mdur=3.8, pan=pan_v, tag="BODY_ATM")
+        cur_t += 22.0 + (bi % 3) * 4.5
+        bi += 1
+
+    # Duck SFX bus moderately in body (-6.0 dB under speech) and lightly in Cold Open (-3.0 dB)
+    sfx_duck = np.full(total_samples, db_to_lin(-6.0), dtype=np.float32)
+    sfx_duck[:h_end_i] = db_to_lin(-3.0)
+    sfx_bus *= (1.0 - speech_env * (1.0 - sfx_duck))[:, None]
+
+    # Combine Final Mix + M&E Stem
+    me_stem = music_bus + sfx_bus
+    full_mix = voice_bus + me_stem
+    full_raw_wav = work / "ep4_v22_full_raw.wav"
+    me_raw_wav = work / "ep4_v22_me_raw.wav"
+    write_wav_s16(full_raw_wav, full_mix)
+    write_wav_s16(me_raw_wav, me_stem)
+
+    # ------------------------------------------------------------------
+    # STEP 7: Broadcast Two-Pass Loudnorm (-14.0 LUFS, TP=-2.6) + Mux
+    # ------------------------------------------------------------------
+    print("\n=== STEP 7: TWO-PASS BROADCAST MASTERING (-14.0 LUFS) & MUX ===", flush=True)
+    master_m4a = out_dir / "ep4_v22_master_audio.m4a"
+    p1 = subprocess.run(
+        ["ffmpeg", "-y", "-i", str(full_raw_wav), "-af", "loudnorm=I=-14.0:TP=-2.6:LRA=8:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    js_s = p1.stderr.rfind("{")
+    js_e = p1.stderr.rfind("}") + 1
+    stats = json.loads(p1.stderr[js_s:js_e])
+    ln_af = (
+        f"loudnorm=I=-14.0:TP=-2.6:LRA=8:linear=true:"
+        f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+        f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(full_raw_wav), "-af", ln_af,
+         "-t", f"{full_vid_dur:.3f}", "-ar", str(SR), "-ac", "2", "-c:a", "aac", "-b:a", "256k", str(master_m4a)],
+        check=True,
+    )
+    v22_mp4 = out_dir / "OmittedHQ_Ep4_AbleArcher83_v2_2_HOOK_MASTER_1080p.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error",
+         "-i", str(full_video_mp4), "-i", str(master_m4a),
+         "-map", "0:v:0", "-map", "1:a:0",
+         "-c:v", "copy", "-c:a", "copy",
+         "-shortest", "-movflags", "+faststart", str(v22_mp4)],
+        check=True,
+    )
+    v22_bytes = v22_mp4.stat().st_size
+    h22 = hashlib.sha256()
+    with v22_mp4.open("rb") as f:
+        for chunk in iter(lambda: f.read(4 * 1024 * 1024), b""):
+            h22.update(chunk)
+    v22_sha = h22.hexdigest()
+    print(f"MUXED MASTER: {v22_mp4.name} ({v22_bytes/1048576:.1f} MB) | SHA-256={v22_sha}", flush=True)
+    for tmp_p in (full_video_mp4, full_raw_wav, v21_wav, hook_vox_wav, body_vox_wav):
+        tmp_p.unlink(missing_ok=True)
+
+    # ------------------------------------------------------------------
+    # STEP 8: Re-Align EN/FA SRTs, Export 85s Preview, Contact Sheet & QC
+    # ------------------------------------------------------------------
+    print("\n=== STEP 8: REALIGNING SUBTITLES, PREVIEW PACK & QC ENGINE ===", flush=True)
+    out_en_srt = out_dir / "OmittedHQ_Ep4_v2_2_en.srt"
+    out_fa_srt = out_dir / "OmittedHQ_Ep4_v2_2_fa.srt"
+    n_en = build_realigned_srt(SRT_EN_PATH, out_en_srt, cuts, hook_layout, "en")
+    n_fa = build_realigned_srt(SRT_FA_PATH, out_fa_srt, cuts, hook_layout, "fa")
+    print(f"Re-aligned subtitles: EN={n_en} cues, FA={n_fa} cues", flush=True)
+
+    prev_mp4 = out_dir / "ep4_v22_NEW_HOOK_PREVIEW_85s.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(v22_mp4), "-t", "85.0",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(prev_mp4)],
+        check=True,
+    )
+    me_mp3 = out_dir / "ep4_v22_ME_only_60s.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(me_raw_wav), "-t", "60.0",
+         "-af", "loudnorm=I=-16.0:TP=-1.8:LRA=10", "-c:a", "libmp3lame", "-b:a", "192k", str(me_mp3)],
+        check=True,
+    )
+    cs_jpg = out_dir / "ep4_v22_hook_contact_sheet.jpg"
+    cs_marks = [
+        ("MG1 DEFCON", 0.90),
+        ("MG1 STAMP", 2.30),
+        ("NATO PERSHING", 4.80),
+        ("MOSCOW TENS", 9.00),
+        ("SFX1 VHF JET", sfx_win1_start + 1.10),
+        ("CLIP B CMD", clip_b_dst + 1.50),
+        ("MG2 MAP 30M", map_t0 + 2.50),
+        ("MG2 MAP PUL", map_t0 + 5.20),
+        ("MG3 PFIAB", sfx_win2_start + 1.80),
+        ("CLIP C MOS", clip_c_dst + 6.00),
+        ("MG4 TELETYPE", mg4_start + 1.80),
+        ("ACT1 SEAM", actual_hook_dur + 3.00),
+    ]
+    build_contact_sheet(prev_mp4, cs_jpg, cs_marks)
+
+    cue_sheet = {
+        "episode": "OmittedHQ_Ep4_AbleArcher83",
+        "version": "v2.2_HOOK_SURGERY_AUDIT",
+        "source_v21_bytes": actual_bytes,
+        "source_v21_sha256": v21_sha,
+        "master_file": v22_mp4.name,
+        "master_bytes": v22_bytes,
+        "master_sha256": v22_sha,
+        "master_duration_sec": round(full_vid_dur, 3),
+        "detected_cuts": cuts,
+        "hook_layout": hook_layout,
+        "valley_rms_db": {"reh": db_reh, "mos": db_mos, "trig": db_trg, "body": db_bdy, "nato_s": db_ns, "nato_e": db_ne},
+        "realigned_srt_cues": {"en": n_en, "fa": n_fa},
+        "foley_and_voice_cues_count": len(sfx_log),
+        "foley_sample_first_30": sfx_log[:30],
+    }
+    (out_dir / "ep4_v22_cue_sheet.json").write_text(json.dumps(cue_sheet, indent=2), encoding="utf-8")
+
+    # Run official QC engine v4.9 (audio/video/runtime/pillarbox/silence checks; no old shotlist needed since hook rebuilt!)
+    qc_json = out_dir / "qc_report_ep4_v22.json"
+    qc_cmd = [
+        sys.executable, str(QC_ENGINE_PATH),
+        "--mode", "youtube",
+        "--mp4", str(v22_mp4),
+        "--en-srt", str(out_en_srt),
+        "--min-langs", "0",
+        "--min-duration", "1300",
+        "--json-out", str(qc_json),
+    ]
+    qc_res = subprocess.run(qc_cmd, capture_output=True, text=True)
+    print(qc_res.stdout[-1800:], flush=True)
+    if qc_res.stderr:
+        print(qc_res.stderr[-600:], flush=True)
+    print(f"QC EXIT CODE: {qc_res.returncode}", flush=True)
+
+    print("\n============================================================", flush=True)
+    print("EP4 v2.2 HOOK SURGERY COMPLETE (audit_only)!", flush=True)
+    print(f"  Master MP4: {v22_mp4.name} ({v22_bytes/1048576:.1f} MB | SHA-256={v22_sha})", flush=True)
+    print(f"  Preview 85s: {prev_mp4.name} ({prev_mp4.stat().st_size/1048576:.1f} MB)", flush=True)
+    print(f"  Contact Sheet: {cs_jpg.name} ({cs_jpg.stat().st_size/1024:.0f} KB)", flush=True)
+    print(f"  Foley/World Cues: {len(sfx_log)} | Hook Dur: {actual_hook_dur:.2f}s", flush=True)
+    print("============================================================", flush=True)
+
+
+if __name__ == "__main__":
+    main()
