@@ -17,7 +17,7 @@ permissions:
 jobs:
   hook-surgery:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout Pooyanfp repo (publisher + Ep4 assets)
         uses: actions/checkout@v5
